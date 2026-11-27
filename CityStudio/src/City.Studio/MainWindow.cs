@@ -4,6 +4,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using City.Core;
+using System.Globalization;
 
 namespace City.Studio;
 
@@ -29,6 +30,8 @@ public sealed class MainWindow : Window
 
     internal CitySession Session => _session;
     internal ListBox ElementsList => _elements;
+    internal TextBox SeedInput => _seedInput;
+    internal string StatusMessage => _status.Text ?? string.Empty;
 
     public MainWindow() : this(new CitySession())
     {
@@ -134,8 +137,25 @@ public sealed class MainWindow : Window
         return root;
     }
 
-    private void Generate()
+    internal void Generate()
     {
+        var current = _session.Current;
+        if (current is not null &&
+            StringComparer.Ordinal.Equals(
+                _seedInput.Text,
+                current.Document.Origin!.Seed.ToString(CultureInfo.InvariantCulture)))
+        {
+            var regenerated = _session.Regenerate();
+            if (!regenerated.Succeeded)
+            {
+                SetStatus(FormatError(regenerated.Error!));
+                return;
+            }
+
+            SetStatus($"Regeneration verified for {current.Document.DocumentId}.");
+            return;
+        }
+
         var result = _session.Generate(_seedInput.Text);
         if (!result.Succeeded)
         {
@@ -243,6 +263,7 @@ public sealed class MainWindow : Window
     internal void PublishCurrentSnapshot()
     {
         var snapshot = _session.Current!;
+        _seedInput.Text = snapshot.Document.Origin!.Seed.ToString(CultureInfo.InvariantCulture);
         _canvas.Document = snapshot.Document;
         _canvas.SelectedId = null;
         _elementItems = CitySelection.CreateList(snapshot.Document);

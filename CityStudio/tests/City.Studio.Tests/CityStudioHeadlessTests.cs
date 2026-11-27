@@ -70,6 +70,35 @@ public sealed class CityStudioHeadlessTests
     }
 
     [AvaloniaTest]
+    public void Generate_action_verifies_the_displayed_seed_and_generates_when_seed_changes()
+    {
+        var session = new CitySession();
+        Assert.That(session.Generate("0").Succeeded, Is.True);
+        var window = new MainWindow(session);
+        window.PublishCurrentSnapshot();
+        var original = session.Current;
+        Assert.That(CityViewport.TryFit(original!.Document, 1000, 700, out var camera), Is.True);
+        session.SetCamera(camera);
+        session.Select("f-0-0-0-0");
+
+        window.Generate();
+
+        Assert.That(window.SeedInput.Text, Is.EqualTo("0"));
+        Assert.That(window.StatusMessage, Does.Contain("Regeneration verified"));
+        Assert.That(session.Current, Is.SameAs(original));
+        Assert.That(session.Camera, Is.EqualTo(camera));
+        Assert.That(session.SelectionId, Is.EqualTo("f-0-0-0-0"));
+
+        window.SeedInput.Text = "-1";
+        window.Generate();
+
+        Assert.That(session.Current, Is.Not.SameAs(original));
+        Assert.That(session.Current!.Document.Origin!.Seed, Is.EqualTo(-1));
+        Assert.That(window.SeedInput.Text, Is.EqualTo("-1"));
+        window.Close();
+    }
+
+    [AvaloniaTest]
     public void Regeneration_mismatch_preserves_the_open_document_camera_and_selection()
     {
         var recorded = CityGenerator.TryGenerate(0).Document!;
@@ -91,17 +120,20 @@ public sealed class CityStudioHeadlessTests
             File.WriteAllBytes(path, encoded.Bytes!);
             var session = new CitySession();
             Assert.That(session.Open(path).Succeeded, Is.True);
+            var window = new MainWindow(session);
+            window.PublishCurrentSnapshot();
+            Assert.That(window.SeedInput.Text, Is.EqualTo("0"));
             var snapshot = session.Current;
             Assert.That(CityViewport.TryFit(snapshot!.Document, 1000, 700, out var camera), Is.True);
             session.SetCamera(camera);
             session.Select("f-0-0-0-0");
 
-            var regenerated = session.Regenerate();
-
-            Assert.That(regenerated.Error?.Code, Is.EqualTo("city.regeneration-mismatch"));
+            window.Generate();
+            Assert.That(window.StatusMessage, Does.Contain("city.regeneration-mismatch"));
             Assert.That(session.Current, Is.SameAs(snapshot));
             Assert.That(session.Camera, Is.EqualTo(camera));
             Assert.That(session.SelectionId, Is.EqualTo("f-0-0-0-0"));
+            window.Close();
         }
         finally
         {
