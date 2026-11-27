@@ -1,5 +1,6 @@
 using Avalonia.Headless.NUnit;
 using City.Core;
+using City.ProjectFiles;
 using City.Studio;
 using NUnit.Framework;
 using Simulation.Ui.Viewport;
@@ -51,6 +52,64 @@ public sealed class CityStudioHeadlessTests
     }
 
     [AvaloniaTest]
+    public void Regeneration_verifies_the_recorded_result_without_changing_the_open_view()
+    {
+        var session = new CitySession();
+        Assert.That(session.Generate("0").Succeeded, Is.True);
+        var snapshot = session.Current;
+        Assert.That(CityViewport.TryFit(snapshot!.Document, 1000, 700, out var camera), Is.True);
+        session.SetCamera(camera);
+        session.Select("f-0-0-0-0");
+
+        var regenerated = session.Regenerate();
+
+        Assert.That(regenerated.Succeeded, Is.True);
+        Assert.That(session.Current, Is.SameAs(snapshot));
+        Assert.That(session.Camera, Is.EqualTo(camera));
+        Assert.That(session.SelectionId, Is.EqualTo("f-0-0-0-0"));
+    }
+
+    [AvaloniaTest]
+    public void Regeneration_mismatch_preserves_the_open_document_camera_and_selection()
+    {
+        var recorded = CityGenerator.TryGenerate(0).Document!;
+        var alternate = CityGenerator.TryGenerate(-1).Document!;
+        var mismatched = new CityDocument(
+            recorded.DocumentId,
+            recorded.Origin,
+            alternate.Intersections,
+            alternate.Streets,
+            alternate.Blocks,
+            alternate.Lots,
+            alternate.Buildings);
+        var encoded = CityProjectCodec.TryEncode(mismatched);
+        Assert.That(encoded.Succeeded, Is.True);
+
+        var path = Path.Combine(Path.GetTempPath(), "mismatched-city-" + Guid.NewGuid().ToString("N") + ".city.json");
+        try
+        {
+            File.WriteAllBytes(path, encoded.Bytes!);
+            var session = new CitySession();
+            Assert.That(session.Open(path).Succeeded, Is.True);
+            var snapshot = session.Current;
+            Assert.That(CityViewport.TryFit(snapshot!.Document, 1000, 700, out var camera), Is.True);
+            session.SetCamera(camera);
+            session.Select("f-0-0-0-0");
+
+            var regenerated = session.Regenerate();
+
+            Assert.That(regenerated.Error?.Code, Is.EqualTo("city.regeneration-mismatch"));
+            Assert.That(session.Current, Is.SameAs(snapshot));
+            Assert.That(session.Camera, Is.EqualTo(camera));
+            Assert.That(session.SelectionId, Is.EqualTo("f-0-0-0-0"));
+        }
+        finally
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+    }
+
+    [AvaloniaTest]
     public void Fit_zoom_pan_and_selection_follow_the_shared_viewport_contract()
     {
         var generated = CityGenerator.TryGenerate(0);
@@ -78,5 +137,21 @@ public sealed class CityStudioHeadlessTests
         Assert.That(CitySelection.BuildFacts(generated.Document!, CitySelection.Find(generated.Document!, "l-0-0-0-0")), Does.Contain("Front street: h-0-0"));
         Assert.That(CitySelection.BuildFacts(generated.Document!, CitySelection.Find(generated.Document!, "h-0-0")), Does.Contain("Segment: 7800 × 800 cm"));
         Assert.That(CitySelection.BuildFacts(generated.Document!, CitySelection.Find(generated.Document!, "n-0-0")), Does.Contain("Street surface: 800 × 800 cm"));
+    }
+
+    [AvaloniaTest]
+    public void Canvas_selection_selects_the_matching_existing_element_list_item()
+    {
+        var session = new CitySession();
+        Assert.That(session.Generate("0").Succeeded, Is.True);
+        var window = new MainWindow(session);
+        window.PublishCurrentSnapshot();
+
+        window.SelectById("f-0-0-0-0");
+
+        var expected = window.ElementsList.ItemsSource!.Cast<CitySelectionItem>().Single(item => item.Id == "f-0-0-0-0");
+        Assert.That(window.ElementsList.SelectedItem, Is.SameAs(expected));
+        Assert.That(session.SelectionId, Is.EqualTo("f-0-0-0-0"));
+        window.Close();
     }
 }

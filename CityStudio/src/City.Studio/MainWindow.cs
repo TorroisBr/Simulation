@@ -14,7 +14,7 @@ public sealed class MainWindow : Window
         Patterns = new[] { "*.city.json" }
     };
 
-    private readonly CitySession _session = new();
+    private readonly CitySession _session;
     private readonly TextBox _seedInput = new() { Text = "0", Width = 180 };
     private readonly Button _generateButton = new() { Content = "Generate" };
     private readonly Button _openButton = new() { Content = "Open" };
@@ -22,12 +22,21 @@ public sealed class MainWindow : Window
     private readonly Button _fitButton = new() { Content = "Fit", IsEnabled = false };
     private readonly TextBlock _status = new() { Text = "Enter a seed and generate a City." };
     private readonly TextBlock _facts = new() { Text = "No City project is open.", TextWrapping = TextWrapping.Wrap };
-    private readonly ListBox _elements = new() { SelectionMode = SelectionMode.Single };
+    private readonly ListBox _elements = new() { Name = "CityElements", SelectionMode = SelectionMode.Single };
     private readonly CityCanvas _canvas = new();
+    private IReadOnlyList<CitySelectionItem> _elementItems = Array.Empty<CitySelectionItem>();
     private string? _currentPath;
 
-    public MainWindow()
+    internal CitySession Session => _session;
+    internal ListBox ElementsList => _elements;
+
+    public MainWindow() : this(new CitySession())
     {
+    }
+
+    internal MainWindow(CitySession session)
+    {
+        _session = session;
         Title = "City Studio";
         Width = 1180;
         Height = 760;
@@ -231,12 +240,13 @@ public sealed class MainWindow : Window
         return await dialog.ShowDialog<bool>(this);
     }
 
-    private void PublishCurrentSnapshot()
+    internal void PublishCurrentSnapshot()
     {
         var snapshot = _session.Current!;
         _canvas.Document = snapshot.Document;
         _canvas.SelectedId = null;
-        _elements.ItemsSource = CitySelection.CreateList(snapshot.Document);
+        _elementItems = CitySelection.CreateList(snapshot.Document);
+        _elements.ItemsSource = _elementItems;
         _elements.SelectedItem = null;
         _saveButton.IsEnabled = true;
         _fitButton.IsEnabled = true;
@@ -244,13 +254,13 @@ public sealed class MainWindow : Window
         _canvas.Fit();
     }
 
-    private void SelectById(string? id)
+    internal void SelectById(string? id)
     {
         _session.Select(id);
         _canvas.SelectedId = _session.SelectionId;
         _elements.SelectedItem = _session.SelectionId is null
             ? null
-            : CitySelection.Find(_session.Current!.Document, _session.SelectionId);
+            : _elementItems.FirstOrDefault(item => StringComparer.Ordinal.Equals(item.Id, _session.SelectionId));
         _canvas.InvalidateVisual();
         UpdateInspector();
     }

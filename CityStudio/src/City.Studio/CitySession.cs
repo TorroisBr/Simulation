@@ -63,6 +63,44 @@ public sealed class CitySession
         return CityActionResult.Success();
     }
 
+    /// <summary>Recreates the current document from its recorded origin and verifies its canonical result digest.</summary>
+    public CityActionResult Regenerate()
+    {
+        if (Current is null)
+        {
+            return CityActionResult.Failure(new CityDiagnostic("city.invalid-input", "/city", "Open or generate a City project before verifying its origin."));
+        }
+
+        var source = Current;
+        var validation = CityValidator.Validate(source.Document);
+        if (!validation.Succeeded)
+        {
+            return CityActionResult.Failure(validation.Error!);
+        }
+
+        var candidate = CityGenerator.TryGenerate(source.Document.Origin!.Seed);
+        if (!candidate.Succeeded)
+        {
+            return CityActionResult.Failure(candidate.Error!);
+        }
+
+        var encoded = CityProjectCodec.TryEncode(candidate.Document);
+        if (!encoded.Succeeded)
+        {
+            return CityActionResult.Failure(encoded.Error!);
+        }
+
+        if (!StringComparer.Ordinal.Equals(encoded.ResultSha256, source.ResultSha256))
+        {
+            return CityActionResult.Failure(new CityDiagnostic(
+                "city.regeneration-mismatch",
+                "/resultSha256",
+                "The recorded generator inputs do not reproduce the opened City result."));
+        }
+
+        return CityActionResult.Success();
+    }
+
     public CityActionResult Open(string path)
     {
         var opened = CityProjectCodec.TryRead(path);
