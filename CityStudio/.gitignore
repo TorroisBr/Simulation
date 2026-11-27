@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/.codex-work/
+*.csproj
+!src/City.Core/City.Core.csproj
+!src/City.ProjectFiles/City.ProjectFiles.csproj
+!src/City.Studio/City.Studio.csproj
+!tests/City.Tests/City.Tests.csproj
+!tests/City.Studio.Tests/City.Studio.Tests.csproj
+*.sln
+!CityStudio.sln

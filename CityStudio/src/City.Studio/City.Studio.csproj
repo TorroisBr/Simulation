@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>City.Studio</AssemblyName>
+    <RootNamespace>City.Studio</RootNamespace>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\City.Core\City.Core.csproj" />
+    <ProjectReference Include="..\City.ProjectFiles\City.ProjectFiles.csproj" />
+    <ProjectReference Include="..\..\..\SharedDesktopUi\src\Simulation.Ui.Viewport\Simulation.Ui.Viewport.csproj" />
+  </ItemGroup>
+</Project>

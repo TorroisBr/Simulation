@@ -1,0 +1,275 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using City.Core;
+
+namespace City.Studio;
+
+public sealed class MainWindow : Window
+{
+    private static readonly FilePickerFileType CityFileType = new("City project")
+    {
+        Patterns = new[] { "*.city.json" }
+    };
+
+    private readonly CitySession _session = new();
+    private readonly TextBox _seedInput = new() { Text = "0", Width = 180 };
+    private readonly Button _generateButton = new() { Content = "Generate" };
+    private readonly Button _openButton = new() { Content = "Open" };
+    private readonly Button _saveButton = new() { Content = "Save", IsEnabled = false };
+    private readonly Button _fitButton = new() { Content = "Fit", IsEnabled = false };
+    private readonly TextBlock _status = new() { Text = "Enter a seed and generate a City." };
+    private readonly TextBlock _facts = new() { Text = "No City project is open.", TextWrapping = TextWrapping.Wrap };
+    private readonly ListBox _elements = new() { SelectionMode = SelectionMode.Single };
+    private readonly CityCanvas _canvas = new();
+    private string? _currentPath;
+
+    public MainWindow()
+    {
+        Title = "City Studio";
+        Width = 1180;
+        Height = 760;
+        MinWidth = 840;
+        MinHeight = 560;
+
+        _seedInput.PlaceholderText = "Signed Int64 seed";
+        _seedInput.KeyDown += (_, e) =>
+        {
+            if (e.Key == Avalonia.Input.Key.Enter) Generate();
+        };
+        _generateButton.Click += (_, _) => Generate();
+        _openButton.Click += async (_, _) => await OpenAsync();
+        _saveButton.Click += async (_, _) => await SaveAsync();
+        _fitButton.Click += (_, _) =>
+        {
+            if (!_canvas.Fit()) SetStatus("Fit is waiting for a visible viewport size.");
+        };
+        _elements.SelectionChanged += (_, _) =>
+        {
+            var selected = _elements.SelectedItem as CitySelectionItem;
+            _session.Select(selected?.Id);
+            _canvas.SelectedId = selected?.Id;
+            _canvas.InvalidateVisual();
+            UpdateInspector();
+        };
+        _canvas.TransformChanged += _session.SetCamera;
+        _canvas.SelectionPicked += SelectById;
+        _canvas.SizeChanged += (_, _) =>
+        {
+            if (_canvas.Transform is null && _session.Current is not null) _canvas.Fit();
+        };
+
+        Content = BuildLayout();
+    }
+
+    private Control BuildLayout()
+    {
+        var toolbar = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 8,
+            Margin = new Thickness(12, 10)
+        };
+        toolbar.Children.Add(new TextBlock { Text = "Seed", VerticalAlignment = VerticalAlignment.Center });
+        toolbar.Children.Add(_seedInput);
+        toolbar.Children.Add(_generateButton);
+        toolbar.Children.Add(_openButton);
+        toolbar.Children.Add(_saveButton);
+        toolbar.Children.Add(_fitButton);
+
+        var layout = new Grid();
+        layout.ColumnDefinitions.Add(new ColumnDefinition(3, GridUnitType.Star));
+        layout.ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star));
+        layout.RowDefinitions.Add(new RowDefinition(3, GridUnitType.Star));
+        layout.RowDefinitions.Add(new RowDefinition(2, GridUnitType.Star));
+
+        _canvas.Margin = new Thickness(0, 0, 8, 0);
+        Grid.SetRowSpan(_canvas, 2);
+        layout.Children.Add(_canvas);
+
+        var inspector = new Border
+        {
+            Padding = new Thickness(12),
+            BorderThickness = new Thickness(1),
+            BorderBrush = new SolidColorBrush(Color.Parse("#D0D4D8")),
+            Child = _facts
+        };
+        Grid.SetColumn(inspector, 1);
+        layout.Children.Add(inspector);
+
+        var elementPanel = new DockPanel { LastChildFill = true, Margin = new Thickness(0, 8, 0, 0) };
+        var listTitle = new TextBlock { Text = "Elements", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 4, 0, 6) };
+        DockPanel.SetDock(listTitle, Dock.Top);
+        elementPanel.Children.Add(listTitle);
+        elementPanel.Children.Add(_elements);
+        Grid.SetColumn(elementPanel, 1);
+        Grid.SetRow(elementPanel, 1);
+        layout.Children.Add(elementPanel);
+
+        var root = new DockPanel();
+        DockPanel.SetDock(toolbar, Dock.Top);
+        root.Children.Add(toolbar);
+        var statusBar = new Border
+        {
+            Padding = new Thickness(12, 8),
+            BorderThickness = new Thickness(0, 1, 0, 0),
+            BorderBrush = new SolidColorBrush(Color.Parse("#D0D4D8")),
+            Child = _status
+        };
+        DockPanel.SetDock(statusBar, Dock.Bottom);
+        root.Children.Add(statusBar);
+        var content = new Border { Padding = new Thickness(12, 0, 12, 12), Child = layout };
+        root.Children.Add(content);
+        return root;
+    }
+
+    private void Generate()
+    {
+        var result = _session.Generate(_seedInput.Text);
+        if (!result.Succeeded)
+        {
+            SetStatus(FormatError(result.Error!));
+            return;
+        }
+
+        _currentPath = null;
+        PublishCurrentSnapshot();
+        SetStatus($"Generated {_session.Current!.Document.DocumentId}.");
+    }
+
+    private async Task OpenAsync()
+    {
+        IReadOnlyList<IStorageFile> files;
+        try
+        {
+            files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "Open City project",
+                AllowMultiple = false,
+                FileTypeFilter = new[] { CityFileType }
+            });
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            SetStatus($"city.io: {ex.Message}");
+            return;
+        }
+
+        if (files.Count == 0) return;
+        var path = files[0].Path.LocalPath;
+        var result = _session.Open(path);
+        if (!result.Succeeded)
+        {
+            SetStatus(FormatError(result.Error!));
+            return;
+        }
+
+        _currentPath = path;
+        PublishCurrentSnapshot();
+        SetStatus($"Opened {_session.Current!.Document.DocumentId} from {Path.GetFileName(path)}.");
+    }
+
+    private async Task SaveAsync()
+    {
+        if (_session.Current is null) return;
+        IStorageFile? file;
+        try
+        {
+            file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Save City project",
+                SuggestedFileName = _currentPath is null ? "city.city.json" : Path.GetFileName(_currentPath),
+                FileTypeChoices = new[] { CityFileType }
+            });
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException)
+        {
+            SetStatus($"city.io: {ex.Message}");
+            return;
+        }
+
+        if (file is null) return;
+        var path = file.Path.LocalPath;
+        var exists = File.Exists(path);
+        if (exists && !await ConfirmReplaceAsync(Path.GetFileName(path))) return;
+
+        var saved = _session.Save(path, replaceConfirmed: exists);
+        if (saved.Committed) _currentPath = path;
+        if (!saved.Succeeded)
+        {
+            var committedText = saved.Committed ? " The file was committed." : string.Empty;
+            SetStatus(FormatError(saved.Error!) + committedText);
+            return;
+        }
+
+        SetStatus($"Saved {_session.Current.Document.DocumentId} to {Path.GetFileName(path)}.");
+    }
+
+    private async Task<bool> ConfirmReplaceAsync(string fileName)
+    {
+        var dialog = new Window
+        {
+            Title = "Replace existing file?",
+            Width = 420,
+            Height = 170,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        var panel = new StackPanel { Margin = new Thickness(16), Spacing = 12 };
+        panel.Children.Add(new TextBlock { Text = $"Replace the existing file '{fileName}'?", TextWrapping = TextWrapping.Wrap });
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Spacing = 8 };
+        var cancel = new Button { Content = "Cancel", IsCancel = true };
+        var replace = new Button { Content = "Replace", IsDefault = true };
+        cancel.Click += (_, _) => dialog.Close(false);
+        replace.Click += (_, _) => dialog.Close(true);
+        buttons.Children.Add(cancel);
+        buttons.Children.Add(replace);
+        panel.Children.Add(buttons);
+        dialog.Content = panel;
+        return await dialog.ShowDialog<bool>(this);
+    }
+
+    private void PublishCurrentSnapshot()
+    {
+        var snapshot = _session.Current!;
+        _canvas.Document = snapshot.Document;
+        _canvas.SelectedId = null;
+        _elements.ItemsSource = CitySelection.CreateList(snapshot.Document);
+        _elements.SelectedItem = null;
+        _saveButton.IsEnabled = true;
+        _fitButton.IsEnabled = true;
+        UpdateInspector();
+        _canvas.Fit();
+    }
+
+    private void SelectById(string? id)
+    {
+        _session.Select(id);
+        _canvas.SelectedId = _session.SelectionId;
+        _elements.SelectedItem = _session.SelectionId is null
+            ? null
+            : CitySelection.Find(_session.Current!.Document, _session.SelectionId);
+        _canvas.InvalidateVisual();
+        UpdateInspector();
+    }
+
+    private void UpdateInspector()
+    {
+        if (_session.Current is null)
+        {
+            _facts.Text = "No City project is open.";
+            return;
+        }
+
+        var snapshot = _session.Current;
+        _facts.Text = CitySelection.BuildFacts(snapshot.Document, CitySelection.Find(snapshot.Document, _session.SelectionId ?? string.Empty)) +
+                      Environment.NewLine + Environment.NewLine + $"Result SHA-256: {snapshot.ResultSha256}";
+    }
+
+    private void SetStatus(string text) => _status.Text = text;
+
+    private static string FormatError(CityDiagnostic error) =>
+        $"{error.Code} ({error.Pointer}): {error.Message}";
+}

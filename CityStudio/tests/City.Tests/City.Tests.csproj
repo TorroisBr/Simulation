@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>City.Tests</AssemblyName>
+    <RootNamespace>City.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\City.Core\City.Core.csproj" />
+    <ProjectReference Include="..\..\src\City.ProjectFiles\City.ProjectFiles.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Golden\*.city.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
