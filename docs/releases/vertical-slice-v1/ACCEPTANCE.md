@@ -29,7 +29,7 @@ Accept v1 only after one integrated local product demonstration and required com
 
 An existing Comb v1 or other supported non-Crypt profile is enough for v1. Crypt v1/v2 are not prerequisites.
 
-**Component acceptance: PASS.** User acceptance confirmed open/display/integrity for the approved Comb v1 Seed 42 fixture, including validated standalone status, eight rooms, seven passages, element list and selected-room Inspector. Return-to-Demo was then checked in the reviewed local package and restored Demo World Day 1 / sequence 1. Return to the selected live Simulation world in the integrated flow remains separate. Public promotion awaits written redistribution rights for the imported Dungeon source trees.
+**Component acceptance: PASS.** User acceptance confirmed open/display/integrity for the approved Comb v1 Seed 42 fixture, including validated standalone status, eight rooms, seven passages, element list, and selected-room Inspector. In the permitted native Return-to-Demo check, the reviewed local package returned to Demo World (`demo:world`) at Day 1 / sequence 1, with the Day 1 → Day 2 comparison pair, Hexes workspace, `hex-1` selected in the list and Inspector, 100% scale, the same observed map framing as before opening Dungeon, and focus on the open-Dungeon command. Return-to-Demo is PASS; pan/zoom controls were not part of this check. Return to the selected live Simulation world in the integrated flow remains separate. Public promotion awaits written redistribution rights for the imported Dungeon source trees.
 
 ### 3. City Studio and Atlas City Viewer
 
