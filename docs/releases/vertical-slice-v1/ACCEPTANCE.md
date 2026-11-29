@@ -1,98 +1,65 @@
-# Simulation Vertical Slice v1 - Acceptance
-
-**Status date:** 2026-11-28 (America/Sao_Paulo)
-
-> Sanitized public checklist. Protected observations, private evidence, machine paths, and unreleased source are excluded. Component tests alone do not establish integrated release acceptance.
+# Simulation Vertical Slice v1 — Acceptance
 
 ## Release gate
 
-Accept v1 only after one integrated local product demonstration and required component-level native checks. Do not call a local build distributable until supported-runtime qualification, packaging notices, and exact release manifest are complete.
+Accept the Vertical Slice only after one integrated local demonstration and the required component-native checks. Build/test success and isolated component acceptance do not by themselves establish the integrated experience or distribution readiness.
 
-## Integrated demonstration
+## Integrated demonstration requirements
 
 ### 1. World Atlas and authoritative Simulation
 
-1. Launch the exact qualified World Atlas package from the release manifest.
-2. Start a fresh supported Daily-v1 world through Atlas. Do not use an external Simulation command to initialize or advance it.
-3. Verify the initial view is coherent and paused after the first genuine completed daily cut; inspect only authoritative facts supported by the chosen profile.
-4. Use Atlas Step once. Verify the next supported daily cut and a real state change produced by Core. Do not substitute fixtures, prerecorded data, synthetic observations, or fabricated output.
-5. Verify Pause, Resume/Play, Slow, Normal, and Fast. Speed changes scheduling only; one accepted operation advances one supported day. No hourly advancement is claimed.
-6. Verify failures present only the latest proven detached view. Shutdown must stop new work, safely settle or fault the owned operation, close the Lab child, and remove only its owned scratch root.
+- Launch the exact qualified World Atlas package from the release manifest.
+- Start a fresh supported Daily-v1 world through Atlas. Do not initialize or advance the demo with an external Simulation command.
+- Verify the initial real world view is paused after its first completed observation.
+- Use Atlas Step once and verify one supported day advances through actual Core execution.
+- Verify Pause/Resume and Slow/Normal/Fast scheduling. Speed changes scheduling only; one accepted step advances one supported day.
+- Verify safe shutdown, child-host termination, and cleanup of only owned scratch state.
+- Do not use fixtures, synthetic observations, prerecorded animation, or fabricated results as proof of the live demo.
 
-**Status: OPEN.** Core, evidence profile, facade, official producer/encoder, and local Host child candidate are promoted/validated at their separate scopes. ATLAS-B remains unvalidated: corrected attempt-17 reached the locked restore graph from `WorldAtlas.Tests.csproj` and failed with exit 1, zero warnings/errors, and no explanatory error. Seven locks, existing assets, and approved cache stayed unchanged. No build/tests/conformance followed. The private binlog remains; read-only checks found no parser already installed in the checked locations and no root cause in text output. The previous proposal to repeat the same Tests-root restore is superseded. Atlas controls and the full real producer-reader-Host session still require successful ATLAS-B validation and conformance.
+**Current status:** real producer → Host → Atlas conformance is PASS. Atlas live-session controls, the integrated Day 1/Day 2 demonstration, and safe shutdown acceptance remain.
 
 ### 2. Dungeon Studio and Atlas Dungeon Viewer
 
-1. Generate an Atlas-supported non-Crypt document in Dungeon Studio, edit, validate, save, close the app, and reopen the same file.
-2. Open that unchanged validated file in Atlas-C. Verify document origin, IDs, and local coordinates are presented as document facts.
-3. Return to the selected Simulation world during the integrated flow. Do not associate the standalone Dungeon with a world, City, site, or Location.
+- Generate or edit an Atlas-supported Dungeon document in Studio, validate it, save it, close Studio, and reopen the saved file.
+- Open the unchanged document in Atlas and verify its document identities and local coordinates are displayed as file facts.
+- Verify the standalone document is not presented as bound to a Simulation world, City, site, or Location.
+- Verify the integrated flow returns to the selected live Simulation world.
 
-An existing Comb v1 or other supported non-Crypt profile is enough for v1. Crypt v1/v2 are not prerequisites.
-
-**Component acceptance: PASS.** User acceptance confirmed open/display/integrity for the approved Comb v1 Seed 42 fixture, including validated standalone status, eight rooms, seven passages, element list, and selected-room Inspector. In the permitted native Return-to-Demo check, the reviewed local package returned to Demo World (`demo:world`) at Day 1 / sequence 1, with the Day 1 → Day 2 comparison pair, Hexes workspace, `hex-1` selected in the list and Inspector, 100% scale, the same observed map framing as before opening Dungeon, and focus on the open-Dungeon command. Return-to-Demo is PASS; pan/zoom controls were not part of this check. Return to the selected live Simulation world in the integrated flow remains separate. Public promotion awaits written redistribution rights for the imported Dungeon source trees.
+**Current status:** ATLAS-C component open/display/integrity and Return-to-Demo are PASS for the approved Comb v1 fixture. Returning to the selected live Simulation world remains open. A supported Comb v1 document is sufficient for the first demonstration; Crypt v1 native closeout and Crypt v2 are not prerequisites.
 
 ### 3. City Studio and Atlas City Viewer
 
-1. Generate and inspect Cities for seeds 0 and -1; save each, close City Studio, and reopen each unchanged file in a fresh process.
-2. Open each unchanged validated file in Atlas City Viewer. Verify origin, document IDs, and local coordinates come from the file.
-3. Verify the viewer does not infer Simulation identity, world association, settlement ownership, Location binding, or runtime geometry.
+- Generate and save City documents for seeds 0 and -1; close Studio and reopen each unchanged document in a new process.
+- Verify each document’s identity, canonical result digest, recorded origin, and layout match its saved state without regeneration.
+- Open each validated document in the Atlas City Viewer and display document origin, identities, and local coordinates as file facts.
+- Do not infer a Simulation identity, world association, settlement ownership, Location binding, or runtime geometry from the standalone file.
+- Do not leave City Studio open while Atlas simulates.
 
-**City Studio Foundation: CLOSED / USER ACCEPTED.** User confirmed generation for seeds 0, -1, 21, and 42; rendering; zoom in/out; middle-button pan; Fit; map selection; map-to-list synchronization; Save/Load. For seeds 0 and -1, the user saved, closed Studio, reopened and loaded without regeneration, and confirmed pre/post Document ID, canonical result digest, seed, generator/version origin, and layout matched. Digest values are not reproduced here.
+**City Foundation v1 status:** CLOSED / PASS at pin 75d72047e56339382b10e39bd7fde941bec40291. The user confirmed native generation for seeds 0, -1, 21, and 42; rendering, zoom, middle-button pan, Fit, map selection, map-to-list synchronization, Save and Load passed. Fresh-process Save/Reopen checks for seeds 0 and -1 preserved document ID, canonical result digest, seed, generator/version, origin, and layout without regeneration. Selecting a list item to highlight geometry remains deferred UX; it is not required by the approved Foundation contract.
 
-**Implementation identity:** local-only candidate `75d72047e56339382b10e39bd7fde941bec40291`. Independent implementation review passed; locked restore and Release build passed with zero warnings/errors; City.Tests 34/34; City.Studio.Tests 7/7; self-contained win-x64 publish passed. These do not qualify the Atlas consumer.
+**City Viewer status:** local-only candidate 4806f31b3eb5174000f13aaa558799523e179068 / tree 2c725c91b28783ecaacb02466cb99c9a1159d80d. Its single authorized locked win-x64 restore failed at restore-graph filtering without a root-cause diagnostic; no build, tests, publish, independent review, or native acceptance followed. A new restore route needs separate evidence-based authorization.
 
-**Atlas City Viewer:** local-only design `ac2830876da184d88ef88ec5f32e92e4c0572698`; design and consumer review PASS. Implementation not started. Locked win-x64 consumer restore, native open/return, and integrated flow remain.
+### 4. Release manifest and runtime
 
-List-to-map highlighting and cross-viewer selection consistency are deferred UX outside the approved Foundation contract. No City v2 or optional generation/UI work.
+Before release, record the exact accepted branch/commit and review/validation identities, qualified executable/package, launch requirements, supported OS/architecture/runtime, file-schema compatibility, viewer limits, and known limitations. Identify the exact components used in the integrated demo. Do not call the package distributable until the reviewed supported-runtime qualification is complete.
 
-### 4. Release manifest and compatibility
+## Current component acceptance queue
 
-Record per accepted component:
+| Component | Current evidence | Remaining acceptance |
+| --- | --- | --- |
+| LAB-OBS-A producer/encoder | Promoted in Core canonical; official producer is the sole source for approved real observations. | Preserve protected source artifacts; no payload or observation hashes belong in this document. |
+| Interactive .NET Host | Local-only candidate 4de1c67df74789b486ad797b59243190ce6023c4; exact-tip review PASS. Locked restore, Release build, self-contained Windows x64 publish, 1261/1261 cold/warm CoreValidation, scratch-root 7/7, and separate-process harness passed. | Integrated Atlas live controls and supported-runtime qualification. |
+| ATLAS-B reader/comparer | Local-only successor 7872d06e4359c0746ede80cfc8c964347796279d; exact-tip review PASS. Attempt-18 locked restore passed on predecessor a28b1c26379ccbd148d3829b35a3322b2274a20e with unchanged restore inputs; successor no-restore Release build, 54/54 tests, and producer-pair reader test passed. | Integrated controls, native live-session flow, and selected-world return. |
+| ATLAS-C Dungeon Viewer | Local-only candidate 68a4c1f760da3c65ce5211b82fd999baf9f0a6df; component acceptance and Return-to-Demo PASS. | Return to the selected live Simulation world in the integrated flow; public source/binary promotion remains rights-gated. |
+| City Foundation v1 | CLOSED / user native acceptance PASS. | None for Foundation. List-to-map highlighting is deferred UX. |
+| Atlas City Viewer | Local-only candidate 4806f31b3eb5174000f13aaa558799523e179068; source pins and fixtures match the reviewed City Foundation pin. | The sole authorized locked win-x64 restore failed at graph filtering. Build/tests/review/native acceptance remain blocked pending a separately authorized recovery route. |
+| NoSave Genesis evidence profile | Corrected local-only tooling tip 003a375f7b3e915c9753b240d5fcfb50a331f2a9; source-root binding correction in progress. Product candidate 4de1c67df74789b486ad797b59243190ce6023c4 remains independently reviewed and validated. | Committed tip passed 204/18/69 assertions. A provenance binding correction, retained package verification, and fresh exact-tip review remain. Product validation is not being repeated. |
+| Integrated release | OPEN. | Complete live demonstration, native acceptance, supported-runtime qualification, release manifest, and packaging notices. |
 
-- exact branch/commit, tree where applicable, review and validation identity;
-- exact executable/package name and SHA-256;
-- launch command and working directory;
-- supported OS, architecture, SDK/runtime and qualification;
-- schema/pin compatibility and viewer limits;
-- local-development proof versus distributable bundle;
-- limitations and deferred features.
+## Acceptance boundaries
 
-Identify the exact files used in the integrated demo. Do not label a build distributable before runtime qualification. The reviewed Host boundary targets .NET 8, which ended support on 2026-11-10; the reviewed distribution route is separate .NET 10 LTS qualification using a supported patch. See the [official .NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).
-
-A distributable containing the Windows ANGLE native dependency must include the applicable BSD-style copyright, conditions, and disclaimer.
-
-**Status: OPEN.** Exact package identities, supported-runtime qualification, notices, and compatibility manifest are incomplete.
-
-## Component validation dashboard
-
-| Component | Identity / review | Automated validation | Native acceptance | State |
-|---|---|---|---|---|
-| Core/Lab chain | Promoted Core canonical `02051d1f971f131cc73b1c50976bbd96860c057b`; producer `3eaa62d98faf3fb68958588f04ef25a576ccd0a9` exact-tip review PASS. | CoreValidation 1,241/1,241 cold and warm; eight gates PASS; original comparison and integrity PASS. | Protected real two-cut pair exists; contents/digests omitted. | Promoted; Atlas conformance pending. |
-| ATLAS-B | Local-only successor `a28b1c26379ccbd148d3829b35a3322b2274a20e` / tree `ba85253f82407d669ec6cb3f947a7c78bf1a4bfe`; static source review PASS/no findings. | Correctly invoked attempt-17 locked restore from `WorldAtlas.Tests.csproj` reached graph processing then exited 1 without explanatory MSBuild/NuGet error. Locks, existing assets, cache unchanged. No build/tests. | Real producer-reader conformance not run. | Restore blocked; unvalidated. Repeat restore proposal superseded; inspect the preserved private binlog only if a viewer is already available. |
-| Interactive Lab Host | Local-only candidate `9023caa2db6f1bbee2bdf8b013d2aaefc66f3f10` / tree `8932a9300305cbb262cb5f1e9a669e208ae9c24c`; exact-tip independent review PASS/no findings. | Locked restore, Release net8.0 build, 38/38 focused host regressions, diff check PASS. | Atlas integration/native controls await real producer-reader-Host conformance. | Local child checkpoint PASS; not Atlas-integrated or distribution-qualified. |
-| .NET 10 Host admission | Local-only design `b9d0d66bcd8e780f724714cbeb58bc56c9c26070` / tree `379503fcb76e9558c388852c90719ee9b4f0a338`; exact-tip design review PASS. | Implementation and population-specific evidence profile active; locked restore/build/test/win-x64 folder publish pending. | Atlas conformance remains downstream. | Implementation dispatched; no validated net10 candidate yet. |
-| ATLAS-C | Local-only candidate `68a4c1f760da3c65ce5211b82fd999baf9f0a6df`; exact-tip review PASS. | Locked restores, RID graph checks, Release build, single-file win-x64 publish; direct tests 39/39; six-project package closure 50/50 matching lock metadata. | Open/display/integrity and Return-to-Demo PASS; selected live-world return remains integrated. | Native component accepted; public promotion rights hold. |
-| City Foundation v1 | Local-only candidate `75d72047e56339382b10e39bd7fde941bec40291`; independent implementation review PASS. | Locked restore/build PASS, zero warnings/errors; City.Tests 34/34; Studio.Tests 7/7; self-contained win-x64 publish PASS. | Seeds 0, -1, 21, 42 and interactions/persistence PASS; fresh-process 0/-1 reopen preserved identity, digest, origin and layout without regeneration. | Closed / accepted. |
-| Atlas City Viewer | Local-only design `ac2830876da184d88ef88ec5f32e92e4c0572698`; design and consumer review PASS. | Consumer locked win-x64 restore not qualified. | Viewer open/return not run. | Implementation pending the serialized Atlas slot. |
-| Crypt v1 | Owner-reported validated implementation; not needed for initial demo. | Reproducibility correction and implementation review PASS. | Pan/zoom/Fit, Save/Reopen, and regeneration comparison for seeds 42 and -21 remain. | Parallel native closure; Crypt v2 deferred. |
-
-## Rights and distribution restrictions
-
-ATLAS-C public promotion is held because redistribution rights for two imported Dungeon Studio source trees have not been established. Git history is consistent with in-project development but does not establish legal title. Required evidence is a written declaration/license from the rights holder or authorized representative covering the complete imported trees, public source publication, modification, and application-package redistribution, with attribution and conditions. If employment or client terms assign the rights, obtain authorization from that entity. Missing directory license files alone are not treated as evidence of third-party ownership.
-
-No Dungeon source, executable, protected observation, private validation log, package cache, or binary evidence is included in this status mirror. Repository visibility changes remain unauthorized. Permitted local acceptance and functional development may continue.
-
-Audited six-project NuGet closure had known license metadata for all 50 packages; no other unknown license metadata was identified. `Avalonia.Angle.Windows.Natives` requires its BSD-style notice in any distributable containing the binary. This is a packaging obligation, not an unknown-rights finding.
-
-## Remaining gates and next milestone
-
-- **ATLAS-B:** open the preserved private attempt-17 binary log with an already-installed structured-log viewer if available. The same Tests-root restore has already failed at graph processing and must not be repeated without a concrete cause and new authorization. Then complete the locked restore/build/test route, real producer-reader conformance, and exact-tip review.
-- **Host:** local child implementation `9023caa` and exact-tip review PASS. Complete producer-reader-Host conformance, Atlas controls/native behavior, and separate supported-runtime qualification.
-- **.NET 10 admission:** complete the dispatched implementation, population-specific evidence profile, locked restore/build/test and win-x64 folder publish; obtain independent exact-tip review. Do not claim Atlas conformance before ATLAS-B passes.
-- **ATLAS-C:** open/display/integrity and Return-to-Demo PASS; integrated return to the selected live Simulation world remains.
-- **City Viewer:** implement only in the single serialized Atlas slot after ATLAS-B/Host prerequisites, then pass consumer locked win-x64 restore/build/tests/review and native open/return.
-- **Rights and packaging:** keep Dungeon source/binaries local until written rights-holder authorization is reviewed. Include the ANGLE BSD-style notice before any distributable containing the binary.
-- **Integrated product:** demonstrate authoritative Day 1/Day 2 state change, temporal controls, detached viewers, persistence workflows, failure behavior and safe shutdown; then record the exact release manifest and supported runtime.
-
-Next meaningful milestone: actionable cause from the existing attempt-17 binlog, followed by an authorized complete ATLAS-B validation and real producer-reader-Host conformance. The Vertical Slice remains open until the integrated demonstration is accepted.
-
+- Native acceptance, automated tests, independent review, runtime qualification, promotion, and final product acceptance are separate gates.
+- Do not infer user actions or acceptance results from screenshots that do not show those actions.
+- Do not promote local-only candidates as public dependencies.
+- Public promotion of imported Dungeon source trees or binaries requires written rights-holder authorization covering public source publication, modification, application redistribution, and attribution/conditions.
+- Include the ANGLE BSD-style notice in any distributable package containing that binary.
