@@ -169,3 +169,10 @@ The temporary hold is lifted. Atlas has the user's one-run authorization for a d
 ## Diagnostic artifact custody status — 2026-11-30
 
 The bounded local custody check did not resolve the publication manifest's relative output to the candidate-bound Host package and inventory. Atlas did not request execution permission or launch a binary. The user's single-run authorization remains unconsumed, and the candidate and protected evidence remain unchanged. Resume only after the approved custody route makes the package and its inventory locally resolvable, then verify ACL and executable identity before the run. Do not broaden the search or substitute another artifact.
+
+
+## Producer handoff status — 2026-11-30
+
+The original producer verified the candidate-bound diagnostic publication, executable identity, runtime, all 194 inventory entries, and owner-only custody. It added a minimal descriptor in the existing protected evidence location; no binary was copied, no ACL changed, and the original publication was not modified.
+
+Delivery of the minimum local locator to Atlas was blocked by the approval layer. Atlas did not receive the pointer and has stopped searching. No Host process was launched; the single authorized reproduction remains unconsumed. Continuation requires an approved private delivery route for the minimum executable and manifest/inventory identity, followed by Atlas's independent checks before launch. No artifact will be substituted.
