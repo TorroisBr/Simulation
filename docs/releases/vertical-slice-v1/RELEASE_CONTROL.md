@@ -195,3 +195,12 @@ The previously qualified harness remains intact. A one-off candidate-bound copy 
 Atlas prepared a protected one-off copy of the previously qualified harness. A single comparison was corrected to normalize hexadecimal letter case for the inventory digest; the original harness and earlier copy remain unchanged. Syntax and non-launch preflight passed, including candidate, executable, manifest, 194-file inventory, runtime, owner-only ACL, and fresh evidence-root checks.
 
 The one RunOnce launch was blocked by the application's approval review before process creation. It required direct user confirmation in the Atlas conversation; authorization relayed through Release was not accepted. No alternate launcher or retry was attempted, and the single execution remains unconsumed. The Host fault is still undiagnosed. Next gate: direct user confirmation in the Atlas conversation, then the one planned fresh-Genesis reproduction. No production source, package, or accepted validation was changed or repeated.
+
+
+## Diagnostic Host RunOnce result — 2026-11-30
+
+The user confirmed the action in the Atlas conversation, and the single diagnostic run completed from fresh Genesis. Start captured Day 1, manual Step captured Day 2, and Resume captured Days 3–5 with continuous sequence progression. The next advance from Day 5 returned advance-unsuccessful with AdvanceFailure=RuntimeFaulted. No DiagnosticCode was present in the captured stderr tail, and no Day 6 observation was captured.
+
+The Host exited with native code 1 and was reaped gracefully within five seconds without a kill; no process remains. The outer summary wrapper had a locale DateTime parse error after the run record was written; Atlas recovered the result by read-only inspection. No retry, UI launch, observation publication, production change, or repeat validation occurred. The single-run authorization is consumed; the underlying cause remains unknown.
+
+Orchestrate Simulation is conducting a read-only Core source/test-path assessment to explain why no DiagnosticCode was captured and identify the earliest failure stage supported by existing evidence. No correction or additional Host run is planned until that assessment proposes a bounded next step.
