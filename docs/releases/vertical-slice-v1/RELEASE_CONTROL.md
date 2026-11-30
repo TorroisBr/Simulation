@@ -237,3 +237,9 @@ The reviewed stage-marker implementation is active on the local-only diagnostic 
 Atlas completed non-launch preflight for the corrected report wrapper: synthetic timestamp parsing passed under four cultures, and the saved checks passed candidate and 194-file inventory/runtime binding, owner-only ACL, fresh roots, and static lifecycle safeguards. No child was launched. These checks are bound to the earlier diagnostic publication, which predates the stage marker. If the Host route remains necessary, the successor publication must include a candidate-bound custody descriptor, be independently verified, and receive a new direct user confirmation before RunOnce.
 
 Architecture General retains exact-tip independent review. Core promotion remains held, Atlas native acceptance is incomplete, and City Viewer remains parked. The next gates are the focused implementation regressions and exact-tip review; the Host cause remains undiagnosed.
+
+## Core failure stage localized — 2026-11-30
+
+The no-injection `FixedReferenceCoreRun` regression completed Days 1–5 and reproduced the same failed Day 6 advance. Its call-local result classifies the transition as `DailyExecute.Threw`; no Day 6 observation is published. The focused .NET 8 regression build/test run passed 9/9, including stage-return/throw, cleanup precedence, .NET 8 diagnostic-off behavior, and the Day 6 Core reproduction. A CS0649 warning was emitted from an unrelated test fixture.
+
+This localizes the failure to a thrown exception during selected daily execution, but does not identify the exception or root cause. The test uses the .NET 8/P12 host and remains distinct from the production .NET 10 NoSave Genesis startup/runtime identity. Orchestrate is narrowing investigation within the same supported execution path; no causal correction, Host relaunch, exact-tip review, or promotion is claimed. The stage-marker candidate remains local and under implementation.
