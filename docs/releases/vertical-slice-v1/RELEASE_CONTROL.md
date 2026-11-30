@@ -220,3 +220,10 @@ Architecture General's read-only review concluded that RuntimeAdvanceFailed / Ru
 Required regressions would distinguish boundary returns, preparation/execution exceptions, completed-boundary failure, and cleanup precedence; verify closed marker values without identifiers or exception text; and preserve behavior when diagnostics are disabled or stderr writing fails. Another direct Host run would be needed after exact-tip review unless a focused regression reproduces and identifies the same condition.
 
 This is a design recommendation, not implementation authorization. The cause remains unknown; no source change, tests, or additional Host launch is authorized by the current evidence. Core promotion remains held and Atlas native acceptance is incomplete. Await separate dispatch authority before implementation.
+
+
+## Failure-stage diagnosis work authorized — 2026-11-30
+
+The user authorized a bounded follow-up on the local-only diagnostic candidate 2a207fd7b963c8b5f7d39647a242df4dc7a1a257. Orchestrate Simulation will first attempt the Day 5→6 boundary through the supported Genesis/CoreValidation/Daily-v1 composition, compare its population, dependencies, ordering and lifecycle to the real Host, and then implement the reviewed internal failureStage=<phase>.<origin> marker and focused tests. A direct test must use the actual supported composition; a simplified surrogate is excluded. If it reproduces and identifies the cause, prioritize a reviewed causal correction; otherwise document composition differences and continue the diagnostic route.
+
+Atlas Orchestrator is correcting and culture-testing the locale-sensitive reporting wrapper, preserving the qualified harness and evidence. Architecture General will independently review the exact implementation tip. If a new external Host publication is needed, it must carry its candidate-bound custody descriptor and use the existing private handoff. The previous RunOnce is consumed; no further Host launch is authorized until exact-tip review and separate direct user confirmation. No source, binaries, protected evidence, or observations were published.
