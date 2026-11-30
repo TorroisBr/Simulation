@@ -211,3 +211,12 @@ Orchestrate Simulation is conducting a read-only Core source/test-path assessmen
 Atlas verified the existing protected stderr without disclosing its contents. It contains the expected enum values under the field labels diagnostic=RuntimeAdvanceFailed and advanceFailure=RuntimeFaulted; the earlier note that no literal DiagnosticCode label appeared was incomplete, because the Host uses the label diagnostic. No rerun occurred.
 
 Core's read-only review confirms this enum pair can result from either a returned RuntimeFaulted outcome or an exception during the advance attempt. The available evidence does not distinguish a preflight/operation-boundary rejection, daily execution failure, or exception. No Day 6 state or partial mutation is inferred. Architecture General is reviewing the smallest internal-only stage marker and required regression boundary; no code change or further Host run is underway.
+
+
+## Failure-stage diagnostic design recommendation — 2026-11-30
+
+Architecture General's read-only review concluded that RuntimeAdvanceFailed / RuntimeFaulted is too broad to identify the underlying cause. The smallest recommended successor is an opt-in, .NET 10-only internal failureStage=<phase>.<origin> marker, carried through an internal result without persistent state, callbacks, or public API. Suggested phases are Preflight, OperationEnter, DailyPrepare, DailyExecute, CompletedBoundary, and OperationExit; origin distinguishes Returned from Threw. Existing wire response, terminal status/body, exit/disposal behavior, no-replay guarantee, privacy, and .NET 8 behavior must remain unchanged.
+
+Required regressions would distinguish boundary returns, preparation/execution exceptions, completed-boundary failure, and cleanup precedence; verify closed marker values without identifiers or exception text; and preserve behavior when diagnostics are disabled or stderr writing fails. Another direct Host run would be needed after exact-tip review unless a focused regression reproduces and identifies the same condition.
+
+This is a design recommendation, not implementation authorization. The cause remains unknown; no source change, tests, or additional Host launch is authorized by the current evidence. Core promotion remains held and Atlas native acceptance is incomplete. Await separate dispatch authority before implementation.
