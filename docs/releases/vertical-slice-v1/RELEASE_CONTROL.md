@@ -164,3 +164,8 @@ Read-only review of the retained command records found the SDK 9.0.315 NuGet res
 Historical Unity results remain EditMode 3,327/3,327 and Smoke 5/5. The candidate changes none of their input paths; 1,997 of 1,999 inputs match its snapshot, with differences limited to `ProjectSettings/EditorBuildSettings.asset` and `ProjectSettings/ShaderGraphSettings.asset`. The candidate changes no P12 inputs. These results are applicable within their recorded scope, not a claim of full byte-for-byte input identity.
 
 The temporary hold is lifted. Atlas has the user's one-run authorization for a direct diagnostic Host reproduction from fresh Genesis, using protected evidence custody and stopping at the first terminal failure. The result is pending. No retry, UI action, Atlas repin, observation publication, or Core promotion is authorized.
+
+
+## Diagnostic artifact custody status — 2026-11-30
+
+The bounded local custody check did not resolve the publication manifest's relative output to the candidate-bound Host package and inventory. Atlas did not request execution permission or launch a binary. The user's single-run authorization remains unconsumed, and the candidate and protected evidence remain unchanged. Resume only after the approved custody route makes the package and its inventory locally resolvable, then verify ACL and executable identity before the run. Do not broaden the search or substitute another artifact.
