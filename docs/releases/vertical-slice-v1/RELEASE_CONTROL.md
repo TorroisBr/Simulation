@@ -188,3 +188,10 @@ Atlas's bounded check matched the candidate/executable and manifest identities a
 After explicit one-to-one authorization, Atlas received the minimum publication locator privately and independently verified candidate/executable/manifest binding, the complete 194-file publication and canonical inventory digest, the owner-only ACL chain, and the bundled .NET 10 / win-x64 / runtime 10.0.15 identity. The published artifact and ACLs were not changed.
 
 The previously qualified harness remains intact. A one-off candidate-bound copy has not yet passed preparation: transformation commands stopped on syntax and anchor-matching errors before producing a successor. No Host process was launched, and the single authorized reproduction remains unused. No production source, package, or accepted validation was changed or repeated. Next gate: a minimal harness copy must pass syntax and non-launch preflight, then receive Release review before the already-authorized run.
+
+
+## Diagnostic harness preflight and launch gate — 2026-11-30
+
+Atlas prepared a protected one-off copy of the previously qualified harness. A single comparison was corrected to normalize hexadecimal letter case for the inventory digest; the original harness and earlier copy remain unchanged. Syntax and non-launch preflight passed, including candidate, executable, manifest, 194-file inventory, runtime, owner-only ACL, and fresh evidence-root checks.
+
+The one RunOnce launch was blocked by the application's approval review before process creation. It required direct user confirmation in the Atlas conversation; authorization relayed through Release was not accepted. No alternate launcher or retry was attempted, and the single execution remains unconsumed. The Host fault is still undiagnosed. Next gate: direct user confirmation in the Atlas conversation, then the one planned fresh-Genesis reproduction. No production source, package, or accepted validation was changed or repeated.
