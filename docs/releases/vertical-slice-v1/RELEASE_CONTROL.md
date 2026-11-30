@@ -181,3 +181,10 @@ Delivery of the minimum local locator to Atlas was blocked by the approval layer
 ## Atlas publication preflight — 2026-11-30
 
 Atlas's bounded check matched the candidate/executable and manifest identities and the expected 194-file publication count and byte total. It could not independently verify ACL or canonical inventory-digest proof from the available descriptor; runtime identity is not yet confirmed. Atlas stopped before launch and did not search further. The single authorized run remains unconsumed. Continue only after an approved private route supplies the missing verification data and Atlas rechecks the package.
+
+
+## Diagnostic publication and harness preparation — 2026-11-30
+
+After explicit one-to-one authorization, Atlas received the minimum publication locator privately and independently verified candidate/executable/manifest binding, the complete 194-file publication and canonical inventory digest, the owner-only ACL chain, and the bundled .NET 10 / win-x64 / runtime 10.0.15 identity. The published artifact and ACLs were not changed.
+
+The previously qualified harness remains intact. A one-off candidate-bound copy has not yet passed preparation: transformation commands stopped on syntax and anchor-matching errors before producing a successor. No Host process was launched, and the single authorized reproduction remains unused. No production source, package, or accepted validation was changed or repeated. Next gate: a minimal harness copy must pass syntax and non-launch preflight, then receive Release review before the already-authorized run.
