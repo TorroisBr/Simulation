@@ -153,3 +153,14 @@ Orchestrate Simulation completed the diagnostic-only successor locally at commit
 Validation passed: focused Host regressions 17/17; official CoreValidation 1,267/1,267 cold and warm with the library-independent gate passing; pinned .NET 10 locked restore, Release build, and self-contained win-x64 publish all exited 0. The 194-file publish inventory reconciled. Independent exact-tip review returned PASS/no findings. Earlier Unity and P12 inputs are unchanged and remain applicable within their prior scope.
 
 The user-authorized single direct diagnostic reproduction is released to Atlas after this exact-tip PASS. Atlas is resolving the publish locally through its candidate-bound manifest and the normal local permission/custody route; the private path and binary digest are not included in this mirror. No diagnostic-enabled launch has been reported yet. The run must start from fresh Genesis, stop at the first terminal failure, and keep diagnostics/process lifecycle in protected evidence. Do not retry, publish observations, infer rollback/Day 6, or promote Core. Root-cause correction and the reusable Day-10 regression remain conditional on an actionable diagnostic and reviewed correction.
+
+
+## Diagnostic run release — 2026-11-30
+
+The diagnostic-only Core candidate `2a207fd7b963c8b5f7d39647a242df4dc7a1a257` / tree `b1976b63ce29a03caab5bbdd4044008ca3b96576` remains local-only. It passed independent exact-tip review. Focused Host tests passed 17/17; CoreValidation passed 1,267/1,267 cold and warm; the pinned .NET 10 locked restore, Release build and self-contained win-x64 publish reported exit 0. The 194-file publish inventory reconciled.
+
+Read-only review of the retained command records found the SDK 9.0.315 NuGet resolver message only in the Release build gate's stderr. That gate's main SDK 10.0.404 process reported exit 0, “Build succeeded,” and zero warnings/errors; publish independently exited 0. The records lack a process tree, so the SDK 9 request's parent is unknown. This provenance limitation is retained; no validation was repeated and the original runtime fault's cause is still unestablished.
+
+Historical Unity results remain EditMode 3,327/3,327 and Smoke 5/5. The candidate changes none of their input paths; 1,997 of 1,999 inputs match its snapshot, with differences limited to `ProjectSettings/EditorBuildSettings.asset` and `ProjectSettings/ShaderGraphSettings.asset`. The candidate changes no P12 inputs. These results are applicable within their recorded scope, not a claim of full byte-for-byte input identity.
+
+The temporary hold is lifted. Atlas has the user's one-run authorization for a direct diagnostic Host reproduction from fresh Genesis, using protected evidence custody and stopping at the first terminal failure. The result is pending. No retry, UI action, Atlas repin, observation publication, or Core promotion is authorized.
