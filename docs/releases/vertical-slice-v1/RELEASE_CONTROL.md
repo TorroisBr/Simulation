@@ -176,3 +176,8 @@ The bounded local custody check did not resolve the publication manifest's relat
 The original producer verified the candidate-bound diagnostic publication, executable identity, runtime, all 194 inventory entries, and owner-only custody. It added a minimal descriptor in the existing protected evidence location; no binary was copied, no ACL changed, and the original publication was not modified.
 
 Delivery of the minimum local locator to Atlas was blocked by the approval layer. Atlas did not receive the pointer and has stopped searching. No Host process was launched; the single authorized reproduction remains unconsumed. Continuation requires an approved private delivery route for the minimum executable and manifest/inventory identity, followed by Atlas's independent checks before launch. No artifact will be substituted.
+
+
+## Atlas publication preflight — 2026-11-30
+
+Atlas's bounded check matched the candidate/executable and manifest identities and the expected 194-file publication count and byte total. It could not independently verify ACL or canonical inventory-digest proof from the available descriptor; runtime identity is not yet confirmed. Atlas stopped before launch and did not search further. The single authorized run remains unconsumed. Continue only after an approved private route supplies the missing verification data and Atlas rechecks the package.
