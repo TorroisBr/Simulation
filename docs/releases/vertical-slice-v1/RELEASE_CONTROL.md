@@ -204,3 +204,10 @@ The user confirmed the action in the Atlas conversation, and the single diagnost
 The Host exited with native code 1 and was reaped gracefully within five seconds without a kill; no process remains. The outer summary wrapper had a locale DateTime parse error after the run record was written; Atlas recovered the result by read-only inspection. No retry, UI launch, observation publication, production change, or repeat validation occurred. The single-run authorization is consumed; the underlying cause remains unknown.
 
 Orchestrate Simulation is conducting a read-only Core source/test-path assessment to explain why no DiagnosticCode was captured and identify the earliest failure stage supported by existing evidence. No correction or additional Host run is planned until that assessment proposes a bounded next step.
+
+
+## Diagnostic code reconciliation — 2026-11-30
+
+Atlas verified the existing protected stderr without disclosing its contents. It contains the expected enum values under the field labels diagnostic=RuntimeAdvanceFailed and advanceFailure=RuntimeFaulted; the earlier note that no literal DiagnosticCode label appeared was incomplete, because the Host uses the label diagnostic. No rerun occurred.
+
+Core's read-only review confirms this enum pair can result from either a returned RuntimeFaulted outcome or an exception during the advance attempt. The available evidence does not distinguish a preflight/operation-boundary rejection, daily execution failure, or exception. No Day 6 state or partial mutation is inferred. Architecture General is reviewing the smallest internal-only stage marker and required regression boundary; no code change or further Host run is underway.
