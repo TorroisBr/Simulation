@@ -227,8 +227,10 @@ function Get-SimulationValidationEnvironmentSnapshot {
         try {
             $expected = [IO.Path]::GetFullPath($ExpectedTempRoot).TrimEnd('\','/')
             $tempMatchesExpected = (
+                (Test-Path -LiteralPath $expected -PathType Container -ErrorAction Stop) -and
                 [string]::Equals([IO.Path]::GetFullPath($tempEnvironment).TrimEnd('\','/'), $expected, [StringComparison]::OrdinalIgnoreCase) -and
-                [string]::Equals([IO.Path]::GetFullPath($tmpEnvironment).TrimEnd('\','/'), $expected, [StringComparison]::OrdinalIgnoreCase)
+                [string]::Equals([IO.Path]::GetFullPath($tmpEnvironment).TrimEnd('\','/'), $expected, [StringComparison]::OrdinalIgnoreCase) -and
+                [string]::Equals([IO.Path]::GetFullPath($RunTempRoot).TrimEnd('\','/'), $expected, [StringComparison]::OrdinalIgnoreCase)
             )
         } catch {
             $tempMatchesExpected = $false
@@ -450,8 +452,11 @@ function Assert-SimulationValidationPreflight {
     if ($Snapshot.diskFloorState -eq 'BelowConfiguredFloor') {
         throw 'Preflight blocked: available disk space is below the configured operational floor.'
     }
-    if ($Snapshot.expectedTempRootMatched -eq $false) {
-        throw 'Preflight blocked: process TEMP/TMP do not match the expected isolated temporary root.'
+    if ($Snapshot.expectedTempRootMatched -ne $true) {
+        throw 'Preflight blocked: process TEMP/TMP and the measured run temp root were not verified against an existing isolated directory.'
+    }
+    if ($Snapshot.runTempState -ne 'Complete') {
+        throw 'Preflight blocked: the run-scoped temp directory was not measured completely or contains an unsafe path.'
     }
     return $true
 }

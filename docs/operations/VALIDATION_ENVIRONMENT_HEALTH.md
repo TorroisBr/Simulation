@@ -40,7 +40,9 @@ The module returns sanitized facts. It never returns PATH entries, registry path
         Restore-SimulationDotNetValidationEnvironment -PreviousValue $previousDotnetSetting
     }
 
-Keep both snapshots in the same runspace. Returned snapshots contain only sanitized summary fields; the helper retains comparison fingerprints and process identities in memory, keyed by opaque IDs. If the process exits before postflight, preserve the run evidence and report postflight as unavailable; do not synthesize a clean result.
+Keep both snapshots in the same runspace. Returned snapshots contain only sanitized summary fields; the helper retains comparison fingerprints and process identities in memory, keyed by opaque IDs.
+
+The preflight assertion fails closed unless TEMP, TMP, and the measured run-temp root resolve to the same existing directory and the bounded run-temp scan completes. A missing, unmeasured, partial, or reparse-point temp root blocks validation before the first tool command. If the process exits before postflight, preserve the run evidence and report postflight as unavailable; do not synthesize a clean result.
 
 For disk checks, pass StoragePaths with safe labels when TEMP, worktree output, and protected evidence are on different volumes; the report contains only each label and free-space value, not its path. The comparison reports per-label free-space deltas.
 

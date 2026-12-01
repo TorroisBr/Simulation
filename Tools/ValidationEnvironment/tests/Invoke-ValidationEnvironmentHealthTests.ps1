@@ -72,6 +72,7 @@ try {
         resolvedCommands=[ordered]@{ git=$true }
         diskFloorState='AtOrAboveConfiguredFloor'
         expectedTempRootMatched=$true
+        runTempState='Complete'
     }
     Assert-HealthTest (Assert-SimulationValidationPreflight -Snapshot $readySnapshot -RequiredCommands @('git') -RequireDotNet) 'A valid preflight was rejected.'
     $blockedSnapshot = [pscustomobject]@{
@@ -79,6 +80,7 @@ try {
         resolvedCommands=[ordered]@{}
         diskFloorState='AtOrAboveConfiguredFloor'
         expectedTempRootMatched=$true
+        runTempState='Complete'
     }
     $preflightBlocked = $false
     try { $null = Assert-SimulationValidationPreflight -Snapshot $blockedSnapshot -RequireDotNet } catch { $preflightBlocked = $_.Exception.Message -like 'Preflight blocked:*' }
@@ -98,6 +100,16 @@ try {
     $blockedSnapshot.expectedTempRootMatched = $false
     try { $null = Assert-SimulationValidationPreflight -Snapshot $blockedSnapshot } catch { $tempBlocked = $_.Exception.Message -like 'Preflight blocked:*' }
     Assert-HealthTest $tempBlocked 'The preflight failed to detect a non-isolated TEMP/TMP.'
+    $unmeasuredTempBlocked = $false
+    $blockedSnapshot.expectedTempRootMatched = $null
+    $blockedSnapshot.runTempState = 'NotRequested'
+    try { $null = Assert-SimulationValidationPreflight -Snapshot $blockedSnapshot } catch { $unmeasuredTempBlocked = $_.Exception.Message -like 'Preflight blocked:*' }
+    Assert-HealthTest $unmeasuredTempBlocked 'The preflight allowed an unverified or unmeasured temporary root.'
+    $partialTempBlocked = $false
+    $blockedSnapshot.expectedTempRootMatched = $true
+    $blockedSnapshot.runTempState = 'Partial'
+    try { $null = Assert-SimulationValidationPreflight -Snapshot $blockedSnapshot } catch { $partialTempBlocked = $_.Exception.Message -like 'Preflight blocked:*' }
+    Assert-HealthTest $partialTempBlocked 'The preflight allowed a partial temporary-root inventory.'
 
     $moduleText = Get-Content -LiteralPath $modulePath -Raw
     Assert-HealthTest ($moduleText -notmatch '(?im)\bsetx\b|\breg\s+add\b|\bStop-Process\b|\bRemove-Item\b') 'The helper contains a persistent PATH writer, process killer, or cleanup command.'
