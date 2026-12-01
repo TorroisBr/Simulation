@@ -169,6 +169,16 @@ function Get-SimulationProcessTreeFacts {
     return [pscustomobject]@{ state = 'Available'; descendants = @($identities) }
 }
 
+function Assert-SimulationValidationCommandNames {
+    param([AllowNull()][string[]]$Names)
+
+    foreach ($name in $Names) {
+        if ([string]::IsNullOrWhiteSpace($name) -or $name -notmatch '^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$') {
+            throw 'Required command identifiers must be simple executable names, not paths.'
+        }
+    }
+}
+
 function Get-SimulationValidationEnvironmentSnapshot {
     [CmdletBinding()]
     param(
@@ -187,6 +197,8 @@ function Get-SimulationValidationEnvironmentSnapshot {
         [switch]$IncludeProcessTree,
         [string[]]$RequiredCommands = @('git','pwsh')
     )
+
+    Assert-SimulationValidationCommandNames -Names $RequiredCommands
 
     $processPath = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Process)
     $userPath = Get-SimulationRegistryPathFact -Scope User
@@ -376,6 +388,15 @@ function Compare-SimulationValidationEnvironmentFacts {
         }
     }
     $environmentChanged = $Before.processEnvironmentFingerprint -cne $After.processEnvironmentFingerprint
+    $availableDiskGiBDelta = if ($null -ne $Before.availableDiskGiB -and $null -ne $After.availableDiskGiB) { [math]::Round([double]$After.availableDiskGiB - [double]$Before.availableDiskGiB, 3) } else { $null }
+    $availableMemoryGiBDelta = if ($null -ne $Before.availableMemoryGiB -and $null -ne $After.availableMemoryGiB) { [math]::Round([double]$After.availableMemoryGiB - [double]$Before.availableMemoryGiB, 3) } else { $null }
+    $knownTempDeltas = @()
+    if ($null -ne $tempFileDelta) { $knownTempDeltas += $tempFileDelta }
+    if ($null -ne $tempByteDelta) { $knownTempDeltas += $tempByteDelta }
+    $runTempGrowthObserved = if ($knownTempDeltas.Count -eq 0) { $null } else { @($knownTempDeltas | Where-Object { $_ -gt 0 }).Count -gt 0 }
+    $resourceDeltas = @($storageVolumeDeltas | ForEach-Object { $_.freeGiBDelta }) + @($availableDiskGiBDelta, $availableMemoryGiBDelta)
+    $knownResourceDeltas = @($resourceDeltas | Where-Object { $null -ne $_ })
+    $storageResourceChangeObserved = if ($knownResourceDeltas.Count -eq 0) { $null } else { @($knownResourceDeltas | Where-Object { $_ -ne 0 }).Count -gt 0 }
     return [pscustomobject]@{
         processPathChanged = $pathChanged
         processEnvironmentChanged = $environmentChanged
@@ -384,12 +405,14 @@ function Compare-SimulationValidationEnvironmentFacts {
         inheritedUserPathEntriesLost = $lostUserPathEntries
         runTempFileDelta = $tempFileDelta
         runTempByteDelta = $tempByteDelta
-        availableDiskGiBDelta = if ($null -ne $Before.availableDiskGiB -and $null -ne $After.availableDiskGiB) { [math]::Round([double]$After.availableDiskGiB - [double]$Before.availableDiskGiB, 3) } else { $null }
+        runTempGrowthObserved = $runTempGrowthObserved
+        availableDiskGiBDelta = $availableDiskGiBDelta
         storageVolumeDeltas = @($storageVolumeDeltas)
-        availableMemoryGiBDelta = if ($null -ne $Before.availableMemoryGiB -and $null -ne $After.availableMemoryGiB) { [math]::Round([double]$After.availableMemoryGiB - [double]$Before.availableMemoryGiB, 3) } else { $null }
+        availableMemoryGiBDelta = $availableMemoryGiBDelta
+        storageResourceChangeObserved = $storageResourceChangeObserved
         processTreeState = if ($Before.processTreeState -eq 'Available' -and $After.processTreeState -eq 'Available') { 'Available' } else { 'IncompleteOrUnavailable' }
         newVisibleOwnedDescendants = $newChildren.Count
-        classification = if ($pathChanged -or $userRegistryChanged -or $machineRegistryChanged -or $lostUserPathEntries -gt 0) { 'EnvironmentDriftObserved' } elseif ($newChildren.Count -gt 0) { 'OwnedChildProcessesRemainVisible' } else { 'NoDriftObservedByAvailableChecks' }
+        pathAndOwnershipStatus = if ($pathChanged -or $userRegistryChanged -or $machineRegistryChanged -or $lostUserPathEntries -gt 0) { 'PathDriftObserved' } elseif ($newChildren.Count -gt 0) { 'OwnedChildProcessesRemainVisible' } else { 'NoPathOrOwnedChildDriftObservedByAvailableChecks' }
     }
 }
 
@@ -440,6 +463,8 @@ function Assert-SimulationValidationPreflight {
         [string[]]$RequiredCommands = @(),
         [switch]$RequireDotNet
     )
+
+    Assert-SimulationValidationCommandNames -Names $RequiredCommands
 
     if ($RequireDotNet -and -not $Snapshot.dotnetGlobalToolsPathDisabled) {
         throw 'Preflight blocked: DOTNET_ADD_GLOBAL_TOOLS_TO_PATH must be false in the process before the first SDK command.'

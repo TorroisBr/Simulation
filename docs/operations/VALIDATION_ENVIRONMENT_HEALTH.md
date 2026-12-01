@@ -21,6 +21,8 @@ The current Core and Unity wrappers have not yet been wired to this helper. The 
 
 The module returns sanitized facts. It never returns PATH entries, registry path contents, environment values, executable paths, or CIM command lines.
 
+`RequiredCommands` accepts simple executable names only (for example `git` or `dotnet`); path-like values are rejected with a generic error before they can become summary keys. Comparison output separates `pathAndOwnershipStatus` from process-environment, run-temp, and storage-resource deltas, so a clean PATH/owned-child status is not an overall clean-run claim.
+
     Import-Module .\Tools\ValidationEnvironment\ValidationEnvironment.psm1 -Force
 
     $previousDotnetSetting = Set-SimulationDotNetValidationEnvironment
@@ -83,8 +85,8 @@ For PATH problems, follow the general skill's backup, exact preview, unchanged-b
 
 ## Codex hooks
 
-Codex hooks are a supported optional mechanism in current Codex. Official documentation lists project hooks under .codex/hooks.json for trusted projects, plus user/system hook sources and events such as SessionStart, PreToolUse, and PostToolUse. Hook commands require a trusted/reviewed definition and must exist in the execution environment. A lightweight SessionStart hook could remind an agent to read this policy; a PreToolUse hook could provide an advisory check for selected tools.
+Codex hooks are a supported optional mechanism in current Codex. Official documentation lists project hooks under `.codex/hooks.json` for trusted projects, plus user/system hook sources and events such as `SessionStart`, `PreToolUse`, and `PostToolUse`. `PreToolUse` and `PostToolUse` cover shell commands, unified exec, `apply_patch`, MCP calls, and most local function tools; hosted tools are outside that path, and some specialized tool paths can opt out. Hook commands require a trusted/reviewed definition and must exist in the execution environment. A lightweight `SessionStart` hook could remind an agent to read this policy; a `PreToolUse` hook could provide an advisory check for selected tools.
 
-Hooks are not the enforcement boundary for validation: they may not cover manual shell invocations or every execution surface, and running a process scan for every tool call is unnecessary. The official runners remain the durable boundary. The current repository .codex/config.toml enables agent concurrency only; this candidate does not add hook configuration. The process remains complete and useful without hooks.
+Hooks are not the enforcement boundary for validation: some specialized tool paths can opt out, and running a process scan for every tool call is unnecessary. The official runners remain the durable boundary. The current repository `.codex/config.toml` enables agent concurrency only; this candidate does not add hook configuration. The process remains complete and useful without hooks.
 
 Reference: https://developers.openai.com/codex/hooks.

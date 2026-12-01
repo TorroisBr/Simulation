@@ -34,6 +34,13 @@ try {
     Assert-HealthTest (-not $safeJson.Contains('private-path-marker-E:\secret')) 'The public snapshot leaked a process environment value.'
     Assert-HealthTest (-not $safeJson.Contains($PSScriptRoot)) 'The public snapshot leaked the test path.'
 
+    $pathLikeCommand = 'E:\private\dotnet.exe'
+    $snapshotRejectedPath = $false
+    $snapshotPathError = ''
+    try { $null = Get-SimulationValidationEnvironmentSnapshot -MinimumFreeGiB 0 -RequiredCommands @($pathLikeCommand) } catch { $snapshotRejectedPath = $true; $snapshotPathError = $_.Exception.Message }
+    Assert-HealthTest ($snapshotRejectedPath -and -not $snapshotPathError.Contains($pathLikeCommand)) 'Snapshot command validation did not reject a path without echoing it.'
+    Assert-HealthTest ($snapshotPathError -eq 'Required command identifiers must be simple executable names, not paths.') 'Snapshot command validation returned a non-generic error.'
+
     $unchangedBefore = Get-SimulationValidationEnvironmentSnapshot -MinimumFreeGiB 0 -RequiredCommands @()
     $unchangedAfter = Get-SimulationValidationEnvironmentSnapshot -MinimumFreeGiB 0 -RequiredCommands @()
     $unchangedDelta = Compare-SimulationValidationEnvironmentSnapshots -BeforeSnapshot $unchangedBefore -AfterSnapshot $unchangedAfter
@@ -65,7 +72,21 @@ try {
     Assert-HealthTest ($comparison.runTempFileDelta -eq 2 -and $comparison.runTempByteDelta -eq 12) 'The comparison missed run temp growth.'
     Assert-HealthTest ($comparison.newVisibleOwnedDescendants -eq 1) 'The comparison missed a new visible owned descendant.'
     Assert-HealthTest ($comparison.storageVolumeDeltas.Count -eq 1 -and $comparison.storageVolumeDeltas[0].freeGiBDelta -eq -10) 'The comparison missed per-volume free-space change.'
-    Assert-HealthTest ($comparison.classification -eq 'EnvironmentDriftObserved') 'The comparison returned the wrong drift classification.'
+    Assert-HealthTest ($comparison.pathAndOwnershipStatus -eq 'PathDriftObserved') 'The comparison returned the wrong path and ownership status.'
+
+    $noPathDriftBefore = [pscustomobject]@{
+        processPathFingerprint='same-path'; userPathFingerprint='same-user'; machinePathFingerprint='same-machine'
+        processEnvironmentFingerprint='before-env'; missingUserPathEntries=0; runTempFiles=2; runTempBytes=7L
+        availableDiskGiB=100.0; availableMemoryGiB=8.0; storageVolumes=@([pscustomobject]@{label='runTemp';availableGiB=100.0;state='AtOrAboveConfiguredFloor'}); processTreeState='Available'; processTreeDescendants=@()
+    }
+    $noPathDriftAfter = [pscustomobject]@{
+        processPathFingerprint='same-path'; userPathFingerprint='same-user'; machinePathFingerprint='same-machine'
+        processEnvironmentFingerprint='after-env'; missingUserPathEntries=0; runTempFiles=3; runTempBytes=11L
+        availableDiskGiB=99.0; availableMemoryGiB=7.0; storageVolumes=@([pscustomobject]@{label='runTemp';availableGiB=99.0;state='AtOrAboveConfiguredFloor'}); processTreeState='Available'; processTreeDescendants=@()
+    }
+    $narrowStatus = Compare-SimulationValidationEnvironmentFacts -Before $noPathDriftBefore -After $noPathDriftAfter
+    Assert-HealthTest ($narrowStatus.pathAndOwnershipStatus -eq 'NoPathOrOwnedChildDriftObservedByAvailableChecks') 'The narrow path and ownership status was incorrect.'
+    Assert-HealthTest ($narrowStatus.processEnvironmentChanged -and $narrowStatus.runTempGrowthObserved -and $narrowStatus.storageResourceChangeObserved) 'Environment, temp, or resource changes were not reported independently from path and ownership status.'
 
     $readySnapshot = [pscustomobject]@{
         dotnetGlobalToolsPathDisabled=$true
@@ -95,6 +116,10 @@ try {
     $blockedSnapshot.resolvedCommands = [ordered]@{ git=$false }
     try { $null = Assert-SimulationValidationPreflight -Snapshot $blockedSnapshot -RequiredCommands @('git') } catch { $missingToolBlocked = $_.Exception.Message -like 'Preflight blocked:*' }
     Assert-HealthTest $missingToolBlocked 'The preflight failed to detect a missing required tool.'
+    $preflightRejectedPath = $false
+    $preflightPathError = ''
+    try { $null = Assert-SimulationValidationPreflight -Snapshot $blockedSnapshot -RequiredCommands @($pathLikeCommand) } catch { $preflightRejectedPath = $true; $preflightPathError = $_.Exception.Message }
+    Assert-HealthTest ($preflightRejectedPath -and -not $preflightPathError.Contains($pathLikeCommand)) 'Preflight command validation did not reject a path without echoing it.'
     $tempBlocked = $false
     $blockedSnapshot.resolvedCommands = [ordered]@{}
     $blockedSnapshot.expectedTempRootMatched = $false
