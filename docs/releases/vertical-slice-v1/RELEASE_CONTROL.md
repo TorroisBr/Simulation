@@ -1,7 +1,7 @@
 # Simulation Vertical Slice v1 — Release Control
 
 **Status:** OPEN — functional integration is progressing; the full native demo and distribution gates are not yet complete.
-**Last reconciled:** 2026-11-29.
+**Last reconciled:** 2026-12-01.
 **Scope:** deliver one usable vertical demonstration from the official Simulation observation producer through the .NET Host and World Atlas, with standalone Dungeon and City viewers. City Foundation v1 is sufficient for City generation in this slice. City v2, optional generation expansion, Crypt v2, and unrelated UX polish are out of scope.
 
 This public branch is a sanitized status mirror. The authoritative record remains local. Local-only candidate commits below are identifiers for coordination and are not accessible from this public branch.
@@ -380,3 +380,14 @@ Full Unity EditMode on the isolated combined worktree completed with 3,326 passe
 ## Unity guard scope defect isolated — 2026-12-01
 
 The exact failing EditMode case is a real scope defect in the new guard, not an obsolete fixture expectation. The Core-only exact-transfer snapshot is created only for `DailyV1CoreSelectedActorTurnExecutionBoundary`; the failing Unity compatibility test uses the host-backed `SelectedDailyV1ActorTurnExecutionBoundary`, which correctly has no Core-only snapshot. The newly added guard was unconditional and threw after the selected NPC sale succeeded. Orchestrate is authorized to scope that guard to the Core-only boundary while retaining its exact-transfer validation there. No corrected successor or rerun result is available yet; Smoke, Host publication/launch, and promotion remain held.
+
+
+## Core correction and environment-health candidate — 2026-12-01
+
+The Unity EditMode failure on Core candidate `a37cdd9b68107d5a1e3ac71a69ba20a91b0105cf` is a real boundary-scope defect: its Core-only exact-transfer guard was applied to a host-backed Unity boundary that has no Core-only snapshot. The owner has narrowed the predicate to the Core-only boundary. The source correction is still uncommitted; no successor identity, final exact-tip review, or Unity rerun is claimed.
+
+Official CoreValidation cold and warm runs each pass 1,280/1,280 with the corrected file identity included in the protected run manifest. The earlier 5/5 focused result and P12 Save/Reopen/T+2 parity remain attributable only to `a37cdd9b`. The owner reports Core and P12 regressions are covered on the corrected file; their exact counts and final evidence identities will be reconciled on the committed successor. The prior full Unity EditMode run remains 3,326/3,327 and is not accepted as a stable-input package because Unity generated two ProjectSettings changes on first open. Fresh EditMode and Smoke runs remain pending while an unrelated Unity project is open; no processes are being stopped.
+
+A separate local-only environment-health candidate is `69ff341c7b37dff574c45b5967ee83c7de560a97` / tree `b62bc790f8a22cb8b25cae354d871fa59a094d8b`, based on Core canonical `02051d1f971f131cc73b1c50976bbd96860c057b`. Its four-file scope adds concise repository rules, a reusable PowerShell helper, 31 focused assertions, and operational guidance. The helper tests, diff check, and independent exact-tip review pass. It changes no product source or persistent workstation settings. Integration into shared validation wrappers is deferred until the active Core evidence window is complete; this candidate is not promoted.
+
+The original external Host Day 5-to-6 fault remains unresolved. No corrected Host publication, direct Host progression, Core promotion, or Atlas native acceptance has occurred. After the fresh Unity gates and exact-tip review, the next gates are candidate-bound Host publication and a separately confirmed direct run from fresh Genesis through at least Day 10 with safe Stop/reaping and scratch cleanup, followed by native Atlas controls. City Foundation remains CLOSED/PASS; City Viewer remains parked; public Dungeon redistribution remains rights-gated.
