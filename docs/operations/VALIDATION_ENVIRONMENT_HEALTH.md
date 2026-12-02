@@ -17,6 +17,14 @@ The skill treats PATH as one possible contributor, not proof of cause. User-supp
 
 The current Core and Unity wrappers have not yet been wired to this helper. The Core final validation window was active when this candidate was prepared, so wrapper changes are deferred. Until a separately reviewed integration lands, the caller must set the process-scoped .NET variable before directly invoking Core/Lab validation. Do not claim wrapper-level enforcement from this candidate alone.
 
+## Safe preparation and live-run boundary
+
+- Treat a PowerShell script as executable code. For passive inspection, read/search its text or use a static parser; never dot-source or invoke a runner or harness merely to inspect declarations or learn its behavior. Dot-sourcing executes top-level statements and can launch a child process.
+- Keep preparation and execution outcomes separate. Record setup/preflight failures as `notAttempted` when no process launch occurred. If a process did launch and then rejected its scratch/evidence setup, record that launch and its initialization failure separately; it is not automatically a product result. Preserve native exit status and stdout/stderr where available, and distinguish later product and evidence/reporting outcomes.
+- Before requesting authorization for a live run, freeze the exact executable and ordered argument vector, working directory, process-scoped environment, input identities, scratch path, and evidence destination. Present the exact invocation, not a mutable command template. Prefer an explicit argument-list API where available. If any invocation value changes after authorization, stop and obtain authorization for the revised invocation.
+- Before launch, require each new scratch and evidence directory to be unique, absent before creation, and empty after creation. Check each path against the actual consumer's preflight/verifier; do not infer its ACL from a parent or presumed inheritance. For protected evidence consumed through `UnityValidationEvidence`, the directory must be a non-reparse local path with inheritance disabled, current-account ownership, and exactly one Allow FullControl rule for that account. Other consumers may impose a different predicate; use their checker and stop if it cannot be satisfied.
+- Treat directory preparation and verification as a prerequisite, not as evidence that a live process ran. Do not dot-source as a shortcut for ACL setup, do not relax ACLs to make a run proceed, and do not report a clean validation when preparation prevented the intended process from starting.
+
 ## Preflight and postflight API
 
 The module returns sanitized facts. It never returns PATH entries, registry path contents, environment values, executable paths, or CIM command lines.
