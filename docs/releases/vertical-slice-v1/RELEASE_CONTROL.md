@@ -479,3 +479,9 @@ The review applies only to the harness. The consumed protected `BoundaryMismatch
 ## Unintended Host launch during passive preflight — 2026-12-01
 
 Atlas reports that dot-sourcing the runner for a passive preflight entered its default mode and unintentionally started one Host child after the prior RunOnce authorization was consumed. It returned `start-rejected` at scratch validation and exited with code 1; no daily boundary or observation was captured. Atlas reports no remaining Host process or scratch residue. This is an operational invocation error, not product acceptance or a demonstrated product failure. No retry, rebuild, or republish followed. Future Host launches remain held pending fresh direct user authorization.
+
+## Harness execution-safety correction authorized — 2026-12-01
+
+A bounded correction of the reviewed DayTenOnly harness (`a485f66443baf28e8ea2f0b6411f9ab64cfe5f3b`) is authorized. It will require explicit SelfTest, ValidateOnly, and RunOnce modes; loading/importing/dot-sourcing and missing or invalid modes must never launch Host. ValidateOnly must share the actual RunOnce preflight predicates and return before process creation. Required tests cover all non-launch modes, failed preflight, an in-memory Day 1–10 exchange, and representative protocol/lifecycle rejection cases. Core owns implementation; Architecture General reviews the boundary; `_Garbage` updates the narrow operations guidance; Atlas is holding all runner invocations.
+
+The product candidate and verified publication remain unchanged. No corrected harness, review, or ValidateOnly PASS exists yet, and this checkpoint authorizes no Host launch. After exact-tip review Atlas may execute only the non-launch ValidateOnly; any RunOnce needs fresh direct user authorization. Unity gates remain deferred, Core promotion held, Atlas native acceptance incomplete, and City Viewer parked.
