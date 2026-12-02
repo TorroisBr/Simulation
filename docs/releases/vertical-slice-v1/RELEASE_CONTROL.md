@@ -1,7 +1,7 @@
 # Simulation Vertical Slice v1 — Release Control
 
 **Status:** OPEN — functional integration is progressing; the full native demo and distribution gates are not yet complete.
-**Last reconciled:** 2026-12-01.
+**Last reconciled:** 2026-12-02.
 **Scope:** deliver one usable vertical demonstration from the official Simulation observation producer through the .NET Host and World Atlas, with standalone Dungeon and City viewers. City Foundation v1 is sufficient for City generation in this slice. City v2, optional generation expansion, Crypt v2, and unrelated UX polish are out of scope.
 
 This public branch is a sanitized status mirror. The authoritative record remains local. Local-only candidate commits below are identifiers for coordination and are not accessible from this public branch.
@@ -490,4 +490,14 @@ The product candidate and verified publication remain unchanged. No corrected ha
 
 Architecture General approved explicit SelfTest, ValidateOnly and RunOnce modes, conditioned on making the legacy implicit multi-process path unreachable. Load/import/dot-source and absent or invalid modes must not preflight or start processes; ValidateOnly shares production preflight, returns before Host creation, and emits a sanitized result that the caller may retain separately from RunOnce evidence. RunOnce is one explicit DayTenOnly attempt, repeats preflight immediately before launch, and never retries.
 
-`_Garbage`'s operations-guidance candidate `02e26f44510c4afbca080180d75d052e298bc04c` received independent documentation review PASS. It records the actual distinction between fixed-local-drive preparation and the consumer's ACL checker, along with passive inspection and launch/accounting safeguards. It remains local-only and unintegrated. Core is implementing the harness successor; Atlas is holding runner invocations. No corrected harness or ValidateOnly PASS exists. No Host launch is authorized; Core promotion remains held, Atlas native acceptance incomplete, and City Viewer parked.
+`_Garbage`'s operations-guidance candidate `02e26f44510c4afbca080180d75d052e298bc04c` received independent documentation review PASS. It records the actual distinction between fixed-local-drive preparation and the consumer's ACL checker, along with passive inspection and launch/accounting safeguards. It remains local-only pending integration.
+
+## Harness execution-safety candidate reviewed; ValidateOnly passed — 2026-12-02
+
+Core prepared harness-only successor `f37922b34f8e3939593f7e5067e68b64a2a7c172` / tree `9fa8bf60f68a33c479f5a8ca667c093c0c597b3b`, parent `a485f66443baf28e8ea2f0b6411f9ab64cfe5f3b`. Its exact committed diff is one PowerShell harness path; the product remains the separate local-only candidate `0d19f91094beff0313f1234b1e5a5e1bed0fdc53` / tree `9e83c97f5baefc4a48bf69c6a5e80c3d7015b182`. Current Core canonical `02051d1f971f131cc73b1c50976bbd96860c057b` is an ancestor of the harness candidate. No product source or publication changed.
+
+Independent exact-tip review returned PASS/no findings. The harness requires explicit SelfTest, ValidateOnly, or RunOnce; dot-source/import and missing/invalid modes exit before preflight or process creation; the legacy multi-process start path is inaccessible. Only the guarded DayTenOnly RunOnce path can start a Host, after repeated preflight. On PowerShell 7.6.9, parser validation had zero errors and SelfTest passed 98 synthetic cases with zero Host start attempts/processes. Direct missing/invalid CLI invocations returned `NO_LAUNCH` and did not change the zero Host process count. The in-memory exchange covers Start/Day 1, nine sequential advances through Day 10, identity and sequence continuity, predecessor-body digests, and Stop, with representative protocol and body rejection cases. The author reports the same SelfTest also passes under `pt-BR`.
+
+The user-authorized real ValidateOnly passed against the existing candidate-bound .NET 10 publication: exit 0, `HostStartAttempts=0`, binding to the product candidate above, and all 194 inventory entries verified. Fresh protected evidence and scratch roots passed the consumer ACL checks and remained empty; the sanitized result was retained in a separate protected local record. Host process count remained zero. This is not a live Host or product acceptance result.
+
+Atlas has been asked to request fresh direct user authorization for one exact DayTenOnly RunOnce using the reviewed harness and unchanged publication. No Host launch occurred in this checkpoint. The latest native Host result remains the inconclusive Day 1 `BoundaryMismatch`; it does not establish the Day 5→6 cause or a Day 10 baseline. Core promotion remains held, Atlas native acceptance incomplete, Unity EditMode/Smoke deferred, and City Viewer parked. `_Garbage` is coordinating adoption of the operational safety lessons; redistribution restrictions are unchanged.
