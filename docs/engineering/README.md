@@ -55,6 +55,10 @@ declares `noEngineReferences`. The .NET
 [`Simulation.Core.csproj`](../../src/Simulation.Core/Simulation.Core.csproj)
 links selected shared C# source files from that package tree. Shared source is
 not the same assembly or runtime, so .NET and Unity gates remain distinct.
+Runtime identities are also scope-specific: historical CoreValidation evidence
+records CLR `8.0.28`, while the owner-reported self-contained Atlas package
+bundled runtime `10.0.15`. Neither value is a universal product-support claim;
+record the actual SDK, TFM, RID, host, and runtime for each run or package.
 
 For new authorized runs, the Unity evidence wrapper and packager retain original
 reports and raw logs privately and publish only their declared normalized
@@ -154,9 +158,11 @@ needs its own explicit authorization, and the user drives the UI:
    exact owned Host PID/process tree, confirms reaping, and checks scratch
    cleanup; never use a name-wide process kill.
 2. **Session B:** start a distinct fresh run. Attempt Close only while a request
-   is in flight, then exercise graceful stop, owned-process reaping, and scratch
-   cleanup. If the request settles before Close is attempted, record the Close
-   case as unexercised; do not retry or imply that it passed.
+   is in flight. The expected first Close is canceled while the operation
+   settles, and the UI remains responsive; then accept the Stop-and-close
+   confirmation and verify graceful stop, owned-process reaping, and scratch
+   cleanup. If the request settles before Close is attempted, record that case
+   as unexercised; do not retry or imply that it passed.
 
 Keep the two sessions and their claims separate. A missing window, unobserved
 acknowledgement, or unexercised action is not a passing acceptance result.
@@ -194,20 +200,21 @@ wire/schema contract remains stable.
 
 **World Atlas — owner guidance.** Atlas is a read-only viewer for one standalone
 document at a time. It does not infer world associations, generate documents,
-or reconstruct history. Its current reader matrix covers schemas 1–5 but admits
-only allowlisted Comb v1 and Network Branching/Looped v1–v2 origins; Crypt and
-unlisted origins require consumer coordination. Headless interaction tests do
-not establish native live-session acceptance.
+or reconstruct history. Headless interaction tests do not establish native
+live-session acceptance.
 
 **Dungeon Studio — owner guidance.** The editor and Atlas viewer have separate
 responsibilities. Viewer admission requires strict validation and an admitted
-profile; readable schema alone is not validity. Document identity is `projectId`
-plus the SHA-256 of canonical `ProjectJsonCodec.WriteCanonical` bytes, distinct
-from the transport hash and generation-result digest. The viewer requires
-`ReadAndValidate` and `DocumentState == Validated`. Crossings do not imply graph
-junctions, and standalone schema-5 Draft persistence does not imply physical
-validity or Simulation readiness. Preserve explicit room, connection, corridor,
-and door IDs. See the Dungeon owner repository's `README.md`,
+profile; readable schema alone is not validity. Its document reader matrix covers
+schemas 1–5 but admits only allowlisted Comb v1 and Network Branching/Looped v1–v2
+origins; Crypt and unlisted origins require consumer coordination. Document
+identity is `projectId` plus the SHA-256 of canonical
+`ProjectJsonCodec.WriteCanonical` bytes, distinct from the transport hash and
+generation-result digest. The viewer requires `ReadAndValidate` and
+`DocumentState == Validated`. Crossings do not imply graph junctions, and
+standalone schema-5 Draft persistence does not imply physical validity or
+Simulation readiness. Preserve explicit room, connection, corridor, and door
+IDs. See the Dungeon owner repository's `README.md`,
 `TESTING_FOUNDATION.md`, and `docs/dungeon/ATLAS_DUNGEON_VIEWER_HANDOFF.md` for
 current producer/viewer details.
 
