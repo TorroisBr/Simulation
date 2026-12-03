@@ -153,8 +153,9 @@ needs its own explicit authorization, and the user drives the UI:
 
 1. **Session A:** record RunId/session identity, WorldId, day, completed
    sequence, selected entity identity, and the Live/Core source badge. After
-   each City and Dungeon open/return, verify all recorded world, selection, and
-   source values are unchanged. The user then issues Stop and observes its
+   each City and Dungeon open/return, verify that RunId/session identity,
+   WorldId, day, completed sequence, selected entity identity, and Live/Core
+   source badge are unchanged. The user then issues Stop and observes its
    normal acknowledgement. A separately authorized non-interactive check
    binds the exact owned Host PID/process tree, confirms reaping, and checks
    scratch cleanup; never use a name-wide process kill.
@@ -258,7 +259,9 @@ publication is separately blocked pending the documented security
 classification of protected internal architecture documents and approval of a
 publication plan. A successful local build or publish does not satisfy these
 gates. Importing or distributing Dungeon documents with Atlas is a separate
-release-compatibility and notice gate; it does not follow from Atlas reader
-support or another dependency's license. The inspected Atlas ANGLE dependency
-has a separate BSD notice requirement; preserve its notice independently. This
+release gate: Atlas reader support alone does not authorize importing or
+redistributing those documents. Make a separate rights, compatibility, and
+notice decision before import or external distribution. This gate is independent
+of the inspected Atlas ANGLE dependency's BSD notice. No blanket prohibition or
+completed clearance is implied; preserve the ANGLE notice independently. This
 guide makes no public-release eligibility claim for either application.
