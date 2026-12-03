@@ -136,18 +136,18 @@ applications are independent producers, viewers, or tools; their frameworks,
 lockfiles, cache needs, publication, and validation gates are application
 specific. Do not infer shared ownership from a common package or file format.
 
-**City and Shared Viewport — owner guidance.** City identity is `projectId` plus
-the SHA-256 of canonical `ProjectJsonCodec.WriteCanonical` bytes; this differs
-from transport and generation-result hashes. Entity IDs are scoped to a
-document, and coordinates are local integer centimeters. A City file has no
-Simulation WorldId, Hex, occupancy, or mutation authority. A viewer admits a
-document only after strict read/validation and a `Validated` state; readable
-schema alone is insufficient. Atlas displays a standalone snapshot and does
-not generate it or associate it with a live world. Shared Viewport owns
-projection/inverse and pointer-reanchoring math; the consumer owns fitting,
-gestures, geometry, rendering, snapping, and selection. Coordinate changes to
-schema, codec, identity, producer pins, or viewport math with the affected
-consumers. Owner references in the application repository are
+**City and Shared Viewport — owner guidance.** City documents use the
+`simulation.city.project` schema v1 format and `.city.json` extension. Their
+root carries format, schema, `resultSha256`, and `city`; `city.documentId`
+scopes entity IDs as `(documentId,id)`. Coordinates are local integer
+centimeters. Opening validates canonical bytes, the digest, and materialized
+geometry without regeneration. A City file has no Simulation WorldId, Hex,
+occupancy, or mutation authority. Atlas displays a standalone snapshot and does
+not associate it with a live world. Shared Viewport owns projection/inverse and
+pointer-reanchoring math; the consumer owns fitting, gestures, geometry,
+rendering, snapping, and selection. Coordinate schema, codec, identity,
+producer pins, or viewport-math changes with the affected consumers. Owner
+references in the application repository are
 `docs/architecture/vertical-slice/CITY_FOUNDATION_V1_DOMAIN.md`,
 `docs/architecture/vertical-slice/CITY_FOUNDATION_V1_HANDOFF.md`, and
 `docs/architecture/shared-ui/SHARED_DESKTOP_UI_FOUNDATIONS.md`.
@@ -161,7 +161,10 @@ not establish native live-session acceptance.
 
 **Dungeon Studio — owner guidance.** The editor and Atlas viewer have separate
 responsibilities. Viewer admission requires strict validation and an admitted
-profile; readable schema alone is not validity. Crossings do not imply graph
+profile; readable schema alone is not validity. Document identity is `projectId`
+plus the SHA-256 of canonical `ProjectJsonCodec.WriteCanonical` bytes, distinct
+from the transport hash and generation-result digest. The viewer requires
+`ReadAndValidate` and `DocumentState == Validated`. Crossings do not imply graph
 junctions, and standalone schema-5 Draft persistence does not imply physical
 validity or Simulation readiness. Preserve explicit room, connection, corridor,
 and door IDs. See the Dungeon owner repository's `README.md`,
