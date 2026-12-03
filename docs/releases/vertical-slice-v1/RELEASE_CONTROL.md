@@ -539,3 +539,506 @@ The preserved prior TRXs show both failures occurred because the test child had 
 Focused shutdown tests passed 3/3 (native exit 0). The full Atlas suite passed 69/69 (native exit 0), including ReadsTheOfficialProtectedProducerPairWhenConfigured. No restore, Core build or repeat of the accepted Core Day 1-10 run occurred. Seven lockfiles, project assets, Dungeon outputs, composed Host package, Atlas executable, and protected producer pair were unchanged. No Atlas UI, product Host, or Unity Editor was launched.
 
 Independent exact-tip review returned PASS / VALIDATED_CANDIDATE with no actionable findings. The preserved test-run metadata records the unchanged product base c116fbd; the execution record shows the exact three-file working diff was staged unchanged after the runs and then committed as babb588, with no intervening source edits. No push or promotion occurred. The prior Release build and verified composed executable remain unchanged; automated qualification is green, but native Atlas acceptance still requires fresh direct user authorization for up to two Host sessions. Unity EditMode/Smoke remain deferred, Core promotion remains held, and City Viewer remains parked. The reviewed operations-policy candidate remains local-only pending a refreshed canonical-integration preflight; the approved PowerShell 7.6.5 identity and evidence-tool tests (182 TRX assertions, 69 package assertions) passed without installation or persistent workstation changes.
+
+## Non-interactive continuation: City ordering and launch hold — 2026-12-02
+
+The user intentionally stopped Computer Use and requested no further desktop interaction in this checkpoint. No Atlas or Host launch was performed after that instruction. A non-interactive Get-Process check found no WorldAtlas.Desktop or Simulation.Lab.GenesisNet10 process; no process was terminated. Native acceptance remains pending and unclassified.
+
+Atlas test-only candidate babb588a31e06ef809594187d95bf6589eaade3f / tree 15c21e2bc1fe3420be502693509ecfd6fbe62b89 remains validated, local-only, and unchanged. Its 3/3 focused shutdown tests and 69/69 full Atlas suite (including the official protected producer-pair case) remain PASS. The prior composed executable and Host publication remain the recovery baseline; the accepted headless Host Day 1-10 result is unchanged.
+
+Architecture General determined that City Viewer may safely precede native acceptance if Atlas performs a new non-interactive restore/build/test and exact-tip independent review, followed by one consolidated native acceptance on the integrated package. The component checks and integrated return-to-world checks must be reported separately. Integration conflicts on MainWindow.axaml, MainWindow.axaml.cs and WorldAtlas.Desktop.csproj must preserve the existing live Host binding, Pause/Step/Stop, last-valid observation, child cleanup and City/Dungeon return state.
+
+The serialized City slot is released to the sole Atlas owner to integrate existing candidate 4806f31b3eb5174000f13aaa558799523e179068 on the validated babb588 lineage. Before replacing any output, Atlas must preserve and verify a recoverable copy of the previous composed package/executable. The approved NU1004 route is a graph restore without a global RID, update only Atlas Desktop/Tests locks if needed with no package-version churn, keep City.Core and City.ProjectFiles lockfiles byte-identical and RID-neutral, then validate locked solution restore without RID and a separate locked win-x64 Desktop consumer restore. The previously failing global-RID locked solution restore is explicitly excluded. During this record update Atlas is performing read-only candidate and failure-evidence checks; no new restore, source edit, build, test, launch, push or promotion is claimed.
+
+The environment-health policy candidate 7f147238965f7b69dfaf51e6220c10c3b3d96875 / tree 4a9b0e1eb9f7b0b55f1d7a08a4cc6194a11450b1 remains independently reviewed and locally preserved. The approved PowerShell 7.6.5 identity is verified; evidence-tool suites passed 182 TRX assertions and 69 package assertions. Canonical integration is blocked because the available GitHub connector identity differs from the authorized push identity; no remote ref changed and no interactive sign-in was attempted. The applicability of evidence packaging to the retained Atlas TRXs is being checked read-only; no accepted product validation will be repeated for packaging.
+
+Unity EditMode and Smoke remain deferred, not waived. Core promotion remains subject to its existing gates. City Foundation and ATLAS-C acceptance remain closed/PASS. Redistribution restrictions and the City Viewer reservation are preserved.
+
+## City Viewer integration and evidence status — 2026-12-02
+
+Architecture General approved City Viewer integration before native desktop acceptance, provided the integrated package receives its own applicable non-interactive validation and independent exact-tip review, followed by consolidated native acceptance. Atlas remains the sole owner of the serialized Atlas integration.
+
+The existing validated Atlas fallback was preserved before integration work. Its 297-file output snapshot matches the prior package by path, size, and SHA-256, totals 673,875,826 bytes, and passed the protected ACL checks. No Atlas or Host launch occurred.
+
+The reviewed City candidate was applied to the validated Atlas lineage and preserved as local-only commit `ab4576258f44a55b1c3d7135c0efd7c66b80c4e7`, tree `0de57d7cb0bb9be817485e3ee47af4e7e959c4d9`, with parents `babb588a31e06ef809594187d95bf6589eaade3f` and `4806f31b3eb5174000f13aaa558799523e179068`. The 32 staged paths were limited to intended source, build configuration, and fixtures; no generated or evidence files were staged. The candidate is UNVALIDATED. Independent source-only exact-tip review was requested; no review result is yet recorded.
+
+The first restore invocation was malformed during command construction and passed `.WorldAtlas.sln`; MSB1009 confirmed the solution graph was not reached. A corrected no-global-RID solution restore from the WorldAtlas working directory used the approved SDK and package cache, but exited 1 during `_FilterRestoreGraphProjectInputItems` without a coded MSBuild or NuGet error. The workload-locator MSB4276 messages also appeared in prior successful restores and do not establish a cause. All nine tracked lockfiles and the approved package-cache inventory remained unchanged. Six existing project asset files were regenerated and their originals were preserved; no City asset files were produced. No build or tests were run, and no further restore was started. The cause remains unresolved; this is a restore execution blocker, not evidence of a City product defect.
+
+The 3/3 focused shutdown and 69/69 full Atlas results, including the official protected producer-pair case, remain accepted within their original scope. No currently approved normalized TRX profile covers this 69-test Atlas population: the Atlas profile is limited to the 29-test ATLAS-A run, and the generic and Core/Lab profiles are bound to different runner populations. The originals remain preserved but are not package-verified; no product validation was repeated for packaging.
+
+The reviewed environment-health policy candidate and evidence-tool tests remain locally preserved. The approved PowerShell 7.6.5 identity was verified and the evidence-tool tests passed 182 TRX assertions and 69 package assertions without installation or persistent environment changes. Canonical adoption and public status synchronization remain pending an authorized Git identity; no remote ref changed.
+
+Native acceptance remains pending and unclassified after the user stopped desktop interaction. Non-interactive process inspection found no Atlas or Host process. Unity EditMode and Smoke remain deferred, Core promotion remains held, City Foundation and ATLAS-C remain CLOSED/PASS, and redistribution restrictions remain in force.
+
+## City README review closure — 2026-12-02
+
+The integrated implementation remains UNVALIDATED at `ab4576258f44a55b1c3d7135c0efd7c66b80c4e7` / tree `0de57d7cb0bb9be817485e3ee47af4e7e959c4d9`. Independent exact-tip source review found no blocking implementation issue and identified README documentation drift. A documentation-only successor, `dc68a219f6f704a8477264741208d973c2445732` / tree `c9413cbeef001e1157359c07a6371783a3ab04f5`, changes only `WorldAtlas/README.md`; it documents the City Viewer and the separate locked Desktop win-x64 restore, and states that the solution graph restore remains unvalidated. Independent exact-tip review of this README successor passed, as did `git diff --check`.
+
+The restore blocker remains unresolved at `_FilterRestoreGraphProjectInputItems`; no City assets were produced. No build, test, publish, producer-pair conformance, UI launch, push, or promotion followed. The README correction does not alter the validation status or substitute for a successful restore and integrated validation.
+
+## Non-interactive continuation: current release disposition — 2026-12-02
+
+The validated Atlas shutdown candidate babb588a31e06ef809594187d95bf6589eaade3f remains preserved: focused shutdown regressions 3/3, full suite 69/69 including the official producer-pair test, and independent exact-tip review PASS. Its verified Host publication and accepted headless Day 1–10 result remain unchanged. No Atlas or Host process remained after the user's interrupted desktop action; the action is not classified as a product failure. Native desktop acceptance remains pending and unclassified.
+
+City Viewer source integration is local-only at ab4576258f44a55b1c3d7135c0efd7c66b80c4e7, with README successor dc68a219f6f704a8477264741208d973c2445732 / tree c9413cbeef001e1157359c07a6371783a3ab04f5. The source review found no blocking implementation issue and the README-only exact-tip review passed. The integration is still UNVALIDATED: attempt-03's no-global-RID solution lock-generation restore was unlocked and exited 1 during graph filtering without a root-cause diagnostic; the later locked restore was never reached. The earlier malformed invocation stopped before graph evaluation. Nine locks and the package cache remained unchanged; six existing assets were regenerated and prior copies preserved; no City assets were produced. Existing evidence is insufficient for a safe retry, and the global-RID solution route remains excluded. Next gate: a materially distinct evidence-backed restore route, then locked solution and separate win-x64 Desktop restores, build/tests, independent review, and later consolidated native acceptance.
+
+No approved normalized evidence profile covers the 69-test Atlas population. Original Atlas TRXs remain protected and are not package-verified. The evidence-tool tests passed 182 TRX and 69 package assertions using the already approved PowerShell 7.6.5 executable, without installation or persistent workstation changes.
+
+The reviewed operations-safety candidate 7f147238965f7b69dfaf51e6220c10c3b3d96875 was fast-forwarded from remote canonical base 02051d1f971f131cc73b1c50976bbd96860c057b onto local-only adoption branch codex/core/environment-health-adoption-20261202 at the same candidate tip/tree. Its exact four-file scope is clean; no State files changed and validation was not repeated. The preserved local canonical worktree remains at 08f6700, and remote canonical remains at 02051d1. The sanitized update is committed locally on this documentation-only branch. The GitHub status branch remains at 19064a6e3e1371f45480784f76d1425df5ebf2c1 because the available publisher identity is unauthorized; no alternate identity was used.
+
+Unity EditMode and Smoke remain deferred. Core promotion remains held; City Foundation and ATLAS-C remain CLOSED/PASS. No production source, binaries, protected evidence, observation content, or unrelated component is included in this documentation update.
+
+## City restore recovery: graph diagnostic and lock-generation preflight — 2026-12-02
+
+The user-authorized attempt-04 graph-only evaluation on City integration candidate `dc68a219f6f704a8477264741208d973c2445732` / tree `c9413cbeef001e1157359c07a6371783a3ab04f5` completed with native MSBuild exit 0. It enumerated the expected eight-project solution graph, including the Atlas Desktop/Tests references to City.Core and City.ProjectFiles and the City.ProjectFiles reference to City.Core. No global RID was supplied; neither City graph node contained `win-x64`. Nine lockfiles, six existing assets, the approved package-cache inventory and candidate remained unchanged. This proves graph evaluation only; it is not a restore/build/test result.
+
+Architecture General approved one solution-root lock-generation restore with no global RID, preserving locked mode for every project except the exact Atlas Desktop and Tests consumers, through a temporary project-scoped targets file. City.Core and City.ProjectFiles locks must remain byte-identical and RID-neutral; all other existing package versions and content hashes must remain unchanged. Only after reviewing the exact lock delta may Atlas run the separate locked no-RID solution restore and locked `win-x64` Desktop restore.
+
+Attempt-05 did not reach MSBuild. Its PowerShell runner failed in preflight because a double-quoted target-condition check expanded `$(MSBuildProjectFullPath)` as PowerShell command substitution. Reconciliation found no restore process or restore outputs; candidate, locks, assets and cache remained unchanged. The failed runner was preserved. The single restore authorization remains unused; Atlas is correcting only this quoting defect, then will recheck syntax and all non-launch preconditions before the one approved attempt. No restore, build, test, publish or UI launch is currently claimed for the City candidate.
+
+The validated Atlas shutdown candidate `babb588a31e06ef809594187d95bf6589eaade3f` / tree `15c21e2bc1fe3420be502693509ecfd6fbe62b89` and the previously composed Host publication remain preserved. Its focused 3/3 and full 69/69 results, including the protected producer-pair case, and accepted headless Host Day 1–10 run remain applicable to their original inputs; none was repeated. Native acceptance remains pending, and no Atlas, Host or Unity process was launched in this cycle.
+
+## City consumer lock-generation result — 2026-12-02
+
+The single authorized attempt-05 lock-generation restore on candidate `dc68a219f6f704a8477264741208d973c2445732` / tree `c9413cbeef001e1157359c07a6371783a3ab04f5` completed with native exit 0. A first launcher invocation failed in the runner's PowerShell preflight before MSBuild started; that preserved runner copy was not a restore attempt. The corrected runner passed its non-launch checks and ran the one approved restore with no global RID and a ten-minute process cap.
+
+Independent review of all nine lockfiles confirms exactly two changed: Atlas Desktop and WorldAtlas.Tests. Both gained only City.Core and City.ProjectFiles project entries; the Tests lock's WorldAtlas.Desktop project entry now includes those City references. Existing package versions/content hashes had no churn. City.Core and City.ProjectFiles lockfiles remain byte-identical and RID-neutral. The cache inventory and candidate tree remained unchanged.
+
+The runner's asset-reference predicate returned false because it searched the wrong project.assets.json field. Read-only inspection confirmed the expected City project dependencies/libraries in Desktop and Tests assets and City.Core in City.ProjectFiles assets. The City assets contain no RID target; Desktop retains its expected win-x64 target. No build/test ran. With the lock delta reviewed, Atlas is authorized to continue only with the locked no-RID solution restore followed by the separate locked win-x64 Desktop restore, checking the lock and asset invariants after each. No global-RID solution restore is in scope.
+
+## City locked restore gates — 2026-12-02
+
+The attempt-06 locked no-global-RID solution restore passed with native exit 0. All nine lockfiles and the package-cache inventory remained unchanged; the candidate remained exact. Only the expected Desktop and Tests project.assets.json files changed. Read-only checks confirmed City project libraries in the Atlas assets, RID-neutral City assets, and the expected Desktop `win-x64` target. No build or tests followed yet.
+
+The separate locked `win-x64` Desktop restore remains pending. Two attempt-07 launches passed the non-launch checks but were blocked by the runner's immediate process guard before `Process.Start`; neither wrote an invocation/native-exit record or changed locks, assets, source, or cache. The observed dotnet/MSBuild process was not terminated or interacted with; subsequent read-only Get-Process snapshots were clear, while CIM command-line access was unavailable. The approved SDK/cache identities remain verified. Atlas will preserve attempt-07 and make at most one fresh protected attempt in a later clear process window, rechecking all inputs and the prior solution gate. If the immediate guard blocks again, stop this route. No win-x64 restore, Release build, or test run is claimed.
+
+## City locked win-x64 Desktop restore — attempt-08 — 2026-12-02
+
+This entry supersedes the prior pending wording for the separate Desktop consumer restore. The City integration source candidate remains local-only at `dc68a219f6f704a8477264741208d973c2445732` / tree `c9413cbeef001e1157359c07a6371783a3ab04f5`; its working tree carries the previously reviewed, uncommitted lock deltas limited to Atlas Desktop and WorldAtlas.Tests. City.Core and City.ProjectFiles lockfiles remain byte-identical and RID-neutral.
+
+Several attempt-08 setup and read-only preflight commands failed before `Process.Start` because of PowerShell wrapper defects (reserved `$HOME` variable use and malformed inline expressions). Those were preparation failures, not restore attempts; each is preserved. The final non-launch preflight passed candidate, prior locked-solution restore, nine lockfiles, eight assets, cache, pinned SDK/response file, exact arguments, protected attempt directories, and runner hash checks. The runner has an immediate dotnet/MSBuild process guard adjacent to `Process.Start`.
+
+The single authorized locked `win-x64` Desktop restore then ran once and exited 1 without timeout; the child was reaped. Captured diagnostics contain four `NU1004` errors, two for City.Core and two for City.ProjectFiles, requiring `win-x64` targets absent from their unchanged RID-neutral locks. Read-only post-state confirms actual RID propagation into the generated City assets (`netstandard2.1/win-x64` for City.Core and `net10.0/win-x64` for City.ProjectFiles), so the reported City RID-neutrality failure is not a wrapper predicate issue. Desktop retains its expected `win-x64` target and both City project references. All nine locks, candidate tree, and approved cache inventory remain unchanged; no source, lock, or cache edit followed. The generated City assets now contain the failed restore's RID targets and are not treated as passing evidence.
+
+This attempt consumes the authorized Desktop restore. No build, test, publish, retry, UI launch, or Unity action followed. The locked no-RID solution restore remains PASS; the separate locked win-x64 consumer gate is FAIL/pending a newly reviewed route that preserves the City RID-neutral lock contract. Do not repeat the known global-RID solution restore or weaken the City lock requirement. The integrated candidate remains UNVALIDATED; Atlas build/tests and independent exact-tip review remain downstream gates.
+
+## Operational-safety adoption and TRX tool runtime — 2026-12-02
+
+The reviewed four-file environment-health/execution-safety candidate is `7f147238965f7b69dfaf51e6220c10c3b3d96875` / tree `4a9b0e1eb9f7b0b55f1d7a08a4cc6194a11450b1`, based on fetched remote Core canonical `02051d1f971f131cc73b1c50976bbd96860c057b`. It is a clean fast-forward candidate (six commits ahead, zero behind), with exact-tip review PASS and accepted focused validation of 182 TRX assertions and 69 package assertions. The approved retained PowerShell 7.6.5 executable identity was verified and used without installation or persistent workstation changes. No product inputs changed and no product validation was repeated.
+
+Canonical integration/publication remains blocked because the connected GitHub account is not the authorized publisher. No push or alternate identity was used. The candidate remains local-only on `codex/core/environment-health-adoption-20261202`; the old canonical worktree/ref was preserved. The evidence-tool runtime requirement is resolved locally, but canonical adoption is not claimed. The public status mirror has a sanitized local update; remote synchronization remains blocked by the same publisher identity mismatch.
+
+## City RID propagation cause — read-only source trace — 2026-12-02
+
+This section corrects an earlier read-only report that incorrectly said the City project references lacked RID-removal metadata. The report inspected XML child nodes and missed attributes. The exact candidate's Desktop→City.Core and Desktop→City.ProjectFiles ProjectReference elements already have `GlobalPropertiesToRemove="RuntimeIdentifier"`. The attempt-08 diagnostic log shows that `--runtime win-x64` supplied the plural global property `RuntimeIdentifiers=win-x64`; the existing edge metadata removes only the singular `RuntimeIdentifier`, so the plural property flowed into both City projects and through City.ProjectFiles→City.Core. This matches the generated City RID targets and four `NU1004` errors. The attempt-08 failure mechanism is therefore established; the project-reference metadata was not missing.
+
+The corrected route was a locked Desktop-root restore with no `--runtime` or global RID, using the project's declared `RuntimeIdentifiers=win-x64`. Architecture General reviewed the attempt-09 graph/property and runtime-pack evidence and approved one such restore. Attempt-10 is recorded below; it reached MSBuild and failed on NuGet vulnerability-data access, not on the City RID graph.
+
+## City Desktop-root RID-neutral graph preflight — attempt-09 — 2026-12-02
+
+The protected, non-restoring attempt-09 preflight ran against the unchanged City candidate `dc68a219f6f704a8477264741208d973c2445732` / tree `c9413cbeef001e1157359c07a6371783a3ab04f5`. Pinned SDK 10.0.404 evaluated the Desktop project as the restore-graph root with the active response file, `RestoreRecursive=true`, one MSBuild node and node reuse disabled. The command supplied no `--runtime` and no RID global-property assignment. Native `GenerateRestoreGraphFile` exit was 0; the child was reaped without timeout.
+
+The seven-node graph contains Desktop, Observations, Viewport, Dungeon.Core, Dungeon.ProjectFiles, City.Core and City.ProjectFiles. Desktop has `net10.0` and `net10.0/win-x64` graph targets, with its project-declared `RuntimeIdentifiers=win-x64`; City.Core (`netstandard2.1`) and City.ProjectFiles (`net10.0`) have no RID targets. The three required .NET 10.0.15 self-contained runtime-pack archives are already in the approved cache and each archive's SHA-512 matches its `.nupkg.sha512` sidecar. The cache `.nupkg.metadata` content hash is NuGet's package-content hash, which excludes the signature file for signed packages; it is not expected to equal the raw archive hash ([NuGet metadata design](https://github.com/NuGet/Home/wiki/Nupkg-Metadata-File), [NuGet PackageArchiveReader](https://github.com/NuGet/NuGet.Client/blob/dev/src/NuGet.Core/NuGet.Packaging/PackageArchiveReader.cs)).
+
+All nine lockfiles, eight existing assets, graph inputs, candidate, and runtime-pack cache files remained unchanged. Protected evidence/temp/CLI-home roots passed owner/SYSTEM ACL checks; no dotnet/MSBuild process remained after graph generation. This is graph/property and package-availability evidence only, not a restore/build/test/publish result. Architecture General accepted the route. Atlas then preserved attempt-08/09 and prepared attempt-10; runner preparation hit pre-launch quoting/pattern/binding errors, all before MSBuild and without a process launch. The final attempt-10 static checks passed and the native restore result is recorded below. No UI, product Host or Unity process was launched.
+
+## Corrected locked Desktop-root restore — attempt-10 — 2026-12-02
+
+On the exact City candidate `dc68a219f6f704a8477264741208d973c2445732` / tree `c9413cbeef001e1157359c07a6371783a3ab04f5`, Architecture-approved attempt-10 ran a locked restore with WorldAtlas.Desktop as root and no `--runtime` or RID global property. Final static preflight passed the pinned SDK/response-file/cache bindings, exact target/arguments, candidate, nine lock baselines, eight asset baselines, protected directories, and clear process guard. The one native restore exited 1 after 3.9 seconds; it did not time out and the process was reaped.
+
+MSBuild reported two `NU1900` errors, for City.Core and WorldAtlas.Desktop: NuGet could not retrieve vulnerability data because access to a path was denied, and the existing warnings-as-errors policy promoted the audit failures to errors. The `MSB4276` workload-locator messages were nonfatal and are not the cause. This is an audit-data access blocker; it does not demonstrate a City RID graph failure.
+
+Post-restore checks: candidate and source unchanged; all nine lockfiles byte-identical; approved package-cache inventory unchanged. Desktop assets include `net10.0` and `net10.0/win-x64` with both City project references. City.Core and City.ProjectFiles assets are RID-neutral. Only WorldAtlas.Desktop, City.Core and City.ProjectFiles project.assets.json changed; the other five were unchanged. No build, tests, publish, UI launch, or Unity action followed. The corrected restore authorization is consumed; no retry occurred. The integrated City candidate remains UNVALIDATED pending a separately reviewed resolution of vulnerability-audit data access and then the build/test/review gates.
+
+Read-only Architecture and operations triage confirms `NuGetAudit=true`, `TreatWarningsAsErrors=true`, nuget.org as the package source, and no explicit audit source or source credentials. The log records a successful request to the vulnerability resource and no HTTP/TLS/DNS failure, but omits the denied pathname and inner exception. Attempt-10 also did not record `NUGET_HTTP_CACHE_PATH`, `NUGET_SCRATCH`, or the effective NuGet HTTP-cache/scratch paths, so no path can be tied to the denial. The failure is therefore an unresolved local-path access problem during audit retrieval; its exact cause is not established. No cache, ACL, source, project setting, or environment change was made. Any further diagnostic/restore requires a separately bounded, privacy-safe authorization that captures the denied path; do not disable vulnerability auditing or repeat this restore blindly.
+
+
+## NuGet audit denial — bounded CDB diagnostic proposed — 2026-12-02
+
+The attempt-10 locked Desktop-root restore failed with NU1900 because vulnerability-data retrieval encountered an access-denied filesystem path. The original log does not identify the path or inner exception, so the exact cause remains unestablished. The restore attempt is consumed; no retry is authorized by this record.
+
+Architecture General accepts a narrow user-mode CDB investigation in principle. The proposed capture is limited to STATUS_ACCESS_DENIED file operations from the pinned dotnet restore process and its spawned MSBuild child, retaining the exact path, operation, process/thread identity, and only the minimal stack needed to correlate the denial with NU1900. The preflight must also record whether NuGet HTTP-cache and scratch settings are explicit or default, and the effective locations. The run must be time-bounded and write only to protected evidence. No global tracing, unrelated process inspection, dumps, configuration changes, cache/ACL changes, or audit bypass are in scope.
+
+Atlas Orchestrator is preparing a candidate-bound diagnostic runner for static inspection. No CDB diagnostic or restore has run. A fresh direct user authorization is required before any instrumented restore execution. The candidate, locks, approved cache, and existing evidence remain preserved; no build or tests followed attempt-10.
+
+
+## CDB diagnostic runner preflight — path-resolution gap — 2026-12-02
+
+Atlas prepared a static-only runner for the attempt-10 NU1900 investigation. Its parser check passed, it binds the exact local City candidate and restore inputs, limits file-operation hooks to four native path calls, filters for STATUS_ACCESS_DENIED, captures operation/process/thread and a bounded stack, and applies a ten-minute timeout. The evidence parent is protected. No debugger, restore, build, test, cache operation, or product/UI process was started; no fresh run directories were created.
+
+Static review found one material gap: the hooks capture ObjectName and RootDirectory, but do not resolve a non-null RootDirectory handle. When ObjectName is relative, the current record cannot establish the exact fully qualified denied path required by this diagnosis. The runner is not yet ready for independent review or execution. Architecture General has been asked whether the handle must be resolved and, if so, which narrowly scoped method is acceptable.
+
+Preserve the existing runner. Do not execute the debugger or restore. After Architecture disposition, any enhancement remains static-only and must establish the exact path and protect evidence. Then obtain independent review and real preflight. A fresh direct user authorization is required before any instrumented restore. This diagnostic state does not change the City candidate, locks, cache, accepted Atlas validations, or deferred Unity gates.
+
+
+## Architecture disposition — resolve RootDirectory at call entry — 2026-12-02
+
+Architecture General accepts the documented CDB `!handle <handle> 4` query for the relative-name gap, subject to call-lifetime safeguards. Resolve each non-null RootDirectory handle at entry while the exact debuggee is selected and stopped; bind the resolved name and ObjectName to the same PID/thread/call, then correlate the return. Persist the composed path only when that call returns STATUS_ACCESS_DENIED. A null RootDirectory uses the supplied absolute ObjectName. If the handle name, call binding, or correlation is absent or ambiguous, record the path as unresolved.
+
+Before independent review, the static successor must demonstrate exact-process handle lookup, entry/return correlation, protected-only persistence, and synthetic cases for absolute paths, equal relative names under different roots, closed/reused handles, missing names, and successful calls that emit no record. Atlas is preparing this narrow change to the existing runner. No CDB, restore, build, test, or product process has run. The command-file behavior remains unexecuted. A fresh direct user authorization remains required before any instrumented restore.
+
+
+## CDB hook successor draft incomplete — 2026-12-02
+
+Atlas prepared an additive hook/startup draft and runner successor, preserving the original runner and command files. The successor parses with zero PowerShell errors, but the entry/return correlation integration did not apply. The synthetic cases and static checks for exact-path correlation and denial-only persistence have therefore not run; the files remain incomplete drafts and are not ready for independent review or execution.
+
+No fresh run roots were created and no ACLs changed. No CDB, restore, build, test, cache operation, or product process started. Atlas is continuing only the parser-correlation/static-verification correction. No diagnostic execution is authorized here; a fresh direct user authorization remains required after independent review and real preflight.
+
+
+## CDB runner v3 prepared — independent review pending — 2026-12-02
+
+Atlas completed an additive static successor while preserving the original runner and prior drafts. PowerShell parsing reports zero errors. Explicit non-launch SelfTest passes 9 synthetic cases and 10 static correlation/persistence checks; HostStartAttempts=0. The final process snapshot contains no CDB, dotnet, or MSBuild process. No fresh run directories were created and no ACLs changed. The entry hook resolves non-null RootDirectory names while the call is active, correlates the return by operation and thread/process call identity, and persists a path only for the matching STATUS_ACCESS_DENIED result. Missing, ambiguous, or mismatched data remains unresolved; successful returns discard pending state.
+
+Independent exact-file review is pending. CDB command-file syntax and live extension output are not runtime-confirmed; synthetic tests do not exercise a real debugger output stream. No CDB, restore, build, test, cache operation, or product process has run. Fresh direct user authorization is still required before any instrumented restore.
+
+
+## CDB runner v3 independent review — changes required — 2026-12-02
+
+The independent exact-file review verified the candidate/SDK/response/locked-restore bindings, nine lockfiles, parser result, and static SelfTest report. No CDB or restore ran during review.
+
+The review found four gaps: return-hook processing may be skipped because the breakpoint command resumes too early; the handle-name flags and type parser disagree and do not cover filesystem-directory handles; the result does not correlate a sanitized NU1900 occurrence and dotnet exit with the denied operation; and queue/stream draining and owned-child exit checks are not fully bounded.
+
+Atlas is preparing a narrow static successor while preserving earlier drafts. It needs another independent review and non-launch checks. A controlled CDB fixture and the actual instrumented restore both remain unexecuted; any CDB execution requires fresh direct user authorization after the exact route is reviewed. The failure cause is still unknown.
+
+
+## CDB runner v5 submitted for independent review — 2026-12-02
+
+Atlas prepared an additive v5 runner while preserving earlier drafts. Owner-reported checks: PowerShell parsing has zero errors; SelfTest passes 30 synthetic/static assertions and reports HostStartAttempts=0. No CDB, restore, build, test, or product process was started; no new run roots or ACL changes. v5 is submitted for independent exact-file review. CDB command-file semantics and actual process-exit output remain unverified pending a separately authorized controlled fixture/run. The NU1900 filesystem-access cause remains unknown. No diagnostic restore is authorized by this record.
+
+
+## CDB runner v5 independent review — changes required — 2026-12-02
+
+The exact runner files and static bindings were verified. The independent review found four remaining issues: breakpoint IDs may be allocated differently from the IDs later removed, command quoting is unsafe and the ID counter can exhaust; CDB emits an unprefixed hexadecimal PID that the parser misreads; NU1900 and dotnet exit are not linked to the denied operation/process tree; and process tracking can mark completion without exit evidence for every target child.
+
+Atlas is preparing a static correction. No CDB fixture or restore is authorized. Actual debugger command behavior and process-exit output remain unverified, and the NU1900 cause is still unknown.
+
+
+## CDB runner v6 independent review — changes required — 2026-12-02
+
+The static runner review confirmed corrections to breakpoint ID handling, hexadecimal process identifiers, fail-closed process-query classification, and bounded output processing. Four actionable gaps remain: the startup loads a different hook file from the one v6 verifies; entry/return stack-pointer keys do not match; per-target exit/reaping evidence is not populated; and NU1900 occurrences are not bound to the denied process operation. The runner is not ready for execution.
+
+Atlas is preparing a narrow successor. No CDB fixture or restore ran during review, and the access-denied cause remains unknown. Any debugger fixture or instrumented restore requires direct user authorization after exact review and preflight. Product source and package inputs remain unchanged.
+
+
+## CDB runner v7 prepared — independent review pending — 2026-12-02
+
+Atlas prepared a static-only successor that addresses the previous review findings. Its PowerShell parser check passed and 43 synthetic assertions passed with zero Host starts. It aligns the loaded and verified hook files, uses consistent entry/return correlation, tracks process status per target, and keeps NU1900 attribution explicitly inconclusive when process ancestry is not verified. Exit codes remain unavailable. Independent exact-file review is pending.
+
+No CDB, restore, build, test, or product process ran. Actual debugger command behavior and process-exit output remain unverified. The access-denied cause is unknown; product source and package inputs remain unchanged.
+
+
+## CDB runner v7 independent review — changes required — 2026-12-02
+
+The review accepted the prior fixes but found three remaining issues: the runner may report success after CDB command errors or unmatched calls; denial evidence can contain unvalidated interleaved stderr; and preflight allows evidence, scratch, and CLI-home roots to be identical. The runner is not ready for execution.
+
+NU1900 bookkeeping is explicitly invocation-bound and leaves PID/cause attribution inconclusive, which does not establish causation. No CDB, restore, build, test, or product process ran. A controlled debugger fixture and instrumented restore remain gated by direct user authorization; the underlying access-denied cause is unknown.
+
+
+## CDB runner v8 prepared — independent review pending — 2026-12-02
+
+Atlas prepared a static-only v8 successor. PowerShell parsing passed and 52 synthetic assertions passed with zero Host starts. The draft rejects colliding protected roots, filters denial evidence to validated bounded debugger frames, and fails closed when capture is incomplete or command/correlation errors occur. Independent exact-file review is pending.
+
+No CDB, restore, build, test, or product process ran. Real debugger command behavior remains unverified. NU1900 attribution is invocation-bound but does not establish causation; the access-denied cause remains unknown. A controlled CDB fixture and instrumented restore require separate direct user authorization.
+
+
+## CDB runner v8 independent review — NEEDS_CHANGES — 2026-12-02
+
+Architecture General reviewed the exact v8 runner. The owner-reported PowerShell parser check had zero errors and 52 synthetic SelfTest assertions passed with no Host start. The reviewer performed no CDB, restore, or product-process execution.
+
+Two blockers remain. First, the hook runs `kb 6`, which includes arguments in stack output, while the parser accepts only a reduced synthetic frame shape; actual denial frames may be rejected and make capture incomplete. Second, a run with no observed entry/return calls can still be marked `DebuggerCaptureComplete=true`; completion must require at least one correctly correlated call in the root dotnet restore target. Atlas is preparing a narrow static successor with matching documented-format fixtures and a no-call rejection case.
+
+No CDB command semantics or actual debugger output has been exercised. No restore, build, test, or product process ran. The NU1900 cause remains unknown, and this diagnostic cannot yet be considered executable-ready. Any later CDB fixture and instrumented restore remain subject to their separate direct user authorizations after exact review and preflight. Product source, locks, cache, and publication remain unchanged.
+
+
+## CDB runner v9 prepared — independent exact-file review pending — 2026-12-02
+
+Atlas submitted an additive static-only v9 runner for the unchanged City integration candidate. Owner-reported PowerShell parsing has zero errors; 54 synthetic SelfTest assertions passed with no Host starts; a read-only process snapshot found no CDB, dotnet, or MSBuild process.
+
+The v9 draft changes the stack command to `knL 6` and filters numbered `frame / Child-SP / RetAddr / Call Site` output, with synthetic accept/reject cases. Capture completion now requires at least one fully matched entry/return pair for the root dotnet restore target and canonical native-call key; armed/no-call, non-root, or mismatched pairs remain incomplete. The v8 fail-closed assessment, validated-frame-only evidence persistence, and distinct protected-root checks remain.
+
+Independent exact-file review is pending. No CDB fixture/run, restore, build, product test, or process was executed. Actual CDB command/output behavior remains unverified, and the NU1900 access-denied cause and any causal relation remain unknown. This runner is not executable-ready. Any later CDB fixture and instrumented restore require their own direct user authorization after exact review and preflight.
+
+
+## CDB runner v9 independent review — static PASS; debugger fixture pending — 2026-12-02
+
+Architecture General independently reviewed the exact v9 runner with no findings. It confirmed the `knL 6` stack command/filter shape and that capture closure requires a confirmed entry/return pair for the root dotnet restore process with one canonical native-call key. A marker without a call, non-root or mismatched calls, pending calls, and capture errors cannot pass. Protected evidence persistence and distinct-root checks remain fail-closed. The reviewer verified the candidate, SDK/CDB/response/restore bindings, nine lockfiles, eight assets, and the reviewed hook file in both startup routes.
+
+The owner-reported static checks were 54 synthetic SelfTest assertions passed with no Host starts. No file was changed by review; no SelfTest, CDB, restore, product test, or process ran during independent review.
+
+This is static runner review only. A separately authorized controlled CDB fixture is still required to verify actual frame formatting, breakpoint reuse, root-process identification, and child-exit output. The instrumented locked restore remains a separate execution gate. NU1900 cause and any causal link to an access denial remain unknown. No CDB fixture or restore is authorized by this review.
+
+
+## Operational-safety adoption and evidence-tool runtime — preflight complete, promotion blocked — 2026-12-02
+
+The reviewed environment-health/execution-safety adoption candidate `7f147238965f7b69dfaf51e6220c10c3b3d96875` / tree `4a9b0e1eb9f7b0b55f1d7a08a4cc6194a11450b1` was reconciled against live Core canonical `02051d1f971f131cc73b1c50976bbd96860c057b`. It remains a clean local-only candidate, six commits ahead and zero behind, with its reviewed four-path diff and exact-tip review intact. The approved helper test has 31 assertions; already accepted evidence-tool suites remain 182 TRX assertions and 69 package assertions. Relevant tooling/test files are byte-identical to current canonical, so product validation was not repeated.
+
+The retained PowerShell 7.6.5 runtime was identity-checked without execution and has a valid Microsoft Authenticode signature. No software installation, persistent environment change, or product/cache/evidence modification occurred.
+
+Promotion and the associated `CORE_STATE.md` delivery record remain blocked because the active GitHub publisher identity does not match the authorized publisher. No push or alternate identity was used; the local candidate and stale canonical worktree remain preserved.
+
+
+## Authorized CDB command-semantics fixture — prelaunch wrapper failed; no CDB run — 2026-12-02
+
+The user authorized one bounded fixture against the pinned x64 debugger and controlled `cmd.exe` target. Preflight identity and exact-argument validation passed, and the fresh protected evidence/scratch/temp directories were checked. Several command-wrapper defects then stopped execution before `Process.Start`; the final corrected wrapper exited nonzero with no output before writing its start-intent record.
+
+Read-only reconciliation found no launch, native-exit, result, stdout/stderr records, or CDB/target process. The protected command file, preflight records, directories, and ACLs were preserved. The exact final wrapper predicate cannot be recovered, so this is an inconclusive operational prelaunch failure, not evidence of debugger or product failure.
+
+No CDB run occurred, so actual debugger semantics remain untested. No City restore, build, test, product/UI/Unity execution, retry, or publication occurred. The fixture was stopped; a further execution requires fresh direct authorization for a corrected exact invocation. The NU1900 cause remains unknown.
+
+
+## NU1900 supported recovery reassessment — diagnostic proposal ready, no restore run — 2026-12-02
+
+The City integration candidate remains `dc68a219f6f704a8477264741208d973c2445732` / tree `c9413cbeef001e1157359c07a6371783a3ab04f5`. No restore, build, test, CDB, product process, or UI ran in this reassessment. The failed attempt-18 fixture and prior diagnostic artifacts remain preserved.
+
+Attempt-06 passed a locked no-global-RID restore rooted at the WorldAtlas solution. Attempt-10 failed a locked no-global-RID restore rooted at the Desktop project with four NU1900 diagnostic occurrences across City.Core and WorldAtlas.Desktop. Both records bind the same candidate, SDK, working directory, active response file, lock set, package-cache inventory, and recorded current SID. Their root/arguments differ. Attempt-local CLI-home/TEMP/TMP values differ, and only attempt-10 records an explicit NUGET_PACKAGES override. The complete inherited environment, token elevation, HTTP-cache/scratch paths, effective audit-source list, and per-user config contents/hash were not retained. The denied path and native operation remain unidentified; the evidence does not establish an ACL cause.
+
+The versioned WorldAtlas NuGet.Config clears package sources and defines nuget.org as the sole package source; it has no auditSources. Attempt-10 records nuget.org as the effective RestoreSources. NuGet configuration is hierarchical, so the saved evidence cannot determine whether another level supplied audit settings. Attempt-10 recorded NuGetAudit=true and TreatWarningsAsErrors=true. No HTTP/TLS/DNS failure was reported.
+
+The supported next discriminator, after fresh direct user authorization, is one locked Desktop-root Restore on the same candidate, pinned SDK, working directory, active response file, and approved cache, with no global RID and only invocation-scoped `NuGetAudit=false` added:
+
+```text
+dotnet msbuild .\src\WorldAtlas.Desktop\WorldAtlas.Desktop.csproj -target:Restore -property:RestoreLockedMode=true -property:NuGetInteractive=false -property:NuGetAudit=false -maxcpucount:1 -nodeReuse:false -verbosity:diagnostic
+```
+
+A pass would establish dependency resolution with audit skipped, not an audit/security qualification or the root cause. Preserve and compare the candidate, nine locks, eight assets, and cache; do not clear or replace caches. Do not retry this bounded diagnostic.
+
+The NuGet-only `https://data.nuget.org/v3/index.json` audit endpoint is documented but not attempted; the saved diagnostics do not show a network failure, and effective audit sources are unknown. The .NET 10 `dotnet package list --vulnerable --include-transitive --no-restore --format json` route is supported for a separate audit, but it is not accepted as equivalent to restore-time coverage until all project/framework/RID graphs, source freshness, severity handling, and incomplete-result behavior are independently reviewed. The normal locked restore with audit enabled remains the release gate. [NuGet Audit](https://learn.microsoft.com/en-us/nuget/concepts/auditing-packages), [NuGet configuration hierarchy](https://learn.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior), [dotnet package list](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-package-list).
+
+No candidate, source, lock, cache, ACL, persistent environment, or CDB artifact changed. The NU1900 cause remains unknown; the proposed diagnostic is not authorized or executed.
+
+## NU1900 diagnostic restore — dependency resolution passes with audit disabled — 2026-12-02
+
+Atlas Orchestrator completed the single user-authorized diagnostic restore on the unchanged local-only City integration candidate dc68a219f6f704a8477264741208d973c2445732 / tree c9413cbeef001e1157359c07a6371783a3ab04f5. The effective inputs were pinned .NET SDK 10.0.404, the existing WorldAtlas automatic response file, a locked Desktop-root Restore, no global RID, and the invocation-only NuGetAudit=false property. The approved package cache and current process-scoped temporary roots were retained; no persistent environment or NuGet configuration changed.
+
+Native exit was 0, the process was reaped without timeout, and the diagnostic log reports success with zero warnings/errors. NuGetAudit=false was effective across the restore graph; no NU1900 or NU1004 was reported. Seven projects were resolved: WorldAtlas.Desktop, WorldAtlas.Observations, Simulation.Ui.Viewport, Dungeon.Core, Dungeon.ProjectFiles, City.Core, and City.ProjectFiles. Desktop assets contain both City project libraries and net10.0/win-x64 targets; City.Core remains netstandard2.1-only and City.ProjectFiles net10.0-only, both without a win-x64 target.
+
+All nine lockfiles remained byte-identical to the pre-run state; the two already-reviewed Desktop/Tests lock deltas were present before execution. Candidate identity and automatic response file remained unchanged. The approved global package cache inventory remained at 2,449 files and 1,708,894,538 bytes with the same recorded inventory fingerprint. Eight pre-restore project.assets files were copied and hash-verified before execution; seven graph assets were regenerated and the original bytes remain available. Protected invocation, output, result, and backup records are retained under the private attempt-19 evidence set.
+
+This is a dependency-resolution diagnostic PASS only. It shows the graph can restore with vulnerability auditing disabled and narrows the earlier failure to the audit-enabled path, but does not identify whether the denied operation involved source retrieval, local access, configuration, or another audit-specific condition. No VulnerabilityInfo retrieval was performed in this diagnostic. The repository NuGet.Config clears inherited package sources and selects nuget.org; no auditSources entry exists in the inspected configuration hierarchy, so audit sources fall back to effective packageSources. Audit-enabled locked restore remains mandatory for qualification. No build, tests, CDB, product process, UI, or Unity action was run.
+
+Next gate: resolve the audit-enabled NU1900 access failure through a supported, reviewed mechanism, then complete the normal locked restore, build, tests, and independent review for the City integration. Do not repeat the no-audit diagnostic or the known-invalid global-RID restore.
+
+## NU1900 recovery — audit-enabled locked restore passes — 2026-12-02
+
+Atlas Orchestrator completed one directly authorized, audit-enabled locked Desktop-root restore for the local-only City integration candidate `dc68a219f6f704a8477264741208d973c2445732` / tree `c9413cbeef001e1157359c07a6371783a3ab04f5`. The pinned .NET SDK 10.0.404, active automatic response file, approved global package cache, and no-global-RID project graph were retained. The invocation used `RestoreLockedMode=true`, `RestoreForce=true`, `RestoreForceEvaluate=false`, `NuGetAudit=true`, `NuGetAuditMode=all`, and `NuGetAuditLevel=low`, with fresh protected process-scoped HTTP-cache, scratch, temp, and CLI-home directories. No canonical or user NuGet configuration changed.
+
+The native restore exited 0 and was reaped without timeout or forced termination. Restore counters were 7 projects, 7 audited, and 0 skipped. The effective audit source was `nuget.org`; audit mode and severity were `all` and `low`; no `NU1900` occurred. The fresh HTTP cache was empty before the invocation. Afterward it contained the nuget.org service index advertising a `VulnerabilityInfo` resource, a vulnerability index, and a nonempty vulnerability-data response containing advisory records. This corroborates successful audit-data retrieval for the 7/7 audited projects. The original result's `VulnerabilityInfoRetrieved=false` flag was a detector false negative: it searched standard output for a diagnostic marker, while MSBuild emitted only the requested counter-property JSON. The original result remains preserved; a separate protected reconciliation records the cache evidence and this limitation.
+
+All nine lockfiles remained unchanged, and the approved global package cache inventory was unchanged. The seven projects in the Desktop-root restore had their assets refreshed and verified against the recorded post-state; the backed-up `WorldAtlas.Tests` assets were outside that graph and remained unchanged. Desktop assets include `net10.0/win-x64`; `City.Core` and `City.ProjectFiles` remain RID-neutral. The protected pre-run asset copies remain available. No source or configuration changed.
+
+Architecture General confirmed the earlier locked no-global-RID solution restore (attempt-06) applies to this candidate's exact source/lock identity, and attempt-20 satisfies the locked `win-x64` Desktop restore gate. No further restore is required for those gates. The historical attempt-10 `NU1900` cause remains unknown; success with fresh process-scoped paths does not establish which earlier path or operation was denied.
+
+This completes the audited restore gate only. Release build, focused City Viewer tests, full applicable Atlas regression with the approved protected producer pair, exact-tip independent review, and integrated executable preparation remain pending. No product Host, Atlas UI, CDB, Computer Use, or Unity process ran.
+
+## City Viewer lock integration — qualification in progress — 2026-12-02
+
+Atlas committed the two reviewed consumer lock updates on the local-only City candidate: `caff69264230e7b65c38a78e80b0cbcbf8d614b3`, tree `59a5b9ac373e11aadf59a9e3f29deda1002c156c`, parent `dc68a219f6f704a8477264741208d973c2445732`. The only changed paths are `WorldAtlas/src/WorldAtlas.Desktop/packages.lock.json` and `WorldAtlas/tests/WorldAtlas.Tests/packages.lock.json`; existing resolved package versions/content hashes were retained, and the approved locked restore completed without modifying any of the nine lockfiles. The earlier no-global-RID solution restore and the audited `win-x64` Desktop restore were accepted by Architecture for this exact source/lock lineage, so no restore is repeated.
+
+The approved producer pair was recovered from the retained protected test setup and reconciled against the earlier successful attempt-04 preflight and attempt-22/23 identity records. The current files match that binding; the distinct attempt-26 pair was excluded. The pair remains protected and unchanged, and its values are not published.
+
+The first Release solution build on this lock successor ran with `--no-restore` and reached compilation, but exited 1 on `CS0121` at `WorldAtlas/tests/WorldAtlas.Tests/CityDocumentReaderTests.cs`: an NUnit `CollectionOrderedConstraint.Using` call is ambiguous between the non-generic and generic comparer overloads. The nine locks and existing assets remained unchanged; the process was reaped. No City test or full suite ran after this build failure. The initial source-edit request was rejected by automatic approval review as outside the then-authorized scope; the user subsequently authorized a minimal disambiguation at the failing test assertion. Atlas is preparing that bounded one-file correction, followed by no-restore build and focused City tests. No package/restore/configuration or production-source change is authorized. The full Atlas regression remains gated on successful build/focused tests and the verified protected pair. No product Host, Atlas UI, CDB, Computer Use, or Unity process is authorized or has run. The candidate remains local-only; no push or promotion occurred.
+
+## City Viewer responsive toolbar correction — qualification passes; exact-tip review pending — 2026-12-03
+
+The lock-integrated candidate `caff69264230e7b65c38a78e80b0cbcbf8d614b3` required a minimal NUnit comparer overload disambiguation after the initial no-restore Release build exposed `CS0121`; that test-only correction was committed at `cd8a528d7f6b874d9d35c1d114068c365228f5ba`. The Release build then passed with `--no-restore`, and the focused City Viewer tests passed 16/16.
+
+The first full Atlas run on that candidate passed 81/82 with the official protected producer-pair case passing. Read-only source comparison established that one test still compared the Demo badge and Dungeon button after the approved City integration had moved those controls to different rows. Correcting the two stale same-row comparisons exposed a separate real overflow: at a 1280-pixel window width, the scale selector extended to 1302 pixels. The bounded correction compacts only the toolbar labels/spacing/padding while retaining the City, Dungeon, file-open and scale controls, their accessible names/tooltips, and the existing window-containment assertions. The tests now compare elements within their actual rows and include a 1280×720 regression across all four supported scales.
+
+The resulting local-only candidate is `cdfa6c1f63d2536658ad02f4a0491254e767a4ba`, tree `212901faaad97b63e78b191f50003aeabea04a68`, parent `d44b9b51cedf0a35566adeae015144774f3a4b18`. Its final implementation delta is limited to the Atlas main-window XAML and two tests (NUnit overload and presentation/scale assertions). Release build `--no-restore` passed with native exit 0 and no warning/error diagnostics; focused layout tests passed 2/2; the full Atlas suite passed 83/83 with zero failures or skips, including the official protected producer-pair test. The pair and project assets remained unchanged. One initial focused-test invocation stopped before tests because of a malformed logger argument; the corrected invocation passed 2/2. No restore was repeated.
+
+Independent exact-tip review is pending. The corrected UI was built and tested but not launched. Native Atlas acceptance, Host launch, Unity EditMode/Smoke, promotion, and publication remain pending or deferred; no CoreValidation or accepted headless Host run was repeated. The candidate and sanitized status mirror remain local-only; no push occurred.
+
+## City Viewer integration qualification — exact reviews PASS; executable prepared — 2026-12-03
+
+The exact Atlas implementation tip `cdfa6c1f63d2536658ad02f4a0491254e767a4ba` / tree `212901faaad97b63e78b191f50003aeabea04a68` passed independent exact-tip code review. Its README-only successor `73a4953e8777c2d022b2b244ce0ee03565f1ece9` / tree `cb3c75b04224ebb2d26cc56f390e3c5bd6036ebe` also passed exact-tip documentation review without findings. The approved parent/lock lineage remains `caff69264230e7b65c38a78e80b0cbcbf8d614b3`.
+
+Qualification results remain applicable to the reviewed source: the approved no-global-RID locked solution restore and the audit-enabled locked Desktop-root restore passed (7 projects audited, 0 skipped, vulnerability data retrieved); Release build passed without restore; focused City tests passed 16/16; layout tests passed 2/2; and the complete Atlas suite passed 83/83 with no skips, including the official protected producer-pair test. No restore, test, CoreValidation or accepted headless Host run was repeated during final review.
+
+A first Release publish failed because two RID-specific reference assemblies were absent while ProjectReference builds were disabled. Targeted Release `win-x64` builds of `Simulation.Ui.Viewport` and `WorldAtlas.Observations` then passed without restore or ProjectReference builds; neither project references Simulation Core. The subsequent Desktop self-contained `win-x64` publish passed with `BuildProjectReferences=false` and no restore. The protected local package contains 451 files / 299,283,563 bytes, targets `net10.0/win-x64`, and bundles runtime 10.0.15. Its relative LabHost matches the approved pin; all 194 Host files match the verified 84,219,594-byte source inventory.
+
+The publish changed four generated `*.assets.cache` intermediates in Observations, Viewport, Dungeon.Core and Dungeon.ProjectFiles. It did not change or add/remove any ProjectReference DLL/PDB. All nine lockfiles, eight `project.assets.json` files, and approved global package-cache metadata remained unchanged; no Simulation Core build occurred. The package remains in protected local custody; the aggregate inventory identity is recorded, while a complete per-file manifest remains a closure item. No package binary is included in this record.
+
+This is a locally prepared, reviewed and headless-validated integrated candidate, not native desktop acceptance. Atlas and Host were not launched; native acceptance remains pending fresh direct user authorization. Unity EditMode/Smoke remain deferred. No promotion or push occurred; the sanitized status mirror is a local-only branch pending the authorized publisher connection.
+
+## Final integrated acceptance readiness - local package qualified; native user check pending - 2026-12-03
+
+Reviewed Atlas implementation: cdfa6c1f63d2536658ad02f4a0491254e767a4ba / tree 212901faaad97b63e78b191f50003aeabea04a68. README-only successor: 73a4953e8777c2d022b2b244ce0ee03565f1ece9 / tree cb3c75b04224ebb2d26cc56f390e3c5bd6036ebe. Both exact-tip reviews passed.
+
+The local integrated net10.0/win-x64 package is 451 files / 299,283,563 bytes, inventory SHA-256 6827FF4592A82C2FD8FB567E8BEEF6C58571BA4C542A42FB7834375AB0775429. Atlas executable SHA-256 ECDC63F28B7AA3D2CFC568B2192D72CEA15063CB600033828E465DA56F368ECF. The bundled LabHost matches its approved identity and 194-file source inventory. The binary remains in protected local custody; a complete per-file manifest remains a closure item. This mirror omits private locators, per-file artifact manifests, and protected evidence fingerprints.
+
+Completed qualification: audited locked Desktop restore (7 audited, 0 skipped, vulnerability data retrieved); Release build PASS; City tests 16/16; layout 2/2; full Atlas suite 83/83 with no skips and official protected-pair PASS; final local publish PASS. Four generated obj assets-cache files changed; locks, project.assets, approved global package cache metadata and ProjectReference binaries remained unchanged. No Core rebuild or product launch occurred. Historical NU1900 denied operation remains unidentified.
+
+Execution-control incident: the preserved orchestrator sequence records attempt-20 restore start and native exit 0 before the direct response to the attempt-20 authorization prompt arrived. The response was received later and is not retroactive permission. Preserve the technical result while recording no contemporaneous authorization receipt in the execution turn. No further execution is authorized. Future runs must bind exact arguments and direct authorization before process start.
+
+Remaining: manual native acceptance; Unity EditMode and official Smoke (deferred, not waived); closed normalized evidence profile/package for the distinct 83-test population (original TRX is protected locally); Core candidate promotion and Unity gates; operational-safety adoption canonical promotion plus CORE_STATE record; complete per-file package manifest alongside the aggregate inventory identity. The original Day 5-to-6 cause was not conclusively established; current corrected Core and Day 1-10 evidence does not prove that historical cause.
+
+Imported Dungeon source redistribution rights remain unresolved; the applicable ANGLE BSD-style notice is required before distribution. The local package is not public. The sanitized status branch is local-only because the previously observed active GitHub identity did not match the authorized publisher. No private path, binary, raw TRX, protected pair, or protected evidence hash was published. No push, promotion, formal phase closure or public release is claimed. User acceptance instructions and exact local package locator remain in the authoritative local record.
+
+
+## User functional acceptance - reported scope accepted - 2026-12-03
+
+The user reports manually exercising the integrated Atlas application; the supplied screenshot shows Day 431 and sequence 431. The reported functional scope is accepted: startup; Pause, Resume and Stop controls; single-day advancement; adjustable speed; progression through hundreds of days without an observed freeze; visible wheat-stock progression; opening both City and Dungeon documents; navigation, selection and property inspection; and return to Atlas.
+
+This supersedes the earlier pending status for those demonstrated actions only. The user report/screenshot is the acceptance evidence; no application was launched by the agent. This does not establish the exact Day 2 stock values, process reaping, scratch cleanup, close-during-request behavior, or other unreported predicates. Stop-control functionality is not proof of graceful Host exit. City and Dungeon remain standalone documents without authoritative world associations.
+
+Remaining v1 gates: Host reaping/scratch cleanup/close-in-flight remain unverified; Unity EditMode and official Smoke remain deferred, not waived; no closed normalized evidence profile/package covers the distinct 83-test Atlas population; a complete per-file manifest for the 451-file package is not verified; Core and operational-safety canonical promotions/State gates remain open; Dungeon redistribution rights and the ANGLE notice block public distribution. The attempt-20 authorization-timing incident remains recorded; later authorization was not retroactive. No formal release closure or public distribution is claimed.
+
+### Proposed Vertical Slice v2 priorities - not implementation-authorized
+
+The user proposes architecture/design evaluation of stable authoritative City/Dungeon associations; reuse of validated documents; opening a City from its selected world entity and equivalent Dungeon navigation; returning to the same world context; later zoom-driven transitions; and better visibility of real simulation activity. Do not use name-based hardcoding or fabricate simulation facts. These remain proposed priorities requiring architectural design and separate release authorization. V1 scope remains frozen.
+
+No test, restore, build, publish, product launch, push, or promotion occurred in this update.
+
+
+## V1 closure execution — final gates coordinated — 2026-12-03
+
+The user’s reported functional acceptance remains accepted: startup and controls, single-day advancement and adjustable speed, sustained progression through hundreds of days without an observed freeze, visible wheat-stock progression, and opening/navigating/selecting/inspecting the standalone City and Dungeon documents before returning to Atlas. The supplied screenshot shows Day 431 / sequence 431. No unreported process-reaping, scratch-cleanup, close-in-flight, exact-value, or context-restoration predicate is inferred.
+
+V1 is feature-frozen. No product or Unity execution occurred in this checkpoint.
+
+Existing owners are handling bounded closure work: full per-file verification of the 451-file package and a minimal native lifecycle procedure; a separate normalized evidence profile/package for the retained final 83-test TRX plus operational-policy/CORE_STATE promotion readiness; Architecture’s Core applicability and historical-fault disposition; and the exact Unity EditMode/official Smoke procedure and evidence requirements. No test rerun, product launch, Unity interaction, promotion, or publication is authorized by this status update.
+
+Attempt-20 remains an execution-control incident: preserve the technical restore result, but the authorization response arrived after process start and is not retroactive. The full package manifest, 83-test evidence package, remaining native lifecycle predicates, Unity gates, Core/operational-policy canonical and State gates remain open. Public distribution remains blocked by unresolved Dungeon redistribution rights and the applicable ANGLE notice. The status mirror is local-only because the active publisher does not match the authorized publisher. Proposed V2 priorities do not expand V1 scope.
+
+This update does not claim formal release closure or public distribution approval.
+
+
+## Architecture disposition — historical Core failure — 2026-12-03
+
+Architecture General reviewed corrected Core candidate 0d19f91094beff0313f1234b1e5a5e1bed0fdc53 / tree 9e83c97f5baefc4a48bf69c6a5e80c3d7015b182. The original Day 5-to-6 cause remains unknown, but is a documented residual limitation rather than a concrete release blocker for the corrected candidate. Reopen the investigation only if the corrected candidate reproduces the failure or a specific contract violation appears.
+
+The review considered the exact-tip review, CoreValidation cold/warm 1,280/1,280 including the Day 6 sale and P12 v2 continuation regressions, corrected Host Day 1–10 result, integrated Atlas 83/83 and user-reported Day 431 / sequence 431. Those results support current behavior in their exercised scope; they do not identify the historic cause.
+
+Core promotion still requires full Unity EditMode, official Smoke, applicable evidence and canonical preflight. The final Atlas normalized evidence package and full package manifest remain open. No tests, launches, promotion or publication occurred.
+
+
+## Integrated package manifest and remaining native lifecycle procedure — 2026-12-03
+
+Atlas Orchestrator completed read-only verification of the final integrated package manifest: 451 unique paths, all files and sizes match, with no missing or extra entries; the recomputed count/bytes match the preserved inventory. The bundled 194-file LabHost subinventory matches its approved candidate binding. The package is tied to the reviewed implementation, documentation successor, and executable identity; the full manifest remains in protected local custody.
+
+Only unverified native predicates remain:
+- In a fresh Genesis session, record Live source, WorldId, day/sequence and selected entity identity. Open City and return; verify the same world, selected entity, day/sequence and Live source. Repeat for Dungeon. Stop normally and verify acknowledgement, exact owned Host process/tree reaping and session scratch cleanup.
+- In a separate fresh Genesis session, attempt window close only while a Step is visibly in flight. Verify the initial close is canceled, the app remains responsive, then confirm Stop-and-close and verify acknowledgement, owned Host reaping and scratch cleanup. If the Step completes before the close attempt, mark the predicate not exercised; do not retry.
+
+No product execution is authorized by this prepared procedure. Any future session requires fresh direct authorization; desktop control also requires normal Computer Use approval. No application was launched during manifest verification.
+
+
+## Unity qualification procedure prepared — input applicability unresolved — 2026-12-03
+
+The Unity target is Core candidate 0d19f91094beff0313f1234b1e5a5e1bed0fdc53 / tree 9e83c97f5baefc4a48bf69c6a5e80c3d7015b182. Atlas is a separately composed .NET application, not a shared cross-repository Git tip.
+
+The candidate-bound CoreInputSnapshot, ProjectSettings entries and current Unity test identities are not yet established. Historical totals of 3,327 EditMode and 5 Smoke are comparison baselines only; they are not the confirmed current population. No Unity execution is ready.
+
+Prepared sequence after identity reconciliation: use an isolated candidate worktree and its own Library; pin Unity to the candidate's ProjectVersion.txt; run full unfiltered EditMode and official PlayMode Smoke (GMConsolePlayModeSmokeTests) separately, once each, with separate protected evidence roots. Verify source/test inputs are unchanged before and after; retain original XML/logs/manifests under owner-only ACL; package and verify each against its original private manifest; compare test identities, not counts alone. Do not edit XML or retry if packaging rejects a run.
+
+Unity remains deferred while the user’s separate editor is in use. No validation or promotion occurred.
+
+
+## Core Unity evidence applicability — unresolved — 2026-12-03
+
+The nearest retained CoreValidation and Unity records bind to base a37cdd9b/tree d180a0b, not corrected candidate 0d19f910/tree 9e83c97. The Core record has a stable 580-input set and 1,280 discovered tests. The preserved Unity run has inputStable=false and 3,326/3,327 passed (exit 2). Separate historical 3,327/3,327 EditMode and 5/5 Smoke results belong to another tip and are not substitutes.
+
+No candidate-bound CoreInputSnapshot, ProjectSettings inventory, or current Unity test population has been established for 0d19. Unity remains deferred and Core promotion stays held until exact input applicability is reconciled. No tests or Unity execution occurred.
+
+
+## Superseding Core promotion disposition — candidate evidence gap — 2026-12-03
+
+Retained-artifact review shows the cited CoreValidation 1,280/1,280 result binds only to parent a37cdd9b/tree d180a0b. Corrected candidate 0d19f910/tree 9e83c97 changes executable Core code, and no candidate-bound input snapshot or verifiable input equivalence has been established. The parent result therefore does not prove the sale/P12 regression gates for 0d19.
+
+Core promotion is blocked by this candidate-evidence gap and by full Unity EditMode/official Smoke with stable candidate inputs, plus canonical preflight. The original Day 5-to-6 cause remains unknown but is a documented residual limitation, not a separate blocker if the corrected candidate passes required gates. The Host Day 1–10 result and user-reported Day 431 behavior remain valid within their scopes and do not replace CoreValidation/Unity evidence. This supersedes earlier wording that treated parent validation as exact-tip evidence. No validation or promotion occurred.
+
+
+## Final Atlas TRX package and policy handoff — disposition — 2026-12-03
+
+The original final-suite TRX and run records remain preserved; no product tests were rerun. No normalized 83-test package was created or verified. Automatic review rejected complete invocation-record deserialization because it could expose protected producer-pair fields; no approved allowlisted projection exists in the current packager, and no alternative access path was attempted. Original-comparison packaging remains open until invocation, native exit, effective inputs and original TRX can be safely bound. Producer-pair custody linkage is unverified; it remains a separate conformance gate.
+
+The local policy/State handoff is on codex/core/environment-health-adoption-20261202, commit 22d25ef40e52e718429b9e1b16fe1131c1e07e06 / tree 3d5af069139732bedcac4d9d36c7cb5e957b2f70, parent 7f147238965f7b69dfaf51e6220c10c3b3d96875. It changes only docs/CORE_STATE.md, records the Core evidence gap and policy handoff, is clean and passes diff-check; the State-only successor has not had exact-tip review.
+
+The underlying policy candidate retains independent review and its 31-assertion PASS; remote canonical remains 02051d1. No push or promotion occurred. The authorized publisher gate remains unresolved. Core 0d19f910 is not promotion-ready because the retained 1,280/1,280 validation binds to its parent, without verified input equivalence or exact-tip validation. Evidence packaging, Core/policy promotion and Unity gates remain open.
+
+
+## Final evidence reconciliation — Core input binding and closure handoff — 2026-12-03
+
+Architecture General independently compared the retained CoreValidation input manifest against the parent and corrected candidate. The retained 580-input run matches the parent `a37cdd9b68107d5a1e3ac71a69ba20a91b0105cf` / tree `d180a0b625115bacb9be6e4f5913599b9361bd73`. It does not match corrected candidate `0d19f91094beff0313f1234b1e5a5e1bed0fdc53` / tree `9e83c97f5baefc4a48bf69c6a5e80c3d7015b182`: 579 of 580 inputs match, and the sole difference is the corrected executable Core action-stage source. The retained 1,280/1,280 cold/warm result therefore cannot be reused as exact-candidate validation. Orchestrate Simulation is preparing the official candidate-bound cold/warm procedure; no CoreValidation was rerun, and execution still requires direct authorization. The accepted headless Day 1–10 result was not repeated.
+
+Architecture General independently reviewed the operational-policy `CORE_STATE.md` successor `22d25ef40e52e718429b9e1b16fe1131c1e07e06` / tree `3d5af069139732bedcac4d9d36c7cb5e957b2f70`, parent `7f147238965f7b69dfaf51e6220c10c3b3d96875`: PASS, no findings. The reviewed policy candidate retains its 31-assertion PASS and local fast-forward readiness against the recorded remote canonical. No promotion or push occurred; the authorized publisher identity is still unavailable. The CORE_STATE handoff correctly records the Core evidence gap and does not claim promotion.
+
+The final Atlas 83/83 result remains accepted within its run scope, but the normalized evidence package and original-report comparison remain incomplete. The original TRX is preserved. Atlas is preparing an owner-produced allowlisted metadata projection that excludes protected producer-pair values; the projection and private custody attestation have not yet been delivered for independent review. Pair conformance remains unverified in the package workflow. No product test was rerun and no protected invocation content was opened in this reconciliation.
+
+Unity EditMode and official Smoke remain deferred, not waived. The exact candidate-bound Core input snapshot, settings inventory and discovered test identities are still unavailable, so historical counts remain comparison baselines only. No Unity process or unrelated editor was touched. The prepared two-session native lifecycle procedure remains unexecuted and requires fresh direct authorization. The verified 451-file publication and manual functional acceptance remain preserved.
+
+Current closure status distinguishes internal evidence from promotion and distribution: CoreValidation applicability is not established; Core and operational-policy canonical promotions have not occurred; the sanitized mirror remains local-only; and public distribution remains blocked by unresolved Dungeon redistribution rights and the applicable ANGLE notice. V1 stays feature-frozen; V2 remains proposed only. No product, Unity, restore, build, test, publish, promotion or external publication occurred in this reconciliation.
+## CoreValidation exact-input applicability — Architecture PASS CONDITIONED — 2026-12-03
+
+Architecture General’s final independent review distinguishes two retained 1,280-case records. The older record binds to parent `a37cdd9b68107d5a1e3ac71a69ba20a91b0105cf` / tree `d180a0b625115bacb9be6e4f5913599b9361bd73` and remains parent-only. A second cold/warm record has historical source.commit/tree metadata `a37cdd9b` / `d180a0b`, but its complete 580-input snapshot matches corrected candidate `0d19f91094beff0313f1234b1e5a5e1bed0fdc53` / tree `9e83c97f5baefc4a48bf69c6a5e80c3d7015b182`. The only apparent path discrepancy was `Tools/` versus `tools/` on the Windows checkout; it resolves to the same tracked file and identical bytes. The corrected action-stage source is in the compiled Core graph. Preserve the historical execution metadata and record applicability to 0d19 by input equivalence; do not rewrite the original manifest or claim it ran with HEAD=0d19.
+
+Architecture accepted reuse of the second execution by full effective-input equivalence. It covers all eight gates, discovery of 1,280 cases, cold and warm results of 1,280 passed each with no other outcomes, three lockfiles, four generated assets with stable inputs, SDK 9.0.315, x64, selected CLR 8.0.28, and matching cold/warm CalendarDemo and Lab outputs. The PowerShell host version was not captured; Architecture says this does not block CoreValidation applicability. The evidence packager’s own approved PowerShell runtime remains a separate packaging requirement. No new CoreValidation or headless Day 1–10 run was performed.
+
+This resolves the previously recorded CoreValidation exact-input gap for candidate 0d19. Core promotion remains held for stable candidate-bound Unity EditMode and official Smoke, applicable evidence packaging and canonical preflight. The historical Day 5-to-6 cause remains unknown and documented as a residual limitation, not a separate blocker.
+## Core retained snapshot and Unity boundary — 2026-12-03
+
+The independently reviewed second CoreValidation run records effective-input snapshot digest held in protected evidence across 580 stable source/compile inputs and four stable generated project.assets inputs. Discovery found 1,280 names; the sorted set matches both cold and warm TRX case sets. Each run has 1,280 distinct IDs, 1,280 Passed, and no other outcomes. The cold/warm case-identity digest is held in protected evidence. Preserve the historical source.commit/tree fields as a37/d180 and the Architecture input-equivalence applicability ruling to 0d19.
+
+The preserved manifest is not a fresh inventory of the current E: candidate checkout. Current HEAD/status, a newly computed input snapshot, and current project.assets hashes have not been verified. Those remain a separate current-checkout preflight item before any promotion.
+
+Unity applicability remains unresolved: the Core manifest and discovery are not a Unity project inventory or Unity test-discovery capture. The exact 0d19 CoreInputSnapshot for the Unity project and its current test identities remain unavailable. Historical EditMode/Smoke counts are baselines only; Unity remains deferred, not waived, and no Editor was touched.
+
+
+## Atlas 83-test allowlisted projection delivered — package verification pending — 2026-12-03
+
+Atlas Orchestrator delivered the protected owner-produced metadata projection for the retained 83-test final run through the approved private route. It binds the implementation candidate and README applicability successor separately, the run/input/toolchain/assembly references, native result, original TRX reference, and the 83 per-case outcomes. The original TRX is unchanged. The projection excludes producer-pair values, raw logs, payloads and local paths; its protected DACL was checked by the owner. A first JSON projection build failed in memory before creating output; the corrected build succeeded and superseded that draft.
+
+The projection sets pairBinding=unverified. Existing run metadata records the official pair test passed and a PairUnchanged result, but there is no independently verified protected attestation linking the ordered pair identity and pre/post integrity to that exact run. Preserve the 83/83 test result; do not claim the separate pair-custody gate passed.
+
+Architecture approved the closed profile design atlas-city-83-tests-v1 and its allowlist. The normalized package must contain only the normalized TRX and must compare the immutable original report case-by-case across the full semantic tree, counts, joins, outcomes and durations, bound to the exact source, assembly, inputs and tool/policy identities. _Garbage is adapting the isolated profile/verifier to the delivered projection. Synthetic pass/reject coverage, original comparison, package verification and independent exact-tip review are not yet reported. No product test was rerun.
+
+
+## Atlas 83-test profile passes tooling review; package ACL gate remains — 2026-12-03
+
+The additive profile candidate is `bccd8b769e63b3bc51eab767c8dafb785aa7401f` / tree `99445d98b2de97ed6a90799115c66fc3a704e912`, based on `02051d1f971f131cc73b1c50976bbd96860c057b`. It adds the closed `atlas-city-83-tests-v1` profile and leaves existing profiles unchanged. Exact-tip independent review: PASS/no findings. Synthetic/tooling results: Atlas-83 40 assertions, Atlas-A 18, shared TRX verifier 182; pinned PowerShell parser passed for all three files; diff-check passed. The profile enforces unique consistent 1:1 joins for all 83 definitions, entries and results, and keeps pair custody `unverified`.
+
+The real package preflight did not pass. It stopped before reading projection contents or the original TRX because the owner projection directory has two protected Allow FullControl rules (owner and SYSTEM) while the existing evidence verifier requires exactly one. No normalized report, archive, package manifest, or original-comparison result was created. The original TRX and existing projection were preserved; no product test was rerun. The verifier and existing ACL were not changed. Atlas is checking whether a fresh owner-produced projection can be generated in approved custody with the verifier-required DACL; until then, the 83-test normalized evidence package and original comparison remain open. The original official pair test passed in the retained run, but its separate custody linkage remains unverified.
+
+## Atlas 83-test package — profile PASS, original-evidence ACL approval pending — 2026-12-03
+
+The final additive profile candidate is a0f15bf45a44d5149ceac3533e0374c5b4be310c / tree c8673b35268cd763b0e6c291607882e8886cad83. It validates the owner-projected private case index (nonnegative, unique) without publishing the index in normalized results, and recomputes the aggregate input digest from the 26 allowlisted records. Exact-tip independent review passed. Tooling results: Atlas-City profile 46 assertions, Atlas-A 18, shared TRX verifier 182; approved PowerShell parser and diff-check passed. No product test was rerun.
+
+Owner projection v9 passed the closed schema, candidate/run/input binding, aggregate digest recomputation, 83 duration checks, and its owner-only DACL check. Pair custody remains unverified; the retained run's official pair test pass is not an independent custody attestation.
+
+Packaging has not started. The original TRX evidence root and file have owner+SYSTEM FullControl entries, which fail the existing evidence contract's owner-only ACL predicate. No TRX bytes or producer-pair data were read, no ACL was changed, no copy was made, and no normalized report/archive/manifest or original-comparison result exists. Architecture General confirms that a staging copy alone is insufficient while the known original remains outside the owner-only contract. An authorized evidence custodian may tighten the ACL only after confirming a dedicated isolated run root, ownership, and absence of reparse points/unrelated files, while preserving and verifying all evidence bytes. Atlas has not applied this change because the prior execution authorization did not cover mutation of existing evidence ACLs. Await narrow direct user authorization or an already-approved owner-only original locator; do not relax the checker.
+
+Core 1,280 cold/warm applicability remains Architecture PASS CONDITIONED by the reviewed 580-input equivalence to Core 0d19; historical execution metadata remains a37/d180. Unity input identity and discovery remain unresolved/deferred. Native lifecycle checks remain unrun and require separate authorization. No promotion, push, public publication, product launch, or Unity interaction occurred.
+## Atlas 83-test normalized package — verified — 2026-12-03
+
+The exact additive evidence-tooling candidate is `f9fa57f4bcd3a1605d999eca49569513270ba47f` / tree `cb7354c1b65823266431e6a3bc2bbbae7a815657`, based on `a8d427e3a3189b878ac04ea4aeb856358717d4ac`. It adds only the reviewed `atlas-city-83-tests-v1` profile/verifier correction and its tests/contract documentation. Exact-tip independent review: PASS. Tooling tests: Atlas-City profile 53 assertions, Atlas-A 18, shared TRX 182, package verifier 69; pinned PowerShell parser and `git diff --check` passed. No product tests were rerun.
+
+The package binds Atlas implementation `cdfa6c1f63d2536658ad02f4a0491254e767a4ba` / tree `212901faaad97b63e78b191f50003aeabea04a68`, its README-only documentation successor, retained run, allowlisted inputs/toolchain/assembly, and all 83 test outcomes. The owner projection's private aggregate digest is recomputed from its 26 allowlisted records. The original TRX was moved by the authorized custodian into an isolated owner-only directory; its pre/post size and SHA-256 match, while the mixed evidence parent and unrelated records remained unchanged.
+
+Official packaging verification passes integrity and original-report comparison (`originalComparisonVerified`): one run, one normalized TRX entry, 83 completed passing results. The ZIP contains only the normalized TRX; the owner-only package directory contains the ZIP and manifest. The archive and manifest remain in owner-only evidence custody; their fingerprints are omitted from this mirror.
+
+Producer-pair custody remains `unverified`: the retained test passed, but no independent protected attestation binds the ordered pair and pre/post integrity to that run. The evidence package therefore makes no pair-conformance claim; that separate gate remains open. No producer-pair content was accessed. No product rerun, UI/Host launch, Unity interaction, promotion, or external publication occurred.
+
+Previously recorded gates remain: the two-session native lifecycle checks require new exact authorization; Unity EditMode/official Smoke remain deferred pending candidate input/population identity; Core and operational-policy canonical promotions remain pending their applicable final preflights; GitHub publication remains blocked until the authorized MartinsHenrique publisher identity is active; public distribution remains blocked by Dungeon redistribution rights and the applicable ANGLE notice. The attempt-20 execution-control incident remains recorded; its later authorization was not retroactive.
+
+## Core checkout preflight — Unity applicability remains open — 2026-12-03
+
+A read-only check of the existing Core/Host worktree found HEAD `f37922b34f8e3939593f7e5067e68b64a2a7c172` / tree `9fa8bf60f68a33c479f5a8ca667c093c0c597b3b`; it descends from product candidate `0d19f91094beff0313f1234b1e5a5e1bed0fdc53`. The only tracked delta from 0d19 is an additive DayTen process-harness file; no production-source path differs, and `git diff --check` passes. Existing untracked GenesisNet10 `bin/obj` outputs were preserved. This is not a fresh CoreInputSnapshot and the checkout is not a Unity project checkout; it does not establish the Unity input inventory or current EditMode/Smoke population. No Unity Editor or test runner was launched.
+
+## Unity source-candidate reconciliation — correction — 2026-12-03
+
+Correction: candidate tree `0d19f91094beff0313f1234b1e5a5e1bed0fdc53` / tree `9e83c97f5baefc4a48bf69c6a5e80c3d7015b182` does contain the Unity project roots (`Assets`, `Packages`, `ProjectSettings`) and `Tools/UnityValidation`; its `ProjectVersion.txt` pins Editor `6000.3.9f1` (revision `7a9955a4f2fa`). The earlier statement that the checkout was not a Unity project checkout was inaccurate. What remains unavailable is a retained exact-0d19 Unity input-before/after snapshot, discovered EditMode and official Smoke case identities for that snapshot, and a candidate-bound Unity run manifest. The historical 3,327 EditMode / 5 Smoke result remains comparison-only; the separate unstable 3,326/3,327 run is not an exact-candidate binding. No Unity Editor or test runner was launched. Unity gates remain deferred until the user’s unrelated Editor session is available and an isolated candidate checkout with its own Library can be prepared and qualified.
+
+## Native lifecycle Session A — inconclusive at initialization — 2026-12-03
+
+The manifest-bound Atlas executable identity passed its prelaunch check, followed by the one authorized Start-live-Lab action. The UI tool response was truncated before a session result could be inspected. Subsequent app/window enumeration found no targetable Atlas window; a read-only query found neither WorldAtlas.Desktop nor Simulation.Lab.GenesisNet10 active. No relaunch or second Start action occurred. Same-world/selection restoration, normal Stop acknowledgement, owned Host reaping, and scratch cleanup were not reached or verified. Session A is recorded as inconclusive at live-session initialization; no product cause is established. Session B was not run.
+## GitHub publisher identity correction — sanitized mirror ready — 2026-12-03
+
+The earlier publisher blocker confused commit author metadata with GitHub authentication. The repository commit author remains `MartinsHenrique`; the authenticated GitHub account is `TorroisBr`, which the user explicitly authorized for this repository. Read-only checks confirmed the GitHub connection login, Git Credential Manager account, repository-local credential username, and repository push/admin permission. No credential or Git configuration was changed.
+
+The release-status remote was refreshed before this update. Its recorded tip was an ancestor of the local sanitized status branch, whose outgoing net change is confined to this release-control document. Protected Core input/case fingerprints and the Atlas normalized-report archive/manifest fingerprints remain in owner-only evidence custody and are omitted from the published mirror; no evidence files, product binaries, private artifact locators, or protected producer-pair contents are included.
+
+The integrated Atlas package remains locally qualified: its 451-file publish inventory and executable identity were checked against the preserved package record; the bundled Host identity remains bound to the accepted publication. The normalized 83-test report has original-comparison verification, while producer-pair custody remains unverified and no pair-conformance claim is made. The user’s functional acceptance remains accepted. Native lifecycle Session A is inconclusive at initialization; Session B and all lifecycle predicates not observed there remain outstanding.
+
+The operational-safety/engineering candidate `4dc3f2a25d9fdaebf15d877a325ee70b8cb02eec` remains an independently reviewed, locally prepared candidate. Its `CORE_STATE.md` reconciliation and refreshed canonical-promotion preflight are being completed; canonical promotion is not claimed. Core product candidate `0d19f91094beff0313f1234b1e5a5e1bed0fdc53` remains unpromoted pending Unity EditMode/official Smoke qualification. The historical Day 5-to-6 failure remains an unresolved residual limitation, not a separate blocker after the accepted corrected Core regressions, Host Day 1–10 result, and user-observed sustained progression.
+
+Public distribution remains distinct from internal technical completion and canonical promotion. Dungeon rights/redistribution clearance is not recorded; applicable third-party notices, including the ANGLE notice, remain required before any distribution. Unity and native lifecycle gates remain open. V1 remains feature-frozen and V2 deferred.
