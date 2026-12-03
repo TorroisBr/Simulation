@@ -74,6 +74,16 @@ Routine read/search, Git, and relevant Unity validation operations may be perfor
 
 For Windows GitHub HTTPS authentication with multiple saved accounts, follow `docs/operations/GIT_AUTHENTICATION_WINDOWS.md`. Never inspect or print credential values.
 
+## Windows validation environment health
+
+For Windows process-launch or resource issues, read the reusable windows-environment-health skill under $HOME/.agents/skills when available and follow docs/operations/VALIDATION_ENVIRONMENT_HEALTH.md. Treat PATH as one hypothesis; keep raw environment values private.
+
+Every isolated .NET validation must set DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false in its launching PowerShell process before the first SDK command. Until that rule is integrated into an official wrapper, the caller must set and restore it in process scope. Capture sanitized environment preflight and postflight only at validation boundaries; do not scan every ordinary command or use Codex hooks as the enforcement boundary.
+
+Keep environment findings separate from tool launch, build/restore, product test, and reporting-wrapper outcomes. Never change persistent PATH/environment values, delete caches/temp data, or stop unrelated processes as automatic remediation. Persistent changes require explicit authorization, exact backup, reviewed reversible steps, and unchanged-baseline checks.
+
+During preparation, inspect PowerShell scripts passively with text search or static parsing; never dot-source or invoke a runner/harness merely to inspect its declarations or determine its behavior. Dot-sourcing executes top-level statements. Before requesting authorization for a live run, fix and present the exact executable, argument vector, working directory, process environment, inputs, and output paths. Record setup/preflight failure separately from runner invocation and target-process launch, exit result, product outcome, and evidence/reporting outcome; use `notAttempted` for stages not reached. A `ValidateOnly` mode is still an invocation and qualifies as non-launching only when its contract and result prove zero target-process starts. New scratch and evidence directories must be unique and empty, then pass the actual consumer's ACL checks before launch. Do not infer their safety from a parent directory's ACL or presumed inheritance.
+
 ## Simulation storage defaults
 
 The preferred development clone is `E:\GitHub\GeneralSimulation\MainSimulation`. The root checkout has its own user-owned branch, edits, and untracked files; preserve them. Create new Simulation linked worktrees only below its `.worktrees` directory using Git worktree commands from that E: clone. Do not create new Simulation clones, worktrees, Unity validation projects, build outputs, or project temporary files on C:. The repository `.codex/config.toml` currently configures agent concurrency only; it has no supported worktree-root setting, so follow this explicit path policy.
