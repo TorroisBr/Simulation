@@ -119,6 +119,10 @@ process before its first SDK command. Keep TEMP/TMP, CLI homes, caches, and
 other overrides process-scoped and isolated per run. Do not edit persistent
 environment settings or terminate unrelated processes.
 
+The in-repository [validation environment health procedure](../operations/VALIDATION_ENVIRONMENT_HEALTH.md)
+defines the sanitized preflight, postflight, and recovery boundaries. Use it
+alongside the skill; neither replaces the official validation runner contract.
+
 Create Simulation linked worktrees only under the approved E: clone's
 `.worktrees` directory, using its Git worktree commands. Preserve the root
 checkout and all existing user data. Keep .NET `bin`/`obj`, Unity `Library`, and
@@ -269,3 +273,21 @@ dependency has its own BSD notice requirement, independent of both Dungeon
 gates. These statements do not impose a blanket binary prohibition or declare
 release clearance. A successful local build or publish satisfies none of these
 gates.
+
+## Ongoing knowledge maintenance
+
+`_Garbage` is the primary operational knowledge owner for this guide and its
+cross-cutting runbook links. Record newly confirmed operational failures with
+the observed symptom, confirmed cause (or explicit unknown), evidence status,
+and validated recovery. Preserve recovery procedures that have passed their
+applicable checks; when a procedure becomes obsolete, mark it superseded and
+identify its replacement and reason. Update affected guidance when supported
+toolchains or integration contracts change, consulting Architecture and the
+relevant domain owner when their technical authority is needed.
+
+At release closure, conduct a bounded retrospective on new failures, recovery
+lessons, and guidance that changed. Keep the record proportional to demonstrated
+needs and link to existing authorities instead of copying them. Extend this
+guide while it remains maintainable; split it only if its size or upkeep
+justifies another file. This is ongoing documentation maintenance, not an
+additional V1 closure gate, and it must not delay V1 closure.
