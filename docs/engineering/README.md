@@ -151,12 +151,13 @@ never inspect or print credential values.
 The following is an evidence procedure, not launch authorization. Each run still
 needs its own explicit authorization, and the user drives the UI:
 
-1. **Session A:** record the exact initial WorldId, day, sequence, and selected
-   entity. Open and return from City, then Dungeon, and verify those same live
-   world values and selection. The user then issues Stop and observes its normal
-   acknowledgement. A separately authorized non-interactive check binds the
-   exact owned Host PID/process tree, confirms reaping, and checks scratch
-   cleanup; never use a name-wide process kill.
+1. **Session A:** record RunId/session identity, WorldId, day, completed
+   sequence, selected entity identity, and the Live/Core source badge. After
+   each City and Dungeon open/return, verify all recorded world, selection, and
+   source values are unchanged. The user then issues Stop and observes its
+   normal acknowledgement. A separately authorized non-interactive check
+   binds the exact owned Host PID/process tree, confirms reaping, and checks
+   scratch cleanup; never use a name-wide process kill.
 2. **Session B:** start a distinct fresh run. Attempt Close only while a request
    is in flight. The expected first Close is canceled while the operation
    settles, and the UI remains responsive; then accept the Stop-and-close
@@ -178,23 +179,27 @@ specific. Do not infer shared ownership from a common package or file format.
 
 **City and Shared Viewport — owner guidance.** City documents use the
 `simulation.city.project` schema v1 format and `.city.json` extension. Their
-root carries format, schema, `resultSha256`, and `city`; `city.documentId`
-scopes entity IDs as `(documentId,id)`. Coordinates are local integer
-centimeters. Opening validates canonical bytes, the digest, and materialized
-geometry without regeneration. A City file has no Simulation WorldId, Hex,
-occupancy, or mutation authority. Atlas displays a standalone snapshot and does
-not associate it with a live world. Shared Viewport owns projection/inverse and
-pointer-reanchoring math; the consumer owns fitting, gestures, geometry,
-rendering, snapping, and selection. Coordinate schema, codec, identity,
-producer pins, or viewport-math changes with the affected consumers. Owner
-references in the application repository are
+root has `format`, `schemaVersion`, `resultSha256`, and `city` properties.
+`resultSha256` is the digest of canonical bytes for the `city` object;
+`city.documentId` scopes entity IDs as `(documentId,id)`. Coordinates are local
+integer centimeters. Opening validates canonical bytes, the digest, and
+materialized geometry without regeneration. A City file has no Simulation
+WorldId, Hex, occupancy, or mutation authority. Atlas displays a standalone
+snapshot and does not associate it with a live world. Shared Viewport owns
+projection/inverse and pointer-reanchoring math; the consumer owns fitting,
+gestures, geometry, rendering, snapping, and selection. Coordinate schema,
+codec, identity, producer pins, or viewport-math changes with the affected
+consumers. Owner references in the application repository are
 `docs/architecture/vertical-slice/CITY_FOUNDATION_V1_DOMAIN.md`,
 `docs/architecture/vertical-slice/CITY_FOUNDATION_V1_HANDOFF.md`, and
 `docs/architecture/shared-ui/SHARED_DESKTOP_UI_FOUNDATIONS.md`.
 
-When Atlas consumes a producer contract or version-pin change, update its
-consumer `ProjectReference`, solution membership, and lockfiles together, then
-validate locked restore, Release build/tests, and publish. Editor-only camera,
+When Atlas consumes a producer contract or version-pin change, update
+`ProjectReference` or solution membership only if the effective project graph
+changes. Update lockfiles through the approved locked-restore workflow when
+dependency resolution changes. A contract/schema change may require consumer
+code, fixtures, and tests without changing those graph files. Run the applicable
+locked restore, Release build/tests, and publish gates. Editor-only camera,
 controls, rendering, or local selection can remain standalone-owned while the
 wire/schema contract remains stable.
 
@@ -227,8 +232,8 @@ current status before applying a recovery.
 
 | Classification | Finding | Status and source |
 | --- | --- | --- |
-| Product regression | Core `NpcTrade` predicate notifications were counted twice after the expected mutation epoch advanced. | **Resolved** by a bounded correction with Day 1–10/P12 regression coverage; see current `CORE_STATE.md` and Core tests. |
-| Runtime incident | A historical Host Day 5→6 run ended `RuntimeFaulted` without a `DiagnosticCode`. | **Unresolved cause.** Later Day 1–10 acceptance is separate and does not explain that event; see `CORE_STATE.md`. |
+| Product regression | Core `NpcTrade` predicate notifications were counted twice after the expected mutation epoch advanced. | **Resolved** by the validated Core correction and its State/regression evidence, including Day 1–10/P12 coverage; see current `CORE_STATE.md` and Core tests. |
+| Runtime incident | A historical Host Day 5→6 run retained `RuntimeAdvanceFailed` and `RuntimeFaulted`, with no `DiagnosticCode` and no Day 6 observation. | **Root cause unresolved.** Later Day 1–10 acceptance is separate and does not explain that event; see `CORE_STATE.md`. |
 | Harness defect | A DayTenOnly harness assertion treated Genesis's zero-based day index as one-based. | **Resolved as a harness expectation defect**; do not infer a product off-by-one. See the Host harness and its owning State. |
 | Harness boundary defect | A publication harness allowed a dot-source/passive inspection path to reach executable launch. | **Resolved** by explicit `SelfTest`/`ValidateOnly`/`RunOnce` dispatch; inspection, import, dot-source, and no-mode use remain passive. The harness tests passed after correction. |
 | Test fixture defect | Atlas shutdown tests used `ping.exe` as a presumed long-lived child; it exited too early for the liveness checks. | **Resolved as a fixture defect** with a deterministic managed sleep child while retaining shutdown assertions; focused 3/3 and full 69/69 passed after correction. |
@@ -242,8 +247,8 @@ Owner-held source references not present in this checkout:
 - World Atlas: `WorldAtlas/README.md`, `WorldAtlas/Directory.Build.rsp`,
   `WorldAtlas/src/WorldAtlas.Desktop/WorldAtlas.Desktop.csproj`,
   `WorldAtlas/tests/WorldAtlas.Tests/WorldAtlas.Tests.csproj`.
-- Dungeon Studio: `DungeonStudio/README.md`,
-  `DungeonStudio/TESTING_FOUNDATION.md`, `DungeonStudio/docs/dungeon/ARCHITECTURE.md`.
+- Dungeon Studio: `README.md`, `TESTING_FOUNDATION.md`,
+  `docs/dungeon/ARCHITECTURE.md`.
 
 No tracked Dungeon `LICENSE`, `NOTICE`, `COPYING`, `THIRD_PARTY` inventory, or
 maintained rights authority was found, and no completed external distribution
@@ -252,7 +257,8 @@ distribution terms and bundled dependency/font/runtime notice review. Source
 publication is separately blocked pending the documented security
 classification of protected internal architecture documents and approval of a
 publication plan. A successful local build or publish does not satisfy these
-gates.
-The inspected Atlas ANGLE dependency has a separate BSD notice requirement;
-preserve its notice independently. This guide makes no public-release eligibility
-claim for either application.
+gates. Importing or distributing Dungeon documents with Atlas is a separate
+release-compatibility and notice gate; it does not follow from Atlas reader
+support or another dependency's license. The inspected Atlas ANGLE dependency
+has a separate BSD notice requirement; preserve its notice independently. This
+guide makes no public-release eligibility claim for either application.
