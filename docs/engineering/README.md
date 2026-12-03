@@ -47,6 +47,15 @@ not process exit alone, determine the test result. Operational retries do not
 turn a valid failing report into a pass; cleanup is limited to processes owned
 by that invocation.
 
+This Simulation project pins Unity Editor `6000.3.9f1` in
+[`ProjectVersion.txt`](../../ProjectSettings/ProjectVersion.txt); each run must
+record the actual resolved Editor binary/version. Unity's
+[`Simulation.Core.asmdef`](../../Packages/com.simulation.core/Runtime/Simulation.Core.asmdef)
+declares `noEngineReferences`. The .NET
+[`Simulation.Core.csproj`](../../src/Simulation.Core/Simulation.Core.csproj)
+links selected shared C# source files from that package tree. Shared source is
+not the same assembly or runtime, so .NET and Unity gates remain distinct.
+
 For new authorized runs, the Unity evidence wrapper and packager retain original
 reports and raw logs privately and publish only their declared normalized
 result entries. The packager is pinned to PowerShell Core `7.6.5` with .NET
@@ -65,18 +74,21 @@ and do not treat packaging or verification as publication.
   reviewed RID-specific route and preserve the `--no-restore`/build ordering
   that route requires.
 - **World Atlas owner guidance:** the reviewed Atlas workflow uses SDK
-  `10.0.404` and `WorldAtlas.Tests.csproj` as a project restore root whose
-  reference closure covers the six solution projects. Its successful route
-  performs locked solution restore without a global RID, then locked audited
-  Desktop-root restore without `--runtime`, Release build/tests without
-  restore, and self-contained `win-x64` publish. The audited run kept
-  `NuGetAudit=true` and retrieved vulnerability data. Treat this as Atlas-owned
-  procedure; check its current `global.json`, project graph, and lockfiles before
-  reuse. A global `--runtime win-x64` on Desktop restore was a rejected route:
-  it caused City `NU1004`/RID target incompatibility. The no-global-RID restore
-  graph with the Desktop RID scoped to its project restored correctly. A
+  `10.0.404`. It first performs locked solution-root restore without a global
+  RID across eight projects, including Tests. It then performs locked audited
+  Desktop-root restore, also without `--runtime`; that graph contains seven
+  projects, all seven audited, none skipped. Desktop declares
+  `RuntimeIdentifiers=win-x64`, while City.Core and City.ProjectFiles stay
+  RID-neutral. Build and test use `--no-restore`. Before publishing, build
+  Viewport and Observations for `win-x64`, then publish Desktop self-contained
+  `win-x64` with `--no-restore` and `BuildProjectReferences=false`. The audited
+  run kept `NuGetAudit=true` and retrieved vulnerability data. A global
+  `--runtime win-x64` on Desktop restore was rejected after causing City
+  `NU1004`/RID target incompatibility; do not use it on these restore roots. A
   historical `NU1900` audit retrieval failure has no established root cause.
-  Do not disable audit and call the result a pass.
+  Do not disable audit and call the result a pass. `WorldAtlas.Tests.csproj` is
+  not the reviewed restore root. Check the current owner README, project graph,
+  and lockfiles before reuse.
 - **Dungeon Studio owner guidance:** `DungeonStudio/scripts/build-win-x64.ps1`
   pins SDK `10.0.404`, restores its solution in locked mode for `win-x64`, runs
   Release build and its deterministic, NUnit, Headless, and Integration gates,
@@ -174,6 +186,12 @@ references in the application repository are
 `docs/architecture/vertical-slice/CITY_FOUNDATION_V1_HANDOFF.md`, and
 `docs/architecture/shared-ui/SHARED_DESKTOP_UI_FOUNDATIONS.md`.
 
+When Atlas consumes a producer contract or version-pin change, update its
+consumer `ProjectReference`, solution membership, and lockfiles together, then
+validate locked restore, Release build/tests, and publish. Editor-only camera,
+controls, rendering, or local selection can remain standalone-owned while the
+wire/schema contract remains stable.
+
 **World Atlas — owner guidance.** Atlas is a read-only viewer for one standalone
 document at a time. It does not infer world associations, generate documents,
 or reconstruct history. Its current reader matrix covers schemas 1–5 but admits
@@ -207,6 +225,7 @@ current status before applying a recovery.
 | Harness defect | A DayTenOnly harness assertion treated Genesis's zero-based day index as one-based. | **Resolved as a harness expectation defect**; do not infer a product off-by-one. See the Host harness and its owning State. |
 | Harness boundary defect | A publication harness allowed a dot-source/passive inspection path to reach executable launch. | **Resolved** by explicit `SelfTest`/`ValidateOnly`/`RunOnce` dispatch; inspection, import, dot-source, and no-mode use remain passive. The harness tests passed after correction. |
 | Test fixture defect | Atlas shutdown tests used `ping.exe` as a presumed long-lived child; it exited too early for the liveness checks. | **Resolved as a fixture defect** with a deterministic managed sleep child while retaining shutdown assertions; focused 3/3 and full 69/69 passed after correction. |
+| Execution-control incident | An audited restore passed technically, but process start preceded the required direct authorization. | **Control failure, not a restore/product failure.** Later authorization is not retroactive; future recovery requires authorization before spawning the process. |
 | Audit/retrieval failure | Atlas restore reported `NU1900` while retrieving vulnerability data. | **Cause not established.** A later owner-validated route completed with audit enabled; do not generalize the earlier failure or disable audit to claim success. See World Atlas owner guidance. |
 | Native acceptance | After a single Atlas live-session Start action, no targetable window or Atlas/Host process remained. | **Inconclusive at initialization; cause unknown.** City/Dungeon restoration and normal Stop were not verified. This is not a diagnosed product defect; see the current Atlas release record. |
 | Filesystem/test environment | Dungeon Save/Reopen failed with TEMP/TMP inherited from an AppContainer location because Windows `File.Replace` could not replace the fixture there. | **Resolved for that case** by worktree-local TEMP/TMP. The diagnosis was not a UI-dispatcher deadlock; see Dungeon `TESTING_FOUNDATION.md`. |
