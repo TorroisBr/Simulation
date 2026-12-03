@@ -224,8 +224,8 @@ generation-result digest. The viewer requires `ReadAndValidate` and
 standalone schema-5 Draft persistence does not imply physical validity or
 Simulation readiness. Preserve explicit room, connection, corridor, and door
 IDs. See `DungeonStudio/README.md`, `DungeonStudio/TESTING_FOUNDATION.md`, and
-`DungeonStudio/docs/dungeon/ATLAS_DUNGEON_VIEWER_HANDOFF.md` for current
-producer/viewer details.
+`docs/dungeon/ATLAS_DUNGEON_VIEWER_HANDOFF.md` (relative to the DungeonStudio
+repository root) for current producer/viewer details.
 
 ## Known failures and limits
 
