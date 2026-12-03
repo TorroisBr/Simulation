@@ -72,8 +72,11 @@ and do not treat packaging or verification as publication.
   restore, and self-contained `win-x64` publish. The audited run kept
   `NuGetAudit=true` and retrieved vulnerability data. Treat this as Atlas-owned
   procedure; check its current `global.json`, project graph, and lockfiles before
-  reuse. A historical `NU1900` audit retrieval failure has no established root
-  cause. Do not disable audit and call the result a pass.
+  reuse. A global `--runtime win-x64` on Desktop restore was a rejected route:
+  it caused City `NU1004`/RID target incompatibility. The no-global-RID restore
+  graph with the Desktop RID scoped to its project restored correctly. A
+  historical `NU1900` audit retrieval failure has no established root cause.
+  Do not disable audit and call the result a pass.
 - **Dungeon Studio owner guidance:** `DungeonStudio/scripts/build-win-x64.ps1`
   pins SDK `10.0.404`, restores its solution in locked mode for `win-x64`, runs
   Release build and its deterministic, NUnit, Headless, and Integration gates,
@@ -126,6 +129,25 @@ clearance, independent review, and canonical promotion each need their own
 evidence. Follow the [execution model](../EXECUTION_MODEL.md) and the
 [Windows Git authentication guide](../operations/GIT_AUTHENTICATION_WINDOWS.md);
 never inspect or print credential values.
+
+### Native acceptance sequence
+
+The following is an evidence procedure, not launch authorization. Each run still
+needs its own explicit authorization, and the user drives the UI:
+
+1. **Session A:** record the exact initial WorldId, day, sequence, and selected
+   entity. Open and return from City, then Dungeon, and verify those same live
+   world values and selection. The user then issues Stop and observes its normal
+   acknowledgement. A separately authorized non-interactive check binds the
+   exact owned Host PID/process tree, confirms reaping, and checks scratch
+   cleanup; never use a name-wide process kill.
+2. **Session B:** start a distinct fresh run. Attempt Close only while a request
+   is in flight, then exercise graceful stop, owned-process reaping, and scratch
+   cleanup. If the request settles before Close is attempted, record the Close
+   case as unexercised; do not retry or imply that it passed.
+
+Keep the two sessions and their claims separate. A missing window, unobserved
+acknowledgement, or unexercised action is not a passing acceptance result.
 
 ## Component boundaries
 
@@ -183,6 +205,8 @@ current status before applying a recovery.
 | Product regression | Core `NpcTrade` predicate notifications were counted twice after the expected mutation epoch advanced. | **Resolved** by a bounded correction with Day 1–10/P12 regression coverage; see current `CORE_STATE.md` and Core tests. |
 | Runtime incident | A historical Host Day 5→6 run ended `RuntimeFaulted` without a `DiagnosticCode`. | **Unresolved cause.** Later Day 1–10 acceptance is separate and does not explain that event; see `CORE_STATE.md`. |
 | Harness defect | A DayTenOnly harness assertion treated Genesis's zero-based day index as one-based. | **Resolved as a harness expectation defect**; do not infer a product off-by-one. See the Host harness and its owning State. |
+| Harness boundary defect | A publication harness allowed a dot-source/passive inspection path to reach executable launch. | **Resolved** by explicit `SelfTest`/`ValidateOnly`/`RunOnce` dispatch; inspection, import, dot-source, and no-mode use remain passive. The harness tests passed after correction. |
+| Test fixture defect | Atlas shutdown tests used `ping.exe` as a presumed long-lived child; it exited too early for the liveness checks. | **Resolved as a fixture defect** with a deterministic managed sleep child while retaining shutdown assertions; focused 3/3 and full 69/69 passed after correction. |
 | Audit/retrieval failure | Atlas restore reported `NU1900` while retrieving vulnerability data. | **Cause not established.** A later owner-validated route completed with audit enabled; do not generalize the earlier failure or disable audit to claim success. See World Atlas owner guidance. |
 | Native acceptance | After a single Atlas live-session Start action, no targetable window or Atlas/Host process remained. | **Inconclusive at initialization; cause unknown.** City/Dungeon restoration and normal Stop were not verified. This is not a diagnosed product defect; see the current Atlas release record. |
 | Filesystem/test environment | Dungeon Save/Reopen failed with TEMP/TMP inherited from an AppContainer location because Windows `File.Replace` could not replace the fixture there. | **Resolved for that case** by worktree-local TEMP/TMP. The diagnosis was not a UI-dispatcher deadlock; see Dungeon `TESTING_FOUNDATION.md`. |
@@ -201,3 +225,6 @@ Dungeon source, binaries, or packages therefore remains gated on written rights
 covering source modification and source/binary/package redistribution, plus
 attribution/condition and bundled dependency/font/runtime notice clearance. A
 successful local build or publish does not satisfy that gate.
+The inspected Atlas ANGLE dependency has a separate BSD notice requirement;
+preserve its notice independently. This guide makes no public-release eligibility
+claim for either application.
