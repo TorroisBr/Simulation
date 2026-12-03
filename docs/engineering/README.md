@@ -69,9 +69,11 @@ and do not treat packaging or verification as publication.
 
 ### Restore, target frameworks, RIDs, and audit
 
-- Use committed lockfiles and locked restore for validation. Resolve or update
-  dependencies only through the owning repository's documented workflow; do not
-  hand-edit lockfiles. Record the SDK and project TFM actually used.
+- Use committed lockfiles and locked restore for validation. When dependency
+  resolution changes, update lockfiles through the owning project's approved
+  lock-generation/restore workflow, review the change, then run locked restore
+  for validation. Locked mode validates an existing lock; it does not generate
+  lockfile updates. Do not hand-edit lockfiles. Record the SDK and project TFM.
 - Do not propagate a global RID to a restore graph unless the owning project
   requires it. A project can declare its own `RuntimeIdentifier` while its
   referenced projects remain RID-neutral. For publish, use the project's
@@ -197,12 +199,13 @@ consumers. Owner references in the application repository are
 
 When Atlas consumes a producer contract or version-pin change, update
 `ProjectReference` or solution membership only if the effective project graph
-changes. Update lockfiles through the approved locked-restore workflow when
-dependency resolution changes. A contract/schema change may require consumer
-code, fixtures, and tests without changing those graph files. Run the applicable
-locked restore, Release build/tests, and publish gates. Editor-only camera,
-controls, rendering, or local selection can remain standalone-owned while the
-wire/schema contract remains stable.
+changes. If dependency resolution changes, use the owning project's approved
+lock-generation/restore process to update lockfiles, then use locked restore for
+validation. A contract/schema change may require consumer code, fixtures, and
+tests without changing those graph files. Run the applicable locked restore,
+Release build/tests, and publish gates. Editor-only camera, controls, rendering,
+or local selection can remain standalone-owned while the wire/schema contract
+remains stable.
 
 **World Atlas — owner guidance.** Atlas is a read-only viewer for one standalone
 document at a time. It does not infer world associations, generate documents,
@@ -220,9 +223,9 @@ generation-result digest. The viewer requires `ReadAndValidate` and
 `DocumentState == Validated`. Crossings do not imply graph junctions, and
 standalone schema-5 Draft persistence does not imply physical validity or
 Simulation readiness. Preserve explicit room, connection, corridor, and door
-IDs. See the Dungeon owner repository's `README.md`,
-`TESTING_FOUNDATION.md`, and `docs/dungeon/ATLAS_DUNGEON_VIEWER_HANDOFF.md` for
-current producer/viewer details.
+IDs. See `DungeonStudio/README.md`, `DungeonStudio/TESTING_FOUNDATION.md`, and
+`DungeonStudio/docs/dungeon/ATLAS_DUNGEON_VIEWER_HANDOFF.md` for current
+producer/viewer details.
 
 ## Known failures and limits
 
@@ -248,20 +251,21 @@ Owner-held source references not present in this checkout:
 - World Atlas: `WorldAtlas/README.md`, `WorldAtlas/Directory.Build.rsp`,
   `WorldAtlas/src/WorldAtlas.Desktop/WorldAtlas.Desktop.csproj`,
   `WorldAtlas/tests/WorldAtlas.Tests/WorldAtlas.Tests.csproj`.
-- Dungeon Studio: `README.md`, `TESTING_FOUNDATION.md`,
-  `docs/dungeon/ARCHITECTURE.md`.
+- Dungeon Studio combined-source references: `DungeonStudio/README.md` and
+  `DungeonStudio/TESTING_FOUNDATION.md`. Under the DungeonStudio repository
+  root: `docs/dungeon/ARCHITECTURE.md`.
 
 No tracked Dungeon `LICENSE`, `NOTICE`, `COPYING`, `THIRD_PARTY` inventory, or
 maintained rights authority was found, and no completed external distribution
-clearance is recorded. External release requires explicit product/source
-distribution terms and bundled dependency/font/runtime notice review. Source
-publication is separately blocked pending the documented security
-classification of protected internal architecture documents and approval of a
-publication plan. A successful local build or publish does not satisfy these
-gates. Importing or distributing Dungeon documents with Atlas is a separate
-release gate: Atlas reader support alone does not authorize importing or
-redistributing those documents. Make a separate rights, compatibility, and
-notice decision before import or external distribution. This gate is independent
-of the inspected Atlas ANGLE dependency's BSD notice. No blanket prohibition or
-completed clearance is implied; preserve the ANGLE notice independently. This
-guide makes no public-release eligibility claim for either application.
+clearance is recorded. Distribution of `Dungeon.Core`, `Dungeon.ProjectFiles`,
+or Atlas packages incorporating them is a distinct release gate requiring
+explicit applicable terms and dependency/font/runtime notice review; no
+clearance is implied. Importing or redistributing Dungeon documents with Atlas
+is a separate rights/compatibility/notice decision: Atlas reader support alone
+does not authorize it. Source publication is separately blocked pending the
+documented security classification of protected internal architecture
+documents and approval of a publication plan. The inspected Atlas ANGLE
+dependency has its own BSD notice requirement, independent of both Dungeon
+gates. These statements do not impose a blanket binary prohibition or declare
+release clearance. A successful local build or publish satisfies none of these
+gates.
