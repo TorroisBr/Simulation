@@ -1,0 +1,200 @@
+# Engineering knowledge index
+
+This page is a compact map of current engineering practice and component
+ownership. It does not grant permission to start roadmap work, replace a
+contract, or establish that a capability is canonical. Confirm the target
+checkout's architecture, relevant State, code, tests, and owner guidance before
+acting.
+
+## Authorities and workflow
+
+- [Simulation architecture](../SIMULATION_ARCHITECTURE.md) defines long-lived
+  domain meaning. [Roadmap](../ROADMAP.md) and the current phase Brief define
+  approved scope; [Core State](../CORE_STATE.md) and phase States record what is
+  delivered and what remains open. The current code and tests establish actual
+  behavior.
+- [Execution model](../EXECUTION_MODEL.md) defines readiness, dependency,
+  evidence, and bounded-promotion rules. [AGENTS.md](../../AGENTS.md) defines
+  repository operations and storage/worktree policy.
+- For an implementation-ready checkpoint, use the relevant repository skill
+  linked from AGENTS.md. Keep implementation, validation, exact-tip review, and
+  promotion as distinct claims. Do not treat a passing test or a roadmap entry
+  as approval.
+
+## .NET, Unity, and dependency validation
+
+### Core and Lab
+
+The Core repository root pins .NET SDK `9.0.315` in `global.json` with roll
+forward disabled. Frameworks are intentionally not uniform: `Simulation.Core`
+targets `netstandard2.1`, while its test and current Lab/CalendarDemo projects
+target `net8.0`. A target framework or historical run is not, by itself, a
+distribution-support declaration. Keep SDK, runtime, TFM, and RID claims scoped
+to the project and operation that recorded them.
+
+Use [the Core validation runner](../../Tools/CoreValidation/README.md) for its
+locked restores, Release test gates, input snapshot checks, and cold/warm Lab
+comparison. Its default mode includes the Lab gates; `-SkipLab` is for the
+standard Core TRX shape, and the standalone Lab runner is documented there.
+Valid failed test output remains a failure; the runner does not retry it.
+
+### Unity
+
+Use [the Unity validation guide](../../Tools/UnityValidation/README.md). The
+runner selects the exact editor version declared by the project and does not
+fall back to an arbitrary `Unity.exe` on PATH. XML and coherent case counts,
+not process exit alone, determine the test result. Operational retries do not
+turn a valid failing report into a pass; cleanup is limited to processes owned
+by that invocation.
+
+For new authorized runs, the Unity evidence wrapper and packager retain original
+reports and raw logs privately and publish only their declared normalized
+result entries. The packager is pinned to PowerShell Core `7.6.5` with .NET
+`10.0.11`; that is an evidence-tool requirement, not the Unity project runtime.
+Keep the original evidence immutable, verify packages with the approved tool,
+and do not treat packaging or verification as publication.
+
+### Restore, target frameworks, RIDs, and audit
+
+- Use committed lockfiles and locked restore for validation. Resolve or update
+  dependencies only through the owning repository's documented workflow; do not
+  hand-edit lockfiles. Record the SDK and project TFM actually used.
+- Do not propagate a global RID to a restore graph unless the owning project
+  requires it. A project can declare its own `RuntimeIdentifier` while its
+  referenced projects remain RID-neutral. For publish, use the project's
+  reviewed RID-specific route and preserve the `--no-restore`/build ordering
+  that route requires.
+- **World Atlas owner guidance:** the reviewed Atlas workflow uses SDK
+  `10.0.404` and `WorldAtlas.Tests.csproj` as a project restore root whose
+  reference closure covers the six solution projects. Its successful route
+  performs locked solution restore without a global RID, then locked audited
+  Desktop-root restore without `--runtime`, Release build/tests without
+  restore, and self-contained `win-x64` publish. The audited run kept
+  `NuGetAudit=true` and retrieved vulnerability data. Treat this as Atlas-owned
+  procedure; check its current `global.json`, project graph, and lockfiles before
+  reuse. A historical `NU1900` audit retrieval failure has no established root
+  cause. Do not disable audit and call the result a pass.
+- **Dungeon Studio owner guidance:** `DungeonStudio/scripts/build-win-x64.ps1`
+  pins SDK `10.0.404`, restores its solution in locked mode for `win-x64`, runs
+  Release build and its deterministic, NUnit, Headless, and Integration gates,
+  then publishes self-contained `win-x64`. The app/test TFM is `net10.0`; Core
+  and ProjectFiles target `netstandard2.1`. For NUnit tests, omit the RID so the
+  command uses the intended output directory. Its optional `-OfflineAudit`
+  explicitly skips vulnerability auditing; report that audit as not performed,
+  never as PASS.
+
+Atlas and Dungeon procedures above are owner-supplied references from their
+separate repositories, not scripts in this checkout. Start from each owner's
+current README and project files before running them.
+
+## Windows environment and worktrees
+
+For Windows process-launch failures, worktree setup, or temporary development
+paths, consult the `windows-environment-health` skill named in AGENTS.md. Start
+read-only; distinguish PATH length from total process-environment size; redact
+raw PATH values and private environment details from public records. Isolated
+.NET validation sets `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false` in the launcher
+process before its first SDK command. Keep TEMP/TMP, CLI homes, caches, and
+other overrides process-scoped and isolated per run. Do not edit persistent
+environment settings or terminate unrelated processes.
+
+Create Simulation linked worktrees only under the approved E: clone's
+`.worktrees` directory, using its Git worktree commands. Preserve the root
+checkout and all existing user data. Keep .NET `bin`/`obj`, Unity `Library`, and
+per-run scratch on the approved volume; do not share mutable TEMP or Unity
+Library state between concurrent validations. The detailed path and runner
+rules remain in [AGENTS.md](../../AGENTS.md#simulation-storage-defaults).
+
+## Evidence, custody, and release
+
+[Validation evidence policy](../operations/VALIDATION_EVIDENCE_POLICY.md) and
+the [TRX evidence contract](../operations/DOTNET_TRX_EVIDENCE_CONTRACT.md) are
+the authorities for durable validation records. A promotion record needs the
+tested source and complete effective-input identity, invocation and toolchain,
+actual per-case result evidence, retained originals/package identity,
+independent review, and owning State update. A green summary, hash, or package
+integrity check alone does not prove the original run's applicability.
+
+Keep raw reports, logs, local paths, credentials, and protected provenance in
+their approved private custody. Public packages contain only the entries
+allowed by their closed profile. Never move or relax evidence ACLs to satisfy a
+consumer; use an approved custody route and the exact ACL predicates required
+by that consumer. Packaging does not upload, publish, or delete originals.
+
+Release gates are separate: validation, publication inventory, rights/notice
+clearance, independent review, and canonical promotion each need their own
+evidence. Follow the [execution model](../EXECUTION_MODEL.md) and the
+[Windows Git authentication guide](../operations/GIT_AUTHENTICATION_WINDOWS.md);
+never inspect or print credential values.
+
+## Component boundaries
+
+The persistent simulation's semantic authority remains in Core and is governed
+by [the architecture](../SIMULATION_ARCHITECTURE.md) and the
+[Core extraction guide](../architecture/SIMULATION_CORE_EXTRACTION.md). Desktop
+applications are independent producers, viewers, or tools; their frameworks,
+lockfiles, cache needs, publication, and validation gates are application
+specific. Do not infer shared ownership from a common package or file format.
+
+**City and Shared Viewport — owner guidance.** City identity is `projectId` plus
+the SHA-256 of canonical `ProjectJsonCodec.WriteCanonical` bytes; this differs
+from transport and generation-result hashes. Entity IDs are scoped to a
+document, and coordinates are local integer centimeters. A City file has no
+Simulation WorldId, Hex, occupancy, or mutation authority. A viewer admits a
+document only after strict read/validation and a `Validated` state; readable
+schema alone is insufficient. Atlas displays a standalone snapshot and does
+not generate it or associate it with a live world. Shared Viewport owns
+projection/inverse and pointer-reanchoring math; the consumer owns fitting,
+gestures, geometry, rendering, snapping, and selection. Coordinate changes to
+schema, codec, identity, producer pins, or viewport math with the affected
+consumers. Owner references in the application repository are
+`docs/architecture/vertical-slice/CITY_FOUNDATION_V1_DOMAIN.md`,
+`docs/architecture/vertical-slice/CITY_FOUNDATION_V1_HANDOFF.md`, and
+`docs/architecture/shared-ui/SHARED_DESKTOP_UI_FOUNDATIONS.md`.
+
+**World Atlas — owner guidance.** Atlas is a read-only viewer for one standalone
+document at a time. It does not infer world associations, generate documents,
+or reconstruct history. Its current reader matrix covers schemas 1–5 but admits
+only allowlisted Comb v1 and Network Branching/Looped v1–v2 origins; Crypt and
+unlisted origins require consumer coordination. Headless interaction tests do
+not establish native live-session acceptance.
+
+**Dungeon Studio — owner guidance.** The editor and Atlas viewer have separate
+responsibilities. Viewer admission requires strict validation and an admitted
+profile; readable schema alone is not validity. Crossings do not imply graph
+junctions, and standalone schema-5 Draft persistence does not imply physical
+validity or Simulation readiness. Preserve explicit room, connection, corridor,
+and door IDs. See the Dungeon owner repository's `README.md`,
+`TESTING_FOUNDATION.md`, and `docs/dungeon/ATLAS_DUNGEON_VIEWER_HANDOFF.md` for
+current producer/viewer details.
+
+## Known failures and limits
+
+These are bounded findings, not a complete incident history. “Resolved” means
+the recorded condition has a documented correction; “unresolved” means no
+cause or broader acceptance is inferred. Check the linked owner source for the
+current status before applying a recovery.
+
+| Classification | Finding | Status and source |
+| --- | --- | --- |
+| Product regression | Core `NpcTrade` predicate notifications were counted twice after the expected mutation epoch advanced. | **Resolved** by a bounded correction with Day 1–10/P12 regression coverage; see current `CORE_STATE.md` and Core tests. |
+| Runtime incident | A historical Host Day 5→6 run ended `RuntimeFaulted` without a `DiagnosticCode`. | **Unresolved cause.** Later Day 1–10 acceptance is separate and does not explain that event; see `CORE_STATE.md`. |
+| Harness defect | A DayTenOnly harness assertion treated Genesis's zero-based day index as one-based. | **Resolved as a harness expectation defect**; do not infer a product off-by-one. See the Host harness and its owning State. |
+| Audit/retrieval failure | Atlas restore reported `NU1900` while retrieving vulnerability data. | **Cause not established.** A later owner-validated route completed with audit enabled; do not generalize the earlier failure or disable audit to claim success. See World Atlas owner guidance. |
+| Native acceptance | After a single Atlas live-session Start action, no targetable window or Atlas/Host process remained. | **Inconclusive at initialization; cause unknown.** City/Dungeon restoration and normal Stop were not verified. This is not a diagnosed product defect; see the current Atlas release record. |
+| Filesystem/test environment | Dungeon Save/Reopen failed with TEMP/TMP inherited from an AppContainer location because Windows `File.Replace` could not replace the fixture there. | **Resolved for that case** by worktree-local TEMP/TMP. The diagnosis was not a UI-dispatcher deadlock; see Dungeon `TESTING_FOUNDATION.md`. |
+
+Owner-held source references not present in this checkout:
+
+- World Atlas: `WorldAtlas/README.md`, `WorldAtlas/Directory.Build.rsp`,
+  `WorldAtlas/src/WorldAtlas.Desktop/WorldAtlas.Desktop.csproj`,
+  `WorldAtlas/tests/WorldAtlas.Tests/WorldAtlas.Tests.csproj`.
+- Dungeon Studio: `DungeonStudio/README.md`,
+  `DungeonStudio/TESTING_FOUNDATION.md`, `DungeonStudio/docs/dungeon/ARCHITECTURE.md`.
+
+Dungeon owner guidance reports no root `LICENSE` or tracked dependency/font/
+runtime notice inventory in the inspected source. External distribution of
+Dungeon source, binaries, or packages therefore remains gated on written rights
+covering source modification and source/binary/package redistribution, plus
+attribution/condition and bundled dependency/font/runtime notice clearance. A
+successful local build or publish does not satisfy that gate.

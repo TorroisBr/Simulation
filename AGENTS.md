@@ -12,6 +12,10 @@ Before architecture, technical design, implementation, or promotion work, read t
 - Code/tests show what is actually implemented; a future architectural direction is not an existing capability.
 - This file defines repository operations. Skills define repeatable workflows, not domain truth.
 
+## Engineering knowledge index
+
+Use [`docs/engineering/README.md`](docs/engineering/README.md) to find the current cross-cutting runbooks and component owners. It is a navigation summary, not a new authority; follow the linked architecture, State, code, tests, contracts, and owner-repository guidance. For Windows launch/environment failures or worktree and temporary-path setup, consult the `windows-environment-health` skill, start with read-only checks, and distinguish PATH from the full process environment. Set `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false` in the launching process before the first SDK command of every isolated .NET validation. Keep overrides process-scoped; never change persistent PATH without explicit user authorization.
+
 If these disagree materially, report the mismatch. Do not silently choose a new semantic answer. Phase-specific historical instructions in older States do not govern unrelated future phases.
 Existing `.codex/agents/phase5_*` and `phase6_*` roles remain scoped to those historical phases; do not reuse them as phase-neutral workers by name.
 
