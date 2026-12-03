@@ -245,12 +245,14 @@ Owner-held source references not present in this checkout:
 - Dungeon Studio: `DungeonStudio/README.md`,
   `DungeonStudio/TESTING_FOUNDATION.md`, `DungeonStudio/docs/dungeon/ARCHITECTURE.md`.
 
-Dungeon owner guidance reports no root `LICENSE` or tracked dependency/font/
-runtime notice inventory in the inspected source. External distribution of
-Dungeon source, binaries, or packages therefore remains gated on written rights
-covering source modification and source/binary/package redistribution, plus
-attribution/condition and bundled dependency/font/runtime notice clearance. A
-successful local build or publish does not satisfy that gate.
+No tracked Dungeon `LICENSE`, `NOTICE`, `COPYING`, `THIRD_PARTY` inventory, or
+maintained rights authority was found, and no completed external distribution
+clearance is recorded. External release requires explicit product/source
+distribution terms and bundled dependency/font/runtime notice review. Source
+publication is separately blocked pending the documented security
+classification of protected internal architecture documents and approval of a
+publication plan. A successful local build or publish does not satisfy these
+gates.
 The inspected Atlas ANGLE dependency has a separate BSD notice requirement;
 preserve its notice independently. This guide makes no public-release eligibility
 claim for either application.
