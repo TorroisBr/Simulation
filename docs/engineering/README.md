@@ -152,6 +152,37 @@ evidence. Follow the [execution model](../EXECUTION_MODEL.md) and the
 [Windows Git authentication guide](../operations/GIT_AUTHENTICATION_WINDOWS.md);
 never inspect or print credential values.
 
+### Validation tooling and artifact lifecycle
+
+For complex validation and automation, keep parsing, policy, and lifecycle
+decisions in C#/.NET; use PowerShell as thin orchestration for explicit modes,
+process-scoped setup, launching a pinned executable, and capturing its native
+exit code and streams. Extend the existing runners and contracts before
+considering new shared tooling. UI automation should expose stable
+`AutomationId`s and recognize controls by their semantic role and state, not
+screen coordinates. Cover the supported executable modes with complete
+executable-level regression tests; helper-level tests are useful supplements,
+not substitutes for checking the actual command boundary and its outputs.
+
+Assign one accountable owner to each artifact/evidence lifecycle from creation
+through verification, retention, and recovery. Create sensitive outputs in
+approved protected custody. Before a transfer or derived copy, check the source
+and destination protection predicates independently; protection of one does
+not establish protection of the other. Use recoverable, versioned manifests to
+bind artifacts to their producer, inputs, invocation, and result, and explicitly
+supersede obsolete procedures. The [evidence policy](../operations/VALIDATION_EVIDENCE_POLICY.md)
+and [TRX contract](../operations/DOTNET_TRX_EVIDENCE_CONTRACT.md) remain the
+authorities for custody and manifest details.
+
+Keep preparation failures distinct from launched-process outcomes, and retain
+durable, actionable diagnostics in protected evidence: executable identity,
+typed invocation, timing, native exit, captured stdout/stderr, and failure
+phase.
+Public summaries should remain sanitized. Report development, functional,
+integration, canonical, and distribution gates separately so one kind of
+evidence is not mistaken for another. Apply the gates required by the current
+contract; this reporting distinction adds no V1 closure gate.
+
 ### Native acceptance sequence
 
 The following is an evidence procedure, not launch authorization. Each run still
