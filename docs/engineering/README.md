@@ -154,15 +154,15 @@ never inspect or print credential values.
 
 ### Validation tooling and artifact lifecycle
 
-For complex validation and automation, keep parsing, policy, and lifecycle
-decisions in C#/.NET; use PowerShell as thin orchestration for explicit modes,
-process-scoped setup, launching a pinned executable, and capturing its native
-exit code and streams. Extend the existing runners and contracts before
-considering new shared tooling. UI automation should expose stable
-`AutomationId`s and recognize controls by their semantic role and state, not
-screen coordinates. Cover the supported executable modes with complete
-executable-level regression tests; helper-level tests are useful supplements,
-not substitutes for checking the actual command boundary and its outputs.
+For new or materially changed complex validation and automation tooling, keep
+parsing, policy, and lifecycle decisions in C#/.NET; use PowerShell as thin
+orchestration for explicit modes, process-scoped setup, and launching a pinned
+executable. Extend the existing runners and contracts before considering new
+shared tooling. UI automation should expose stable `AutomationId`s and recognize
+controls by their semantic role and state, not screen coordinates. Test the
+executable boundary for the modes and claims affected by a change; helper-level
+tests supplement that coverage. This guidance does not require a blanket
+migration or add a V1 gate.
 
 Assign one accountable owner to each artifact/evidence lifecycle from creation
 through verification, retention, and recovery. Create sensitive outputs in
@@ -174,11 +174,12 @@ supersede obsolete procedures. The [evidence policy](../operations/VALIDATION_EV
 and [TRX contract](../operations/DOTNET_TRX_EVIDENCE_CONTRACT.md) remain the
 authorities for custody and manifest details.
 
-Keep preparation failures distinct from launched-process outcomes, and retain
-durable, actionable diagnostics in protected evidence: executable identity,
-typed invocation, timing, native exit, captured stdout/stderr, and failure
-phase.
-Public summaries should remain sanitized. Report development, functional,
+For a launched process, distinguish preparation failures from process outcomes.
+Capture and retain executable identity, typed invocation, timing, native exit,
+and stdout/stderr as required to substantiate the result and by the
+[evidence policy](../operations/VALIDATION_EVIDENCE_POLICY.md); keep retained
+diagnostics actionable and protected. Public summaries should remain sanitized.
+Report development, functional,
 integration, canonical, and distribution gates separately so one kind of
 evidence is not mistaken for another. Apply the gates required by the current
 contract; this reporting distinction adds no V1 closure gate.
