@@ -98,10 +98,15 @@ and do not treat packaging or verification as publication.
   `10.0.404`, MSBuild `18.9.15`, and runtime `10.0.15`; these are run-scoped
   identities, not proof of a currently reusable installation. A V2 City-first
   binding preflight reported missing workload locator files in its selected
-  SDK tree.
-  Infrastructure-owner verification of the executable root, identity, and
-  complete installation is still required; follow the [SDK identity and
-  recovery procedure](../operations/VALIDATION_ENVIRONMENT_HEALTH.md).
+  SDK tree. Atlas later reported using the approved isolated SDK `10.0.404`,
+  but the exact executable identity manifest was unavailable to the dependent
+  Core/Host consumer through the approved custody route and could not be
+  retrieved by the current owner. Treat this as an incomplete cross-owner
+  handoff: it does not invalidate the originating run, but it does not prove
+  the consumer's executable identity or authorize reuse. Preserve any run
+  result at its recorded scope; do not infer a missing executable hash,
+  runtime, or signature from a version string or historical report. Follow the
+  [SDK handoff and recovery procedure](../operations/VALIDATION_ENVIRONMENT_HEALTH.md).
 - **Dungeon Studio owner guidance:** `DungeonStudio/scripts/build-win-x64.ps1`
   pins SDK `10.0.404`, restores its solution in locked mode for `win-x64`, runs
   Release build and its deterministic, NUnit, Headless, and Integration gates,
@@ -286,7 +291,8 @@ current status before applying a recovery.
 | Test fixture defect | Atlas shutdown tests used `ping.exe` as a presumed long-lived child; it exited too early for the liveness checks. | **Resolved as a fixture defect** with a deterministic managed sleep child while retaining shutdown assertions; focused 3/3 and full 69/69 passed after correction. |
 | Execution-control incident | An audited restore passed technically, but process start preceded the required direct authorization. | **Control failure, not a restore/product failure.** Later authorization is not retroactive; future recovery requires authorization before spawning the process. |
 | Audit/retrieval failure | Atlas restore reported `NU1900` while retrieving vulnerability data. | **Cause not established.** A later owner-validated route completed with audit enabled; do not generalize the earlier failure or disable audit to claim success. See World Atlas owner guidance. |
-| Restore-root/toolchain setup | The V2 City-first binding series had three numbered, locked restore attempts directly from `WorldAtlas.Tests.csproj`; attempt 03 also supplied `MSBuildSDKsPath` from an incomplete SDK tree. | **Setup failures, not product validation.** The public record does not establish the override's source category (process environment, arguments, response file, or other property); record and verify that provenance before reuse. Follow only the reviewed solution-root then Desktop-root locked restore sequence above, and require infrastructure-owner verification of the complete SDK first. |
+| Restore-root/toolchain setup | The V2 City-first binding series had three numbered, locked restore attempts directly from `WorldAtlas.Tests.csproj`; attempt 03 also supplied `MSBuildSDKsPath` from an incomplete SDK tree. | **Setup failures, not product validation.** The public record does not establish the override's source category (process environment, arguments, response file, or other property); record and verify that provenance before reuse. Follow only the reviewed solution-root then Desktop-root locked restore sequence above. |
+| SDK handoff | Atlas used an approved isolated SDK `10.0.404`, but its exact executable identity manifest was not available to the dependent Core/Host consumer through approved custody and could not be retrieved by the current owner. | **Handoff incomplete for the consumer.** Preserve the originating run's separately recorded outcome; mark the consumer's executable identity/reuse as unavailable rather than inferring it from the version. Before dependent reuse, provide the protected handoff defined in [the environment guide](../operations/VALIDATION_ENVIRONMENT_HEALTH.md); keep private locators and hashes out of public records. |
 | Native acceptance | After a single Atlas live-session Start action, no targetable window or Atlas/Host process remained. | **Inconclusive at initialization; cause unknown.** City/Dungeon restoration and normal Stop were not verified. This is not a diagnosed product defect; see the current Atlas release record. |
 | Filesystem/test environment | Dungeon Save/Reopen failed with TEMP/TMP inherited from an AppContainer location because Windows `File.Replace` could not replace the fixture there. | **Resolved for that case** by worktree-local TEMP/TMP. The diagnosis was not a UI-dispatcher deadlock; see Dungeon `TESTING_FOUNDATION.md`. |
 

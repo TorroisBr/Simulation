@@ -28,6 +28,18 @@ roots and hashes in protected records, not public summaries. Record the actual
 selected SDK, MSBuild version, SDK host/runtime, and application runtime/TFM/RID
 separately; the SDK's host runtime is not the application's runtime.
 
+Before another component owner reuses a validated isolated SDK, make its
+reusable handoff available through the approved protected custody route. The
+handoff must identify the exact executable and architecture, SDK version and
+trusted archive/signature verification, selected `global.json` and working
+directory, MSBuild and runtime inventory, workload/locator checks, and the
+process-scoped environment requirements. It must also name the exact project
+and typed invocation settings used to verify selection and evaluation. Keep
+absolute locators, hashes, ACL details, and environment values in the protected
+manifest. Verify protection and intended consumer access for the source record
+and any handoff destination separately; a protected installation directory
+alone does not make its identity record available to another owner.
+
 Use the approved absolute executable path from the target repository's working
 directory so its `global.json` applies; do not resolve an arbitrary `dotnet`
 from PATH. Verify the executable hash and SDK tree against the owner-approved
@@ -66,6 +78,17 @@ identity, and repeat the installation checks before any restore or product
 validation. Do not copy an SDK tree from an arbitrary worktree, patch an
 incomplete SDK in place, change persistent PATH, or point `MSBuildSDKsPath` at
 an unverified root.
+
+If an environment was used but its exact executable identity record cannot be
+retrieved by a dependent owner, record the SDK version and successful gates
+only as scoped to the evidence that actually retained them. Mark executable
+identity and cross-owner reuse as unavailable/unverified for that consumer;
+record MSBuild, runtime, signature, and workload facts only when directly
+captured. This is a handoff/evidence gap, not proof that the originating
+installation was invalid. Preserve existing run results, do not infer missing
+identity from a version string or historical run, and request a new
+owner-approved protected handoff before dependent reuse. Do not search
+unapproved locations or reconstruct the private manifest.
 
 ## Safe preparation and live-run boundary
 
