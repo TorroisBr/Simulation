@@ -28,14 +28,21 @@ roots and hashes in protected records, not public summaries. Record the actual
 selected SDK, MSBuild version, SDK host/runtime, and application runtime/TFM/RID
 separately; the SDK's host runtime is not the application's runtime.
 
-Use the approved absolute executable path in the runner rather than resolving
-an arbitrary `dotnet` from PATH. Verify its hash and provenance against the
-owner record, then use `dotnet --version`, `dotnet --info`, `dotnet --list-sdks`,
-`dotnet --list-runtimes`, and `dotnet msbuild -version` to confirm the selected
-SDK/MSBuild/runtime identities against the project pin and intended operation.
-Check that the selected SDK root contains the expected SDK and workload locator
-files for that release; an executable alone or a version string does not prove
-a complete installation.
+Use the approved absolute executable path from the target repository's working
+directory so its `global.json` applies; do not resolve an arbitrary `dotnet`
+from PATH. Verify the executable hash and SDK tree against the owner-approved
+installation manifest or trusted distribution archive provenance (and its
+signature where available). Check that the selected SDK root contains the
+expected SDK and workload locator files for that release. The executable hash,
+tree/file checks, and trusted provenance establish installation integrity;
+presence of `dotnet.exe` or a version string does not.
+
+Then use `dotnet --version`, `dotnet --info`, `dotnet --list-sdks`,
+`dotnet --list-runtimes`, and `dotnet msbuild -version` from that working
+directory to confirm SDK selection, installed SDK/runtime inventory, and
+MSBuild version against the project pin and intended operation. These probes
+do not prove SDK-tree integrity or identify the runtime actually used by an
+application; record application runtime from its own process/package evidence.
 
 Determine whether `MSBuildSDKsPath` is unset and resolved by the selected SDK,
 or is supplied through process environment, command arguments, a response file,
