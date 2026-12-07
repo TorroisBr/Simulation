@@ -17,6 +17,47 @@ The skill treats PATH as one possible contributor, not proof of cause. User-supp
 
 The current Core and Unity wrappers have not yet been wired to this helper. The Core final validation window was active when this candidate was prepared, so wrapper changes are deferred. Until a separately reviewed integration lands, the caller must set the process-scoped .NET variable before directly invoking Core/Lab validation. Do not claim wrapper-level enforcement from this candidate alone.
 
+## SDK identity, reuse, and recovery
+
+A repository `global.json` selects an SDK version; it does not identify or prove
+the integrity of the `dotnet.exe` installation that supplies it. Before reusing
+an SDK, the infrastructure owner must approve an identity record containing
+the executable root and `dotnet.exe` identity, pinned SDK version, executable
+SHA-256 and trusted package/signature provenance where available. Keep local
+roots and hashes in protected records, not public summaries. Record the actual
+selected SDK, MSBuild version, SDK host/runtime, and application runtime/TFM/RID
+separately; the SDK's host runtime is not the application's runtime.
+
+Use the approved absolute executable path in the runner rather than resolving
+an arbitrary `dotnet` from PATH. Verify its hash and provenance against the
+owner record, then use `dotnet --version`, `dotnet --info`, `dotnet --list-sdks`,
+`dotnet --list-runtimes`, and `dotnet msbuild -version` to confirm the selected
+SDK/MSBuild/runtime identities against the project pin and intended operation.
+Check that the selected SDK root contains the expected SDK and workload locator
+files for that release; an executable alone or a version string does not prove
+a complete installation.
+
+Determine whether `MSBuildSDKsPath` is unset and resolved by the selected SDK,
+or is supplied through process environment, command arguments, a response file,
+or another approved build property. Record the source category and the bound
+SDK root in private run metadata without publishing their values. Reject an
+unexpected override or one that points to an incomplete or different SDK tree;
+do not infer its source from a restore error or silently inherit it.
+
+Treat installation verification, dependency restore, and product validation as
+separate gates. SDK identity probes establish only tool availability and
+integrity. A locked restore establishes only the dependency-graph result for
+its recorded root and settings. Product validation requires its own applicable
+build/test or application evidence. Do not claim one gate from another.
+
+If the approved executable is missing, mismatched, or incomplete, stop before
+restore. Ask the infrastructure owner to repair or provision the approved
+reusable root from its trusted distribution source, record the new executable
+identity, and repeat the installation checks before any restore or product
+validation. Do not copy an SDK tree from an arbitrary worktree, patch an
+incomplete SDK in place, change persistent PATH, or point `MSBuildSDKsPath` at
+an unverified root.
+
 ## Safe preparation and live-run boundary
 
 - Treat a PowerShell script as executable code. For passive inspection, read/search its text or use a static parser; never dot-source or invoke a runner or harness merely to inspect declarations or learn its behavior. Dot-sourcing executes top-level statements and can launch a child process.
