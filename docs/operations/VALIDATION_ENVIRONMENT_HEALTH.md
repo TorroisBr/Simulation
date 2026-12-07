@@ -52,10 +52,12 @@ unexpected override or one that points to an incomplete or different SDK tree;
 do not infer its source from a restore error or silently inherit it.
 
 Treat installation verification, dependency restore, and product validation as
-separate gates. SDK identity probes establish only tool availability and
-integrity. A locked restore establishes only the dependency-graph result for
-its recorded root and settings. Product validation requires its own applicable
-build/test or application evidence. Do not claim one gate from another.
+separate gates. SDK CLI probes establish SDK selection and inventory only;
+trusted provenance and manifest/file checks establish
+installation integrity. A locked restore establishes only the dependency-graph
+result for its recorded root and settings. Product validation requires its own
+applicable build/test or application evidence. Do not claim one gate from
+another.
 
 If the approved executable is missing, mismatched, or incomplete, stop before
 restore. Ask the infrastructure owner to repair or provision the approved
