@@ -35,10 +35,14 @@ trusted archive/signature verification, selected `global.json` and working
 directory, MSBuild and runtime inventory, workload/locator checks, and the
 process-scoped environment requirements. It must also name the exact project
 and typed invocation settings used to verify selection and evaluation. Keep
-absolute locators, hashes, ACL details, and environment values in the protected
-manifest. Verify protection and intended consumer access for the source record
-and any handoff destination separately; a protected installation directory
-alone does not make its identity record available to another owner.
+absolute locators, hashes, ACL details, and only allowlisted process-scoped SDK
+settings needed to reproduce selection in the protected manifest. Never put
+raw PATH, full environment dumps, or credentials in the handoff. Verify source
+protection and source-owner access at the original location. For an approved
+transfer, verify destination protection and intended consumer access
+separately; the consumer needs access to the original only when reusing it
+directly there. A protected installation directory alone does not make its
+identity record available to another owner.
 
 Use the approved absolute executable path from the target repository's working
 directory so its `global.json` applies; do not resolve an arbitrary `dotnet`
