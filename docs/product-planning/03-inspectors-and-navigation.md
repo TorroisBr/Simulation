@@ -38,19 +38,22 @@ Each row identifies the field or a group of fields with the same authority and c
 
 `CV1` is the closed City.Core/City.ProjectFiles schema 1. `CA` is a proposed authored City document profile. Units/ranges below describe the field, while canonical source bytes keep their existing precision.
 
+After offline inspection, prioritize the District, Building and Establishment fields that support the approved authoring workflow. These fields still require a reviewed document contract.
+
 | Entity · field | Purpose and display | Source / current disposition | Visibility · editability · condition |
 | --- | --- | --- | --- |
 | City · Display title, extent, geometry counts | Identify the project and its map coverage. Metres and integer counts. | CV1 bounds and collections · Derived title/extent/counts. | Essential · generated · for a valid document; add disambiguating local label if no authored title. |
 | City · Name, description | Explain a settlement and permit name search. Short plain text; longer description on page. | CA city semantics · Document. | Essential name, Contextual description · author · omit absent description. |
 | City · Seed, format, generator/rules, result | Reproduce and identify geometry. Signed Int64 decimal seed, exact version/hash. | CV1 origin and result · Exists/Diagnostics. | Advanced seed for an explicit generate action; Document info/Diagnostics read for exact origin and digests. |
-| District · Name, purposes, area, constituent places | Describe a named part of the City. Tags, m² only with validated geometry, linked count/list only with known coverage. | CA district, grouping/outline and member refs · Document. | Essential name/purposes, Contextual area and typed refs · author. |
+| District · Name, classifications, constituent places and area | Create a named part of the City and navigate its associated places. Use tags for classification and show m² only when geometry is validated. | CA district and typed member refs · Document. | Essential name/classifications, Contextual links and optional area · author. |
 | Street · Name or label, junctions, length, width | Locate the segment, read endpoints and size. Metres. | CV1 segment/refs and fixed road rules · Exists/Derived. CA author name/hierarchy · Document. | Essential label, Contextual ends and length, Advanced width · generated in v1; future author fields in CA. |
 | Intersection · Junction label and streets | Navigate from a junction to connected streets. Local x/y in metres on demand. | CV1 point and inverse street references · Exists/Derived. | Essential label, Contextual streets, Advanced coordinates · generated. |
 | Block · Label, block area, boundaries | Understand the block and navigate bounding streets/lots. m² and links. | CV1 rect, street IDs and lot parent refs · Exists/Derived. | Essential label and area, Contextual links · generated; proposed previewed shape edits require CA. |
 | Lot · Label, frontage, area, parent block | Locate parcel and its relevant street. Metres/m² and refs. | CV1 rect/front-street/block refs · Exists/Derived. | Essential label and street, Contextual area/buildings/block · generated; future editor subject to frontage validation. |
 | Building · Label, footprint area and lot | Identify persistent document geometry. m² and local typed lot link. | CV1 footprint rect and lot ref · Exists/Derived. | Essential label, Contextual area/lot · generated; exact vertices Advanced if applicable. |
-| Building · Use, entrances, floors and hosted establishments | Explain current authored function and locate contents. Tags, typed links and labelled relationships. | CA physical/functional refs · Document. | Contextual · author · separate from ownership and live placement. |
-| Establishment · Name, function, host places, people | Navigate a shop/tavern, its venues and named authored associations. | CA establishment and relation records · Document. | Essential name/type, Contextual hosts/related people · author · show named role and authored source. |
+| Building · Authored name, description, purposes and hosted establishments | Explain the building and follow each use or hosted place. The authored name can supplement the footprint label. | CA building metadata and hosted-establishment refs · Document. | Essential name, Contextual description/purposes and typed links · author. Tenancy and title use distinct relations where supported. |
+| Building · Entrances and floors | Navigate the supported physical interior. | CA interior refs · Document, later. | Contextual · author once the interior contract exists. |
+| Establishment · Name, function, host places and authored associations | Navigate a shop or tavern, its physical host, and any typed tenancy, ownership or related-person references. | CA establishment and relation records · Document. | Essential name/type, Contextual hosts and named relation roles · author · indicate authored provenance. Show observed facts only with their own source. |
 | Establishment · Services, offers and prices | Compare authored offers using quantity, unit and monetary denomination. | CA authored catalog · Document. | Contextual · author · omit amounts without defined units, separate author values from observations. |
 | Floor · Label, elevation, links | Orient within a City building. Level label, m above local datum where supported. | CA interior/floor definition · Document. | Essential label, Contextual stairs/ramps and adjoining floors, Advanced elevation · author. |
 | Room · Label, purpose, area, entrances, contents | Find a room and its authored functions. m², links and grouped objects. | CA interior/room definition · Document. | Essential label/purpose, Contextual remaining fields · author; geometry Advanced. |
@@ -65,17 +68,20 @@ Each row identifies the field or a group of fields with the same authority and c
 
 `DV` is the current versioned Dungeon model and validated codec. `DA` is proposed document authoring semantics. Display floor/room/corridor entities even without optional text. Exact command and reader support is version-dependent.
 
+After the passage navigation foundation, prioritize a room's name, purpose, description, contents list, and links to a specific door or mechanism and its connected room. The list remains usable for items with no exact position.
+
 | Entity · field | Purpose and display | Source / current disposition | Visibility · editability · condition |
 | --- | --- | --- | --- |
 | Dungeon document · Title, floor/room count, connectivity, draft/validated | Orient and assess traversal/authoring state. Counts and actionable warnings. | DV title/collections/state and topology · Exists/Derived. | Essential title/status, Contextual counts/reachability · current draft state from validator; editable title only when a reviewed command supports it. |
 | Dungeon document · Seed/profile, rules, packs, digest | Reproduce the generator configuration and identify document/pack versions. | DV origin and pack lock · Exists/Diagnostics. | Advanced seed/profile during generation, Diagnostics exact origin/version/digests · generated/current document read. |
 | Floor · Label, elevation, rooms and vertical links | Orient on current floor and understand floor changes. Metres relative to datum. | DV one floor/elevation and room refs · Exists/Derived; DA vertical connections · Document. | Essential label, Contextual rooms, Advanced elevation · read currently. Future author for floor and links. |
-| Room · Display name, role, description, tags | Explain what the room is and support searching. | DV label override, definition, content snapshot/tags and Entrance/Exit/Room role · Exists. DA description/purpose beyond catalogue · Document. | Essential label/role, Contextual tags/description · label override author; derived labels/roles generated except approved role commands. |
+| Room · Display name, role, purpose, description and tags | Explain what the room is and support searching. | DV label override, definition, content snapshot/tags and Entrance/Exit/Room role · Exists. DA authored purpose and description beyond catalogue · Document. | Essential label/purpose, Contextual role/tags/description · author through the supported profile and commands. |
+| Room · Contents | Open authored objects, furniture, containers, documents, hazards and points of interest in a structured list. | DA typed content and containment refs · Document. | Contextual · author · exact positions optional. Mark empty only for a known complete authored list. |
 | Room · Floor, area, passages, shape | Select a room from the map/list and understand connections. m²/metres and typed refs. | DV polygon/FloorId, ConnectionModel and route collection · Exists/Derived. | Contextual floor/area/passages, Advanced geometry · preview edits through DV commands where profile permits. |
 | Connection · From/To rooms, corridor/doors, passage identity | Disambiguate parallel passages and traverse the exact relationship. Friendly endpoint labels and passage number/label. | DV ConnectionModel, Corridor.ConnectionId and Door refs · Exists/Derived. | Essential endpoints, Contextual exact passage children · edits through supported commands; duplicate endpoints always disambiguated. |
 | Corridor · Route/length, floor, attached doors | Understand route shape and its access points. Mode and approximate length in m when valid. | DV route, polygon and refs · Exists/Derived. | Essential type, Contextual doors/length/floor, Advanced routing shape · edit only command-supported parameters. |
 | Door · Label/kind, width, room and passage | Identify the opening and endpoints. Width in m from supported segment geometry. | DV definition and endpoints, RoomId/CorridorId · Exists/Derived. | Essential type, Contextual width/links, Advanced endpoints · preview supported edits. |
-| Door · Material, mechanism and restrictions | Explain authored function and who can pass in the design. Names and links. | DA typed mechanism/restriction; existing definition name if available · Document for typed fields. | Contextual · author. Runtime access belongs to Atlas’s admitted sources. |
+| Door · Material, mechanism and authored access | Explain the design intent and follow the key or mechanism that operates this exact door. | DA typed mechanism/restriction; existing definition name if available · Document for typed fields. | Contextual · author · label as Authored access. Observed access has its own source. |
 | Entrance · Label, entry room and outbound links | Understand where exploration starts. | DV EntryRoomId/role and graph · Exists/Derived. | Essential label/start, Contextual connections · edit only via admitted room-role command. |
 | Exit · Label, exit room and inbound links | Find egress and its routes. | DV ExitRoomId/role and graph · Exists/Derived. | Essential label/target, Contextual connections · edit only via admitted room-role command. |
 | Geometry control point · Kind, X/Y and route or room | Precisely shape a wall or spline. Local metres with 0.005 m where the support type uses half cm. | DV polygon/Bezier/control data · Exists. | Advanced in geometry mode · author through constrained preview and validation. |
@@ -111,7 +117,7 @@ Each row identifies the field or a group of fields with the same authority and c
 | Faction · Name, membership, affiliations and places | Expose real memberships or claims. | Faction/claim semantics and owning data · Integration; missing territory/use relation · Domain. | Essential name/type, Contextual time-scoped relations. Faction membership never implies political support. |
 | Activity · Kind, stage, actor/participants, time/place | Explain a supported current or retained action. Human stage, instant or interval and precision. | Core/P18 bounded activity facts · Integration. Populated joint P20 facts require their own admission. | Contextual. Participants, history and placement require the same compatible profile/boundary. |
 | Object · Name/kind, quantity/unit, custodian/owner, place | Locate object or aggregate inventory row and read who holds it. | Existing item definitions, inventory/account/market owners · Integration; stable per-object identity/location needs Domain where only stock exists. | Essential known name, Contextual quantities/typed holder and validated placement. |
-| Historical event · Type, occurrence, participants, physical context and outcome | Explain the incident and maintain an at-event view. | HIST selected records and event location/identity resolution · Integration; exact place/temporal links where missing · Domain. | Essential title/time, Contextual at-event facts and supported causal links. Preserve labels and location precision as recorded. |
+| Historical event · Type, occurrence, participants, physical context and outcome | Give the world observer a factual account at occurrence. The first proposed family is prison escape. | HIST retained event and occurrence references · Integration; finer spatial facts or causal links require supporting sources. | Essential title/time, Contextual actor, at-event Location, outcome and any resolved causal link. Mark unresolved references and keep current placement separate. |
 | All · Technical identity and capture/integrity details | Diagnose provenance, compatibility and rejection. | Profile envelope, local document or runtime capture metadata · Diagnostics. | Diagnostics, copy on explicit request. No hidden transport powers. |
 | Person/Activity · Classes, level, HP, initiative, THAC0, dice | Optional future mod concepts only. | Base product · Excluded. | Omit base fields. A separately admitted mod may expose its own capabilities. |
 
@@ -138,14 +144,15 @@ City elements                     Settlement map                     Building 12
 Project saved • Authored document                                     [Document information]
 
 DISTRICT DETAIL
-[Back]  Market Quarter · authored district   [Show on map]
-Places [North Market] [Workshop Row]  Streets [River Road]
-[Description] [Related places]   Associated guards only where supported.
+[Back]  Market Quarter · authored district   [Edit name and classification]
+Classification Commercial   Buildings [Building 12]
+Establishments [General Store]   [Show on map] when district geometry exists.
 
 BUILDING DETAIL
-Building 12 · document geometry   [Lot 4] [Show on map]
-Hosted uses [Workshop] [Tavern]     [Floors] if defined
-Ownership, current presence and structural history use separate sections when observed.
+Building 12 · authored name: North Market Hall   [Lot 4] [Show on map]
+District [Market Quarter]   Purpose Market hall   [Edit name and purpose]
+Hosted establishments [General Store]   [Link establishment]
+Footprint stays the same when the author edits its name, use or associations.
 
 SHOP / ESTABLISHMENT DETAIL
 General Store · [Building 12] · Day 42, paused
@@ -168,9 +175,10 @@ Unreachable rooms in this draft   [Fit] [Zoom] [Show routes]          [Geometry]
 
 ROOM DETAIL
 [Dungeon] [Floor] [Room A]     Storage · authored
-Purpose and description       [Contents: Brass key]
-[Door B] → [Room C]           [Show exact passage] [Preview room geometry]
-Observed access/presence appears only under an admitted world binding.
+Purpose and description       Contents [Chest] → [Brass key]
+Brass key operates [Door B] → [Room C]    [Show exact passage]
+[Edit contents] [Link mechanism]   Authored access · Key operates door
+The contents list works without object positions.
 
 ATLAS WORKSPACE
 [Back] [Forward] [Search world] [Map] [Encyclopedia] [Chronicle]
@@ -214,12 +222,13 @@ Search “store”  [Type filter] [Active observation]  [Clear]
 Open result, follow [Owner], then Back restores result, filter, zoom and keyboard focus.
 
 CHRONICLE
-[World] [City] [Person] [Place]  [Date range] [Event type]
-Day 142 · [Reported theft] · [Silver Fox Tavern]
-[Show event]  [Physical context at occurrence]  [Related retained records]
+World observer   [Date range]   Retained prison escapes in this view
+Day 142 · [Prison escape] · [Recorded Location]
+[Show event]   [Coverage]
 
 HISTORICAL EVENT
-Day 142 · Necklace stolen     Place at occurrence: [Storage room] if recorded
-[Affected person] [Item] [Discovery record] [Arrest record]
-Location precision, source and supported links are visible. [Event provenance]
+Day 142 · Prison escape     Actor [Person] if resolved
+Place at occurrence [Recorded Location]   Outcome Escaped
+[Origin decision] if supported   [Event provenance]
+Location precision and unresolved references remain visible.
 ~~~

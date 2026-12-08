@@ -1,10 +1,10 @@
 # Simulation ecosystem product plan
 
-**Initial proposal · 8 December 2026 · Product Architect**
+**Product direction updated · 8 December 2026 · Product Architect**
 
 Help authors make useful places offline, then let explorers follow those places into a living world when a supported observation can connect them. City Studio should make a settlement understandable and editable. Dungeon Studio should make an explorable place readable and testable. Atlas should answer where something is, who or what is related to it, and what the simulation actually observed. Simulation Lab should explain how the run produced its evidence. Fabula should make selected retained history readable and traceable.
 
-The first investment is faster exploration of what already exists. Dungeon Studio has sufficient geometry and generation breadth to benefit from better selection and inspectors now. Atlas can make typed references navigable from its existing observations. City Studio needs a useful offline inspection and sharing workflow before its first freeform editor or extra generator. Keep these three proposals independently deliverable and outside the active City-first V2 release sequence.
+The first investment is faster exploration of what already exists. City Studio starts with offline inspection and navigation. Dungeon Studio starts with exact passage selection and directory navigation. Atlas starts with typed reference navigation over existing observations. The product owner approved urban semantics as the next City priority, room content as the next Dungeon priority, and an omniscient world observer as Chronicle/Fabula’s first audience. These decisions set relative product priorities. Vertical Slice V2 remains the active execution priority.
 
 | Review area | Document |
 | --- | --- |
@@ -20,6 +20,7 @@ The first investment is faster exploration of what already exists. Dungeon Studi
 | --- | --- |
 | Established architecture | Source of domain semantics and owner boundaries. See the pinned sources in the capability assessment. |
 | Product-owner requirement | Standalone Studios, connected Atlas exploration, meaningful entity links, independent treatment of related and present people, factual Chronicle/Fabula, ruleset independence, real-code extensibility, application independence and exclusion of VTT. |
+| Product-owner-approved direction | City semantics first, Dungeon content first, and a bounded omniscient observer for Chronicle/Fabula. See the [decision record](05-review-handoffs.md#product-owner-decisions). |
 | Product recommendation | A reviewable outcome, including the local milestone labels in this package. |
 | Exploratory alternative | A choice to compare using a concrete user workflow. |
 | Open architecture question | A question about governing contracts, owners or compatibility for Architecture General. |
