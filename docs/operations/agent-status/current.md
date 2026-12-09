@@ -2,7 +2,7 @@
 
 **Agent/role:** Simulation Release Orchestrator
 
-**Updated:** 2026-12-09 20:31:11 UTC
+**Updated:** 2026-12-09 20:40:03 UTC
 
 **Assignment:** Recover the interrupted Dungeon Studio validation handoff and establish persistent sanitized agent reporting.
 
@@ -49,12 +49,20 @@ not Dungeon Studio.
 ## Blocker, authorization and next action
 
 The test-only f46 candidate has not passed its authorized build or Headless
-suite. The original one-off process caller is not in the repository candidate,
-so the new guard is not yet wired into an actual Process.Start path. The exact
-Headless test tokens also need confirmation against the prior owner-approved
-command record; the checked-in full-suite script has a shorter token list.
-Prepare and independently review that exact consumer package before requesting
-fresh direct authorization. No automatic retry is permitted.
+suite. The user confirmed the exact Headless vector for the package:
+
+```text
+test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false
+```
+
+That confirmation closes the vector-selection question. The original one-off
+process caller is still absent from the repository candidate, so the reviewed
+guard is not wired to an actual Process.Start path. The actual historical
+runtime array remains unknown; the stopped attempt is not evidence of a build
+or test failure. The replacement package is not ready until its real consumer
+uses the returned validated vector, preserves protected mismatch diagnostics,
+and receives review at the integrated exact tip. Only then request fresh direct
+execution authorization. No automatic retry is permitted.
 
 This report contains only handoff-level sanitized facts. The native attempt's
 private execution records and previous d69 evidence remain in their existing
@@ -64,7 +72,9 @@ custody. The report does not replace either record or authorize a run.
 
 - **Owner:** Dungeon Studio Orchestrator, for the future bounded build/test
   attempt after receiving direct authorization.
-- **Release:** finish review/package readiness and request that authorization.
-- **Pending handoff:** confirm the intended full Headless-test vector from the
-  prior command package. The user action is a new direct authorization only
-  after the corrected package is independently reviewed and ready.
+- **Release:** finish consumer integration/review and package readiness before
+  requesting a new direct authorization.
+- **Resolved handoff:** the user confirmed the exact full Headless-test vector
+  shown above. Remaining handoff: provide the actual caller through an approved
+  route or integrate the guard in the owning wrapper, then independently review
+  the complete execution package. A handoff does not authorize execution.
