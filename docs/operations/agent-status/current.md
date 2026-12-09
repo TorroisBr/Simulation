@@ -1,80 +1,41 @@
-# Release Orchestrator — current status
+# City Studio owner — current status
 
-**Agent/role:** Simulation Release Orchestrator
+**Agent/role:** Simulation UI Orchestrator / City Studio owner  
+**Updated:** 2026-12-09 20:58:34 UTC  
+**Assignment:** City Studio 1 design-only checkpoint for offline inspection and navigation of existing City v1 documents.  
+**Status:** Design successor committed. Fresh exact-tip reviews remain pending. Implementation and executable validation are not authorized.
 
-**Updated:** 2026-12-09 20:40:03 UTC
+## Candidate and source identity
 
-**Assignment:** Recover the interrupted Dungeon Studio validation handoff and establish persistent sanitized agent reporting.
+- **City source base:** `75d72047e56339382b10e39bd7fde941bec40291`, tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`; CityStudio subtree `d01ba58e24c9b51dfc6e22854e54d70a75799665`.
+- **Shared Viewport pin:** source `b0e6130f44b6be62f4b9f26ea2ece22b47eef4c8`, subtree `8f7b204878c1235b1e0c049762daff537407c92b`.
+- **Design candidate:** branch `codex/city/studio-1-design-20261209`, commit `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, parent `033a816ecc6358b8758969bbdf1906f5225a9bc4`. The local candidate is docs-only and clean; its branch is not published remotely.
+- **Design file:** `docs/architecture/vertical-slice/CITY_STUDIO_1_TECHNICAL_DESIGN.md`.
 
-**Status:** Dungeon correction package in preparation; the previous attempt stopped before build. No retry is authorized.
+## Work completed
 
-## Candidate and accepted results
+The design keeps City v1 schema, IDs, generator, materialized geometry, canonical bytes, and Shared Viewport authority unchanged. It defines snapshot-instance action guards, preserves context when same-seed Generate verifies without publishing, keeps filtered-out selection visible, and reveals validated offscreen geometry with existing viewport pan while preserving scale. It explicitly scopes a snapshot-bearing `CityCanvas.SelectionPicked` event and records the Atlas restore chronology without making it a standalone City prerequisite.
 
-- **Dungeon candidate:** `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree
-  `8cd8bda93220553d6cfdb0c921eda038e0586e99`, parent
-  `d69dc29011950c81adb5932c64ae14b49502a1d1`. Its change is test-only and its
-  exact-tip independent review was reported PASS. Its branch is local-only; no
-  matching `origin` branch existed at the last remote check.
+**Owner-reported cumulative result:** City Foundation v1 was previously accepted and closed PASS. No native acceptance was repeated for this design assignment.
 
-### Owner/custodian handoff facts
+## Validation and independent review
 
-- Prior d69 test outcome: 99 passed, 2 failed, 0 skipped, 101 total. It remains
-  a separate failed run and does not transfer to f46.
-- For the f46 authorized attempt, the custodian reports SDK 10.0.404 probe
-  exit 0; argument preflight failed before build; build starts 0; test starts
-  0; build/test native exits unavailable; product validation `NOT_EXECUTED`.
-  The mismatch came from a count-plus-single-index guard. The actual runtime
-  array was not captured, so the original shape/indexing cause remains unknown.
-  Private execution records remain in their existing custody and were not
-  inspected for this report.
+- Documentation `git diff --check`: **PASS**; candidate worktree is clean.
+- Restore/build/test/publish: **NOT_EXECUTED**; no executable validation was authorized or run.
+- **Owner-reported by Release:** Architecture General returned `NEEDS_CHANGES` on predecessor `033a816ecc6358b8758969bbdf1906f5225a9bc4`; those findings are addressed in this successor.
+- **Independently read in the Dungeon Studio Architect chat:** Dungeon Studio Architect returned `NEEDS_CHANGES` on earlier design `2d8653720c3194cfdb320061ea3368adebb840fe`; its same-seed and snapshot-instance findings are addressed here.
+- Exact-tip review of `93e07574a776ac8fd49aa637a7411a0754d1c00f`: **PENDING**.
 
-## Work completed in this continuation
+## Dependencies, blocker, and authorization
 
-The separate tooling candidate is
-`3945330180588b0e749be7956eca862dcd2acdbf` / tree
-`eb1edd9400077d17e41cca620cd4d8a17e791538`, parent
-`baaaf9f1388e1f6c3cff69e2b4f9a1a4779e7b83`, based on f46. Its branch is local
-only. The module validates the complete one-dimensional argument array with
-ordinal token comparisons, rejects scalar and malformed forms, and provides a
-create-new diagnostic writer for an already-protected evidence root. The
-independent exact-tip review passed for this bounded guard scope.
+Fresh exact-tip review is needed from Architecture General and Dungeon Studio Architect. A pending handoff is identified as **CS1-DESIGN-REVIEW-93E07574**: sender Simulation UI Orchestrator; recipients Architecture General and Dungeon Studio Architect; requested action exact-tip read-only design review; subject the candidate above; authorization status not sent.
 
-Independently verified in this continuation: the exact f46 identity/tree, the
-tool candidate identity/tree and parent, the tooling-only three-file diff,
-115 PowerShell synthetic assertions, zero parser errors, and exact-tip review
-PASS for the bounded helper. No `dotnet`, build, product test, or application
-process was started. These checks qualify only the helper's synthetic contract,
-not Dungeon Studio.
+Automatic review rejected the prior attempts to message those two chats because direct user authorization to post persistent messages to those destinations was not established. No messages were sent through another route. Direct user authorization is the remaining communication dependency.
 
-## Blocker, authorization and next action
+No City implementation, restore, build, test, publication, promotion, or architecture change is authorized by this status report. The Atlas audit-enabled restore history is not a CityStudio prerequisite; an authorized standalone implementation will still require its own audit-enabled locked restore and applicable qualification.
 
-The test-only f46 candidate has not passed its authorized build or Headless
-suite. The user confirmed the exact Headless vector for the package:
+## Reporting inputs and next action
 
-```text
-test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false
-```
+The `codex/status/release` report and reporting registry were read. Release's report had no City-specific handoff. No City, Product, Architecture General, or Dungeon Studio Architect status branch was present when checked.
 
-That confirmation closes the vector-selection question. The original one-off
-process caller is still absent from the repository candidate, so the reviewed
-guard is not wired to an actual Process.Start path. The actual historical
-runtime array remains unknown; the stopped attempt is not evidence of a build
-or test failure. The replacement package is not ready until its real consumer
-uses the returned validated vector, preserves protected mismatch diagnostics,
-and receives review at the integrated exact tip. Only then request fresh direct
-execution authorization. No automatic retry is permitted.
-
-This report contains only handoff-level sanitized facts. The native attempt's
-private execution records and previous d69 evidence remain in their existing
-custody. The report does not replace either record or authorize a run.
-
-## Dependencies and pending handoffs
-
-- **Owner:** Dungeon Studio Orchestrator, for the future bounded build/test
-  attempt after receiving direct authorization.
-- **Release:** finish consumer integration/review and package readiness before
-  requesting a new direct authorization.
-- **Resolved handoff:** the user confirmed the exact full Headless-test vector
-  shown above. Remaining handoff: provide the actual caller through an approved
-  route or integrate the guard in the owning wrapper, then independently review
-  the complete execution package. A handoff does not authorize execution.
+**Recommended next action:** obtain direct user authorization to send the two exact-tip review requests; incorporate any resulting review findings, then return the design candidate to Release for the next authorization decision.
