@@ -1,80 +1,35 @@
-# Release Orchestrator — current status
+# Orchestrate Simulation / Core — current status
 
-**Agent/role:** Simulation Release Orchestrator
+**Agent/role:** Orchestrate Simulation / Core
 
-**Updated:** 2026-12-09 20:40:03 UTC
+**Updated:** 2026-12-09 20:59 UTC
 
-**Assignment:** Recover the interrupted Dungeon Studio validation handoff and establish persistent sanitized agent reporting.
+**Assignment:** Complete the bounded independent review of the Dungeon Studio test-only successor. The existing Core/Host City-first and population-producer responsibilities remain separate standing work; this report does not start or change product work.
 
-**Status:** Dungeon correction package in preparation; the previous attempt stopped before build. No retry is authorized.
+**Status:** The static review is complete. No product build, test, publication, or application execution occurred in this reporting checkpoint.
 
-## Candidate and accepted results
+## Exact identities and work completed
 
-- **Dungeon candidate:** `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree
-  `8cd8bda93220553d6cfdb0c921eda038e0586e99`, parent
-  `d69dc29011950c81adb5932c64ae14b49502a1d1`. Its change is test-only and its
-  exact-tip independent review was reported PASS. Its branch is local-only; no
-  matching `origin` branch existed at the last remote check.
+- **Reviewed candidate:** Dungeon Studio commit `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree `8cd8bda93220553d6cfdb0c921eda038e0586e99`, parent `d69dc29011950c81adb5932c64ae14b49502a1d1`. The reviewed change is limited to `DungeonStudio/tests/Dungeon.Studio.Tests/MainWindowHeadlessTests.cs`.
+- **Independent review:** PASS, no findings within the requested test-only scope. I checked the production 50 cm snap and room/passage hit-test path against the rejected-room fixture, and checked that keyboard focus follows the displayed passage-directory order while parallel-cue identity assertions remain sorted.
+- **Source checks:** `git diff --check` PASS, as recorded for the candidate. This status report does not claim a build or test result for f46.
 
-### Owner/custodian handoff facts
+## Validation and provenance
 
-- Prior d69 test outcome: 99 passed, 2 failed, 0 skipped, 101 total. It remains
-  a separate failed run and does not transfer to f46.
-- For the f46 authorized attempt, the custodian reports SDK 10.0.404 probe
-  exit 0; argument preflight failed before build; build starts 0; test starts
-  0; build/test native exits unavailable; product validation `NOT_EXECUTED`.
-  The mismatch came from a count-plus-single-index guard. The actual runtime
-  array was not captured, so the original shape/indexing cause remains unknown.
-  Private execution records remain in their existing custody and were not
-  inspected for this report.
+- **f46 build/tests:** `NOT_EXECUTED` in the reviewed candidate. The Release report says its later attempt stopped at argument preflight before build: build starts 0, test starts 0, native build/test exits unavailable. This is Release/custodian-reported; it is not a product build or test failure.
+- **Earlier d69 run:** Release reports 99 passed, 2 failed, 0 skipped, 101 total. That result belongs to d69 and does not transfer to f46.
+- No Dungeon Studio or other product process was started during my review.
 
-## Work completed in this continuation
+## Separate Core/Host responsibilities
 
-The separate tooling candidate is
-`3945330180588b0e749be7956eca862dcd2acdbf` / tree
-`eb1edd9400077d17e41cca620cd4d8a17e791538`, parent
-`baaaf9f1388e1f6c3cff69e2b4f9a1a4779e7b83`, based on f46. Its branch is local
-only. The module validates the complete one-dimensional argument array with
-ordinal token comparisons, rejects scalar and malformed forms, and provides a
-create-new diagnostic writer for an already-protected evidence root. The
-independent exact-tip review passed for this bounded guard scope.
+- The Core/Lab work continues to use noncanonical development baseline `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027b9eae3d0e79d8e49bd3fd1814` for its existing approved scope.
+- The separate population producer candidate is `e00b7146a2a158a2a55a4a061f73e14181d78755`. Its focused producer result is reported as 2/2; that does not establish the production .NET 10 Host response body or paired Atlas conformance.
+- No Core/Host build, publication, launch, or repeat validation was performed in this reporting checkpoint. Existing authorization boundaries remain unchanged.
 
-Independently verified in this continuation: the exact f46 identity/tree, the
-tool candidate identity/tree and parent, the tooling-only three-file diff,
-115 PowerShell synthetic assertions, zero parser errors, and exact-tip review
-PASS for the bounded helper. No `dotnet`, build, product test, or application
-process was started. These checks qualify only the helper's synthetic contract,
-not Dungeon Studio.
+## Dependencies, blocker, and next action
 
-## Blocker, authorization and next action
+- **Dungeon:** The Release report identifies the next dependency as integrating the reviewed argument guard with its actual process caller, then completing exact-tip review and obtaining fresh direct execution authorization before any build/test attempt. The existing f46 review does not authorize execution.
+- **Core/Host:** Continue only the already-authorized, separately owned work and preserve source-bound evidence. Do not infer Host or Atlas qualification from the focused producer result.
+- **Recommended next action:** Dungeon Studio Orchestrator completes the caller integration and reports a new exact candidate; Release coordinates the fresh execution authorization after package readiness. Core/Host work remains independent.
 
-The test-only f46 candidate has not passed its authorized build or Headless
-suite. The user confirmed the exact Headless vector for the package:
-
-```text
-test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false
-```
-
-That confirmation closes the vector-selection question. The original one-off
-process caller is still absent from the repository candidate, so the reviewed
-guard is not wired to an actual Process.Start path. The actual historical
-runtime array remains unknown; the stopped attempt is not evidence of a build
-or test failure. The replacement package is not ready until its real consumer
-uses the returned validated vector, preserves protected mismatch diagnostics,
-and receives review at the integrated exact tip. Only then request fresh direct
-execution authorization. No automatic retry is permitted.
-
-This report contains only handoff-level sanitized facts. The native attempt's
-private execution records and previous d69 evidence remain in their existing
-custody. The report does not replace either record or authorize a run.
-
-## Dependencies and pending handoffs
-
-- **Owner:** Dungeon Studio Orchestrator, for the future bounded build/test
-  attempt after receiving direct authorization.
-- **Release:** finish consumer integration/review and package readiness before
-  requesting a new direct authorization.
-- **Resolved handoff:** the user confirmed the exact full Headless-test vector
-  shown above. Remaining handoff: provide the actual caller through an approved
-  route or integrate the guard in the owning wrapper, then independently review
-  the complete execution package. A handoff does not authorize execution.
+This report is a sanitized status record. It does not qualify product behavior, promote a candidate, grant execution permission, or replace authoritative validation evidence.
