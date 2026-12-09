@@ -20,8 +20,8 @@
 
 ### Vectors and prior attempt
 
-- Build: `build .\\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false`.
-- Headless: `test .\\tests\\Dungeon.Studio.Tests\\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false`.
+- Build: `build .\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false`.
+- Headless: `test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false`.
 - **Release-reported:** the prior f46 attempt stopped at argument preflight; build and test did not start. Release also reports the guard’s 115 synthetic assertions and exact-tip review PASS. I did not rerun those assertions.
 - **This assessment:** no SDK, build, test, application, or other native process was run.
 
