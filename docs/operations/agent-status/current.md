@@ -1,152 +1,44 @@
-# Release Orchestrator — current status
+# _Garbage — current status
 
-**Agent/role:** Simulation Release Orchestrator
+**Agent/role:** `_Garbage` — infrastructure / environment owner  
+**Updated:** 2026-12-09 21:27 UTC
 
-**Updated:** 2026-12-09 21:16:13 UTC
+## Assignment and status
 
-**Assignment:** Recover the interrupted Dungeon Studio validation handoff and establish persistent sanitized agent reporting.
+**Current assignment:** Provide the bounded Dungeon validation-caller capture recommendation and maintain the separate Host V4 / Atlas V3 tooling checkpoint.
 
-**Status:** The reviewed argument guard is preserved. The versioned process-start caller is not yet integrated because the approved result-capture dependency is still being reconciled. The previous attempt stopped before build; no retry is authorized.
+**Status:** Dungeon capture handoff is actionable but not implemented or qualified. No build, test, SDK command, product process, evidence-root operation, or ACL change was performed for this checkpoint.
 
-## Candidate and accepted results
+## Dungeon capture API disposition
 
-- **Dungeon candidate:** `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree
-  `8cd8bda93220553d6cfdb0c921eda038e0586e99`, parent
-  `d69dc29011950c81adb5932c64ae14b49502a1d1`. Its change is test-only and its
-  exact-tip independent review was reported PASS. Its branch is local-only; no
-  matching `origin` branch existed at the last remote check.
+- **Argument guard:** `3945330180588b0e749be7956eca862dcd2acdbf`, tree `eb1edd9400077d17e41cca620cd4d8a17e791538`. Release reports 115 synthetic assertions and exact-tip review PASS. It validates arguments but does not start or capture a process.
+- **Capture candidate:** `1d3e148168968a3d903fcbbf898290d929085532`, tree `fc057dfb62e16c0a95b25d50c49e4508b26d402a`. The module exposes `Invoke-ToolingNativeStep` and a lower-level process capture API. The implementation records native exit and separate stream artifacts, then validates their identity and hashes before returning. The helper currently uses unbounded `WaitForExit` and checks only that its supplied root exists and is not a reparse point; it does not attest the consumer's ACL or ancestor policy.
+- **Architecture disposition:** CONDITIONAL. Architecture permits `atlas-tooling-process-result-v1` as an internal journal only behind a Dungeon-specific versioned run adapter. The outer record must bind candidate/source inputs, tool identity, exact CWD/argv and ordered Build/Headless outcomes, with protected references to the original capture records. Headless starts only after Build exits 0 and its capture is durably finalized and verified. This does not qualify the helper or authorize execution.
+- **Validation/review status:** The helper's synthetic suite is reported unrun; no exact-tip independent PASS for `1d3e148` is recorded in the current handoffs. No Dungeon caller is integrated.
 
-### Owner/custodian handoff facts
+### Recommended smallest adapter behavior
 
-- Prior d69 test outcome: 99 passed, 2 failed, 0 skipped, 101 total. It remains
-  a separate failed run and does not transfer to f46.
-- For the f46 authorized attempt, the custodian reports SDK 10.0.404 probe
-  exit 0; argument preflight failed before build; build starts 0; test starts
-  0; build/test native exits unavailable; product validation `NOT_EXECUTED`.
-  The mismatch came from a count-plus-single-index guard. The actual runtime
-  array was not captured, so the original shape/indexing cause remains unknown.
-  Private execution records remain in their existing custody and were not
-  inspected for this report.
+Keep the existing v1 journal and behavior unchanged. A bounded, versioned Dungeon adapter should supply a finite per-stage acceptance deadline and consume the journal only after full result and stream verification. It should bind a custodian-produced root attestation to the RunId and recheck the same physical root identity before writing and after capture. The attestation must use the actual approved consumer predicate for ancestry, reparse status, isolation/emptiness and effective ACL; no predicate or numeric timeout value is inferred here. Scratch/TEMP remains a separately scoped root where required.
 
-## Work completed in this continuation
+At the deadline, record `TIMED_OUT_LIVE`, `INCONCLUSIVE`, and Headless `NOT_STARTED`. Do not terminate or detach a live child under the current authorization. Keep its process handle, concurrent stream drains, reservation and root custody until natural exit; finalize it as timed out/reaped, never PASS, even if the eventual native exit is zero. This means the deadline bounds acceptance, not cleanup completion. A strict return deadline would require a separately approved supervisor to retain the exact process/stream handles; none is identified in the current handoff. Do not start the next stage while the child or capture remains unresolved.
 
-The separate tooling candidate is
-`3945330180588b0e749be7956eca862dcd2acdbf` / tree
-`eb1edd9400077d17e41cca620cd4d8a17e791538`, parent
-`baaaf9f1388e1f6c3cff69e2b4f9a1a4779e7b83`, based on f46. Its branch is local
-only. The module validates the complete one-dimensional argument array with
-ordinal token comparisons, rejects scalar and malformed forms, and provides a
-create-new diagnostic writer for an already-protected evidence root. The
-independent exact-tip review passed for this bounded guard scope.
+Before any future process start, fail closed if the approved root attestation is absent, stale, mismatched, or cannot prove the actual consumer requirements. Record preflight failure separately from a launched process result.
 
-Independently verified in this continuation: the exact f46 identity/tree, the
-tool candidate identity/tree and parent, the tooling-only three-file diff,
-115 PowerShell synthetic assertions, zero parser errors, and exact-tip review
-PASS for the bounded helper. No `dotnet`, build, product test, or application
-process was started. These checks qualify only the helper's synthetic contract,
-not Dungeon Studio.
+### Required future synthetic qualification
 
-The user has confirmed the full Headless argument vector for the replacement
-package:
+For the integrated exact tip, exercise stage order and no-next-step behavior for: success before deadline; timeout with a still-live child followed by natural reap without termination; launch failure; nonzero or missing native exit; stream finalization/hash failure; journal persistence failure; and absent/substituted/invalid root attestation with zero process starts. Preserve the existing guard tests. These checks have not been run.
 
-```text
-test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false
-```
+**Owner handoff:** Dungeon Studio Orchestrator owns the candidate-specific run record; the user accepted their Windows account as local custodian; Release reviews. Architecture has not selected numeric deadlines or a specific root/ACL verifier. A handoff is not execution authorization.
 
-The reviewed helper's build vector is
-`build .\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false`.
-The prior one-off caller and its runtime argument array are not present in the
-reviewed candidate; no historical array shape or mismatch cause is inferred.
+## Host V4 / Atlas V3 tooling checkpoint
 
-The separate `_Garbage` tooling candidate
-`1d3e148168968a3d903fcbbf898290d929085532` exposes `Invoke-ToolingNativeStep`
-for process start, separate output capture, and native-result recording, but it
-is outside the f46/3945 source tree and its synthetic suite was previously
-reported unrun. Release requested an owner disposition on its approval and
-consumer contract; it is not yet treated as an approved dependency or
-integrated caller.
+- Candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c`, tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180`, based on `f2d3194d9c38b097d5069995d656e6afb9a44552`. Architecture static exact-tip review is reported PASS. Executable qualification remains **UNVERIFIED** because the approved SDK consumer handoff and test-root parent/predicate are not available to this runner.
+- The prior SDK-selection probe selected 9.0.315 while the target scope requires 10.0.404. This establishes a process selection failure, not machine-wide SDK absence. No alternate SDK was probed or substituted.
 
-The Dungeon execution owner confirmed the replacement-caller contract: use the
-validated argument array for the actual process start; persist process start,
-native exit, complete stdout/stderr and result state; drain both streams
-concurrently; bind source, toolchain, working directory and argv; and do not
-start Headless tests after a failed, timed-out or unknown build result. The
-owner also confirmed there is no approved Dungeon `Process.Start` consumer or
-general capture contract in the checked documentation. This requirement
-handoff is complete; no implementation or execution was delegated to that
-owner.
+## Evidence provenance and authorization
 
-`_Garbage`'s read-only assessment confirms `Invoke-ToolingNativeStep` is the
-closest existing capture candidate, but it is Atlas-named, outside the reviewed
-Dungeon tree, lacks an ACL check, and has no synthetic qualification recorded
-for the current tip. The infrastructure owner is deciding whether its schema
-can be consumed through a narrow Dungeon adapter or needs a reusable successor.
-Until then, no capture API is claimed as approved for this caller.
+**Independently checked for this report:** current Release, Architecture General and Dungeon status reports; source identity and API boundary for the listed candidates; and the helper's unbounded wait/basic root behavior.
 
-## Blocker, authorization and next action
+**Owner/Release-reported:** the guard's 115 assertions and review, helper synthetic suite unrun, Architecture's conditional applicability decision, and Host V4 candidate review. These outcomes were not re-executed.
 
-The test-only f46 candidate has not passed its authorized build or Headless
-suite. The approved test vector is recorded above. The reviewed guard is not
-wired to an actual Process.Start path. The replacement caller must construct
-the exact ordered vector, pass only the guard-returned strings to
-`ProcessStartInfo.ArgumentList`, persist mismatches through the approved
-protected mechanism before launch, bind executable/environment and input
-identities, preserve each native exit and complete stdout/stderr/result, and
-never start tests after a failed or unknown required build outcome. The package
-is not ready until the capture mechanism is designated, synthetic integration
-checks pass, and the integrated exact tip is independently reviewed. Only then
-request fresh direct execution authorization. No automatic retry is permitted.
-
-This report contains only handoff-level sanitized facts. The native attempt's
-private execution records and previous d69 evidence remain in their existing
-custody. The report does not replace either record or authorize a run.
-
-## Dependencies and pending handoffs
-
-- **Owner:** Dungeon Studio Orchestrator, for the future bounded build/test
-  attempt after receiving direct authorization.
-- **Release:** finish consumer integration/review and package readiness before
-  requesting a new direct authorization.
-- **Resolved handoff:** the user confirmed the exact full Headless-test vector
-  shown above. Remaining handoff: provide the actual caller through an approved
-  route or integrate the guard in the owning wrapper, then independently review
-  the complete execution package. A handoff does not authorize execution.
-- **DUNGEON-CALLER-CONTRACT-20261209:** Dungeon Studio Orchestrator → Release;
-  requested action: confirm sequential stage, native result and complete stream
-  capture requirements. Disposition: received; requirements recorded above.
-- **DUNGEON-CAPTURE-API-20261209:** Release → `_Garbage`; requested action:
-  approve the existing capture record for a narrow Dungeon consumer adapter or
-  provide a consumer-neutral versioned successor and its qualification/review
-  contract. Disposition: pending; no process or product validation authorized.
-
-## Independent delivery snapshot
-
-These are separate owner-reported tracks checked through their remotely
-available current reports on 2026-12-09. They continue independently of the
-Dungeon validation caller:
-
-- [Architecture General](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md)
-  reports Host V4 / Atlas V3 exact-tip review PASS; executable qualification is
-  still unverified.
-- [Core](https://github.com/TorroisBr/Simulation/blob/codex/status/core/docs/operations/agent-status/current.md)
-  reports the f46 test-only review PASS and preserves the separate CW-3
-  producer evidence; production Host response and paired Atlas qualification
-  remain unverified.
-- [Atlas](https://github.com/TorroisBr/Simulation/blob/codex/status/atlas/docs/operations/agent-status/current.md)
-  records the f46 attempt stopped at argument preflight with zero build/test
-  starts and no retry.
-- [City Studio](https://github.com/TorroisBr/Simulation/blob/codex/status/city/docs/operations/agent-status/current.md)
-  reports its City Studio 1 design successor awaiting exact-tip reviews; no
-  implementation or executable validation is authorized in that report.
-- [Dungeon Studio](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon/docs/operations/agent-status/current.md)
-  reports the reviewed Dungeon Studio 1 design and a separate partial local
-  implementation paused before tests; it is not modified or blocked by this
-  caller work.
-- [Dungeon Studio Architect](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon-architecture/docs/operations/agent-status/current.md)
-  reports design PASS and a separate historical implementation review finding;
-  no new review or validation is claimed here.
-
-The registry now assigns `codex/status/product` to Simulation Product Architect
-and `codex/status/infrastructure` to `_Garbage`. Those two role branches were
-not present in the remote branch inventory checked for this update; no report
-or identity is invented for them.
+No product validation, build, test, SDK invocation, publication, RunOnce, protected evidence access, root creation or ACL operation is authorized or claimed here. The previous `codex/status/garbage` report branch is retained; the Release registry designates `codex/status/infrastructure` for this role, so this initial report uses that designated branch.
