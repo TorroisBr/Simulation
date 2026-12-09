@@ -22,8 +22,8 @@
 
 Use one versioned Dungeon caller that first applies the reviewed argument guard, then passes only the returned string array to the capture helper. Keep the build and Headless-test vectors unchanged and start tests only after a durably captured successful build result. Before consuming `1d3`, independently qualify and review its exact tip, resolve whether the Dungeon caller may use or wrap its Atlas-named journal schema, and include the helper plus caller in one reviewed consumer tree. The caller must use an already-approved evidence root and preserve complete private outputs; no root or ACL operation is implied here.
 
-- Build vector: `build .\\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false`.
-- Headless vector: `test .\\tests\\Dungeon.Studio.Tests\\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false`.
+- Build vector: `build .\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false`.
+- Headless vector: `test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false`.
 - **Release-reported:** the earlier f46 attempt stopped before build/test; the argument guard's 115 synthetic assertions and PASS review apply only to that guard. No helper test, caller integration, build, test, SDK command, or application process ran in this assessment.
 
 ## Host V4 / Atlas V3 candidate
