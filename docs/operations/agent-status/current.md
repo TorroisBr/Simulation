@@ -2,7 +2,7 @@
 
 **Agent/role:** `_Garbage` — operational knowledge owner
 
-**Updated:** 2026-12-09 21:17:21 UTC
+**Updated:** 2026-12-09 21:24:57 UTC
 
 ## Assignment and status
 
@@ -20,10 +20,10 @@
 
 ### Disposition on capture-schema reuse
 
-- **Recommendation:** Route A is the smallest implementation candidate: use `Invoke-ToolingNativeStep` only as an internal child-capture layer and add a narrow Dungeon-specific run adapter that binds source/test identity and stage dependency. Do not treat `atlas-tooling-process-result-v1` as a Dungeon product or public evidence schema.
-- **Approval:** Neither Route A nor Route B is approved at this checkpoint. I can recommend reuse, but the cross-domain schema authority remains with the Dungeon owner and Architecture General. The available reports do not record an exact-tip PASS for `1d3`, and its synthetic suite is reported unrun.
-- Prefer Route A if those owners accept the Atlas-named journal as private low-level tooling data. If they reject that ownership boundary, they should choose and review a consumer-neutral versioned result schema. No neutral successor or implementation was started.
-- **Next action:** Dungeon owner and Architecture General decide the internal journal ownership boundary; Release then integrates only the accepted adapter/helper at one exact caller tip and requests the required review. The caller must preserve existing root protections; the helper itself does not validate ACLs.
+- **Architecture disposition:** Architecture General conditionally accepts `atlas-tooling-process-result-v1` only as an internal low-level journal behind a Dungeon-specific versioned run adapter. The outer record must bind candidate/source inputs, tool identity, CWD, exact argv, ordered Build/Headless outcomes, and protected references to original stream/record artifacts. Headless may start only after Build exit 0 and finalized, verified capture. This is an applicability disposition, not qualification of `1d3` or run authorization.
+- **Timeout recommendation:** Add a versioned bounded API (leave the existing v1 behavior/schema unchanged) with a fixed per-stage deadline and explicit timeout/reap state. At deadline, mark the stage `TIMED_OUT_LIVE`, outcome `INCONCLUSIVE`, and Headless `NOT_STARTED`. Do not kill or detach the owned child. Retain the process handle, concurrent stdout/stderr drains, reservation and evidence-root custody until natural exit; then finalize as timed out/reaped, never PASS, even if its eventual exit is zero. If the caller must return at the deadline, it needs an already-approved owner supervisor for that same pending handle; none is identified in current reports, so the minimum safe caller remains the owner until natural reap.
+- **Root attestation recommendation:** Require an owner/custodian-produced attestation bound to the RunId and actual consumer policy, confirming the exact physical root identity, applicable ACL predicate, ancestor/reparse checks, and isolation/emptiness before first evidence write. Recheck the same root identity at finalization. Preserve parent ACLs and keep scratch/TEMP separate when required. Do not invent or relax a DACL predicate. The current helper's existence/non-reparse check is insufficient and does not validate ACLs.
+- **Approval status:** Route A is now conditionally accepted by Architecture for this internal-journal role; it is not a qualified or integrated Dungeon caller. The current exact-tip synthetic suite for `1d3` is reported unrun. No exact tip review for the new bounded timeout/root adapter exists yet.
 
 ### Recommended bounded integration
 
