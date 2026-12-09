@@ -1,11 +1,12 @@
 # City Studio 1 — Technical Design Proposal
 
-**Status:** Design candidate; ready for exact-tip technical review after the requested Dungeon Studio Architect input is recorded. This document does not authorize implementation. Release authorization remains required after independent review.
+**Status:** Successor design candidate addressing Architecture's `NEEDS_CHANGES` findings on commit `2d8653720c3194cfdb320061ea3368adebb840fe` and the specialized Dungeon Studio Architect's same-tip findings. Fresh exact-tip Architecture and specialized Dungeon Studio Architect reviews are pending. This document does not authorize implementation; Release authorization remains required.
 
 ## Checkpoint and baseline
 
 - **Checkpoint:** City Studio 1 (CS1), offline inspection and navigation of existing City Foundation v1 documents.
 - **Source base:** City Foundation v1 candidate commit `75d72047e56339382b10e39bd7fde941bec40291`, full tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`; `CityStudio/` subtree `d01ba58e24c9b51dfc6e22854e54d70a75799665`.
+- **Prior design tip:** commit `2d8653720c3194cfdb320061ea3368adebb840fe`, tree `ef7d4523d458240170be7203f2fcb62e3dce1917`; Architecture General and Dungeon Studio Architect returned `NEEDS_CHANGES`. This successor is based on that reviewable design tip and addresses the enumerated findings.
 - **Source branch:** `codex/city/studio-foundation-v1`, local tip at the source base. Its source worktree was clean when checked. No origin tracking ref was shown.
 - **Design branch:** `codex/city/studio-1-design-20261209`, created from that exact source base in an isolated worktree.
 - **Reviewed authorities:** City domain design `86315843d17db1f7016d865ea4898155583c142f`; exact v1 domain blob `af34cd80d8c5898165497873bcd6faeba231d0a5`; host handoff blob `dfda8de924d579c817f3c3444093657773680e6f`; independent v1 review recorded PASS in `CITY_FOUNDATION_V1_REVIEW.md`. Shared Viewport pin is source `b0e6130f44b6be62f4b9f26ea2ece22b47eef4c8`, subtree `8f7b204878c1235b1e0c049762daff537407c92b`.
@@ -33,18 +34,20 @@ Keep one active City snapshot, matching the current Studio session model. Search
 
 ## 2. Snapshot identity and interaction state
 
-The authoritative display snapshot remains the existing immutable `CitySnapshot`: its City document and canonical result digest. Identify its view context as `(documentId, resultSha256)`. Identify an element within it by its existing typed kind and stable ID; the combined view key is `(documentId, resultSha256, kind, id)`. This is UI state only and is never serialized.
+The authoritative display snapshot remains the existing immutable `CitySnapshot`: its City document and canonical result digest. Display `(documentId, resultSha256)` as document context and identify an element with its existing typed kind and stable ID. For event safety, bind every queued or delayed action to the exact `CitySnapshot` object instance; document ID and digest alone are insufficient because reopening identical bytes creates a new snapshot instance. Each list/search item and navigation entry retains its owning snapshot reference, and the canvas pick event reports the snapshot bound to the document it rendered. Every selection/navigation command accepts that expected snapshot and first requires `ReferenceEquals(expectedSnapshot, session.Current)` before resolving the typed ID or changing selection, history, or camera. These references are UI state only and are never serialized.
 
-Keep selection as one session-owned value. Map picking, list selection, search-result activation, and relationship-link activation all call the same selection/navigation entry point. That entry point:
+Keep selection as one session-owned value. Map picking, list selection, search-result activation, and relationship-link activation all call the same snapshot-bound selection/navigation entry point. That entry point:
 
-1. Confirms the snapshot identity still matches the current `CitySession.Current`.
-2. Resolves the stable ID and kind against the validated current document.
+1. Rejects a stale action unless its captured snapshot instance is still `CitySession.Current`.
+2. Resolves the stable ID and kind against that validated current document.
 3. Updates session selection and the in-memory navigation trail.
-4. Refreshes map highlight, list selection/scroll position, and Inspector from that same snapshot.
+4. Keeps the selected item exposed in the list and refreshes map highlight and Inspector from that same snapshot.
 
-Existing map hit precedence and geometry remain authoritative. List/search/link activation selects an existing entity; it does not move or alter geometry. A target that cannot be resolved in the active snapshot fails closed and leaves the current selection and navigation context intact.
+Existing map hit precedence and geometry remain authoritative. A map click already identifies a point in the visible map. Search/list/link activation may select an existing entity outside the current viewport; selection can ask the City viewport adapter to reveal it using only bounds resolved from the validated active snapshot and existing City map projection. Reveal uses the current Shared Viewport transform's projection and City-specific pan helper, keeps scale unchanged, and pans only far enough to place selected bounds within a small canvas inset. It does not fit, zoom, change geometry, or implement a second transform. If a valid finite bound or usable transform is unavailable, leave the camera unchanged, retain selection and list/Inspector synchronization, and show that the item could not be brought into view. A target that cannot be resolved in the active snapshot fails closed and leaves the current selection and navigation context intact.
 
-A related-link activation appends to a session-only breadcrumb/history. Direct selection from map, list, or search starts a new trail at the selected entity. Back returns to the previous resolvable entry. Successful Open or Generate publishes a new snapshot and resets selection/history as the current `CitySession.Publish` already resets camera and selection. Failed Open/Generate preserves the current snapshot, camera, selection, and history. Save does not change them. Nothing in this state enters canonical file bytes.
+Resolve the target record by typed kind and stable ID; do not derive coordinates from ID text. Building, Lot, and Block use their validated `Rect`; Street uses its resolved `FromId`/`ToId` intersections and the same 800 cm street surface and v1 orientation convention already used by City canvas drawing and picking; Intersection uses the existing 800 cm square centered on its validated coordinates. Require resolved references and finite, nonempty projected bounds. Project through `ViewportTransform.TryProject`, then use the existing City `TryPan` operation to minimally expose the bounds with up to 24 device-independent pixels of inset (capped at one quarter of the canvas dimension). If a target is larger than the available inset area, center its projected bounds without changing scale. If projection or pan fails, keep the prior camera.
+
+A related-link activation appends to a session-only breadcrumb/history. Direct selection from map, list, or search starts a new trail at the selected entity. Back returns to the previous resolvable entry. Successful Open or a Generate that publishes a new document snapshot resets selection/history as the current `CitySession.Publish` resets camera and selection. The existing same-seed Generate action verifies with `Regenerate` and does not publish; it preserves the exact snapshot instance, camera, selection, and history. Failed Open/Generate preserves current state. Save does not change it. Nothing in this state enters canonical file bytes.
 
 ## 3. Labels, search, and document context
 
@@ -56,6 +59,8 @@ Extend the existing City-specific element projection; do not add display-name fi
 - Labels are allowed to repeat. Each search/result row and Inspector includes the active `documentId`; include a short result-digest discriminator in the secondary context when needed to distinguish snapshots with the same document ID. The full digest remains available in document facts.
 - Search the current immutable snapshot over a bounded, explicit set of derived fields: kind, friendly label, stable ID, and existing relationship IDs/context. Use ordinal case-insensitive matching, independent of current culture. Empty query shows the normal supported-element list. No free-text is written into the City file and no external index is consulted.
 - Keep the existing deterministic element order and selection priority; search filters that projection rather than creating a second ordering authority.
+
+Filtering does not hide the current selection. If a map click, related link, or Back action selects an entity that does not match the active query, show it in a clearly separated, keyboard-accessible `Selected (outside search)` row above the filtered matches. Keep the query unchanged and do not count that pinned row as a search result. If the selected entity matches, show it once in the normal sorted results with the selected state. Clearing the query returns it to its ordinary position in the deterministic full list. The Inspector and row retain the same document context in both cases.
 
 ## 4. Allowed relationship graph and verification
 
@@ -84,8 +89,10 @@ For validation and action errors, use the existing `CityDiagnostic.Message` as t
 Simulation UI Orchestrator owns the standalone City Studio changes. The expected implementation cut is limited to:
 
 - `CityStudio/src/City.Studio/CitySession.cs`: snapshot-bound selected key and session-only navigation history; preserve current transactional publish/failure behavior.
-- `CityStudio/src/City.Studio/CitySelection.cs`: evolve existing typed element projection and preserve map-picking precedence.
+- `CityStudio/src/City.Studio/CitySelection.cs`: evolve existing typed element projection, retain its owning snapshot reference, and preserve map-picking precedence.
+- `CityStudio/src/City.Studio/CityCanvas.cs`: tag map-pick events with the exact snapshot bound to the rendered document; preserve hit precedence and geometry.
 - `CityStudio/src/City.Studio/CityNavigation.cs` (new): City-specific relationship index and verified navigation resolution, with no UI or persistence dependency.
+- `CityStudio/src/City.Studio/CityViewport.cs`: add a City-specific reveal helper that resolves finite bounds from validated City records and uses the existing Shared Viewport transform plus City pan operation without changing scale.
 - `CityStudio/src/City.Studio/MainWindow.cs`: local search controls, synchronized list/map/Inspector refresh, link activation, breadcrumb/Back, and readable diagnostics. Follow the existing small Avalonia code-behind host; do not introduce a generic UI framework.
 - `CityStudio/tests/City.Studio.Tests/CityStudioHeadlessTests.cs`: focused label, search, relation, selection synchronization, context-preservation, and error-presentation regressions.
 
@@ -101,7 +108,7 @@ Simulation UI Orchestrator owns the standalone City Studio changes. The expected
 
 ### Historical restore-gate reconciliation
 
-The earlier audit-enabled locked-restore issue was observed in the combined Atlas City Viewer consumer graph at candidate `dc68a219f6f704a8477264741208d973c2445732`. Its one diagnostic restore used invocation-scoped `NuGetAudit=false`; that established dependency resolution only and did not qualify the audit-enabled Atlas restore. It is a historical consumer/integration limitation, not a prerequisite for the independent City Studio design or implementation.
+The relevant restore history is for the combined Atlas City Viewer consumer graph, including candidate `dc68a219f6f704a8477264741208d973c2445732`. It includes an earlier late-authorization incident and later attempt 20, which ran with audit enabled and reported seven projects audited and zero skipped. An earlier diagnostic restore used invocation-scoped `NuGetAudit=false`; it established dependency resolution only. The cause of the original `NU1900` remains unknown; neither the diagnostic restore nor the attempt-20 audit counts should be described as resolving that cause without supporting evidence. These Atlas events are historical consumer/integration facts, not prerequisites for the independent City Studio design or implementation.
 
 Standalone City Studio still has its own real qualification gates: audit-enabled locked restore of `CityStudio/CityStudio.sln` using its pinned SDK and committed locks, Release build/tests, and offline Windows x64 publish. Do not disable audit, import Atlas assets/caches, or treat the Atlas diagnostic restore as City Studio evidence. If the standalone audit-enabled restore itself fails, classify and route that failure as a separate CityStudio environment dependency. The latest Atlas publication/tooling gates remain Release/Atlas-owned and do not serialize this independent Studio track.
 
@@ -116,6 +123,9 @@ No tests are run as part of this design task.
 - Search returns only supported records from the active snapshot, uses the specified fields and ordinal case-insensitive matching, and does not mutate the snapshot.
 - The relationship index contains exactly the forward/reverse links derived from v1 references; every activated target resolves to the expected type and ID. Broken/stale targets fail closed.
 - Selecting the same element from map, list, search, and a related link produces the same snapshot-bound selection, map highlight, list selected/scrolled row, and Inspector facts.
+- A delayed action captured from one snapshot is rejected after reopening identical bytes into a new `CitySnapshot` instance, even when document ID and digest match; the stale action cannot change the new selection, history, or camera. Same-seed Generate still verifies without publishing and preserves the exact snapshot and context, including a populated navigation trail.
+- With an active query, map/link/Back selection of a nonmatching entity remains visible in a separate selected row, keeps the query unchanged, and synchronizes the map and Inspector; a matching selected entity appears only once in the normal results.
+- Selecting a validated offscreen target pans its existing City map bounds into the canvas inset through the current Shared Viewport transform without changing scale. If bounds or transform cannot be validated, selection/list/Inspector still update and the camera remains unchanged with a readable status.
 - Breadcrumb/Back follows only validated references. Direct selection starts a new trail. Successful Open/Generate resets trail and selection; Save preserves them; failed Open/Generate preserves snapshot, camera, selection, and trail.
 - Diagnostics show the existing readable message while retaining code and JSON Pointer; unknown codes remain safe and visible.
 - Existing map pick precedence and fencepost behavior are unchanged.
@@ -135,4 +145,4 @@ Use only the standalone `CityStudio/` restore graph, SDK `10.0.404`, and committ
 
 ## 9. Readiness and remaining gates
 
-The accepted City v1 schema, stable identifiers, typed references, materialized geometry authority, and CityStudio ownership provide the semantic basis for this follow-on. This proposal makes no new product or architecture claim. The specialized Dungeon Studio Architect input requested by Release is pending; incorporate it before marking the design implementation-ready. Independent exact-tip technical review is also pending. Only after both are resolved may Release authorize the bounded implementation. No implementation, build, test, restore, or publication is authorized by this proposal.
+The accepted City v1 schema, stable identifiers, typed references, materialized geometry authority, and CityStudio ownership provide the semantic basis for this follow-on. This proposal makes no new product or architecture claim. Architecture returned `NEEDS_CHANGES` for the prior exact-tip candidate; this successor addresses its three findings and the two specialized review findings. Fresh exact-tip Architecture and specialized Dungeon Studio Architect reviews are pending. Only after both are resolved may Release authorize the bounded implementation. No implementation, build, test, restore, or publication is authorized by this proposal.
