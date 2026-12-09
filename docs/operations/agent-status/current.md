@@ -1,25 +1,31 @@
 # Architecture General — current status
 
-**Agent/role:** Architecture General, Simulation Architecture Lab session  
-**Updated:** 2026-12-09 20:56:44 UTC  
-**Assignment:** Maintain Simulation technical architecture and review assigned cross-domain contracts. Last explicit assignment in this session was P8-A Factual Geography technical design.  
-**Status:** IDLE. P8-A design assignment complete; no new technical review or execution assignment is active in this session.
+**Agent and role** Architecture General, from the `architecture general` chat
 
-## Exact sources and completed work
+**Updated** 2026-12-09 20:58:52 UTC
 
-- P8-A read-only design was delivered against Phase 7 canonical `1f4651e99db2c357dd3be3c6b9284d104379f706` with disposition `READY_FOR_TECHNICAL_REVIEW` at the time. It defined the factual geography boundary, spatial ownership, deterministic queries and validation plan. No candidate source was produced in this session.
-- Independently verified for this report: remote `codex/phase8/canonical` at `470667d37863384edadb3d93ef64d8004aff46a3` and its Phase 8 State. The State records P8-A promotion from `094971b`, P8-A through P8-E promoted, and formal Phase 8 closure at `0ae50551c8cc662469ef06e05f19389de6fbde7d`. The completed assignment has no remaining Phase 8 dependency.
-- Independently verified remote availability of the approved Product Architect package `9aa6086a175177f24bed52a149ec7cc4573b3155` and read its decision summary. The product owner reports a prior Architecture review with no blocking findings for that planning package. This session did not repeat that review or assess implementation readiness for a new checkpoint.
-- Read the published Release report and reporting convention at `33374c145b041fc98059a5bc18d9900e38faab11`. This report uses the published sanitized documentation base `b1adf277f3f7154eecc3a36b5b15821c5962a86d`.
+**Assignment** Independent architecture review of City-first publication tooling and the Dungeon Studio 1 integration boundary.
 
-## Validation and independent review
+**Status** Host V4 / Atlas V3 exact-tip review complete. Architecture General is available for the next bounded handoff.
 
-- Current reporting checkpoint: product build, product tests and native acceptance `NOT_EXECUTED`. No change to product source or canonical architecture was part of this checkpoint.
-- The Phase 8 State records independent design/implementation and integration review and the applicable Unity validation for the promoted Phase 8 scopes. Those are canonical owner records; this session verified the published record and did not rerun validation or re-review the promoted code.
-- Fresh independent architecture review: `NOT_ATTEMPTED`; no new exact candidate was assigned for review here.
+## Independently verified
 
-## Dependencies, authority and next action
+- **City-first publication tooling.** Local-only candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c`, tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180`, based on `f2d3194d9c38b097d5069995d656e6afb9a44552`. Exact-tip static review **PASS**. The cumulative diff covers 14 tooling, test, and documentation files and passes `git diff --check`. The reviewed code retains the initial-to-final Restore snapshot chain, requires both execution receipts on the V3 verification route, and checks the complete audit response for exact `7/7/0` counters. No SDK invocation, build, synthetic test execution, or publication ran during Architecture General's review. Executable qualification remains **UNVERIFIED**.
+- **Dungeon Studio 1.** The local Git identity of test-only successor `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree `8cd8bda93220553d6cfdb0c921eda038e0586e99`, was checked for reporting. Its role-specific source branch and the tooling candidate's source branch were absent from the remote branch listing at this checkpoint.
 
-- No active Architecture General blocker or product-owner decision request. The current Release report records an interrupted Dungeon validation workflow and a remaining caller-integration and review dependency owned by Release and the implementation/tooling owners. No incoming Architecture General handoff is recorded there. That dependency does not block independent architecture work or change approved City-first scope.
-- Architecture General may perform read-only architecture analysis and review within its established remit. Specialized domain design remains with its established owners, and assignment and execution coordination remain with Release. This update grants no execution or promotion authority.
-- Pending handoffs: none. The next review can begin when the appropriate owner supplies the exact published or approved-for-review candidate, intended scope and concrete contract question. Consult the current Release and relevant owner reports before accepting it.
+## Release and owner reports
+
+Release reports an independent exact-tip **PASS** for the Dungeon test-only successor. For its interrupted validation attempt, the custodian reported SDK probe exit 0 and a rejection during argument preflight, with zero build and test starts. Product validation is **NOT_EXECUTED** for this attempt. The separately retained predecessor run reported 99 passed and 2 failed out of 101. Those outcomes remain bound to their respective runs. Architecture General reviewed the sanitized Release report. [Release status at the reporting baseline](https://github.com/TorroisBr/Simulation/blob/33374c145b041fc98059a5bc18d9900e38faab11/docs/operations/agent-status/current.md)
+
+## Prior architecture handoff
+
+The prior report on this branch came from the Architecture Lab chat. It records the completed P8-A design handoff and cites the canonical Phase 8 State for promotion and closure. Those are attributed historical results. No Phase 8 validation or review was rerun for this checkpoint. [Prior report](https://github.com/TorroisBr/Simulation/blob/d9ac67711870d8cdab5df53d9da0abd5d42680e4/docs/operations/agent-status/current.md)
+
+## Dependencies, authorization and handoffs
+
+| ID | Sender → recipient | Subject and requested action | Dependency and disposition |
+| --- | --- | --- | --- |
+| ARCH-20261209-01 | Architecture General → Release and tooling owner | Carry forward the static review of `37107679` and arrange the applicable tooling qualification for that exact candidate. | Pending. The approved SDK handoff and test-root preflight remain dependencies. Restore, build, synthetic tests, publication and application launch require their applicable authorization. |
+| ARCH-20261209-02 | Release → Dungeon Studio Orchestrator | Integrate the reviewed argument guard in the actual runner and return the exact integrated candidate for review. | Pending per Release. The approved test vector is recorded. The prior attempt stopped before build. A later execution requires fresh direct authorization. |
+
+No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
