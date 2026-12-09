@@ -1,7 +1,7 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-09 21:09:56 UTC
+**Updated:** 2026-12-09 21:22:37 UTC
 
 **Assignment:** Implement the approved Dungeon Studio 1 room and passage navigation checkpoint.  
 **Status:** PAUSED — preserving the partial implementation until Release arranges a compliant isolated checkout. A separate validation-caller requirements handoff was completed; no execution was authorized.
@@ -27,6 +27,13 @@
 - The reviewed guard candidate `3945330180588b0e749be7956eca862dcd2acdbf` / tree `eb1edd9400077d17e41cca620cd4d8a17e791538` has 115 reported synthetic assertions and exact-tip review PASS, but no Process.Start integration; it does not by itself meet the caller requirements.
 - Release has now reported a separate candidate `1d3e148168968a3d903fcbbf898290d929085532` containing `Invoke-ToolingNativeStep` (`Process.Start`, separate stream files, native exit/result record, capture-gated PASS). It is outside the reviewed f46/3945 base, its synthetic suite was reported unrun, and `_Garbage` has not yet confirmed reuse/approval. Treat it as **unverified and not integrated** pending owner disposition; no command was run.
 - No product source was changed and no build, test, SDK command, protected-path search, old-root reuse, or product validation was performed for this handoff. This requirements response grants no execution authorization.
+
+## Process-capture design follow-up
+
+- Release reported that Architecture General accepts `atlas-tooling-process-result-v1` only as an internal journal behind a Dungeon-specific outer run adapter. The outer adapter must bind candidate, complete inputs, tool, CWD, argv, Build and Headless, with protected verifiable stream references; Headless may begin only after Build exit 0 and finalized capture.
+- I recommended separate finite Build and Headless wall-clock limits, plus a bounded termination grace; missing limits must fail preflight. Timeout/start/nonzero/unknown exit or incomplete Build capture means Headless `NOT_STARTED`; timeout never counts as PASS. Numeric limits are not established by the evidence reviewed and remain for the validation owner to approve.
+- I recommended a designated existing protected root, approved ACL verifier, unique create-new run directory/artifacts, and bounded write/flush/readback plus post-run readability/hash/byte verification. No approved root/verifier was identified in the reviewed docs; absent that designation, execution must fail preflight.
+- These are design requirements only. No root, process, build or test was touched; no execution authorization was granted.
 
 ## Validation
 
