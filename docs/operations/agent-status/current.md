@@ -2,33 +2,41 @@
 
 **Agent/role:** `_Garbage` — operational knowledge owner
 
-**Updated:** 2026-12-09 21:00:11 UTC
+**Updated:** 2026-12-09 21:07:50 UTC
 
 ## Assignment and status
 
-**Assignment:** Prepare the bounded Host V4 / Atlas V3 receipt-bound publication-tool candidate.
+**Current assignment:** Provide a read-only replacement-caller handoff for the Dungeon Studio validation boundary.
 
-**Status:** `REVIEWED_LOCAL_CANDIDATE`; executable qualification `UNVERIFIED`.
+**Status:** `HANDOFF_READY`. No caller implementation or process execution was performed.
 
-## Candidate and completed work
+## Dungeon validation handoff
 
-- **Base:** `f2d3194d9c38b097d5069995d656e6afb9a44552`.
-- **Candidate:** `3710767976b0af3fa16187d5604d7a8ff5b9d22c`, tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180`. Candidate branch is local-only; it has not been published.
-- Implemented additive closed Host descriptor/receipt V4 and Atlas manifest/receipt V3 paths, receipt-bound create/verify flow, executor provenance checks, and synthetic regression cases. Existing legacy routes remain in scope for compatibility.
-- The audit-counter verifier requires one complete JSON document, an object root, an exact closed Properties envelope, and string values exactly `7/7/0`.
+- **Reviewed guard candidate:** `3945330180588b0e749be7956eca862dcd2acdbf`, tree `eb1edd9400077d17e41cca620cd4d8a17e791538`, based on Dungeon candidate `f46eb51ef75b2ce21c835e93e7defbe19913ec64`. The candidate branch is local-only.
+- The reviewed candidate contains the argument-vector module, its README, and synthetic tests. It validates the complete ordered string array, returns a fresh approved array, and persists a protected prelaunch mismatch diagnostic before rejecting. It is a guard, not a process launcher or child-result capture implementation.
+- The README’s intended boundary is to append only the returned tokens to `ProcessStartInfo.ArgumentList`. The exact original one-off caller is absent from the reviewed candidate.
+- **Recommended bounded caller:** one versioned `Tools/DungeonStudioValidation` entry point with explicit Build and HeadlessTest stages. It should obtain the closed vector, call the guard and persist any mismatch before `Process.Start`, then append only the returned string tokens to `ArgumentList`. Keep CWD at `DungeonStudio`; run the approved build vector before the test vector, and start the latter only after a durable successful build result.
+- Reuse an existing owner-approved process/result-capture API for native exit and streams. The reviewed candidate tree does not contain such a helper, and the approved handoff did not identify its exact name/version. Dungeon owner must identify that API and its record contract; do not silently substitute a new capture implementation. The guard’s diagnostic writer only writes failed argument diagnostics to a previously preflighted evidence root; it does not provision or validate that root’s ACL.
 
-## Review and validation
+### Vectors and prior attempt
 
-- **Independent review:** Architecture General reported exact-tip static review `PASS` for the candidate and its 14-file base-to-tip scope.
-- **Independently verified here:** exact local commit/tree, clean worktree, and commit plus cumulative `git diff --check` pass.
-- **Executable validation:** synthetic test program, SDK, build, product tests, Package, publication, and RunOnce were `NOT_EXECUTED`. The regression cases exist in source but have not been run.
+- Build: `build .\\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false`.
+- Headless: `test .\\tests\\Dungeon.Studio.Tests\\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false`.
+- **Release-reported:** the prior f46 attempt stopped at argument preflight; build and test did not start. Release also reports the guard’s 115 synthetic assertions and exact-tip review PASS. I did not rerun those assertions.
+- **This assessment:** no SDK, build, test, application, or other native process was run.
 
-## Dependencies and blockers
+## Other active candidate
 
-- **Owner/release-reported:** executable qualification still lacks an approved consumer handoff for the authorized SDK identity and an approved test-root parent/ACL predicate. No private SDK identity, local locator, or ACL details are included here.
-- Until those routes are confirmed, keep the candidate local-only and qualification unverified. The next action is for Release and the responsible custody owner to provide the approved handoff and test-root predicate, then schedule only the already authorized tooling qualification.
+- Host V4 / Atlas V3 receipt-bound tooling candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c`, tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180`, remains a clean local-only candidate with Architecture exact-tip static review PASS. Its executable qualification is `UNVERIFIED`; the approved SDK consumer handoff and approved test-root parent/predicate remain unresolved.
 
-## Authorization and handoffs
+## Evidence provenance and next action
 
-- This report is documentation-only. It does not authorize SDK execution, tests, Package, publication, RunOnce, or promotion.
-- The current Release role registry does not list `_Garbage`. **Pending handoff `status-registry-garbage-20261209-01`:** Release Orchestrator to register `_Garbage` and `codex/status/garbage` so this role report is discoverable. This report uses the prior mandate naming `_Garbage` as operational knowledge owner.
+- **Independently verified here:** fetched the current Release and Dungeon status reports; inspected the exact guard commit’s three-file scope, module, README, and tests. The reviewed scope contains no actual ProcessStartInfo caller or child-result capture helper.
+- **Owner/Release-reported:** the prior stopped-run outcomes, 115 guard assertions, and exact-tip review disposition above.
+- **Next action:** Dungeon owner identifies the approved native process/result-capture API and record schema, then integrates the guard into one versioned caller for exact-tip review. Release separately resolves the already-recorded execution authorization and root-preflight conditions before any run. This recommendation adds no execution gate.
+
+## Authorization and pending handoffs
+
+- This is a sanitized documentation handoff only. It does not authorize build, tests, SDK execution, application launch, publication, or changes to the paused Dungeon checkout.
+- **Pending handoff `dungeon-validation-caller-capture-api-20261209-01`:** sender `_Garbage`; recipient Dungeon Studio Orchestrator / Release; subject guard candidate `3945330180588b0e749be7956eca862dcd2acdbf`; requested action: identify the already approved capture API and owner-approved caller integration route; dependency: exact API identity/record contract; authorization: read-only assessment only; disposition: pending.
+- The Release reporting registry still does not list `_Garbage`; the prior registry handoff remains pending.
