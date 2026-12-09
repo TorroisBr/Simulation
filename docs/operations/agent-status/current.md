@@ -1,80 +1,34 @@
-# Release Orchestrator — current status
+# _Garbage — current status
 
-**Agent/role:** Simulation Release Orchestrator
+**Agent/role:** `_Garbage` — operational knowledge owner
 
-**Updated:** 2026-12-09 20:40:03 UTC
+**Updated:** 2026-12-09 21:00:11 UTC
 
-**Assignment:** Recover the interrupted Dungeon Studio validation handoff and establish persistent sanitized agent reporting.
+## Assignment and status
 
-**Status:** Dungeon correction package in preparation; the previous attempt stopped before build. No retry is authorized.
+**Assignment:** Prepare the bounded Host V4 / Atlas V3 receipt-bound publication-tool candidate.
 
-## Candidate and accepted results
+**Status:** `REVIEWED_LOCAL_CANDIDATE`; executable qualification `UNVERIFIED`.
 
-- **Dungeon candidate:** `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree
-  `8cd8bda93220553d6cfdb0c921eda038e0586e99`, parent
-  `d69dc29011950c81adb5932c64ae14b49502a1d1`. Its change is test-only and its
-  exact-tip independent review was reported PASS. Its branch is local-only; no
-  matching `origin` branch existed at the last remote check.
+## Candidate and completed work
 
-### Owner/custodian handoff facts
+- **Base:** `f2d3194d9c38b097d5069995d656e6afb9a44552`.
+- **Candidate:** `3710767976b0af3fa16187d5604d7a8ff5b9d22c`, tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180`. Candidate branch is local-only; it has not been published.
+- Implemented additive closed Host descriptor/receipt V4 and Atlas manifest/receipt V3 paths, receipt-bound create/verify flow, executor provenance checks, and synthetic regression cases. Existing legacy routes remain in scope for compatibility.
+- The audit-counter verifier requires one complete JSON document, an object root, an exact closed Properties envelope, and string values exactly `7/7/0`.
 
-- Prior d69 test outcome: 99 passed, 2 failed, 0 skipped, 101 total. It remains
-  a separate failed run and does not transfer to f46.
-- For the f46 authorized attempt, the custodian reports SDK 10.0.404 probe
-  exit 0; argument preflight failed before build; build starts 0; test starts
-  0; build/test native exits unavailable; product validation `NOT_EXECUTED`.
-  The mismatch came from a count-plus-single-index guard. The actual runtime
-  array was not captured, so the original shape/indexing cause remains unknown.
-  Private execution records remain in their existing custody and were not
-  inspected for this report.
+## Review and validation
 
-## Work completed in this continuation
+- **Independent review:** Architecture General reported exact-tip static review `PASS` for the candidate and its 14-file base-to-tip scope.
+- **Independently verified here:** exact local commit/tree, clean worktree, and commit plus cumulative `git diff --check` pass.
+- **Executable validation:** synthetic test program, SDK, build, product tests, Package, publication, and RunOnce were `NOT_EXECUTED`. The regression cases exist in source but have not been run.
 
-The separate tooling candidate is
-`3945330180588b0e749be7956eca862dcd2acdbf` / tree
-`eb1edd9400077d17e41cca620cd4d8a17e791538`, parent
-`baaaf9f1388e1f6c3cff69e2b4f9a1a4779e7b83`, based on f46. Its branch is local
-only. The module validates the complete one-dimensional argument array with
-ordinal token comparisons, rejects scalar and malformed forms, and provides a
-create-new diagnostic writer for an already-protected evidence root. The
-independent exact-tip review passed for this bounded guard scope.
+## Dependencies and blockers
 
-Independently verified in this continuation: the exact f46 identity/tree, the
-tool candidate identity/tree and parent, the tooling-only three-file diff,
-115 PowerShell synthetic assertions, zero parser errors, and exact-tip review
-PASS for the bounded helper. No `dotnet`, build, product test, or application
-process was started. These checks qualify only the helper's synthetic contract,
-not Dungeon Studio.
+- **Owner/release-reported:** executable qualification still lacks an approved consumer handoff for the authorized SDK identity and an approved test-root parent/ACL predicate. No private SDK identity, local locator, or ACL details are included here.
+- Until those routes are confirmed, keep the candidate local-only and qualification unverified. The next action is for Release and the responsible custody owner to provide the approved handoff and test-root predicate, then schedule only the already authorized tooling qualification.
 
-## Blocker, authorization and next action
+## Authorization and handoffs
 
-The test-only f46 candidate has not passed its authorized build or Headless
-suite. The user confirmed the exact Headless vector for the package:
-
-```text
-test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false
-```
-
-That confirmation closes the vector-selection question. The original one-off
-process caller is still absent from the repository candidate, so the reviewed
-guard is not wired to an actual Process.Start path. The actual historical
-runtime array remains unknown; the stopped attempt is not evidence of a build
-or test failure. The replacement package is not ready until its real consumer
-uses the returned validated vector, preserves protected mismatch diagnostics,
-and receives review at the integrated exact tip. Only then request fresh direct
-execution authorization. No automatic retry is permitted.
-
-This report contains only handoff-level sanitized facts. The native attempt's
-private execution records and previous d69 evidence remain in their existing
-custody. The report does not replace either record or authorize a run.
-
-## Dependencies and pending handoffs
-
-- **Owner:** Dungeon Studio Orchestrator, for the future bounded build/test
-  attempt after receiving direct authorization.
-- **Release:** finish consumer integration/review and package readiness before
-  requesting a new direct authorization.
-- **Resolved handoff:** the user confirmed the exact full Headless-test vector
-  shown above. Remaining handoff: provide the actual caller through an approved
-  route or integrate the guard in the owning wrapper, then independently review
-  the complete execution package. A handoff does not authorize execution.
+- This report is documentation-only. It does not authorize SDK execution, tests, Package, publication, RunOnce, or promotion.
+- The current Release role registry does not list `_Garbage`. **Pending handoff `status-registry-garbage-20261209-01`:** Release Orchestrator to register `_Garbage` and `codex/status/garbage` so this role report is discoverable. This report uses the prior mandate naming `_Garbage` as operational knowledge owner.
