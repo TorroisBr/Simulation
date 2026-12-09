@@ -2,7 +2,7 @@
 
 **Agent/role:** Simulation Release Orchestrator
 
-**Updated:** 2026-12-09 21:16:13 UTC
+**Updated:** 2026-12-09 21:33:54 UTC
 
 **Assignment:** Recover the interrupted Dungeon Studio validation handoff and establish persistent sanitized agent reporting.
 
@@ -79,9 +79,40 @@ owner.
 `_Garbage`'s read-only assessment confirms `Invoke-ToolingNativeStep` is the
 closest existing capture candidate, but it is Atlas-named, outside the reviewed
 Dungeon tree, lacks an ACL check, and has no synthetic qualification recorded
-for the current tip. The infrastructure owner is deciding whether its schema
-can be consumed through a narrow Dungeon adapter or needs a reusable successor.
-Until then, no capture API is claimed as approved for this caller.
+for the current tip. Architecture General conditionally accepts that schema
+only as an internal journal behind a Dungeon-specific versioned run record; it
+does not approve the unqualified helper for execution. The outer record must
+bind candidate, inputs, tool, CWD, argv, and both stages, while preserving the
+original records/streams through protected verifiable references.
+
+Architecture General and the Dungeon owner now agree on timeout semantics.
+Each stage needs an explicit finite acceptance deadline; if a child remains
+alive at that deadline, record `TIMED_OUT_LIVE` / `INCONCLUSIVE`, keep the next
+stage `NOT_STARTED`, and do not terminate or detach the child. Retain its
+process handle, concurrent stream drains, reservation, and evidence-root
+custody until natural exit. The deadline limits acceptance, not cleanup; an
+eventual zero exit does not turn a timed-out stage into PASS. A hard return
+deadline would require an approved supervisor to inherit those handles, and no
+such supervisor is identified. Numeric Build/Headless deadlines remain
+unapproved.
+
+Before either process starts, the caller also needs a custodian-issued root
+attestation tied to the RunId and the approved consumer checks, with the same
+physical root identity verifiable through capture finalization. Missing,
+stale, substituted, or invalid attestation must fail preflight with zero
+process starts. The existing capture helper waits without a deadline and does
+not verify ACLs or issue this attestation. No exact root verifier, DACL
+predicate, or timeout values are established; none are inferred here.
+
+`_Garbage`'s current infrastructure report confirms that
+`atlas-tooling-process-result-v1` is usable only as a conditional internal
+journal behind a Dungeon-specific versioned adapter. The helper's synthetic
+suite is unrun, it has no Dungeon caller integration, and it is not approved or
+qualified as an execution dependency. Required adapter coverage includes
+success before deadline; a live timeout followed by natural reap without
+termination; launch failure; nonzero/missing exit; stream/hash and journal
+failure; and missing/substituted/invalid root attestation with zero starts.
+These checks remain unrun.
 
 ## Blocker, authorization and next action
 
@@ -93,9 +124,10 @@ the exact ordered vector, pass only the guard-returned strings to
 protected mechanism before launch, bind executable/environment and input
 identities, preserve each native exit and complete stdout/stderr/result, and
 never start tests after a failed or unknown required build outcome. The package
-is not ready until the capture mechanism is designated, synthetic integration
-checks pass, and the integrated exact tip is independently reviewed. Only then
-request fresh direct execution authorization. No automatic retry is permitted.
+is not ready until the timeout and custody preflight contracts are resolved,
+the helper/adapter integration passes bounded synthetic checks, and the
+integrated exact tip is independently reviewed. Only then request fresh direct
+execution authorization. No automatic retry is permitted.
 
 This report contains only handoff-level sanitized facts. The native attempt's
 private execution records and previous d69 evidence remain in their existing
@@ -115,9 +147,14 @@ custody. The report does not replace either record or authorize a run.
   requested action: confirm sequential stage, native result and complete stream
   capture requirements. Disposition: received; requirements recorded above.
 - **DUNGEON-CAPTURE-API-20261209:** Release → `_Garbage`; requested action:
-  approve the existing capture record for a narrow Dungeon consumer adapter or
-  provide a consumer-neutral versioned successor and its qualification/review
-  contract. Disposition: pending; no process or product validation authorized.
+  clarify the capture API applicability. Disposition: received. Architecture
+  conditionally accepts its result schema only as an internal journal;
+  `_Garbage` reports the helper itself remains unqualified and not approved for
+  execution. No process or product validation authorized.
+- **DUNGEON-RUN-PREFLIGHT-20261209:** Release → Dungeon Studio Orchestrator;
+  requested action: identify finite stage limits and the approved protected
+  root verifier/attestation. Disposition: timeout semantics received, but
+  values and root contract remain unresolved; no new roots created.
 
 ## Independent delivery snapshot
 
@@ -128,6 +165,10 @@ Dungeon validation caller:
 - [Architecture General](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md)
   reports Host V4 / Atlas V3 exact-tip review PASS; executable qualification is
   still unverified.
+- [`_Garbage` / infrastructure](https://github.com/TorroisBr/Simulation/blob/codex/status/infrastructure/docs/operations/agent-status/current.md)
+  reports the capture helper and Dungeon adapter remain unqualified; its
+  internal journal schema is conditionally acceptable, while the deadline
+  values and protected-root attestation contract remain unresolved.
 - [Core](https://github.com/TorroisBr/Simulation/blob/codex/status/core/docs/operations/agent-status/current.md)
   reports the f46 test-only review PASS and preserves the separate CW-3
   producer evidence; production Host response and paired Atlas qualification
@@ -140,13 +181,14 @@ Dungeon validation caller:
   implementation or executable validation is authorized in that report.
 - [Dungeon Studio](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon/docs/operations/agent-status/current.md)
   reports the reviewed Dungeon Studio 1 design and a separate partial local
-  implementation paused before tests; it is not modified or blocked by this
-  caller work.
+  implementation paused before tests; the latest caller handoff supersedes its
+  earlier timeout recommendation with a no-termination, natural-exit policy.
 - [Dungeon Studio Architect](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon-architecture/docs/operations/agent-status/current.md)
   reports design PASS and a separate historical implementation review finding;
   no new review or validation is claimed here.
 
-The registry now assigns `codex/status/product` to Simulation Product Architect
-and `codex/status/infrastructure` to `_Garbage`. Those two role branches were
-not present in the remote branch inventory checked for this update; no report
-or identity is invented for them.
+The registry assigns `codex/status/product` to Simulation Product Architect
+and `codex/status/infrastructure` to `_Garbage`. The infrastructure report is
+now available and linked above; the product report branch was not present in
+the remote branch check, so no report or identity is inferred for it.
+
