@@ -16,6 +16,9 @@ acting.
 - [Execution model](../EXECUTION_MODEL.md) defines readiness, dependency,
   evidence, and bounded-promotion rules. [AGENTS.md](../../AGENTS.md) defines
   repository operations and storage/worktree policy.
+- [Persistent agent status reporting](../operations/AGENT_STATUS_REPORTING.md)
+  defines the sanitized Git-based role registry and current reports. The live
+  Release report is on the `codex/status/release` branch.
 - For an implementation-ready checkpoint, use the relevant repository skill
   linked from AGENTS.md. Keep implementation, validation, exact-tip review, and
   promotion as distinct claims. Do not treat a passing test or a roadmap entry
