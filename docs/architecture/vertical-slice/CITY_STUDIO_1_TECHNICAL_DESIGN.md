@@ -1,12 +1,13 @@
 # City Studio 1 — Technical Design Proposal
 
-**Status:** Successor design candidate addressing Architecture's `NEEDS_CHANGES` findings on commit `2d8653720c3194cfdb320061ea3368adebb840fe` and the specialized Dungeon Studio Architect's same-tip findings. Fresh exact-tip Architecture and specialized Dungeon Studio Architect reviews are pending. This document does not authorize implementation; Release authorization remains required.
+**Status:** Successor design candidate addressing Architecture General's `NEEDS_CHANGES` findings on commit `033a816ecc6358b8758969bbdf1906f5225a9bc4` and the specialized Dungeon Studio Architect's findings on the prior design. Fresh exact-tip Architecture and specialized Dungeon Studio Architect reviews are pending. This document does not authorize implementation; Release authorization remains required.
 
 ## Checkpoint and baseline
 
 - **Checkpoint:** City Studio 1 (CS1), offline inspection and navigation of existing City Foundation v1 documents.
 - **Source base:** City Foundation v1 candidate commit `75d72047e56339382b10e39bd7fde941bec40291`, full tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`; `CityStudio/` subtree `d01ba58e24c9b51dfc6e22854e54d70a75799665`.
-- **Prior design tip:** commit `2d8653720c3194cfdb320061ea3368adebb840fe`, tree `ef7d4523d458240170be7203f2fcb62e3dce1917`; Architecture General and Dungeon Studio Architect returned `NEEDS_CHANGES`. This successor is based on that reviewable design tip and addresses the enumerated findings.
+- **Prior design tip:** commit `033a816ecc6358b8758969bbdf1906f5225a9bc4`, tree `8726ccc36a8b1e87f745baa7d92d19b709d4822c`; Architecture General returned `NEEDS_CHANGES`. It is the direct parent of this successor.
+- **Earlier design review:** commit `2d8653720c3194cfdb320061ea3368adebb840fe`, tree `ef7d4523d458240170be7203f2fcb62e3dce1917`; Architecture General and Dungeon Studio Architect returned `NEEDS_CHANGES`. Their findings are carried forward here.
 - **Source branch:** `codex/city/studio-foundation-v1`, local tip at the source base. Its source worktree was clean when checked. No origin tracking ref was shown.
 - **Design branch:** `codex/city/studio-1-design-20261209`, created from that exact source base in an isolated worktree.
 - **Reviewed authorities:** City domain design `86315843d17db1f7016d865ea4898155583c142f`; exact v1 domain blob `af34cd80d8c5898165497873bcd6faeba231d0a5`; host handoff blob `dfda8de924d579c817f3c3444093657773680e6f`; independent v1 review recorded PASS in `CITY_FOUNDATION_V1_REVIEW.md`. Shared Viewport pin is source `b0e6130f44b6be62f4b9f26ea2ece22b47eef4c8`, subtree `8f7b204878c1235b1e0c049762daff537407c92b`.
@@ -90,13 +91,13 @@ Simulation UI Orchestrator owns the standalone City Studio changes. The expected
 
 - `CityStudio/src/City.Studio/CitySession.cs`: snapshot-bound selected key and session-only navigation history; preserve current transactional publish/failure behavior.
 - `CityStudio/src/City.Studio/CitySelection.cs`: evolve existing typed element projection, retain its owning snapshot reference, and preserve map-picking precedence.
-- `CityStudio/src/City.Studio/CityCanvas.cs`: tag map-pick events with the exact snapshot bound to the rendered document; preserve hit precedence and geometry.
+- `CityStudio/src/City.Studio/CityCanvas.cs`: add a bound `CitySnapshot` reference and change `SelectionPicked` to `Action<CitySnapshot, string?>`, passing the exact snapshot bound to the rendered document with the picked ID; preserve existing render geometry and hit precedence.
 - `CityStudio/src/City.Studio/CityNavigation.cs` (new): City-specific relationship index and verified navigation resolution, with no UI or persistence dependency.
 - `CityStudio/src/City.Studio/CityViewport.cs`: add a City-specific reveal helper that resolves finite bounds from validated City records and uses the existing Shared Viewport transform plus City pan operation without changing scale.
 - `CityStudio/src/City.Studio/MainWindow.cs`: local search controls, synchronized list/map/Inspector refresh, link activation, breadcrumb/Back, and readable diagnostics. Follow the existing small Avalonia code-behind host; do not introduce a generic UI framework.
 - `CityStudio/tests/City.Studio.Tests/CityStudioHeadlessTests.cs`: focused label, search, relation, selection synchronization, context-preservation, and error-presentation regressions.
 
-`CityCanvas.cs` should remain unchanged unless implementation proves the existing selected-ID highlight cannot serve the unified selection path. `City.Core`, `City.ProjectFiles`, golden fixtures, all v1 locks, SharedDesktopUi, Atlas, and Simulation projects are outside the owned diff. No new packages are needed, so no lockfile changes are expected.
+`CityCanvas.cs` is explicitly in the owned diff for the snapshot-bearing selection event. No render geometry, map-pick precedence, or Shared Viewport code change is authorized. `City.Core`, `City.ProjectFiles`, golden fixtures, all v1 locks, SharedDesktopUi, Atlas, and Simulation projects remain outside the owned diff. No new packages are needed, so no lockfile changes are expected.
 
 ## 7. Dependency and integration order
 
@@ -108,7 +109,7 @@ Simulation UI Orchestrator owns the standalone City Studio changes. The expected
 
 ### Historical restore-gate reconciliation
 
-The relevant restore history is for the combined Atlas City Viewer consumer graph, including candidate `dc68a219f6f704a8477264741208d973c2445732`. It includes an earlier late-authorization incident and later attempt 20, which ran with audit enabled and reported seven projects audited and zero skipped. An earlier diagnostic restore used invocation-scoped `NuGetAudit=false`; it established dependency resolution only. The cause of the original `NU1900` remains unknown; neither the diagnostic restore nor the attempt-20 audit counts should be described as resolving that cause without supporting evidence. These Atlas events are historical consumer/integration facts, not prerequisites for the independent City Studio design or implementation.
+The relevant restore history is for the combined Atlas City Viewer consumer graph, including candidate `dc68a219f6f704a8477264741208d973c2445732`. A separate earlier late-authorization incident is recorded. Attempt 20 also began before direct authorization; its audit-enabled technical result reports seven projects audited and zero skipped, but later authorization was not retroactive for that execution. An earlier diagnostic restore used invocation-scoped `NuGetAudit=false`; it established dependency resolution only. The cause of the original `NU1900` remains unknown; neither the diagnostic restore nor the attempt-20 audit counts resolve that cause. These Atlas events are historical consumer/integration facts, not prerequisites for the independent City Studio design or implementation.
 
 Standalone City Studio still has its own real qualification gates: audit-enabled locked restore of `CityStudio/CityStudio.sln` using its pinned SDK and committed locks, Release build/tests, and offline Windows x64 publish. Do not disable audit, import Atlas assets/caches, or treat the Atlas diagnostic restore as City Studio evidence. If the standalone audit-enabled restore itself fails, classify and route that failure as a separate CityStudio environment dependency. The latest Atlas publication/tooling gates remain Release/Atlas-owned and do not serialize this independent Studio track.
 
@@ -126,7 +127,7 @@ No tests are run as part of this design task.
 - A delayed action captured from one snapshot is rejected after reopening identical bytes into a new `CitySnapshot` instance, even when document ID and digest match; the stale action cannot change the new selection, history, or camera. Same-seed Generate still verifies without publishing and preserves the exact snapshot and context, including a populated navigation trail.
 - With an active query, map/link/Back selection of a nonmatching entity remains visible in a separate selected row, keeps the query unchanged, and synchronizes the map and Inspector; a matching selected entity appears only once in the normal results.
 - Selecting a validated offscreen target pans its existing City map bounds into the canvas inset through the current Shared Viewport transform without changing scale. If bounds or transform cannot be validated, selection/list/Inspector still update and the camera remains unchanged with a readable status.
-- Breadcrumb/Back follows only validated references. Direct selection starts a new trail. Successful Open/Generate resets trail and selection; Save preserves them; failed Open/Generate preserves snapshot, camera, selection, and trail.
+- Breadcrumb/Back follows only validated references. Direct selection starts a new trail. Open or Generate resets camera, selection, and trail only when it publishes a replacement snapshot. Same-seed Generate verification returns without publishing and preserves the exact snapshot, camera, selection, and populated trail; Save and failed Open/Generate also preserve that context.
 - Diagnostics show the existing readable message while retaining code and JSON Pointer; unknown codes remain safe and visible.
 - Existing map pick precedence and fencepost behavior are unchanged.
 
