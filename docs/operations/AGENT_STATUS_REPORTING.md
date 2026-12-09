@@ -21,7 +21,7 @@ do not append duplicate snapshots indefinitely.
 | Accountable role | Report branch | Current report | Initial report |
 | --- | --- | --- | --- |
 | Simulation Release Orchestrator | `codex/status/release` | [`current.md`](agent-status/current.md) | Initial current report on this branch. |
-| Product Owner | `codex/status/product` | `docs/operations/agent-status/current.md` | Awaiting the owner's next suitable checkpoint. |
+| Simulation Product Architect | `codex/status/product` | `docs/operations/agent-status/current.md` | Awaiting the architect's next suitable checkpoint. |
 | Architecture General | `codex/status/architecture` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
 | Architecture Lab | `codex/status/architecture-lab` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
 | Orchestrate Simulation / Core | `codex/status/core` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
@@ -29,7 +29,7 @@ do not append duplicate snapshots indefinitely.
 | City Studio owner | `codex/status/city` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
 | Dungeon Studio Orchestrator | `codex/status/dungeon` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
 | Dungeon Studio Architect | `codex/status/dungeon-architecture` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
-| Infrastructure / environment owner | `codex/status/infrastructure` | `docs/operations/agent-status/current.md` | Accountable owner is not yet assigned; do not infer one. |
+| `_Garbage` (infrastructure / environment owner) | `codex/status/infrastructure` | `docs/operations/agent-status/current.md` | Awaiting `_Garbage`'s next suitable checkpoint. |
 
 Release maintains this registry. A registry entry does not imply a role has
 reported, an assignment is active, or a branch is already published. The first
