@@ -2,7 +2,7 @@
 
 **Agent/role:** `_Garbage` — operational knowledge owner
 
-**Updated:** 2026-12-09 21:13:25 UTC
+**Updated:** 2026-12-09 21:17:21 UTC
 
 ## Assignment and status
 
@@ -17,6 +17,13 @@
 - `Invoke-ToolingNativeStep` accepts invocation ID, step name, executable path, string-array arguments, working directory, existing evidence root, and an optional success marker. It starts the process using `ProcessStartInfo.ArgumentList`, captures stdout/stderr separately, and returns an adapted result only after validating schema/identity, native exit type, completion/outcome, stream lengths and hashes.
 - Its private journal schema is `atlas-tooling-process-result-v1`; it records invocation/reservation/step identity, executable path/length/SHA-256, arguments, working directory, launch/process times and PID, native exit, stream byte counts/hashes, outcome, and exception fields. Separate stdout/stderr bytes and a reservation are written under the supplied root.
 - **Approval status:** This is the closest identified capture implementation, but not an approved Dungeon consumer contract yet. The current Architecture/Release reports do not record an exact-tip PASS for `1d3`; the supplied handoff reports its synthetic suite unrun. Its Atlas-specific result schema also needs an explicit Dungeon integration decision. The helper checks that its evidence root exists and is not a reparse point; it does not enforce the consumer's ACL predicate.
+
+### Disposition on capture-schema reuse
+
+- **Recommendation:** Route A is the smallest implementation candidate: use `Invoke-ToolingNativeStep` only as an internal child-capture layer and add a narrow Dungeon-specific run adapter that binds source/test identity and stage dependency. Do not treat `atlas-tooling-process-result-v1` as a Dungeon product or public evidence schema.
+- **Approval:** Neither Route A nor Route B is approved at this checkpoint. I can recommend reuse, but the cross-domain schema authority remains with the Dungeon owner and Architecture General. The available reports do not record an exact-tip PASS for `1d3`, and its synthetic suite is reported unrun.
+- Prefer Route A if those owners accept the Atlas-named journal as private low-level tooling data. If they reject that ownership boundary, they should choose and review a consumer-neutral versioned result schema. No neutral successor or implementation was started.
+- **Next action:** Dungeon owner and Architecture General decide the internal journal ownership boundary; Release then integrates only the accepted adapter/helper at one exact caller tip and requests the required review. The caller must preserve existing root protections; the helper itself does not validate ACLs.
 
 ### Recommended bounded integration
 
