@@ -22,7 +22,7 @@
 
 ## Separate Core/Host responsibilities
 
-- The Core/Lab work continues to use noncanonical development baseline `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027b9eae3d0e79d8e49bd3fd1814` for its existing approved scope.
+- The Core/Lab work continues to use noncanonical development baseline `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8` for its existing approved scope.
 - The separate population producer candidate is `e00b7146a2a158a2a55a4a061f73e14181d78755`. Its focused producer result is reported as 2/2; that does not establish the production .NET 10 Host response body or paired Atlas conformance.
 - No Core/Host build, publication, launch, or repeat validation was performed in this reporting checkpoint. Existing authorization boundaries remain unchanged.
 
