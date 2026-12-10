@@ -78,3 +78,9 @@ Current owner reports: [Infrastructure](https://github.com/TorroisBr/Simulation/
 - The caller owner closed its preparation turn with no caller commit. Branch `codex/dungeon/validation-caller-20261210` remains at guard commit `3945330180588b0e749be7956eca862dcd2acdbf` / tree `eb1edd9400077d17e41cca620cd4d8a17e791538`; two uncommitted runner files remain preserved.
 - Both PowerShell files pass static parsing. A cached diff-check using a worktree-contained alternate Git index exited 0; the repository index was unchanged. Synthetic tests and SDK/build/product-test processes were not run.
 - The owner will not integrate helper `ee7e33c` because its exact-tip Architecture review is NEEDS_CHANGES. Integration awaits a corrected helper successor with fresh PASS and an approved Dungeon evidence-root verifier. Product validation remains NOT_EXECUTED; prior d69 evidence remains separate.
+
+## Corrected Dungeon capture successor — 2026-12-10 02:59 UTC
+
+- Infrastructure committed successor `6b4656fad1e01490335e24a8edf82f058329fb97`, tree `7d327653a3abe079882c1ba73779abd7245da210`, parent NEEDS_CHANGES candidate `ee7e33c97b85ef30496cdd4a22a4654172f71e80`. Two-file scope remains the existing capture module and synthetic test script. Worktree clean; static PowerShell parse and exact commit diff-check PASS.
+- The successor addresses the reviewed deadline/readback, late-PASS, PowerShell timestamp, and pre-start classification issues with a bounded result wrapper. Architecture exact-tip review is requested. Synthetic tests remain NOT_EXECUTED because the approved Dungeon test-root custody predicate is still missing.
+- The Dungeon caller remains uncommitted and must not integrate until the helper tip receives exact-tip PASS. No SDK/build/test/product process, root creation, ACL change, or launch occurred.
