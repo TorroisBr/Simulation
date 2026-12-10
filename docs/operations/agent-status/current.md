@@ -220,3 +220,8 @@ Architecture approved Infrastructure’s bounded Dungeon verifier proposal at de
 ## Custody implementation input reconciliation — 2026-12-10
 
 Infrastructure reports that no verifier implementation candidate has been started. Architecture approved the Dungeon verifier design, but implementation still requires: (1) the execution identity; (2) the role-to-principal mapping for executor, custodian, and system access; and (3) an approved private attestation-record resolver/handoff. Infrastructure’s read-only helper compatibility check applies to the earlier `ea7cc5f` draft and does not qualify the newer `f3f2597` tip. No roots, ACLs, SDK commands, tests, or processes were touched. The user's account is designated custodian; execution authority is separate.
+
+
+## Dungeon provenance contract dependency — 2026-12-10
+
+Infrastructure’s read-only check found no approved immutable SDK/restore record or offline verifier API in the inspected candidate/public guidance (Infrastructure report `1ff7c18f31b50998b0832cfa6d4771a6b05a50be`). Release asked Architecture to either identify an existing approved record or approve a narrow Dungeon-specific versioned provenance contract binding the approved SDK installation, selected SDK/MSBuild/runtime, locked restore assets/imports, effective environment, exact stage argv/CWD, and protected immutable reference. The caller must fail closed as NOT_STARTED while the approved record/reference is missing. Dungeon continues the other exact-tip fixes and keeps its public execution entry disabled. No tests, builds, roots, ACLs, or product processes were run.
