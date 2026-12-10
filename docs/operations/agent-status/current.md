@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 03:26:39 UTC
+**Updated:** 2026-12-10 03:34:19 UTC
 
 ## Current assignment
 
-Prepare a bounded process-capture successor for the Dungeon Build/Headless runner. Preserve the v1 journal and prior worktrees.
+Complete a bounded readiness assessment for synthetic qualification of Host V4 / Atlas V3 publication tooling, while preserving the separately reviewed Dungeon capture helper and its custody boundary.
 
-**Status:** Corrected successor 519a4d9d64f8787f4525383c8bf6d60665ed307c is committed locally and clean; exact-tip Architecture review PASS/no findings. Static PowerShell parsing and committed diff-check pass. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
+**Status:** Host V4 / Atlas V3 candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable qualification NOT_EXECUTED. Source inspection confirms its inventory console uses Path.GetTempPath(). The approved SDK identity is reported by Release as retained in protected custody, but the intended executor lacks that handoff; no approved generic scratch/TEMP route is established. The existing evidence-child helper does not cover TEMP. No SDK command, tests, roots, ACLs, or product process ran. Separately, Dungeon capture helper 519a4d9d64f8787f4525383c8bf6d60665ed307c remains Architecture PASS, with synthetics NOT_EXECUTED pending its own root predicate.
 
 ## Candidate and scope
 
@@ -78,3 +78,13 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Architecture General returned PASS/no findings for `519a4d9d64f8787f4525383c8bf6d60665ed307c` / tree `6f27fc2dc522e17e2e3722ef48a9bbad51cec69b`. It confirmed deadline retries remain monotonic/bounded until timeout persistence, after which natural waiting retains custody, and late zero exit stays non-continuable.
 - The candidate remains local-only and executable-unqualified. Static PowerShell parsing and exact commit diff-check PASS; the synthetic suite remains NOT_EXECUTED because no approved Dungeon test-root custody predicate is available.
 - Exact helper candidate/API handoff was sent to Dungeon Orchestrator. No caller integration, SDK/build/test/product process, root creation, ACL change or publication occurred. Next action: Dungeon/Release must provide the approved test-root custody predicate before synthetic execution.
+
+## Host V4 / Atlas V3 qualification route — 2026-12-10 03:32 UTC
+
+- Candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180: Architecture static review PASS; candidate is local-only; executable qualification NOT_EXECUTED.
+- Independently verified from the exact candidate source: the inventory synthetic project is a console executable and creates its test workspace beneath Path.GetTempPath(). The project-level global.json selects SDK 10.0.404. No SDK command was run.
+- Owner-reported in the current Release report: the approved SDK identity is retained in protected custodian records, while the intended Atlas executor cannot access the handoff. This is an executor/custody limitation, not evidence that the SDK is absent from the machine. No approved owner-operated execution route is recorded here.
+- Owner-reported documented sequence from Tools/AtlasNativeAcceptance: locked restore of PublicationInventory.Tests/AtlasPublicationInventory.Tests.csproj; Release build with --no-restore; execute the compiled inventory test DLL. The README separately documents the acceptance-tool self-test and executable regression sequence. These commands were not run.
+- Independently verified helper boundary: ProtectedEvidenceRoot.CreateFresh validates/protects the evidence child, but is not a scratch/TEMP policy and does not establish an approved parent. Architecture's existing conditional allowance applies to an evidence child under a separately approved parent; it does not authorize a scratch child or generic Path.GetTempPath() use.
+- Blockers: (1) the SDK custodian must provide the approved executable identity/selection handoff to the intended executor or confirm an already approved owner-operated context; (2) Release/Architecture must identify the approved run-specific scratch/TEMP custodian and predicate applicable to this console consumer. Until both are available, no compliant synthetic execution route is established.
+- Next action: obtain those two bounded handoffs through Release/Architecture, then recheck exact candidate and consumer-specific preflight before any separately authorized tooling qualification. No candidate redesign, alternate SDK probing, root creation, ACL change, publication, or product launch is part of this status update.
