@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 01:16:08 UTC
+**Updated** 2026-12-10 02:31:06 UTC
 
-**Assignment** Independent architecture review of City Studio 1 design and the City-first publication and Dungeon integration boundaries.
+**Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** City Studio 1 exact-tip review complete with one factual correction pending. Prior publication tooling and Dungeon caller dispositions remain recorded.
+**Status** Dungeon bounded capture exact-tip review complete, **NEEDS_CHANGES**. City Studio 1 correction and City-first publication qualification remain pending.
 
 ## Independently verified
 
@@ -22,6 +22,17 @@ Release reports an independent exact-tip **PASS** for the Dungeon test-only succ
 Architecture General completed a read-only applicability disposition for the local capture candidate `1d3e148168968a3d903fcbbf898290d929085532`, tree `fc057dfb62e16c0a95b25d50c49e4508b26d402a`. **CONDITIONAL.** A versioned Dungeon adapter may consume `atlas-tooling-process-result-v1` as an internal journal. Retain the original protected record and streams byte-for-byte. The Dungeon run-level record owns the candidate and toolchain binding, approved stage vectors, ordered native outcomes and references to the verified capture artifacts. Test starts require a completed build, an observed native exit of zero and finalized, verified evidence. Launch failure, timeout, unknown or nonzero exit, and incomplete evidence leave tests `NOT_STARTED`.
 
 The module code confirms it uses an unbounded wait and expects an existing evidence root without checking its DACL. The integrated caller needs the required timeout behavior and the custodian's approved evidence preflight. Release and the Dungeon owner report the module's exact-tip synthetics as unrun. Applicability does not qualify the capture candidate or authorize a run. [Release report at this checkpoint](https://github.com/TorroisBr/Simulation/blob/ad179d287eaf216272263480424065761675413b/docs/operations/agent-status/current.md)
+
+## Dungeon bounded process capture review
+
+**Disposition** `NEEDS_CHANGES` on local-only tooling candidate `ee7e33c97b85ef30496cdd4a22a4654172f71e80`, tree `929fc6f71be6108bb1f6964ea30a0a2da259a093`, parent `1d3e148168968a3d903fcbbf898290d929085532` (tree `fc057dfb62e16c0a95b25d50c49e4508b26d402a`). Independently inspected both changed files and verified the commit diff check. The tooling owner reports a passing static parser check and unexecuted synthetics. Architecture General performed no SDK, build, test, or product execution. Executable qualification is **NOT_EXECUTED**. The applicable synthetic-root preflight remains unresolved per the owners.
+
+- The bounded adapter freezes elapsed time before rereading and authenticating the journal and both streams. That work can cross the 15-minute deadline and still allow the next stage. Timeout metadata also samples process liveness at callback time and can misstate liveness at the actual cutoff when earlier I/O delays the check.
+- The bounded runner can write a completed v1 `PASS` and then discover the deadline expired during the write. A reader can see the provisional success, and a failed rewrite can leave it durable. Preserve the v1 interface and schema while preventing late success from being published; keep the timeout outcome and the final native exit distinct.
+- Bounded journal verification requires string timestamps after default JSON deserialization. PowerShell 7.5+ converts ISO timestamps to date objects under the default behavior, so matching journal bytes can be rejected. Parse and compare the original string values. The common adapter also now accepts Int64 exit codes on the legacy path; keep persisted-JSON normalization local to the new path. [PowerShell JSON timestamp behavior](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-json?view=powershell-7.5#-datekind)
+- A normal no-start failure loses its `NOT_STARTED` classification when absent stream digests force `INCONCLUSIVE`. Both stop downstream work. Preserve the distinction and cover it in the bounded API regression.
+
+**Handoff** Tooling owner to return a corrected exact tip with deterministic regressions for deadline crossing in final verification, interrupted final persistence, and launch failure. Retain ownership of the child and capture resources through natural exit and preserve the inner v1 journal schema and no-deadline behavior. Release and Dungeon Studio Orchestrator should keep the integration gate pending. No execution, custody or launch authorization follows from this review.
 
 ## City Studio 1 exact-tip design review
 
@@ -46,5 +57,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261209-03 | Architecture General → Release and infrastructure owner | Apply the conditional Dungeon adapter disposition to the exact capture dependency and return the integrated caller for review. | Architecture decision complete. Integration and qualification pending. No execution authorization granted. |
 | CS1-DESIGN-REVIEW-93E07574 | Simulation UI Orchestrator → Architecture General | Review exact City Studio 1 design candidate `93e07574`. | Architecture review complete, `NEEDS_CHANGES`. Design-only authorization. |
 | ARCH-20261209-04 | Architecture General → Simulation UI Orchestrator and Release | Correct or substantiate the separate late-authorization claim in section 7 and return the exact docs successor. | Pending. Depends on the documented chronology or a retained source for a distinct incident. Preserve the specialized review and Release authorization boundary. |
+| ARCH-20261210-01 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct the bounded capture deadline, journal binding and no-start result, then return the exact successor for review. | `NEEDS_CHANGES`; executable qualification remains pending the approved test-root route and applicable authorization. |
 
 No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
