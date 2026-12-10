@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 03:36:41 UTC
+**Updated:** 2026-12-10 03:59:52 UTC
 
 ## Current assignment
 
-Complete a bounded readiness assessment for synthetic qualification of Host V4 / Atlas V3 publication tooling, while preserving the separately reviewed Dungeon capture helper and its custody boundary.
+Resolve bounded scratch/evidence custody handoffs for Host V4 / Atlas V3 and Dungeon synthetic qualification, while preserving reviewed candidates and execution boundaries.
 
-**Status:** Host V4 / Atlas V3 candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable qualification NOT_EXECUTED. Source inspection confirms its inventory console uses Path.GetTempPath(). The approved SDK identity is reported by Release as retained in protected custody, but the intended executor lacks that handoff; no approved generic scratch/TEMP route is established. The existing evidence-child helper does not cover TEMP. No SDK command, tests, roots, ACLs, or product process ran. Separately, Dungeon capture helper 519a4d9d64f8787f4525383c8bf6d60665ed307c remains Architecture PASS, with synthetics NOT_EXECUTED pending its own root predicate.
+**Status:** Host V4 / Atlas V3 candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable qualification NOT_EXECUTED, blocked by missing executor SDK handoff and approved scratch/TEMP route. Dungeon capture helper 519a4d9d64f8787f4525383c8bf6d60665ed307c remains Architecture PASS; its synthetic suite is NOT_EXECUTED. Dungeon caller candidate ee400bf06d32d7338e3b5e2afbaa836a196d7cb3 has not been independently reviewed or executed; caller synthetic qualification is blocked by the missing run-specific root attestation/custodian route. No SDK command, test, root, ACL, or product process ran.
 
 ## Candidate and scope
 
@@ -95,3 +95,10 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Acceptance self-test: `dotnet .\bin\Release\net10.0-windows\AtlasNativeAcceptance.dll --self-test`. Success requires native exit 0 and output marker `ATLAS_NATIVE_ACCEPTANCE_SELF_TEST=PASS;Assertions=<count>`; the executable also emits its synthetic summary. Failure emits the corresponding FAIL marker and exits 1.
 - Executable regression: `dotnet ..\AtlasNativeAcceptance.Tests\bin\Release\net10.0-windows\AtlasNativeAcceptance.RegressionTests.dll --tool-assembly .\bin\Release\net10.0-windows\AtlasNativeAcceptance.dll`. Success requires native exit 0 and both `ATLAS_NATIVE_ACCEPTANCE_EXECUTABLE_REGRESSION=PASS;Checks=13` and `ATLAS_NATIVE_ACCEPTANCE_MANIFEST_PREFLIGHT_REGRESSION=PASS;Checks=11`. The regression checks Windows x64 and the pinned .NET runtime before running; internal default-mode and incomplete-RunOnce children must exit 64, and the self-test child must exit 0. It launches the compiled tool only in synthetic/default/incomplete modes, not Atlas or Host.
 - These vectors supplement, and do not replace, the inventory console sequence or its unresolved SDK handoff and scratch/TEMP custody prerequisites. No SDK or application process was started.
+
+## Dungeon caller root-custody handoff — 2026-12-10 03:59:52 UTC
+
+- Dungeon Orchestrator reports caller candidate ee400bf06d32d7338e3b5e2afbaa836a196d7cb3 / tree 99de182e0146d16e92e3af4fc6c45ead6638b02c; synthetic cases are present but NOT_EXECUTED. The candidate requires a custodian verifier result bound to the run before it starts.
+- Architecture General's current report says the caller's present preflight checks root existence and leaf non-reparse state, then accepts a run-ID/reference result; this does not bind the attestation to the actual root used and does not cover child TEMP/TMP scratch. Architecture requires the approved attestation to cover the actual roots, ancestry, effective access and run isolation before stage start.
+- No existing Dungeon-specific verifier, explicit root predicate, named authorized custodian, or approved private handoff route is identified in the current Release/Dungeon/Infrastructure records. The conditional Host evidence-child helper does not authorize a Dungeon root or scratch route.
+- **Next action:** Release/Architecture must name the Dungeon root custodian and provide or approve a private verifier/attestation interface that binds both actual roots and the run identity. Until then, keep the caller synthetic suite NOT_EXECUTED. No candidate root was inspected or created; no ACL was changed and no process/test ran.
