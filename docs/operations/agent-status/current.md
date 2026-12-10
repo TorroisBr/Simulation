@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 03:16:29 UTC
+**Updated:** 2026-12-10 03:21:39 UTC
 
 ## Current assignment
 
 Prepare a bounded process-capture successor for the Dungeon Build/Headless runner. Preserve the v1 journal and prior worktrees.
 
-**Status:** Corrected successor 146838886702c50dc63c6370934e7e631ccd403d is committed locally and clean; exact-tip Architecture review is requested. Static PowerShell parsing and committed diff-check pass. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
+**Status:** Corrected successor 866e750e90ef83cc9ac4df69477448dbf3aeff05 is committed locally and clean; exact-tip Architecture review is requested. Static PowerShell parsing and committed diff-check pass. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
 
 ## Candidate and scope
 
@@ -23,7 +23,7 @@ Prepare a bounded process-capture successor for the Dungeon Build/Headless runne
 
 - Static PowerShell parser: PASS for both changed files. Committed git diff --check: PASS.
 - Synthetic process-capture suite: NOT_EXECUTED. Do not treat the added synthetic cases as passing.
-- Independent exact-tip Architecture review of 1468388: REQUESTED; result pending.
+- Independent exact-tip Architecture review of 866e750: REQUESTED; result pending.
 - No SDK command, build, test process, product launch, root creation or ACL change occurred.
 
 ## Confirmed integration contract and blockers
@@ -54,4 +54,12 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Architecture exact-tip review of `064bfa0c302aa1442455850893e83ac11c10a53f` / tree `beee50db466175b27797dbdb3728428c0c8b3d3f` returned NEEDS_CHANGES: if liveness sampling failed, a later `HasExited` query could also fail before natural wait, releasing ownership too early.
 - Successor `146838886702c50dc63c6370934e7e631ccd403d` / tree `4039170c0838c4dd72ab55ad7f8aa6286e49ccc1`, parent 064bfa0, now gates release on a successful natural `WaitForExit` return rather than a liveness query. A focused synthetic case injects an observation exception for a started child and asserts durable UNKNOWN/INCONCLUSIVE before natural-exit evidence, then non-continuable late exit 0.
 - Changed paths remain the existing process-capture module and its synthetic tests. Static PowerShell parse and exact commit diff-check PASS. Synthetic suite remains NOT_EXECUTED because the approved Dungeon test-root custody predicate is unresolved. Fresh exact-tip Architecture review is requested.
+- No SDK/build/test/product process, root creation, ACL change, caller integration, or publication occurred.
+
+
+## Natural-wait retry successor — 2026-12-10 03:21:39 UTC
+
+- Architecture review of `146838886702c50dc63c6370934e7e631ccd403d` / tree `4039170c0838c4dd72ab55ad7f8aa6286e49ccc1` returned NEEDS_CHANGES: a failure from the recovery `WaitForExit()` itself could still release process/reservation custody without confirmed natural exit.
+- Successor `866e750e90ef83cc9ac4df69477448dbf3aeff05` / tree `d19548ddd261435f755c79bc8ea4281079591428`, parent 1468388, adds a bounded-path natural-wait retry that retains ownership until a successful wait return, records recovered wait-failure type in the existing journal fields, and adds a synthetic started-child case injecting both observation and first-wait failures.
+- Changed paths remain the process-capture module and synthetic test script. Static PowerShell parse and exact commit diff-check PASS. Synthetic suite remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate is unresolved. Fresh exact-tip Architecture review has been requested.
 - No SDK/build/test/product process, root creation, ACL change, caller integration, or publication occurred.
