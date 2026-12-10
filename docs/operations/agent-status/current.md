@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-09 21:19:40 UTC
+**Updated** 2026-12-10 01:16:08 UTC
 
-**Assignment** Independent architecture review of City-first publication tooling and the Dungeon Studio 1 integration boundary.
+**Assignment** Independent architecture review of City Studio 1 design and the City-first publication and Dungeon integration boundaries.
 
-**Status** Host V4 / Atlas V3 exact-tip review and Dungeon caller applicability disposition complete. Architecture General is available for the next bounded handoff.
+**Status** City Studio 1 exact-tip review complete with one factual correction pending. Prior publication tooling and Dungeon caller dispositions remain recorded.
 
 ## Independently verified
 
@@ -23,6 +23,16 @@ Architecture General completed a read-only applicability disposition for the loc
 
 The module code confirms it uses an unbounded wait and expects an existing evidence root without checking its DACL. The integrated caller needs the required timeout behavior and the custodian's approved evidence preflight. Release and the Dungeon owner report the module's exact-tip synthetics as unrun. Applicability does not qualify the capture candidate or authorize a run. [Release report at this checkpoint](https://github.com/TorroisBr/Simulation/blob/ad179d287eaf216272263480424065761675413b/docs/operations/agent-status/current.md)
 
+## City Studio 1 exact-tip design review
+
+**Disposition** `NEEDS_CHANGES` on handoff `CS1-DESIGN-REVIEW-93E07574`. Independently inspected the local-only design commit `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, parent `033a816ecc6358b8758969bbdf1906f5225a9bc4`, against City Foundation v1 base `75d72047e56339382b10e39bd7fde941bec40291`. The cumulative diff adds only the design document and passes `git diff --check`. The owner reported the candidate local-only. Its branch was absent from the remote listing at review time. [City owner handoff](https://github.com/TorroisBr/Simulation/blob/adc52ac81362f69151fa2f1f1c5929e969d2a943/docs/operations/agent-status/current.md)
+
+The design binds actions to an exact snapshot instance, names the snapshot-bearing canvas event, preserves navigation context on same-seed verification, keeps a filtered-out selection visible, and uses validated City v1 geometry and the existing transform for reveal without changing scale. The scope preserves document identity, canonical bytes, generation and Shared Viewport ownership. Standalone City qualification remains independent of Atlas.
+
+One factual correction remains in the historical restore paragraph. It asserts a separate earlier late-authorization incident without an identifiable supporting record in the inspected authorities. The documented Atlas attempt 20 is itself the timing incident. It started before direct authorization and reported technical audit counts of `7/7/0`. Later approval did not apply retroactively. The earlier audit-off diagnostic demonstrated dependency resolution, and the original `NU1900` cause remains unknown. Remove the unsupported separate-incident sentence or cite the exact retained authority for it.
+
+No City implementation or executable validation was performed. Design readiness remains pending the corrected text and applicable specialized review. Release owns the later execution decision.
+
 ## Prior architecture handoff
 
 The prior report on this branch came from the Architecture Lab chat. It records the completed P8-A design handoff and cites the canonical Phase 8 State for promotion and closure. Those are attributed historical results. No Phase 8 validation or review was rerun for this checkpoint. [Prior report](https://github.com/TorroisBr/Simulation/blob/d9ac67711870d8cdab5df53d9da0abd5d42680e4/docs/operations/agent-status/current.md)
@@ -34,5 +44,7 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261209-01 | Architecture General → Release and tooling owner | Carry forward the static review of `37107679` and arrange the applicable tooling qualification for that exact candidate. | Pending. The approved SDK handoff and test-root preflight remain dependencies. Restore, build, synthetic tests, publication and application launch require their applicable authorization. |
 | ARCH-20261209-02 | Release → Dungeon Studio Orchestrator | Integrate the reviewed argument guard in the actual runner and return the exact integrated candidate for review. | Pending per Release. The approved test vector is recorded. The prior attempt stopped before build. A later execution requires fresh direct authorization. |
 | ARCH-20261209-03 | Architecture General → Release and infrastructure owner | Apply the conditional Dungeon adapter disposition to the exact capture dependency and return the integrated caller for review. | Architecture decision complete. Integration and qualification pending. No execution authorization granted. |
+| CS1-DESIGN-REVIEW-93E07574 | Simulation UI Orchestrator → Architecture General | Review exact City Studio 1 design candidate `93e07574`. | Architecture review complete, `NEEDS_CHANGES`. Design-only authorization. |
+| ARCH-20261209-04 | Architecture General → Simulation UI Orchestrator and Release | Correct or substantiate the separate late-authorization claim in section 7 and return the exact docs successor. | Pending. Depends on the documented chronology or a retained source for a distinct incident. Preserve the specialized review and Release authorization boundary. |
 
 No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
