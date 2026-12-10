@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 03:12 UTC
+**Updated:** 2026-12-10 03:16:29 UTC
 
 ## Current assignment
 
 Prepare a bounded process-capture successor for the Dungeon Build/Headless runner. Preserve the v1 journal and prior worktrees.
 
-**Status:** Corrected successor 064bfa0c302aa1442455850893e83ac11c10a53f is committed locally and clean; exact-tip Architecture review is requested. Static PowerShell parsing and committed diff-check pass. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
+**Status:** Corrected successor 146838886702c50dc63c6370934e7e631ccd403d is committed locally and clean; exact-tip Architecture review is requested. Static PowerShell parsing and committed diff-check pass. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
 
 ## Candidate and scope
 
@@ -23,7 +23,7 @@ Prepare a bounded process-capture successor for the Dungeon Build/Headless runne
 
 - Static PowerShell parser: PASS for both changed files. Committed git diff --check: PASS.
 - Synthetic process-capture suite: NOT_EXECUTED. Do not treat the added synthetic cases as passing.
-- Independent exact-tip Architecture review of 064bfa0: REQUESTED; result pending.
+- Independent exact-tip Architecture review of 1468388: REQUESTED; result pending.
 - No SDK command, build, test process, product launch, root creation or ACL change occurred.
 
 ## Confirmed integration contract and blockers
@@ -47,3 +47,11 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Changed scope remains the two existing process-capture module/test files. Static PowerShell parse and committed diff-check PASS. Synthetic tests remain NOT_EXECUTED due the unresolved approved Dungeon test-root predicate. Exact-tip Architecture review has been requested.
 - Dungeon Orchestrator and Architecture confirmed this mapping for the future outer adapter: TIMED_OUT_LIVE means verified LIVE at the first post-deadline observation; TIMED_OUT_CAPTURE_PENDING means verified EXITED while capture remains pending; UNKNOWN remains generic INCONCLUSIVE without a liveness claim. Nominal deadline and observed time stay separate. All are non-continuable, and later Headless remains NOT_STARTED after a Build timeout.
 - No SDK/build/test/product process, root creation, ACL change, caller integration, or publication occurred. Preserve the candidate until exact-tip review and root-custody resolution.
+
+
+## Natural-reap custody correction — 2026-12-10 03:16:29 UTC
+
+- Architecture exact-tip review of `064bfa0c302aa1442455850893e83ac11c10a53f` / tree `beee50db466175b27797dbdb3728428c0c8b3d3f` returned NEEDS_CHANGES: if liveness sampling failed, a later `HasExited` query could also fail before natural wait, releasing ownership too early.
+- Successor `146838886702c50dc63c6370934e7e631ccd403d` / tree `4039170c0838c4dd72ab55ad7f8aa6286e49ccc1`, parent 064bfa0, now gates release on a successful natural `WaitForExit` return rather than a liveness query. A focused synthetic case injects an observation exception for a started child and asserts durable UNKNOWN/INCONCLUSIVE before natural-exit evidence, then non-continuable late exit 0.
+- Changed paths remain the existing process-capture module and its synthetic tests. Static PowerShell parse and exact commit diff-check PASS. Synthetic suite remains NOT_EXECUTED because the approved Dungeon test-root custody predicate is unresolved. Fresh exact-tip Architecture review is requested.
+- No SDK/build/test/product process, root creation, ACL change, caller integration, or publication occurred.
