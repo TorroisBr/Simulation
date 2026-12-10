@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 03:03:19 UTC
+**Updated** 2026-12-10 03:09:51 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** Dungeon bounded capture successor `6b4656fa` reviewed, **NEEDS_CHANGES**. City Studio 1 correction and City-first publication qualification remain pending.
+**Status** Dungeon capture successor `064bfa0c` reviewed, **NEEDS_CHANGES** on natural-exit custody after liveness-query failure. City Studio 1 correction and City-first publication qualification remain pending.
 
 ## Independently verified
 
@@ -46,6 +46,14 @@ The module code confirms it uses an unbounded wait and expects an existing evide
 
 **Handoff** Tooling owner to return an exact successor with an in-module timeout path and corrected regressions. Apply the confirmed first-observation mapping, including indeterminate liveness. Dungeon Studio Orchestrator and Release should keep the caller dependency pending while the approved synthetic-root preflight is resolved. No SDK, test, product process, root or ACL change occurred during Architecture General's review.
 
+## Dungeon bounded process capture review of 064bfa0c
+
+**Disposition** `NEEDS_CHANGES` on local-only commit `064bfa0c302aa1442455850893e83ac11c10a53f`, tree `beee50db466175b27797dbdb3728428c0c8b3d3f`, parent `6b4656fad1e01490335e24a8edf82f058329fb97`. Independently verified both changed files and exact and cumulative diff checks. The private timeout callback remains in module scope. The callback event now implements the agreed LIVE, EXITED and UNKNOWN mapping, with nullable liveness and a generic INCONCLUSIVE timeout for UNKNOWN. The bounded invalid-executable fixture supplies a valid nonempty argument vector, and the final-journal fixture deliberately crosses the 5-second deadline at serialization. No executable validation was run. PowerShell static parse is owner-reported PASS. The synthetic suite remains **NOT_EXECUTED** per the owner because the approved Dungeon test-root predicate is unresolved.
+
+**Remaining finding.** After an UNKNOWN observation, the normal path queries HasExited again. The exception-recovery path also queries it before the natural wait, and an additional query sits outside that inner recovery guard. If the property keeps throwing and stream drains finish, the function can unwind to finally and dispose the process and reservation before natural exit is established. A property query failure is a supported exception path. Keep the bounded natural-exit wait independent of HasExited sampling and preserve the protected result and ownership when reaping remains unproven. The existing UNKNOWN regression uses an unstarted Process and exercises only the callback mapping. It does not cover a started child with unavailable liveness, natural exit, and a non-continuable final result. [Process.HasExited exception behavior](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.hasexited)
+
+**Handoff** Tooling owner to return a narrow successor with natural-exit custody on the UNKNOWN and liveness-query failure paths and a focused regression. Dungeon and Release should keep integration and executable qualification pending. No SDK, tests, product process, root creation, or ACL change was performed in this review.
+
 ## City Studio 1 exact-tip design review
 
 **Disposition** `NEEDS_CHANGES` on handoff `CS1-DESIGN-REVIEW-93E07574`. Independently inspected the local-only design commit `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, parent `033a816ecc6358b8758969bbdf1906f5225a9bc4`, against City Foundation v1 base `75d72047e56339382b10e39bd7fde941bec40291`. The cumulative diff adds only the design document and passes `git diff --check`. The owner reported the candidate local-only. Its branch was absent from the remote listing at review time. [City owner handoff](https://github.com/TorroisBr/Simulation/blob/adc52ac81362f69151fa2f1f1c5929e969d2a943/docs/operations/agent-status/current.md)
@@ -71,5 +79,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261209-04 | Architecture General → Simulation UI Orchestrator and Release | Correct or substantiate the separate late-authorization claim in section 7 and return the exact docs successor. | Pending. Depends on the documented chronology or a retained source for a distinct incident. Preserve the specialized review and Release authorization boundary. |
 | ARCH-20261210-01 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct the bounded capture deadline, journal binding and no-start result, then return the exact successor for review. | `NEEDS_CHANGES`; executable qualification remains pending the approved test-root route and applicable authorization. |
 | ARCH-20261210-02 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct closure scope, implement the confirmed first-observation mapping, and repair the synthetic fixtures. | `NEEDS_CHANGES` on `6b4656fa`; caller integration and executable qualification remain pending. |
+| ARCH-20261210-03 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve process and evidence ownership through natural exit when liveness sampling fails. | `NEEDS_CHANGES` on `064bfa0c`; first-observation semantics confirmed, executable qualification pending. |
 
 No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
