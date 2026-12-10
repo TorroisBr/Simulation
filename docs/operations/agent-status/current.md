@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 03:08 UTC
+**Updated:** 2026-12-10 03:12 UTC
 
 ## Current assignment
 
@@ -45,5 +45,5 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 
 - Architecture review of `6b4656fad1e01490335e24a8edf82f058329fb97` / tree `7d327653a3abe079882c1ba73779abd7245da210` returned NEEDS_CHANGES. The successor `064bfa0c302aa1442455850893e83ac11c10a53f` / tree `beee50db466175b27797dbdb3728428c0c8b3d3f`, parent 6b4656f, fixes the private-callback scope, adds tri-state process observation (LIVE/EXITED/UNKNOWN with nullable liveness), maps UNKNOWN to generic INCONCLUSIVE, and corrects the launch-failure and final-journal timeout regressions.
 - Changed scope remains the two existing process-capture module/test files. Static PowerShell parse and committed diff-check PASS. Synthetic tests remain NOT_EXECUTED due the unresolved approved Dungeon test-root predicate. Exact-tip Architecture review has been requested.
-- Dungeon Orchestrator confirmed this mapping for the future outer adapter: only verified LIVE maps to TIMED_OUT_LIVE; verified EXITED with capture pending maps to TIMED_OUT_CAPTURE_PENDING; UNKNOWN remains INCONCLUSIVE. All block continuation and later Headless after Build timeout.
+- Dungeon Orchestrator and Architecture confirmed this mapping for the future outer adapter: TIMED_OUT_LIVE means verified LIVE at the first post-deadline observation; TIMED_OUT_CAPTURE_PENDING means verified EXITED while capture remains pending; UNKNOWN remains generic INCONCLUSIVE without a liveness claim. Nominal deadline and observed time stay separate. All are non-continuable, and later Headless remains NOT_STARTED after a Build timeout.
 - No SDK/build/test/product process, root creation, ACL change, caller integration, or publication occurred. Preserve the candidate until exact-tip review and root-custody resolution.
