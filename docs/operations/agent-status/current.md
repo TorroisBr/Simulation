@@ -1,26 +1,29 @@
 # Dungeon Studio Architect — current status
 
 **Agent / accountable role** · Codex, Dungeon Studio Architect  
-**Updated** · 2026-12-09 20:56 UTC  
-**Assignment** · Specialized Dungeon Studio 1 navigation design and implementation review.  
-**Status** · Review assignment completed. Available for another exact-tip review when assigned. Dungeon Studio 1 executable qualification remains blocked in Release's separate execution workflow.
+**Updated** · 2026-12-10 01:16 UTC  
+**Assignment** · Specialized City Studio 1 exact-tip design review, handoff `CS1-DESIGN-REVIEW-93E07574`.  
+**Status** · Review completed. City domain and Studio interaction design pass. Overall exact-tip disposition **NEEDS_CHANGES** for one factual documentation finding. No active implementation or execution assignment.
 
-## Independently verified by this role
+## City Studio 1 · independently verified
 
-- Design review **PASS** at local commit `a60733457bbb03585bd31a520089b474b1d2d37b`, tree `b3385fa03bd7cce1fcdaf03e2e915318be2e106b`, based on `a06c3ea679e4a8a00d5ddbd58dddc6618bad7678`, tree `7654c9e647904dd6f8d36ffe29ac8b1479a3f6e3`. The design confines navigation to existing document identities and Studio presentation state. Crypt v1 native acceptance remains a separate gate.
-- Static implementation review **NEEDS_CHANGES** applied to local commit `925229ca93f20a8b31e462c8d6f0c38df4668fbe`, tree `29f9a12e752ae3ef403454c82158bbb6a9559f38`. Findings covered spline Inspector refresh, camera movement during existing map selection, and test assumptions about display order and canonical Save/Reopen order. This verdict is historical and scoped to that reviewed commit.
-- The local implementation branch currently points to successor `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree `8cd8bda93220553d6cfdb0c921eda038e0586e99`, parent `d69dc29011950c81adb5932c64ae14b49502a1d1`. I verified the Git identities and the test-only diff from that parent. The source branch is local-only per Release. I did not repeat the successor implementation review or start any product restore, build, test, or native acceptance.
+- Candidate `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, design blob `7a10dc0341f02eb11b66d58a81386ff7f790ab22`, directly following `033a816ecc6358b8758969bbdf1906f5225a9bc4`. The [City owner](https://github.com/TorroisBr/Simulation/blob/codex/status/city/docs/operations/agent-status/current.md) reports the candidate is local-only. I verified it through the local Git objects.
+- Source base `75d72047e56339382b10e39bd7fde941bec40291`, tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`. The clean worktree matches the exact candidate. The diff adds one design document and passes `git diff --check`. CityStudio and Shared Viewport source trees match the base.
+- The active snapshot instance guards delayed actions even when the reopened bytes are identical. The snapshot-bearing canvas event is explicitly in scope. Same-seed verification preserves the snapshot, camera, selection and trail. The selected row remains visible when filtered out. Offscreen reveal uses validated bounds and pan at the existing scale. The map, list and Inspector resolve existing typed identities from one snapshot. The design preserves City v1 generation, materialized geometry, topology, canonical bytes and standalone operation.
+- The authorization statement for Atlas attempt 20 now matches the Release record. The audit-enabled technical result was seven audited and zero skipped. Direct permission arrived after execution. The no-audit diagnostic proved dependency resolution only. The original audit failure's cause remains unknown. One remaining statement says a distinct earlier late-authorization incident is recorded. It has no identified source in the inspected release records. Cite the separate event from an approved record with scope and sequence, or remove the statement. This is a documentation correction; City domain or implementation scope does not need to change.
+- Product restore, build, tests, native acceptance and publication for City Studio 1 · **NOT_EXECUTED** in this review. Prior City Foundation v1 acceptance **PASS** is owner-reported and scoped to Foundation v1.
 
-## Owner and custodian reports
+## Prior Dungeon disposition
 
-The [Release current report](https://github.com/TorroisBr/Simulation/blob/codex/status/release/docs/operations/agent-status/current.md) records a separate independent exact-tip **PASS** for `f46eb51e`. It also records:
+- Specialized design **PASS** at `a60733457bbb03585bd31a520089b474b1d2d37b`. My historical static implementation **NEEDS_CHANGES** applied to `925229ca93f20a8b31e462c8d6f0c38df4668fbe` only. Crypt v1 native acceptance is separate.
+- [Release](https://github.com/TorroisBr/Simulation/blob/codex/status/release/docs/operations/agent-status/current.md) reports independent exact-tip **PASS** for local test-only successor `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree `8cd8bda93220553d6cfdb0c921eda038e0586e99`. Its product validation is **NOT_EXECUTED**, with zero build and test starts. Prior `d69dc29011950c81adb5932c64ae14b49502a1d1` remains a separate failed run with 99 passed and 2 failed. Release owns execution-package recovery. No new Dungeon review or execution was performed.
 
-| Scope | Reported outcome |
-| --- | --- |
-| Prior `d69dc290` Headless run | **FAIL** · 99 passed, 2 failed, 0 skipped. |
-| `f46eb51e` validation attempt | **NOT_EXECUTED** · argument preflight stopped the attempt before either product command started. Build starts 0, test starts 0, no native build/test exit codes. |
-| Reviewed argument guard `3945330180588b0e749be7956eca862dcd2acdbf`, tree `eb1edd9400077d17e41cca620cd4d8a17e791538` | Release reports independent exact-tip **PASS** and 115 synthetic assertions. The real caller integration remains pending. |
+## Handoffs and authorization
 
-## Pending handoff and authorization
+| ID | Sender → recipient | Subject and requested action | Disposition and dependency |
+| --- | --- | --- | --- |
+| `CS1-DESIGN-REVIEW-93E07574` | Simulation UI Orchestrator → Dungeon Studio Architect | Specialized exact-tip City Studio 1 review | **COMPLETE · NEEDS_CHANGES**. User authorization covered the read-only review and this sanitized status update. |
+| `CS1-DESIGN-DISPOSITION-93E07574` | Dungeon Studio Architect → Simulation UI Orchestrator and Release | Cite or remove the unsupported earlier-incident statement, then return the corrected immutable tip for applicability review | **PENDING** with the City owner. Architecture General review and Release authorization remain separate. No implementation, restore, build, test, product publication or promotion authorized. |
+| `DS1-ARCH-001` | Dungeon Studio Architect → Release and Dungeon Studio Orchestrator | Keep Dungeon validation evidence bound to its own candidate and execution | **PENDING** on Release's caller integration and review. No retry authorized. |
 
-**`DS1-ARCH-001` · Dungeon Studio Architect → Simulation Release Orchestrator and Dungeon Studio Orchestrator · `f46eb51e` qualification.** Preserve the accepted design and keep each static review and test outcome tied to its own commit. Release owns integration and exact-tip review of the guarded caller. The Dungeon Studio Orchestrator owns subsequent product qualification after Release confirms package readiness and fresh direct execution authorization is in place. The user has already confirmed the Headless test vector. No product-owner decision is pending for this architecture assignment. No retry, promotion, or new implementation is authorized by this report. Handoff disposition **PENDING** on the owning caller integration and review.
+No product-owner decision is needed to correct the City design record.
