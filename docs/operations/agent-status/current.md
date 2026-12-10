@@ -124,3 +124,16 @@ Current owner reports: [Infrastructure](https://github.com/TorroisBr/Simulation/
 
 - **Host/Atlas synthetic command sequence from Infrastructure:** from `Tools/AtlasNativeAcceptance`: `dotnet restore .\PublicationInventory.Tests\AtlasPublicationInventory.Tests.csproj --locked-mode`; then `dotnet build .\PublicationInventory.Tests\AtlasPublicationInventory.Tests.csproj --configuration Release --no-restore`; then `dotnet .\PublicationInventory.Tests\bin\Release\net10.0-windows\AtlasPublicationInventory.Tests.dll`. These are preparation facts only; none ran. The acceptance self-test and executable regression are separate checks, and their exact vectors/exit criteria are still being obtained from the reviewed tooling source. Qualification remains blocked by the consumer SDK handoff and scratch/TEMP protection policy, not by the previously reported SDK selection mismatch. No alternate roots or ACL changes are authorized.
 - **Dungeon caller handoff:** process follow-up found no other PowerShell, .NET, test-host, or Dungeon process beyond the current command shell; the earlier PowerShell process was consistent with the inventory shell itself. Draft hashes remain unchanged. Dungeon Orchestrator is now inspecting the exact reviewed helper/caller contract and will map the draft from its old timeout field to the helper's tri-state event before a new exact-tip review. No code/test process has run; root custody remains unresolved.
+
+
+## Host V4 / Atlas V3 exact qualification commands — 2026-12-10 03:37:32 UTC
+
+From `Tools/AtlasNativeAcceptance`, the Infrastructure owner confirmed these exact synthetic stages for the reviewed local candidate (preparation only; no stage was invoked):
+
+1. Restore: `dotnet restore .\PublicationInventory.Tests\AtlasPublicationInventory.Tests.csproj --locked-mode`.
+2. Release build without restore: `dotnet build .\PublicationInventory.Tests\AtlasPublicationInventory.Tests.csproj --configuration Release --no-restore`.
+3. Run regression executable: `dotnet .\PublicationInventory.Tests\bin\Release\net10.0-windows\AtlasPublicationInventory.Tests.dll`.
+4. Acceptance self-test, from the same working directory: `.\bin\Release\net10.0-windows\AtlasNativeAcceptance.dll --self-test`; require native exit 0 and stdout marker `ATLAS_NATIVE_ACCEPTANCE_SELF_TEST=PASS;Assertions=<count>`.
+5. Executable regression, from the same working directory: `..\AtlasNativeAcceptance.Tests\bin\Release\net10.0-windows\AtlasNativeAcceptance.RegressionTests.dll --tool-assembly .\bin\Release\net10.0-windows\AtlasNativeAcceptance.dll`; require native exit 0, markers `ATLAS_NATIVE_ACCEPTANCE_EXECUTABLE_REGRESSION=PASS;Checks=13` and `ATLAS_NATIVE_ACCEPTANCE_MANIFEST_PREFLIGHT_REGRESSION=PASS;Checks=11`, and its synthetic self-test child exit 0 while default/incomplete-RunOnce children exit 64. Source says these modes launch neither Atlas nor Host.
+
+The approved SDK handoff and approved scratch/TEMP predicate remain unresolved; ProtectedEvidenceRoot is evidence-child-only. Do not run these commands or create/change roots until both gates and fresh direct execution authorization are in place. Infrastructure recorded the source-level command/marker handoff at `codex/status/infrastructure` commit `33c0e7c280dce7e38f75eeb4df0db242d5ffbfff`.
