@@ -1,7 +1,7 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-10 14:16:32 UTC
+**Updated:** 2026-12-10 14:20:22 UTC
 
 **Assignment:** Prepare the bounded Dungeon validation caller for the approved f46 candidate.  
 **Status:** SOURCE CORRECTIONS IN PROGRESS — the caller remains fail-closed. No immutable successor candidate exists yet; runner execution remains disabled pending the approved provenance and root-verifier interfaces.
@@ -15,7 +15,7 @@
 ## Work completed at this checkpoint
 
 - Expanded inherited environment hashing and child-process clearing/recording, including startup-hook and additional-dependency variables.
-- Added discovery/binding of recognized ancestor build configuration and recursively discovered literal MSBuild imports from the project, props and targets inputs. Unresolved expressions fail closed.
+- Added discovery/binding of recognized ancestor build configuration and recursively discovered literal MSBuild imports from project, props and targets inputs. Nested response-file references are followed; unresolved import paths and response-file property switches fail closed.
 - Changed Headless output traversal to include hidden files and reject reparse points before descending; Build output inventory is persisted immediately after Build and before input rereads.
 - Added focused synthetic regression cases for the new environment, import and inventory paths. These cases remain unexecuted.
 
