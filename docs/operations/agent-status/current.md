@@ -1,29 +1,41 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 01:52 UTC
+**Updated:** 2026-12-10 02:27 UTC
 
 ## Current assignment
 
-Prepare the smallest bounded process-capture successor for the Dungeon Build/Headless runner. Preserve the existing v1 journal format and all prior worktrees.
+Prepare a bounded process-capture successor for the Dungeon Build/Headless runner. Preserve the v1 journal and prior worktrees.
 
-**Status:** A clean isolated branch, `codex/tools/atlas-tooling-process-bounded-capture-20261210`, is based on capture candidate `1d3e148168968a3d903fcbbf898290d929085532` / tree `fc057dfb62e16c0a95b25d50c49e4508b26d402a`. No source changes or commit yet. I sent Dungeon Orchestrator the exact optional bounded-call proposal and am awaiting API confirmation. No SDK, build, test, product process, root creation, or ACL change occurred.
+**Status:** The additive capture candidate is committed locally and awaiting independent exact-tip Architecture review. Synthetic qualification remains NOT_EXECUTED because the Dungeon scratch/evidence-root predicate and approved test-root route are unavailable.
 
-## Dungeon capture boundary
+## Candidate and changes
 
-- Architecture conditionally permits `atlas-tooling-process-result-v1` as an internal journal only behind a Dungeon-specific run adapter. The adapter binds candidate, full inputs, tool identity, exact CWD/argv, and ordered stages; Headless starts only after Build exit 0 and complete verified capture.
-- The existing helper uses an unbounded wait and does not return live process/stream handles. Its Architecture exact-tip static review is PASS; its synthetic suite remains unexecuted. This is not executable qualification.
-- Proposed bounded API: opt-in acceptance deadline plus a callback that lets the Dungeon adapter durably record `TIMED_OUT_LIVE` while the child is still live. The helper keeps the process, reservation, and both stream drains until natural exit; it never kills or detaches. It finalizes the unchanged v1 journal and reports a non-PASS/inconclusive outcome after any deadline, even if the later native exit is zero. A callback or capture failure likewise blocks the next stage. Existing calls without a deadline retain their behavior. This is a proposal pending Dungeon owner confirmation, not an integrated caller.
-- **Root policy:** Architecture's owner-reported guidance requires unique same-volume run storage, process-scoped TEMP/TMP, resolved path/ancestor checks, reparse rejection, and effective isolation from unauthorized writers. The available disposition does not specify an exact scratch/TEMP child ACE list or a Dungeon root verifier. The Atlas `ProtectedEvidenceRoot` helper is scoped to its evidence child and is not approved for Dungeon scratch/TEMP or evidence by the records reviewed. No roots or ACLs were changed. Any future test execution remains blocked until the consumer's exact root predicate and custodian route are approved.
+- Branch: `codex/tools/atlas-tooling-process-bounded-capture-20261210`.
+- Base: `1d3e148168968a3d903fcbbf898290d929085532` / tree `fc057dfb62e16c0a95b25d50c49e4508b26d402a`.
+- Candidate: `ee7e33c97b85ef30496cdd4a22a4654172f71e80` / tree `929fc6f71be6108bb1f6964ea30a0a2da259a093`; clean worktree, local-only.
+- Changed paths: `Tools/AtlasNativeAcceptance/ToolingValidationProcess.psm1` and `Tools/AtlasNativeAcceptance/tests/ToolingValidationProcessTests.ps1`.
+- Adds opt-in `Invoke-ToolingNativeStepWithAcceptanceDeadline`; existing callers without a deadline retain their call shape. The internal `atlas-tooling-process-result-v1` field layout is unchanged.
+- At the accepted 15-minute deadline, reports `TIMED_OUT_LIVE` or `TIMED_OUT_CAPTURE_PENDING`; both are non-continuable. The process and both stream drains stay owned until natural completion, and a late exit zero is not PASS. A Dungeon callback must durably persist its outer timeout record and return exactly one Boolean true.
+- Wrapper result binds invocation/step, process and native exit state, elapsed time, journal reference/size/SHA-256, complete stdout/stderr references/size/SHA-256, capture verification, acceptance state, callback confirmation, and continuation decision.
+
+## Validation and review
+
+- Independently checked locally: candidate identity, clean status, and `git diff --check HEAD^ HEAD` PASS.
+- The focused synthetic suite is NOT_EXECUTED; no PowerShell module/test process, SDK, build, product test, or application was launched.
+- Dungeon Orchestrator confirmed the proposed API/result mapping is consumable without duplicating the v1 journal. This is owner-reported API confirmation, not caller integration.
+- Independent exact-tip Architecture review: PENDING. Static code review does not qualify the synthetic suite.
+
+## Dependencies and safety boundary
+
+- Architecture's conditional ruling allows the v1 journal only as an internal record behind the Dungeon-specific outer run record. The Dungeon adapter owns source/tool/input/stage bindings and starts Headless only after Build exit zero and verified capture.
+- No approved Dungeon scratch/TEMP/evidence-root ACL predicate, verifier, or custodian route is available. Existing helper checks only that the evidence root already exists and is not a reparse point; this is not an approved Dungeon ACL contract. The Atlas `ProtectedEvidenceRoot` helper is not approved for Dungeon reuse.
+- No roots were created and no ACLs were changed. Do not execute the synthetic suite until Release/Architecture provide the consumer-specific root predicate and approved root route.
 
 ## Separate Host V4 / Atlas V3 track
 
-Candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c` / tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180` has reported Architecture static PASS; executable qualification remains UNVERIFIED. No SDK or synthetic command was run. The approved SDK consumer handoff and exact scratch/TEMP predicate remain unavailable; no substitute SDK or root was used.
+Candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c` / tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180` remains Architecture static-review PASS and executable-unverified. No SDK, build, synthetic test, publication, or RunOnce occurred.
 
-## Provenance and next action
+## Next action
 
-**Independently checked:** the current capture source uses synchronous `WaitForExit`, retains both async stream-copy tasks until completion, and has no bounded live-timeout API; the fresh branch is clean at the exact reviewed base.
-
-**Owner/Architecture/Release-reported:** the 15-minute Build and 15-minute Headless acceptance deadlines, the no-termination/natural-reap boundary, and the root requirements above. They are classifications/controls, not measured duration claims.
-
-**Next:** obtain Dungeon's agreement on the bounded helper API, then implement only the capture module and focused synthetic cases. Static review may follow the candidate. Do not run those tests until an approved scratch/evidence-root predicate is available. Keep the Dungeon caller and all prior worktrees unchanged.
+Obtain exact-tip Architecture review for `ee7e33c9`. If it passes, request the approved Dungeon test-root/custody route before running only the focused synthetic suite. Keep Dungeon caller integration, product validation, publication, and promotion outside this candidate.
