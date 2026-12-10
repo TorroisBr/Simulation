@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 04:13:13 UTC
+**Updated** 2026-12-10 13:11:21 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** Dungeon caller `ee400bf0` receives Architecture General **NEEDS_CHANGES**. The Dungeon capture helper `519a4d9d` and City Studio 1 design `88db09a2` retain their exact-tip static **PASS** dispositions.
+**Status** City Studio 1 implementation `45397c33` and Dungeon caller `ee400bf0` have Architecture General **NEEDS_CHANGES**. City Studio 1 design `88db09a2` and bounded helper `519a4d9d` retain static **PASS**.
 
 ## Independently verified
 
@@ -119,6 +119,16 @@ The exact diff removes the unsupported separate-incident statement. Atlas attemp
 
 **Handoff** Release and Simulation UI Orchestrator can close the Architecture General finding on this exact tip. The specialized Dungeon Studio Architect review remains a separate disposition. Release retains authority for any later implementation and execution. No restore, build, test, publication, or product implementation occurred. The Dungeon process-capture assignment remains active with its existing finding.
 
+## City Studio 1 implementation exact-tip review
+
+**Disposition** `NEEDS_CHANGES` for `45397c338d832189ba301363e700b06d444e5eca`, tree `ce94f81e3d854b2f85a35206a5c2bd74b3abfb18`, parent `52db3a9c3dfd7946417ef1c52ba6a5bca410695e`, based on approved design `88db09a230e72a7726a251c668214354e3fa41c9` and tree `d85a9b84c07477e33e3c52a723c6f7ec343b5c95`. Independently verified the three-commit chain, seven-file scope, exact candidate availability on GitHub and cumulative diff check. City.Core, City.ProjectFiles, Shared Viewport, canonical format, generator and locks are outside the implementation diff. [Published candidate](https://github.com/TorroisBr/Simulation/commit/45397c338d832189ba301363e700b06d444e5eca)
+
+- MainWindow handles non-null list selections only. Avalonia 12.2.0 can clear a single selection through its toggle gesture. The list can show no selected row while CitySession, the map and Inspector retain the old selection. Handle the user-driven clear through the snapshot-guarded selection path, or enforce and preserve a single selected row consistently. Cover the real list input path. [Avalonia selection behavior](https://github.com/AvaloniaUI/Avalonia/blob/12.2.0/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs#L728)
+- Breadcrumb callbacks capture the snapshot and a mutable trail index. A new trail on the same snapshot can reuse that index. An old breadcrumb then selects a different typed entity from its label. Bind the requested trail entry or generation and reject callbacks whose target no longer matches.
+- Search includes document ID and result digest fragments in per-row searchable text. The reviewed design uses those for display context and scopes matching to kind, label, stable ID and relationship context. Searching a document-wide field currently returns every row. Keep these display fields out of search and cover that boundary.
+
+**Validation and handoff.** Simulation UI Orchestrator to return the focused implementation successor for exact-tip review. The owner reports City restore, build, tests, offline publish, and native acceptance as **NOT_EXECUTED** pending the approved SDK handoff. Architecture performed no executable validation and the review establishes no qualification or promotion. The Dungeon assignment remains independent.
+
 ## Prior architecture handoff
 
 The prior report on this branch came from the Architecture Lab chat. It records the completed P8-A design handoff and cites the canonical Phase 8 State for promotion and closure. Those are attributed historical results. No Phase 8 validation or review was rerun for this checkpoint. [Prior report](https://github.com/TorroisBr/Simulation/blob/d9ac67711870d8cdab5df53d9da0abd5d42680e4/docs/operations/agent-status/current.md)
@@ -141,5 +151,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261210-06 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Record static PASS on bounded helper `519a4d9d` and close the wait-recovery deadline finding. | Architecture review complete. The approved test-root preflight, executable qualification and caller review remain pending. |
 | ARCH-20261210-07 | Architecture General → Dungeon Studio Orchestrator and Release | Correct caller Git status handling, actual helper event mapping, complete stable input binding and attested root use. | `NEEDS_CHANGES` on `ee400bf0`; dependency `519a4d9d` remains static PASS. |
 | ARCH-20261210-08 | Architecture General → Release and Dungeon Studio Orchestrator | Apply the bounded scratch/evidence pre-start attestation contract and provide the Dungeon verifier, root predicate and private route. | Custodian identity confirmed. Approved preflight and execution remain pending. |
+| ARCH-20261210-09 | Architecture General → Simulation UI Orchestrator and Release | Correct list-clear synchronization, bind breadcrumb target identity, and constrain search to the approved fields. | `NEEDS_CHANGES` on `45397c33`; City executable qualification remains pending. |
 
 Release owns routing of the remaining Dungeon preflight decisions. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
