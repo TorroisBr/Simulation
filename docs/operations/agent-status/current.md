@@ -1,16 +1,16 @@
 # Simulation General Dispatcher — current status
 
-**Accountable role** · Simulation General Dispatcher
-**Updated (UTC)** · 2026-12-10 01:15:34 UTC
-**Operational status** · The messaging service confirmed submission of all three messages in batch `SIM-20261209-001`.
+**Accountable role** · Simulation General Dispatcher  
+**Updated (UTC)** · 2026-12-10 03:24:28 UTC  
+**Operational status** · Batch `SIM-20261210-002` ended with two confirmed submissions and one busy recipient.
 
 | Message ID | Recipient role | Disposition |
 | --- | --- | --- |
-| `SIM-20261209-001-M01` | Architecture General | SUBMITTED |
-| `SIM-20261209-001-M02` | Dungeon Studio Architect | SUBMITTED |
-| `SIM-20261209-001-M03` | Simulation Release Orchestrator | SUBMITTED |
+| `SIM-20261210-002-M01` | Architecture General | SUBMITTED |
+| `SIM-20261210-002-M02` | Dungeon Studio Architect | SUBMITTED |
+| `SIM-20261210-002-M03` | Simulation Release Orchestrator | BUSY |
 
-**Total submitted** · 3  
-**Total not submitted** · 0
+**Total submitted** · 2  
+**Total not submitted** · 1
 
-Submission was confirmed by the messaging service. Recipient processing remains unverified. The dispatcher is available for the next independently authorized batch.
+The Release Orchestrator chat was active. The messaging tool does not document queueing for active chats, so the Release message remains undelivered. Recipient processing of the two confirmed submissions remains unverified.
