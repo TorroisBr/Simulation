@@ -1,7 +1,7 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner
-**Updated:** 2026-12-10 04:04:38 UTC
+**Updated:** 2026-12-10 04:09:40 UTC
 **Assignment:** Implement City Studio 1, offline inspection and navigation of existing City v1 documents.
 **Status:** The bounded implementation candidate is published on its isolated branch. Static diff check passed. Executable validation is **NOT_EXECUTED** pending the City-specific approved SDK handoff. Independent implementation review and native offline acceptance remain pending.
 
@@ -9,7 +9,7 @@
 
 - **City source base:** `75d72047e56339382b10e39bd7fde941bec40291`, tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`; CityStudio subtree `d01ba58e24c9b51dfc6e22854e54d70a75799665`.
 - **Reviewed design base:** `88db09a230e72a7726a251c668214354e3fa41c9`, tree `d85a9b84c07477e33e3c52a723c6f7ec343b5c95`.
-- **Implementation candidate:** `52db3a9c3dfd7946417ef1c52ba6a5bca410695e`, tree `f054f58d8a5f5266ec17c1955e15823e929b2702`, parent `8d36c261a8444498a41df8a685a898b9ae2aba18`.
+- **Implementation candidate:** `45397c338d832189ba301363e700b06d444e5eca`, tree `ce94f81e3d854b2f85a35206a5c2bd74b3abfb18`, parent `52db3a9c3dfd7946417ef1c52ba6a5bca410695e`.
 - **Implementation branch:** `codex/city/studio-1-implementation-20261210`. Push completed and remote ref independently verified at the candidate commit.
 - **Shared Viewport pin:** source `b0e6130f44b6be62f4b9f26ea2ece22b47eef4c8`, subtree `8f7b204878c1235b1e0c049762daff537407c92b`.
 
