@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 03:59:52 UTC
+**Updated:** 2026-12-10 04:10:43 UTC
 
 ## Current assignment
 
@@ -100,5 +100,11 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 
 - Dungeon Orchestrator reports caller candidate ee400bf06d32d7338e3b5e2afbaa836a196d7cb3 / tree 99de182e0146d16e92e3af4fc6c45ead6638b02c; synthetic cases are present but NOT_EXECUTED. The candidate requires a custodian verifier result bound to the run before it starts.
 - Architecture General's current report says the caller's present preflight checks root existence and leaf non-reparse state, then accepts a run-ID/reference result; this does not bind the attestation to the actual root used and does not cover child TEMP/TMP scratch. Architecture requires the approved attestation to cover the actual roots, ancestry, effective access and run isolation before stage start.
-- No existing Dungeon-specific verifier, explicit root predicate, named authorized custodian, or approved private handoff route is identified in the current Release/Dungeon/Infrastructure records. The conditional Host evidence-child helper does not authorize a Dungeon root or scratch route.
-- **Next action:** Release/Architecture must name the Dungeon root custodian and provide or approve a private verifier/attestation interface that binds both actual roots and the run identity. Until then, keep the caller synthetic suite NOT_EXECUTED. No candidate root was inspected or created; no ACL was changed and no process/test ran.
+- Architecture General has now defined the minimum Dungeon pre-start attestation contract, but no Dungeon-scoped custodian, approved root predicate, verifier, or private handoff route is available. The prior Windows-account custodian designation was CW-5-only; Architecture says it may apply to Dungeon only after explicit Dungeon-scoped confirmation. The conditional Host evidence-child helper does not authorize Dungeon roots or scratch.
+- **Next action:** Release obtains Dungeon-scoped confirmation naming the custodian, executor, root classes, verifier, and private evidence route. Then the caller attestation must bind RunId/executor to each actual scratch/evidence root, including role, canonical identity, ancestry/redirection, effective access/isolation, freshness, and disjointness. Until this handoff is approved, keep the caller synthetic suite NOT_EXECUTED. No candidate root was inspected or created; no ACL was changed and no process/test ran.
+
+## Architecture root-attestation contract — 2026-12-10 04:10:43 UTC
+
+- Architecture General defined the minimum technical attestation for Dungeon, but did not approve a concrete root policy, verifier, custodian or private route. The prior Windows-account custodian acceptance applied only to CW-5; the same account becomes eligible for Dungeon only after fresh Dungeon-scoped confirmation.
+- Release must obtain confirmation naming the Dungeon custodian and executor, approved root classes, verifier, and private handoff. Before a child process starts, the attestation must bind RunId and executor to the actual scratch/TEMP and evidence roots, with each root's role, canonical path/identity, protected attestation reference, ancestry/redirection checks, effective access/isolation, freshness and disjointness. Any mismatch means NOT_STARTED. Keep private locators and ACL details out of this report.
+- The existing Host evidence-child helper is not an approved Dungeon or TEMP route. No root or ACL operation occurred; caller synthetics remain NOT_EXECUTED.
