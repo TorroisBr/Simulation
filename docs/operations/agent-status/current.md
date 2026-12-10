@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 03:22:08 UTC
+**Updated** 2026-12-10 03:25:02 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** Dungeon capture successor `866e750e` reviewed, **NEEDS_CHANGES** on deadline observation during wait recovery. City Studio 1 correction and City-first publication qualification remain pending.
+**Status** City Studio 1 final design tip `88db09a2` receives Architecture General **PASS**. Dungeon capture successor `866e750e` remains **NEEDS_CHANGES** on deadline observation during wait recovery. City-first publication qualification is pending.
 
 ## Independently verified
 
@@ -70,15 +70,23 @@ The module code confirms it uses an unbounded wait and expects an existing evide
 
 **Handoff** Tooling owner to return an exact successor that preserves timeout observation while retrying a failed wait. Dungeon and Release should retain the integration hold. No execution or test-root authorization follows from this review.
 
-## City Studio 1 exact-tip design review
+## City Studio 1 predecessor design review
 
 **Disposition** `NEEDS_CHANGES` on handoff `CS1-DESIGN-REVIEW-93E07574`. Independently inspected the local-only design commit `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, parent `033a816ecc6358b8758969bbdf1906f5225a9bc4`, against City Foundation v1 base `75d72047e56339382b10e39bd7fde941bec40291`. The cumulative diff adds only the design document and passes `git diff --check`. The owner reported the candidate local-only. Its branch was absent from the remote listing at review time. [City owner handoff](https://github.com/TorroisBr/Simulation/blob/adc52ac81362f69151fa2f1f1c5929e969d2a943/docs/operations/agent-status/current.md)
 
 The design binds actions to an exact snapshot instance, names the snapshot-bearing canvas event, preserves navigation context on same-seed verification, keeps a filtered-out selection visible, and uses validated City v1 geometry and the existing transform for reveal without changing scale. The scope preserves document identity, canonical bytes, generation and Shared Viewport ownership. Standalone City qualification remains independent of Atlas.
 
-One factual correction remains in the historical restore paragraph. It asserts a separate earlier late-authorization incident without an identifiable supporting record in the inspected authorities. The documented Atlas attempt 20 is itself the timing incident. It started before direct authorization and reported technical audit counts of `7/7/0`. Later approval did not apply retroactively. The earlier audit-off diagnostic demonstrated dependency resolution, and the original `NU1900` cause remains unknown. Remove the unsupported separate-incident sentence or cite the exact retained authority for it.
+The predecessor had one factual finding in the historical restore paragraph. It asserts a separate earlier late-authorization incident without an identifiable supporting record in the inspected authorities. The documented Atlas attempt 20 is itself the timing incident. It started before direct authorization and reported technical audit counts of `7/7/0`. Later approval did not apply retroactively. The earlier audit-off diagnostic demonstrated dependency resolution, and the original `NU1900` cause remains unknown. Remove the unsupported separate-incident sentence or cite the exact retained authority for it.
 
-No City implementation or executable validation was performed. Design readiness remains pending the corrected text and applicable specialized review. Release owns the later execution decision.
+No City implementation or executable validation was performed. This predecessor is superseded by the exact tip below.
+
+## City Studio 1 final bounded design review
+
+**Disposition** `PASS`, no findings, on handoff `CS1-DESIGN-REVIEW-88DB09A2`. Independently inspected commit `88db09a230e72a7726a251c668214354e3fa41c9`, tree `d85a9b84c07477e33e3c52a723c6f7ec343b5c95`, parent `93e07574a776ac8fd49aa637a7411a0754d1c00f`. The successor changes only the City Studio 1 design document. Both the parent and cumulative diffs pass `git diff --check`. Local-only and clean worktree status are owner-reported. [City owner handoff](https://github.com/TorroisBr/Simulation/blob/codex/status/city/docs/operations/agent-status/current.md)
+
+The exact diff removes the unsupported separate-incident statement. Atlas attempt 20 is the documented timing incident: the restore began before direct authorization and recorded technical audit counts `7/7/0`. Later approval did not authorize the completed attempt retroactively. The no-audit diagnostic established dependency resolution only. The original `NU1900` cause remains unknown. The audit counts and unresolved cause agree with engineering guidance. Changes outside the historical paragraph are limited to review status, lineage, and handoff wording. The reviewed technical design and standalone City qualification scope are intact. [Engineering restore guidance](https://github.com/TorroisBr/Simulation/blob/6df9167c32ab57e15814155c63fec9d7674119e3/docs/engineering/README.md)
+
+**Handoff** Release and Simulation UI Orchestrator can close the Architecture General finding on this exact tip. The specialized Dungeon Studio Architect review remains a separate disposition. Release retains authority for any later implementation and execution. No restore, build, test, publication, or product implementation occurred. The Dungeon process-capture assignment remains active with its existing finding.
 
 ## Prior architecture handoff
 
@@ -92,11 +100,12 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261209-02 | Release → Dungeon Studio Orchestrator | Integrate the reviewed argument guard in the actual runner and return the exact integrated candidate for review. | Pending per Release. The approved test vector is recorded. The prior attempt stopped before build. A later execution requires fresh direct authorization. |
 | ARCH-20261209-03 | Architecture General → Release and infrastructure owner | Apply the conditional Dungeon adapter disposition to the exact capture dependency and return the integrated caller for review. | Architecture decision complete. Integration and qualification pending. No execution authorization granted. |
 | CS1-DESIGN-REVIEW-93E07574 | Simulation UI Orchestrator → Architecture General | Review exact City Studio 1 design candidate `93e07574`. | Architecture review complete, `NEEDS_CHANGES`. Design-only authorization. |
-| ARCH-20261209-04 | Architecture General → Simulation UI Orchestrator and Release | Correct or substantiate the separate late-authorization claim in section 7 and return the exact docs successor. | Pending. Depends on the documented chronology or a retained source for a distinct incident. Preserve the specialized review and Release authorization boundary. |
+| ARCH-20261209-04 | Architecture General → Simulation UI Orchestrator and Release | Correct or substantiate the separate late-authorization claim in section 7 and return the exact docs successor. | Closed by Architecture General PASS on `88db09a2`. Specialized review and Release authorization remain separate. |
 | ARCH-20261210-01 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct the bounded capture deadline, journal binding and no-start result, then return the exact successor for review. | `NEEDS_CHANGES`; executable qualification remains pending the approved test-root route and applicable authorization. |
 | ARCH-20261210-02 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct closure scope, implement the confirmed first-observation mapping, and repair the synthetic fixtures. | `NEEDS_CHANGES` on `6b4656fa`; caller integration and executable qualification remain pending. |
 | ARCH-20261210-03 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve process and evidence ownership through natural exit when liveness sampling fails. | `NEEDS_CHANGES` on `064bfa0c`; first-observation semantics confirmed, executable qualification pending. |
 | ARCH-20261210-04 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve custody when the natural-exit recovery wait itself fails and return the exact successor for review. | `NEEDS_CHANGES` on `14683888`; the liveness-query bypass is fixed, synthetics remain unexecuted. |
 | ARCH-20261210-05 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve deadline observation and durable callback when the bounded wait fails before timeout. | `NEEDS_CHANGES` on `866e750e`; natural-wait retry preserves custody and synthetics remain unexecuted. |
+| CS1-DESIGN-REVIEW-88DB09A2 | Architecture General → Release and Simulation UI Orchestrator | Record exact-tip Architecture General PASS for City Studio 1 and close the restore-history finding. | Architecture review complete. Specialized review is separate. Design-review authorization only. |
 
 No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
