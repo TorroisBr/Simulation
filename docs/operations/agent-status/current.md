@@ -240,3 +240,8 @@ Dungeon reports an uncommitted working-tree successor from the preserved `f3f259
 ## Dungeon provenance module candidate — 2026-12-10
 
 Infrastructure reports local candidate `e65f9a3b00b68b4df1b36e2e2f8b619137b45301` / tree `aac9ec5751f2415dea0187ba7dc00bb485747f6c`, parent `f3f25972a9590532238f581455ded48f7f040ad8`, two-file scope. It adds a Dungeon-specific provenance module and focused receipt tests with API `Get-DungeonLockedRestoreInputInventory` and `Assert-DungeonLockedRestoreReceipt`, targeting the approved `dungeon-locked-restore-receipt/v1` contract. Static PowerShell parsing and staged diff-check are reported PASS; synthetic tests are NOT_EXECUTED. The caller has not integrated this API. Release requested independent exact-tip Architecture review against the local immutable commit/tree. Root/verifier handoff and execution remain held.
+
+
+## Dungeon provenance candidate review — 2026-12-10
+
+Architecture reviewed local module candidate `e65f9a3b00b68b4df1b36e2e2f8b619137b45301` / tree `aac9ec5751f2415dea0187ba7dc00bb485747f6c`, parent `f3f25972a9590532238f581455ded48f7f040ad8`, and returned **NEEDS_CHANGES**. Findings: the receipt verifier rejects a valid JSON exit 0 because it arrives as Int64; it must compare expected provenance to the actual selected source/launcher/environment/response files, not just mutually consistent record/context values; the schema is missing the original restore invocation ID and exact immutable SDK-manifest reference; RunId format must match the caller; and OrderedDictionary.Clone-based fixtures fail before reaching the verifier. Infrastructure has the findings for a narrow successor. The API is not approved for caller integration; synthetic tests remain NOT_EXECUTED.
