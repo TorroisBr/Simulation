@@ -33,8 +33,7 @@ public sealed class CityActionResult
     internal static CityActionResult Failure(CityDiagnostic error, bool committed = false) => new(error, committed);
 }
 
-/// <summary>Publishes complete immutable City snapshots; failed actions leave the current view state intact.</summary>
-/// <summary>Owns the active publication and all session-only City Studio interaction state.</summary>
+/// <summary>Publishes immutable City snapshots and owns snapshot-bound Studio interaction state.</summary>
 public sealed class CitySession
 {
     private readonly List<CitySelectionItem> _navigationTrail = new();
