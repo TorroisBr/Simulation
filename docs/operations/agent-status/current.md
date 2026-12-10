@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 13:39:51 UTC
+**Updated:** 2026-12-10 13:45:59 UTC
 
 ## Current assignment
 
-Resolve bounded scratch/evidence custody handoffs for Host V4 / Atlas V3 and Dungeon synthetic qualification, while preserving reviewed candidates and execution boundaries.
+Resolve bounded scratch/evidence custody handoffs for Host V4 / Atlas V3 and Dungeon synthetic qualification, including the reviewed caller's SDK/restore provenance contract, while preserving reviewed candidates and execution boundaries.
 
-**Status:** Host V4 / Atlas V3 candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable qualification NOT_EXECUTED, blocked by the SDK handoff and scratch/TEMP route. Dungeon capture helper 519a4d9d64f8787f4525383c8bf6d60665ed307c remains Architecture PASS, synthetics NOT_EXECUTED. Release reports the Dungeon verifier-preparation assignment active. Dungeon owner reports caller candidate f3f25972a9590532238f581455ded48f7f040ad8 / tree 2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc, parent ea7cc5f703c36bf9d16db01ccf809dc109864cc9; Architecture review requested, synthetics NOT_EXECUTED, public entry fail-closed. Infrastructure has no verifier implementation commit/candidate; only the design proposal and bounded prior API comparison. Executor identity, role-to-principal mapping, and protected private attestation route remain open. No SDK, test, root, ACL, or product process ran.
+**Status:** Host V4 / Atlas V3 candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c` / tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180` remains Architecture static-review PASS and executable qualification NOT_EXECUTED, blocked by SDK handoff and scratch/TEMP custody. Dungeon capture helper `519a4d9d64f8787f4525383c8bf6d60665ed307c` remains Architecture PASS, synthetics NOT_EXECUTED. Architecture's current report records caller `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc` as NEEDS_CHANGES for approved toolchain provenance and complete Build-output binding. Independent source inspection confirms the candidate's local input/run schemas do not reference an approved immutable SDK/restore record or offline resolver API. The Dungeon entry remains fail-closed. No SDK, test, build, root, ACL, or product process ran.
 
 ## Candidate and scope
 
@@ -39,8 +39,7 @@ Candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf
 
 ## Next action
 
-Complete independent exact-tip Architecture review. If it passes, obtain the actual Dungeon test-root custody predicate before running the focused synthetic suite. Keep caller integration, product validation and publication separate; no execution is authorized by this report.
-
+Obtain the authoritative closed SDK/restore provenance schema, immutable-record identity, and offline verifier/resolver contract needed by the Dungeon caller. It must bind the approved SDK/toolchain, exact source/global.json selection, locked-restore invocation/result, locks, generated restore outputs, and package-root identity without exposing private values. Keep the caller fail-closed until supplied. Resolve the separate Dungeon root-custody predicate before any synthetic execution; no process, SDK, build or test is authorized by this report.
 ## Corrected timeout-observation successor — 2026-12-10 03:08 UTC
 
 - Architecture review of `6b4656fad1e01490335e24a8edf82f058329fb97` / tree `7d327653a3abe079882c1ba73779abd7245da210` returned NEEDS_CHANGES. The successor `064bfa0c302aa1442455850893e83ac11c10a53f` / tree `beee50db466175b27797dbdb3728428c0c8b3d3f`, parent 6b4656f, fixes the private-callback scope, adds tri-state process observation (LIVE/EXITED/UNKNOWN with nullable liveness), maps UNKNOWN to generic INCONCLUSIVE, and corrects the launch-failure and final-journal timeout regressions.
@@ -117,9 +116,10 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Stage acceptance maps the helper result's `acceptanceStatus`, `deadlineRecordConfirmed`, `deadlineEvent`, `canContinue`, process state/outcome/native-exit, and evidence references. PASS requires completed-within-deadline, verified capture, native exit 0, and canContinue=true. Timeout remains INCONCLUSIVE after a late zero; Headless remains NOT_STARTED unless Build fully passes.
 - This is a bounded API/stage-mapping check only. The base candidate remains Architecture NEEDS_CHANGES for other caller findings; current uncommitted files have no exact candidate identity, fresh review, or synthetic execution. No process, test, root or ACL operation occurred.
 
-## Dungeon caller and verifier assignment reconciliation — 2026-12-10 13:39:51 UTC
+## Dungeon SDK/restore provenance contract review — 2026-12-10 13:45:59 UTC
 
-- Owner-reported by Dungeon: current caller candidate `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc`, parent `ea7cc5f703c36bf9d16db01ccf809dc109864cc9`, three-file delta. Architecture exact-tip review is requested; static PowerShell parse and commit diff-check are owner-reported PASS. Synthetic tests remain NOT_EXECUTED and the public entry remains fail-closed.
-- Release's current status report describes Infrastructure's Dungeon verifier-preparation assignment as active. Infrastructure has not started a verifier implementation candidate; current durable source work remains the design proposal at `16fb6f4afaf61c63b699f5ea46517efdc52ec4ff` and the prior bounded API compatibility note, which applied to the `ea7cc` caller draft, not the newer `f3f2597` tip.
-- Architecture design approval exists at `a19b19e3e6b2626bd42208d36254c606083aafc3`. Concrete remaining inputs are the actual executor identity, the role-to-principal mapping for the protected child policy, and the protected private attestation-record resolver/handoff (schema/version, opaque record ID and immutable digest). The owner-designated Windows account remains custodian only.
-- No roots were inspected or changed, no ACL was modified, and no SDK, test, build, process, or product operation ran.
+- Architecture’s current status report confirms `f3f25972a9590532238f581455ded48f7f040ad8` is NEEDS_CHANGES for approved toolchain provenance and complete Build-output binding. This review status is independently verified from the Architecture report; no new review or execution occurred here.
+- Read-only inspection of the exact candidate shows `dungeon-studio-validation-inputs/v1` is a caller-computed snapshot: source/product trees, global.json selected SDK request and hash, dotnet executable identity, toolchain directory inventories, lockfiles, project.assets.json files, generated NuGet imports, resolved package-content trees, and an environment profile. `dungeon-studio-validation-run/v1` stores the run/source and evidence reference, but neither schema contains a reference/hash for an externally approved installation/restore attestation.
+- No approved immutable SDK/restore record schema or offline resolver/verifier API is present in the inspected candidate and public tooling/docs. The TRX contract’s execution provenance is a different evidence profile and does not supply this verifier.
+- Required owner handoff: provide or approve the exact closed schema/version, opaque immutable record ID plus SHA-256, and offline resolver/verifier API; it must authenticate the SDK/toolchain, exact source and global.json selection, locked-restore invocation/result, lock and generated-output inventory, package-root identity, and complete Build-output binding. Keep private paths and values in protected custody.
+- Caller synthetics remain NOT_EXECUTED and execution remains fail-closed. The separate Dungeon root-custody/verifier input is also unresolved. No protected record/root was inspected; no SDK, test, build, process, or ACL operation ran.
