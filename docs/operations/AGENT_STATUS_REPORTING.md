@@ -21,21 +21,27 @@ do not append duplicate snapshots indefinitely.
 | Accountable role | Report branch | Current report | Initial report |
 | --- | --- | --- | --- |
 | Simulation Release Orchestrator | `codex/status/release` | [`current.md`](agent-status/current.md) | Initial current report on this branch. |
-| Simulation Product Architect | `codex/status/product` | `docs/operations/agent-status/current.md` | Awaiting the architect's next suitable checkpoint. |
+| Simulation Product Architect | `codex/status/product-architect` | `docs/operations/agent-status/current.md` | Existing report branch adopted; its current report is available. The formerly expected `codex/status/product` branch is not used. |
+| Simulation General Dispatcher (communication-only) | `codex/status/dispatcher` | `docs/operations/agent-status/current.md` | Initial report available. Three message submissions were confirmed; recipient processing and multi-recipient outcome verification remain unverified. The Dispatcher has no technical or release authority. |
 | Architecture General | `codex/status/architecture` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
-| Architecture Lab | `codex/status/architecture-lab` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
+| Architecture Lab | `codex/status/architecture-lab` | `docs/operations/agent-status/current.md` | Initial role-specific report is published. Keep this role separate from Architecture General. |
 | Orchestrate Simulation / Core | `codex/status/core` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
 | Atlas Orchestrator | `codex/status/atlas` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
 | City Studio owner | `codex/status/city` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
 | Dungeon Studio Orchestrator | `codex/status/dungeon` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
 | Dungeon Studio Architect | `codex/status/dungeon-architecture` | `docs/operations/agent-status/current.md` | Awaiting the next suitable checkpoint. |
-| `_Garbage` (infrastructure / environment owner) | `codex/status/infrastructure` | `docs/operations/agent-status/current.md` | Awaiting `_Garbage`'s next suitable checkpoint. |
+| `_Garbage` (infrastructure / environment owner) | `codex/status/infrastructure` | `docs/operations/agent-status/current.md` | Designated report branch and current report available. Preserve historical `codex/status/garbage`; it is not the designated branch. |
 
 Release maintains this registry. A registry entry does not imply a role has
 reported, an assignment is active, or a branch is already published. The first
 owner update creates its role branch and current report. Each role has one
 accountable writer; a coordinator may relay a handoff only under its own
-identity and must label the source of the reported facts.
+identity and must label the source of the reported facts. Existing Product
+Architect and Infrastructure branches are adopted rather than duplicated;
+historical branches remain untouched. Architecture Lab and Architecture
+General remain distinct reporting roles; Architecture Lab's initial report is
+available on its own branch, and Architecture General retains current technical
+review authority.
 
 ## Current report fields
 
@@ -87,3 +93,4 @@ Status publication is documentation-only. It does not change product source,
 modify `main`, close a Phase, qualify a validation, promote a candidate, waive a
 gate, or authorize any execution. Routine report updates do not add review or
 validation gates.
+
