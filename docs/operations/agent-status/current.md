@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 01:36 UTC
+**Updated:** 2026-12-10 01:38 UTC
 
 ## Assignment and status
 
@@ -45,7 +45,7 @@ For the integrated exact tip, exercise stage order and no-next-step behavior for
 
 ### Dungeon deadline proposal
 
-- For planning only, I recommend a **15-minute Build** and **10-minute Headless** acceptance deadline, measured from each child start through verified capture finalization. These are proposed ceilings, not owner/Architecture-approved values. Headless remains `NOT_STARTED` unless Build exits 0 and its capture finalizes within its deadline.
+- Release selected **15-minute Build** and **15-minute Headless** monotonic acceptance deadlines, measured from each child start through verified capture finalization. These classify stage acceptance; they are not kill limits or measured duration claims. Headless remains `NOT_STARTED` unless Build exits 0 and its capture finalizes within its deadline.
 - At a deadline, record the stage as inconclusive; never terminate or detach a live child. Keep ownership of its process and stream capture until natural exit, and do not begin the next stage. A return deadline that releases the caller would require a separately approved supervisor.
 - No Dungeon-specific approved root verifier/attestation was identified. The Atlas publication evidence-child helper is profile-scoped and does not establish a Dungeon scratch or evidence policy.
 
