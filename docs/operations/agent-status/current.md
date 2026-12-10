@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 14:49:30 UTC
+**Updated:** 2026-12-10 14:51:33 UTC
 
 ## Current assignment
 
@@ -119,9 +119,9 @@ Obtain the authoritative closed SDK/restore provenance schema, immutable-record 
 - Stage acceptance maps the helper result's `acceptanceStatus`, `deadlineRecordConfirmed`, `deadlineEvent`, `canContinue`, process state/outcome/native-exit, and evidence references. PASS requires completed-within-deadline, verified capture, native exit 0, and canContinue=true. Timeout remains INCONCLUSIVE after a late zero; Headless remains NOT_STARTED unless Build fully passes.
 - This is a bounded API/stage-mapping check only. The base candidate remains Architecture NEEDS_CHANGES for other caller findings; current uncommitted files have no exact candidate identity, fresh review, or synthetic execution. No process, test, root or ACL operation occurred.
 
-## Dungeon provenance successor after exact-tip review — 2026-12-10 14:49:30 UTC
+## Dungeon provenance review-correction successor — 2026-12-10 14:51:33 UTC
 
-- **Independent review:** Architecture returned NEEDS_CHANGES for predecessor `e65f9a3b00b68b4df1b36e2e2f8b619137b45301` / tree `aac9ec5751f2415dea0187ba7dc00bb485747f6c`. Its findings were valid JSON Int64 exit-zero handling; independent comparison against actual caller-selected source/launcher/environment/response inputs; explicit expected restore invocation ID and SDK manifest reference; caller-compatible RunId; and supported fixture copies.
-- **Successor corrections prepared:** the integer validator accepts only supported integral JSON types and exact zero; an `ObservedExecution` projection is compared against the current binding, independently approved context, and authenticated receipt; expected context explicitly pins the restore invocation ID and immutable SDK reference; RunId validation is 32 lowercase hexadecimal characters; and synthetic fixtures use recursive supported copies. The executable/test candidate remains local-only and is not integrated into the caller.
-- **Owner-reported validation, independently reconciled to the local candidate:** PowerShell AST parse and committed `git diff --check` pass. The synthetic suite is **NOT_EXECUTED**; no SDK/process/root action occurred. Exact-tip Architecture review of the successor remains pending.
-- **Remaining gates:** offline custodian resolver handoff; caller integration with full effective inputs and Build-output inventory; approved Dungeon root/test-custody route; synthetic execution under that route; fresh exact-tip review. No protected record values or private locations are included.
+- **Review disposition:** Architecture returned NEEDS_CHANGES for predecessor `e65f9a3b00b68b4df1b36e2e2f8b619137b45301` / tree `aac9ec5751f2415dea0187ba7dc00bb485747f6c`. Findings covered JSON Int64 native exit zero, independent observed source/launcher/environment/response bindings, explicit expected restore invocation ID and immutable SDK installation reference, caller-compatible 32-hex RunId, and unsupported OrderedDictionary.Clone fixtures.
+- **Local successor:** the two-file isolated candidate now normalizes only supported integral exit values; compares ExpectedContext with separate ObservedExecution and current ValidationBinding; binds the originating restore invocation ID and exact SDK reference; validates the caller's 32-lowercase-hex RunId; and uses supported recursive test copies. Synthetic rejects now include self-consistent receipt/expectation claims that conflict with observed source, launcher vector, process environment, or response files.
+- **Validation:** PowerShell AST parse and committed `git diff --check` PASS. Synthetic tests remain **NOT_EXECUTED**; no SDK, process, root, ACL, or product operation occurred. Independent review of the local successor is pending.
+- **Remaining gates:** approved offline custodian resolver handoff, caller integration with complete effective inputs and Build-output inventory, approved Dungeon root/test-custody route, synthetic execution after that preflight, and fresh exact-tip review. The candidate remains local-only; its unpublished commit identity is not included in this public report.
