@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 03:25:48 UTC
+**Updated** 2026-12-10 03:58:10 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** City Studio 1 design tip `88db09a2` and Dungeon bounded capture helper `519a4d9d` receive Architecture General **PASS** in their respective static reviews. Dungeon executable qualification and City-first publication qualification remain pending.
+**Status** Dungeon caller `ee400bf0` receives Architecture General **NEEDS_CHANGES**. The Dungeon capture helper `519a4d9d` and City Studio 1 design `88db09a2` retain their exact-tip static **PASS** dispositions.
 
 ## Independently verified
 
@@ -78,6 +78,17 @@ The recovery loop now catches each bounded-wait failure, recalculates the remain
 
 **Handoff** The exact helper passes Architecture static review. Release and Dungeon Studio Orchestrator should record the helper dependency by exact tip. Executable qualification and review of the integrated caller remain separate. No SDK, build, test, product process, root creation, or ACL change occurred during Architecture General's review.
 
+## Dungeon validation caller exact-tip review
+
+**Disposition** `NEEDS_CHANGES` for `ee400bf06d32d7338e3b5e2afbaa836a196d7cb3`, tree `99de182e0146d16e92e3af4fc6c45ead6638b02c`, parent `3945330180588b0e749be7956eca862dcd2acdbf`. Independently verified exact scope and commit diff check. Four tooling/docs/test paths change: the helper copy, the caller, its synthetic test, and its README. The helper copy is the same Git blob as reviewed `519a4d9d`; the checked-out file SHA-256 matches the caller's pin. The caller uses the helper's journal and stream references, and its configured acceptance budget is 15 minutes per stage. It passes the validated typed vectors to the helper and gates Headless on verified Build success.
+
+- The clean-source check wraps the collected Git status array twice. Get-DungeonStudioGitValue emits one array object via unary comma; wrapping that in @() counts one object even for an empty status. A clean worktree is rejected before capture. The synthetic harness replaces the binding function and bypasses this path.
+- The Dungeon timeout closure references a script-scoped deadline variable after rebinding into a dynamic module. Capture the budget as a local value before forming the closure. The LIVE branch also requires a null completion value, but the unchanged helper receives absence through a PowerShell string parameter and can emit an empty string. Accept the helper's actual absent representation for LIVE; the synthetic events currently fabricate literal null.
+- The initial binding permits any descendant of the approved product tip and records a partial config/restore inventory only once. It omits effective inputs such as the Viewport project and the applicable Directory.Build/Directory.Packages props. Bind the approved product tree and effective toolchain, restore and build inputs, then enforce stability across Build and Headless, including the consumed test output inventory.
+- Root preflight checks existence and the leaf reparse attribute, then accepts a verifier result with run ID and a reference string for evidence only. It does not bind the attestation to the root identity it actually writes, or cover the worktree-local TEMP/TMP scratch used by children. Require the approved attestation for both actual roots, with ancestry, effective access and run isolation checked before stage start.
+
+**Validation and handoff.** Static parsing is owner-reported PASS. Caller synthetics remain **NOT_EXECUTED** pending the approved root predicate. Architecture performed immutable object and file checks only. The current shell could resolve the local candidate HEAD but Git status did not recognize that path as a worktree, so no independent clean-worktree claim is made. Dungeon Studio Orchestrator to return the corrected caller for a fresh exact-tip review. Release should retain the execution hold. The already-reviewed capture helper remains byte-identical and retains its separate static PASS. No test, SDK, product process, root or ACL operation was performed.
+
 ## City Studio 1 predecessor design review
 
 **Disposition** `NEEDS_CHANGES` on handoff `CS1-DESIGN-REVIEW-93E07574`. Independently inspected the local-only design commit `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, parent `033a816ecc6358b8758969bbdf1906f5225a9bc4`, against City Foundation v1 base `75d72047e56339382b10e39bd7fde941bec40291`. The cumulative diff adds only the design document and passes `git diff --check`. The owner reported the candidate local-only. Its branch was absent from the remote listing at review time. [City owner handoff](https://github.com/TorroisBr/Simulation/blob/adc52ac81362f69151fa2f1f1c5929e969d2a943/docs/operations/agent-status/current.md)
@@ -116,5 +127,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261210-05 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve deadline observation and durable callback when the bounded wait fails before timeout. | Closed by static PASS on `519a4d9d`. Synthetics remain unexecuted. |
 | CS1-DESIGN-REVIEW-88DB09A2 | Architecture General → Release and Simulation UI Orchestrator | Record exact-tip Architecture General PASS for City Studio 1 and close the restore-history finding. | Architecture review complete. Specialized review is separate. Design-review authorization only. |
 | ARCH-20261210-06 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Record static PASS on bounded helper `519a4d9d` and close the wait-recovery deadline finding. | Architecture review complete. The approved test-root preflight, executable qualification and caller review remain pending. |
+| ARCH-20261210-07 | Architecture General → Dungeon Studio Orchestrator and Release | Correct caller Git status handling, actual helper event mapping, complete stable input binding and attested root use. | `NEEDS_CHANGES` on `ee400bf0`; dependency `519a4d9d` remains static PASS. |
 
 No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
