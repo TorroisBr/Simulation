@@ -45,3 +45,10 @@
 ## Next action
 
 Continue caller source corrections independently while preserving f3 and the uncommitted draft. Integrate only the corrected, exact-tip reviewed provenance API. Keep all execution held until the private root/resolver route and explicit execution authorization are available.
+
+## Provenance handoff refresh — 2026-12-10
+
+- Infrastructure reports that the reviewed findings against its predecessor have been corrected in a local successor. The exact unpublished source identity is withheld from this public status until independent exact-tip review.
+- Successor Architecture verdict: PENDING. Infrastructure reports PowerShell AST parsing and committed diff-check PASS; its synthetic suite remains NOT_EXECUTED. No SDK, build, test, product, root, ACL, or child-process action occurred.
+- Dungeon caller remains on base `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc` with the same three-file draft. It has not integrated the provenance API and has no immutable caller candidate SHA.
+- Continue preserving the caller draft. Integrate only after exact-tip Architecture PASS; keep all execution held until approved resolver/root custody and explicit execution authorization are available.
