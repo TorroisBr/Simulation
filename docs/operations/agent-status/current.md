@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-09 21:27 UTC
+**Updated:** 2026-12-10 01:24 UTC
 
 ## Assignment and status
 
@@ -14,7 +14,7 @@
 - **Argument guard:** `3945330180588b0e749be7956eca862dcd2acdbf`, tree `eb1edd9400077d17e41cca620cd4d8a17e791538`. Release reports 115 synthetic assertions and exact-tip review PASS. It validates arguments but does not start or capture a process.
 - **Capture candidate:** `1d3e148168968a3d903fcbbf898290d929085532`, tree `fc057dfb62e16c0a95b25d50c49e4508b26d402a`. The module exposes `Invoke-ToolingNativeStep` and a lower-level process capture API. The implementation records native exit and separate stream artifacts, then validates their identity and hashes before returning. The helper currently uses unbounded `WaitForExit` and does not provide the custodian-issued evidence-root attestation required by a Dungeon consumer.
 - **Architecture disposition:** CONDITIONAL. Architecture permits `atlas-tooling-process-result-v1` as an internal journal only behind a Dungeon-specific versioned run adapter. The outer record must bind candidate/source inputs, tool identity, exact CWD/argv and ordered Build/Headless outcomes, with protected references to the original capture records. Headless starts only after Build exits 0 and its capture is durably finalized and verified. This does not qualify the helper or authorize execution.
-- **Validation/review status:** The helper's synthetic suite is reported unrun; no exact-tip independent PASS for `1d3e148` is recorded in the current handoffs. No Dungeon caller is integrated.
+- **Validation/review status:** I recovered Architecture General's exact-tip static review message: `1d3e148` received PASS/no findings after the compatibility fixes. This is static review, not executable qualification. The helper's synthetic suite remains unrun; no Dungeon caller is integrated.
 
 ### Recommended smallest adapter behavior
 
@@ -25,6 +25,8 @@ At the deadline, record `TIMED_OUT_LIVE`, `INCONCLUSIVE`, and Headless `NOT_STAR
 Before any future process start, fail closed if the approved root attestation is absent, stale, mismatched, or cannot prove the actual consumer requirements. Record preflight failure separately from a launched process result.
 
 ### Required future synthetic qualification
+
+The existing helper regression entry point is `pwsh -NoProfile -File .\\Tools\\AtlasNativeAcceptance\\tests\\ToolingValidationProcessTests.ps1 -EvidenceRoot <approved-fresh-empty-root>`, from the repository root. It requires PowerShell 7+ and launches synthetic PowerShell children; it does not require the .NET SDK. The script requires an existing empty non-reparse evidence directory but does not establish its custody policy. No approved Dungeon test-root parent/verifier is recorded, so this synthetic suite is not safe to run yet.
 
 For the integrated exact tip, exercise stage order and no-next-step behavior for: success before deadline; timeout with a still-live child followed by natural reap without termination; launch failure; nonzero or missing native exit; stream finalization/hash failure; journal persistence failure; and absent/substituted/invalid root attestation with zero process starts. Preserve the existing guard tests. These checks have not been run.
 
@@ -37,8 +39,8 @@ For the integrated exact tip, exercise stage order and no-next-step behavior for
 
 ## Evidence provenance and authorization
 
-**Independently checked for this report:** current Release, Architecture General and Dungeon status reports; source identity and API boundary for the listed candidates; and the helper's unbounded wait/basic root behavior.
+**Independently checked for this report:** current Release, Architecture General and Dungeon status reports; source identity and API boundary for the listed candidates; the helper's unbounded wait/root behavior; and Architecture General's exact-tip static PASS message for `1d3e148` (not reflected in the previously fetched status snapshot).
 
-**Owner/Release-reported:** the guard's 115 assertions and review, helper synthetic suite unrun, Architecture's conditional applicability decision, and Host V4 candidate review. These outcomes were not re-executed.
+**Owner/Release-reported:** the guard's 115 assertions, helper synthetic suite unrun, Architecture's conditional journal-applicability decision, and Host V4 candidate review. These outcomes were not re-executed.
 
 No product validation, build, test, SDK invocation, publication, RunOnce, protected evidence access, root creation or ACL operation is authorized or claimed here. The previous `codex/status/garbage` report branch is retained; the Release registry designates `codex/status/infrastructure` for this role, so this initial report uses that designated branch.
