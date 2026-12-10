@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 02:59 UTC
+**Updated:** 2026-12-10 03:08 UTC
 
 ## Current assignment
 
 Prepare a bounded process-capture successor for the Dungeon Build/Headless runner. Preserve the v1 journal and prior worktrees.
 
-**Status:** Successor 6b4656fad1e01490335e24a8edf82f058329fb97 is committed locally and clean; independent Architecture review is pending. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
+**Status:** Corrected successor 064bfa0c302aa1442455850893e83ac11c10a53f is committed locally and clean; exact-tip Architecture review is requested. Static PowerShell parsing and committed diff-check pass. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
 
 ## Candidate and scope
 
@@ -23,7 +23,7 @@ Prepare a bounded process-capture successor for the Dungeon Build/Headless runne
 
 - Static PowerShell parser: PASS for both changed files. Committed git diff --check: PASS.
 - Synthetic process-capture suite: NOT_EXECUTED. Do not treat the added synthetic cases as passing.
-- Independent exact-tip Architecture review of 6b4656f: PENDING.
+- Independent exact-tip Architecture review of 064bfa0: REQUESTED; result pending.
 - No SDK command, build, test process, product launch, root creation or ACL change occurred.
 
 ## Confirmed integration contract and blockers
@@ -40,3 +40,10 @@ Candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf
 ## Next action
 
 Complete independent exact-tip Architecture review. If it passes, obtain the actual Dungeon test-root custody predicate before running the focused synthetic suite. Keep caller integration, product validation and publication separate; no execution is authorized by this report.
+
+## Corrected timeout-observation successor — 2026-12-10 03:08 UTC
+
+- Architecture review of `6b4656fad1e01490335e24a8edf82f058329fb97` / tree `7d327653a3abe079882c1ba73779abd7245da210` returned NEEDS_CHANGES. The successor `064bfa0c302aa1442455850893e83ac11c10a53f` / tree `beee50db466175b27797dbdb3728428c0c8b3d3f`, parent 6b4656f, fixes the private-callback scope, adds tri-state process observation (LIVE/EXITED/UNKNOWN with nullable liveness), maps UNKNOWN to generic INCONCLUSIVE, and corrects the launch-failure and final-journal timeout regressions.
+- Changed scope remains the two existing process-capture module/test files. Static PowerShell parse and committed diff-check PASS. Synthetic tests remain NOT_EXECUTED due the unresolved approved Dungeon test-root predicate. Exact-tip Architecture review has been requested.
+- Dungeon Orchestrator confirmed this mapping for the future outer adapter: only verified LIVE maps to TIMED_OUT_LIVE; verified EXITED with capture pending maps to TIMED_OUT_CAPTURE_PENDING; UNKNOWN remains INCONCLUSIVE. All block continuation and later Headless after Build timeout.
+- No SDK/build/test/product process, root creation, ACL change, caller integration, or publication occurred. Preserve the candidate until exact-tip review and root-custody resolution.
