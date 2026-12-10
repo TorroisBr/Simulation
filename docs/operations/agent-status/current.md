@@ -245,3 +245,8 @@ Infrastructure reports local candidate `e65f9a3b00b68b4df1b36e2e2f8b619137b45301
 ## Dungeon provenance candidate review — 2026-12-10
 
 Architecture reviewed local module candidate `e65f9a3b00b68b4df1b36e2e2f8b619137b45301` / tree `aac9ec5751f2415dea0187ba7dc00bb485747f6c`, parent `f3f25972a9590532238f581455ded48f7f040ad8`, and returned **NEEDS_CHANGES**. Findings: the receipt verifier rejects a valid JSON exit 0 because it arrives as Int64; it must compare expected provenance to the actual selected source/launcher/environment/response files, not just mutually consistent record/context values; the schema is missing the original restore invocation ID and exact immutable SDK-manifest reference; RunId format must match the caller; and OrderedDictionary.Clone-based fixtures fail before reaching the verifier. Infrastructure has the findings for a narrow successor. The API is not approved for caller integration; synthetic tests remain NOT_EXECUTED.
+
+
+## Dungeon provenance/caller API alignment — 2026-12-10
+
+Infrastructure is preparing a corrected receipt-module successor after Architecture’s findings. Dungeon is aligning its uncommitted caller draft to the closed API: the module accepts four input kinds and four-key file identities, while the earlier draft emitted a new ancestor-import kind and redundant import field. The caller will retain the external import location through the approved hashed input representation and avoid duplicate entries. RunId format is being checked against the caller contract. No new immutable candidate or review exists yet; synthetic tests and all SDK/build/product execution remain NOT_EXECUTED.
