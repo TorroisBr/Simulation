@@ -1,7 +1,7 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-10 02:22 UTC
+**Updated:** 2026-12-10 02:34 UTC
 
 **Assignment:** Prepare the bounded Dungeon validation caller for the approved f46 candidate.  
 **Status:** PREPARATION IN PROGRESS — an uncommitted outer-runner module and synthetic test source are on an isolated local branch. Exact capture integration waits on the Infrastructure handoff. No SDK, build, product test, or product process was run.
@@ -19,7 +19,7 @@
 - Prepared a Dungeon-specific outer record/caller design binding source/config/lock/restore inputs, test project, executable, test output assembly identities, stage records, and stream evidence references.
 - Added synthetic test source for Build success/failure gating, both timeout states with eventual exit 0, Headless remaining `NOT_STARTED` after a Build timeout, and Headless timeout after a successful Build. The tests use an injected capture adapter; **they have not been executed**.
 - PowerShell `Parser::ParseFile` on both files: **PASS, syntax-only**. No module or child process was launched.
-- The prior `git diff --check --no-index` attempt returned exit code 1 and emitted only LF-to-CRLF warnings. Because `--no-index` reports differences, this is **not a successful whitespace check** and no whitespace verdict is claimed. A normal captured diff-check remains pending.
+- The first `git diff --check --no-index` attempt returned exit code 1 and emitted only LF-to-CRLF warnings; it did not establish a whitespace verdict. A system-temp alternate-index attempt could not create its index because that path was outside the allowed write roots. The subsequent captured `git diff --cached --check` using a uniquely named alternate index inside the isolated worktree returned **exit code 0** with only LF-to-CRLF normalization warnings. The repository's real index remained unchanged and the temporary index was removed.
 - Reviewed argument guard `3945330180588b0e749be7956eca862dcd2acdbf`: Release-reported 115 synthetic assertions and exact-tip review PASS; not rerun here.
 - SDK/build/Headless/product process execution: **NOT RUN**. Product validation remains unclaimed.
 
