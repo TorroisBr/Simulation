@@ -1,29 +1,38 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-10 13:16:41 UTC
+**Updated:** 2026-12-10 13:36:57 UTC
 
 **Assignment:** Prepare the bounded Dungeon validation caller for the approved f46 candidate.  
-**Status:** CORRECTIONS IN PROGRESS — Architecture General returned **NEEDS_CHANGES** for the current source successor. Runner execution remains disabled pending the Dungeon root contract.
+**Status:** SOURCE CORRECTIONS COMMITTED — exact-tip review pending. Runner execution remains disabled pending the approved Dungeon root verifier and private attestation route.
 
 ## Source and candidate identity
 
 - Approved Dungeon validation source: `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree `8cd8bda93220553d6cfdb0c921eda038e0586e99`.
-- Reviewed caller tip: `ea7cc5f703c36bf9d16db01ccf809dc109864cc9`, tree `770b3fc097330934995046c6075c95576130e10c`; isolated branch `codex/dungeon/validation-caller-20261210`, local-only.
-- Capture helper pin: `519a4d9d64f8787f4525383c8bf6d60665ed307c`, tree `6f27fc2dc522e17e2e3722ef48a9bbad51cec69b`; its Architecture exact-tip verdict remains PASS/no findings and the caller copy is byte-identical.
+- Caller candidate: `f3f25972a9590532238f581455ded48f7f040ad8`, tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc`, parent `ea7cc5f703c36bf9d16db01ccf809dc109864cc9`; isolated branch `codex/dungeon/validation-caller-20261210`, local-only and not pushed.
+- Capture helper remains pinned to `519a4d9d64f8787f4525383c8bf6d60665ed307c`, tree `6f27fc2dc522e17e2e3722ef48a9bbad51cec69b`; no helper changes were made.
 
-## Review findings
+## Completed corrections
 
-- Architecture found four gaps: the MVID path calls an extension as an instance method and lacks a real inventory-path regression; Build output inventory is not captured at Build completion and compared across the Headless boundary; the effective SDK/MSBuild/runtime/restore-import tool inputs are not fully bound; and a confirmed EXITED timeout incorrectly requires an exit timestamp.
-- These findings are being addressed narrowly. The public runner continues to fail closed until the approved root verifier is available.
+- Fixed PE metadata access and added a regression that exercises the actual Headless output inventory path.
+- Captured the Headless output inventory at Build completion and compare it before and after the Headless stage.
+- Expanded effective input binding to cover the selected SDK/MSBuild and runtime trees, restore assets/imports and resolved package contents, plus a digest of process PATH. Known SDK/MSBuild/runtime/import override variables are cleared for child processes.
+- Preserved the EXITED timeout state when the completion timestamp is empty or absent.
+- Changed caller source, focused synthetic coverage, and its usage notes only.
 
-## Validation and authority
+## Validation and review
 
-- Static parsing and exact commit diff-check passed for the reviewed predecessor. Current corrections are not yet committed or reviewed.
-- Caller synthetic suite, SDK/build/full Headless/product validation: **NOT_EXECUTED**. No roots or ACLs were changed.
-- The product owner confirmed a local Windows account may serve as Dungeon evidence custodian, role approval only. The root verifier, predicate and private route remain pending with Release/Architecture.
-- No SDK, build, test, product, root, ACL, publication, or push operation is authorized in the current source-preparation scope.
+- Independently verified: PowerShell Parser.ParseFile passed for the caller module and focused test script; `git diff --check` exited 0; the source worktree is clean at the candidate.
+- Caller synthetic suite, SDK/build/full Headless/product validation: **NOT_EXECUTED**. No roots, ACLs, SDK/build/test, or product processes were started.
+- Fresh Architecture General exact-tip review was requested through Release; verdict is **PENDING**.
+- Infrastructure interface confirmation for the reviewed bounded helper mapping is **PENDING**. The shared capture helper was not modified.
+
+## Dependencies and authority
+
+- Owner-reported: the designated Windows account may act as Dungeon evidence custodian, role approval only. This does not authorize root/ACL operations or execution.
+- Independently verified: the public run entry still fails closed. The verifier schema/use boundary, approved executor designation and private root-attestation route remain unresolved.
+- No product validation, runner execution, publication, or source push is authorized in this preparation checkpoint.
 
 ## Next action
 
-Correct the four source findings, preserve the root gate, then request fresh exact-tip review. Keep execution held until Release records the approved Dungeon verifier and root policy.
+Receive exact-tip review and helper-interface confirmation. Keep all execution held until Release supplies the approved Dungeon verifier/private route and a separate execution authorization.
