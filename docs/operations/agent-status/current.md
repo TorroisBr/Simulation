@@ -1,10 +1,10 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-10 02:33 UTC
+**Updated:** 2026-12-10 03:00 UTC
 
 **Assignment:** Prepare the bounded Dungeon validation caller for the approved f46 candidate.  
-**Status:** PREPARATION IN PROGRESS — an uncommitted outer-runner module and synthetic test source are on an isolated local branch. Infrastructure's first bounded capture successor received `NEEDS_CHANGES`; integration is held until a corrected immutable helper tip receives fresh passing review. No SDK, build, product test, or product process was run.
+**Status:** PREPARATION IN PROGRESS — an uncommitted outer-runner module and synthetic test source are on an isolated local branch. Infrastructure's first bounded capture successor received `NEEDS_CHANGES`; its corrected successor is committed and awaits Architecture exact-tip review. Integration remains held. No SDK, build, product test, or product process was run.
 
 ## Source and candidate identity
 
@@ -27,13 +27,14 @@
 
 - Argument guard review applies only to that guard tip; the outer-runner module and its test source have no independent review yet.
 - Infrastructure capture helper candidate `ee7e33c97b85ef30496cdd4a22a4654172f71e80`, tree `929fc6f71be6108bb1f6964ea30a0a2da259a093`, parent `1d3e148168968a3d903fcbbf898290d929085532` received Architecture exact-tip `NEEDS_CHANGES`. It changes the capture module and its tests only; it is not integrated.
-- Architecture findings require the 15-minute deadline to cover final journal verification, prohibit observable provisional PASS or late success, preserve explicit `NOT_STARTED` on pre-start failure, handle PowerShell JSON timestamp conversion and contain Int64 normalization to the bounded path. Infrastructure is preparing a corrected successor.
+- Architecture findings required the 15-minute deadline to include final journal verification, prohibit observable provisional PASS or late success, preserve explicit `NOT_STARTED` on pre-start failure, handle PowerShell JSON timestamp conversion, and contain Int64 normalization to the bounded path.
+- Corrected helper successor: `6b4656fad1e01490335e24a8edf82f058329fb97`, tree `7d327653a3abe079882c1ba73779abd7245da210`, parent `ee7e33c97b85ef30496cdd4a22a4654172f71e80`. Read-only verification confirmed the exact tree, parent, and two-file scope: the existing capture module and its synthetic tests. Infrastructure reports static parse and commit diff-check PASS; Architecture exact-tip review is pending. The synthetic suite is NOT_EXECUTED.
 - Release selected 15-minute monotonic acceptance limits for both Build and full Headless, measured through capture finalization.
-- Infrastructure's in-progress successor proposal reports `processWasLiveAtObservation`, nominal `deadlineUtc`, actual `deadlineObservedUtc`, `processCompletionUtc` when available, monotonic `elapsedMilliseconds`, and `captureFinalizationState`. The Dungeon outer record will preserve nominal versus observed time and will not describe liveness as a fact at the exact cutoff.
-- The bounded inner `atlas-tooling-process-result-v1` journal is evidence-only and will not persist PASS on its bounded path. The proposed wrapper may report stage PASS only after journal and both stream files authenticate, expected-marker verification succeeds, and final wrapper readback completes within the deadline. `TIMED_OUT_CAPTURE_PENDING` remains non-continuable; pre-start failure remains `NOT_STARTED` with no native exit. This API proposal is not yet an immutable reviewed helper candidate; the Dungeon draft remains unchanged pending a fresh passing review.
+- The corrected helper contract reports `processWasLiveAtObservation`, nominal `deadlineUtc`, actual `deadlineObservedUtc`, `processCompletionUtc` when available, monotonic `elapsedMilliseconds`, and `captureFinalizationState`. The Dungeon outer record will preserve nominal versus observed time and will not describe liveness as a fact at the exact cutoff.
+- The bounded inner `atlas-tooling-process-result-v1` journal is evidence-only and will not persist PASS on its bounded path. The wrapper determines the stage outcome and may report PASS only after journal and both stream files authenticate, expected-marker verification succeeds, and final wrapper readback completes within the deadline. `TIMED_OUT_CAPTURE_PENDING` remains non-continuable; pre-start failure remains `NOT_STARTED` with no native exit. The helper tip is committed but not yet reviewed or integrated; the Dungeon draft remains unchanged.
 - Timeout semantics are confirmed: `TIMED_OUT_LIVE` versus `TIMED_OUT_CAPTURE_PENDING`; both are `INCONCLUSIVE`, retain custody through natural process/capture completion, never promote a late exit to PASS, and prevent Headless from starting after a Build timeout.
 - No approved run-specific protected-root verifier/attestation is available. The caller fails closed until the evidence custodian supplies an approved root and verifier.
-- Next steps: wait for the corrected immutable helper and fresh passing review; then map its exact fields into the Dungeon outer record without duplicating the v1 journal, finish static checks and request independent exact-tip review. Product execution remains outside current authorization.
+- Next steps: wait for Architecture's disposition on the exact helper tip. If it passes, map its exact fields into the Dungeon outer record without duplicating the v1 journal, then request independent exact-tip review. Do not execute synthetic or product tests until an approved Dungeon scratch/evidence-root predicate and test-root route are supplied.
 
 ## Preservation and authorization boundaries
 
