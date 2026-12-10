@@ -14,7 +14,7 @@ public enum CityEntityKind
 
 public sealed class CitySelectionItem
 {
-    internal CitySelectionItem(CitySnapshot snapshot, CityEntityKind kind, string id, string friendlyLabel, string contextText)
+    internal CitySelectionItem(CitySnapshot snapshot, CityEntityKind kind, string id, string friendlyLabel, string contextText, string searchContextText)
     {
         Snapshot = snapshot;
         Kind = kind;
@@ -24,7 +24,7 @@ public sealed class CitySelectionItem
         DocumentId = snapshot.Document.DocumentId ?? string.Empty;
         ResultDiscriminator = snapshot.ResultSha256.Length >= 8 ? snapshot.ResultSha256[..8] : snapshot.ResultSha256;
         DisplayText = $"{FriendlyLabel}  [{Id}]  · {DocumentId} · {ResultDiscriminator}";
-        SearchText = string.Join("\n", KindName, FriendlyLabel, Id, ContextText);
+        SearchText = string.Join("\n", KindName, FriendlyLabel, Id, searchContextText);
     }
 
     public CitySnapshot Snapshot { get; }
@@ -70,8 +70,8 @@ public static class CitySelection
             if (id is null) return;
             var label = BuildLabel(kind, id);
             var record = ResolveRecord(document, kind, id);
-            var context = BuildContext(document, kind, record);
-            result.Add(new CitySelectionItem(snapshot, kind, id, label, context));
+            var (context, searchContext) = BuildContext(document, kind, record);
+            result.Add(new CitySelectionItem(snapshot, kind, id, label, context, searchContext));
         }
     }
 
@@ -268,38 +268,45 @@ public static class CitySelection
         _ => null,
     };
 
-    private static string BuildContext(CityDocument document, CityEntityKind kind, object? record)
+    private static (string Display, string Search) BuildContext(CityDocument document, CityEntityKind kind, object? record)
     {
-        var parts = new List<string>();
+        var displayParts = new List<string>();
+        var searchParts = new List<string>();
         switch (kind, record)
         {
             case (CityEntityKind.Building, CityBuilding building):
             {
-                parts.Add($"Lot {building.LotId}");
+                AddRelationship($"Lot {building.LotId}");
                 var lot = document.Lots.FirstOrDefault(item => item.Id == building.LotId);
-                if (lot?.BlockId is not null) parts.Add($"Block {lot.BlockId}");
+                if (lot?.BlockId is not null) AddRelationship($"Block {lot.BlockId}");
                 break;
             }
             case (CityEntityKind.Lot, CityLot lot):
-                parts.Add($"Block {lot.BlockId}");
-                parts.Add($"Front street {lot.FrontStreetId}");
+                AddRelationship($"Block {lot.BlockId}");
+                AddRelationship($"Front street {lot.FrontStreetId}");
                 break;
             case (CityEntityKind.Block, CityBlock block):
-                parts.Add($"South street {block.SouthStreetId}");
-                parts.Add($"North street {block.NorthStreetId}");
-                parts.Add($"West street {block.WestStreetId}");
-                parts.Add($"East street {block.EastStreetId}");
+                AddRelationship($"South street {block.SouthStreetId}");
+                AddRelationship($"North street {block.NorthStreetId}");
+                AddRelationship($"West street {block.WestStreetId}");
+                AddRelationship($"East street {block.EastStreetId}");
                 break;
             case (CityEntityKind.Street, CityStreet street):
-                parts.Add($"From intersection {street.FromId}");
-                parts.Add($"To intersection {street.ToId}");
+                AddRelationship($"From intersection {street.FromId}");
+                AddRelationship($"To intersection {street.ToId}");
                 break;
             case (CityEntityKind.Intersection, CityIntersection intersection):
-                parts.Add($"Coordinates ({intersection.X}, {intersection.Y}) cm");
+                displayParts.Add($"Coordinates ({intersection.X}, {intersection.Y}) cm");
                 break;
         }
 
-        return string.Join(" · ", parts);
+        return (string.Join(" · ", displayParts), string.Join(" · ", searchParts));
+
+        void AddRelationship(string relationship)
+        {
+            displayParts.Add(relationship);
+            searchParts.Add(relationship);
+        }
     }
 
     private static string Ordinal(int value) => ((long)value + 1).ToString(CultureInfo.InvariantCulture);
