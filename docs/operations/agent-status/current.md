@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 13:11:21 UTC
+**Updated** 2026-12-10 13:12:40 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** City Studio 1 implementation `45397c33` and Dungeon caller `ee400bf0` have Architecture General **NEEDS_CHANGES**. City Studio 1 design `88db09a2` and bounded helper `519a4d9d` retain static **PASS**.
+**Status** City Studio 1 implementation `45397c33` and Dungeon caller successor `ea7cc5f7` have Architecture General **NEEDS_CHANGES**. City Studio 1 design `88db09a2` and bounded helper `519a4d9d` retain static **PASS**.
 
 ## Independently verified
 
@@ -89,6 +89,17 @@ The recovery loop now catches each bounded-wait failure, recalculates the remain
 
 **Validation and handoff.** Static parsing is owner-reported PASS. Caller synthetics remain **NOT_EXECUTED** pending the approved root predicate. Architecture performed immutable object and file checks only. The current shell could resolve the local candidate HEAD but Git status did not recognize that path as a worktree, so no independent clean-worktree claim is made. Dungeon Studio Orchestrator to return the corrected caller for a fresh exact-tip review. Release should retain the execution hold. The already-reviewed capture helper remains byte-identical and retains its separate static PASS. No test, SDK, product process, root or ACL operation was performed.
 
+## Dungeon validation caller review of ea7cc5f7
+
+**Disposition** `NEEDS_CHANGES` on local-only commit `ea7cc5f703c36bf9d16db01ccf809dc109864cc9`, tree `770b3fc097330934995046c6075c95576130e10c`, parent `ee400bf06d32d7338e3b5e2afbaa836a196d7cb3`. Independently verified immutable local Git objects, the three-file successor scope, the commit diff check, the exact Dungeon and SharedDesktopUi trees against product tip `f46eb51e`, and unchanged helper blob from `519a4d9d`. The source fixes empty Git status handling and captures the deadline locally. It accepts the helper's LIVE event with an empty completion field, adds stage digest checks around successful stages, and hard-stops the public entry point before any stage while root policy is pending.
+
+- The real inventory path invokes GetMetadataReader as an instance method on PEReader. The method is a .NET static extension, so use PEReaderExtensions.GetMetadataReader(reader) and exercise the real MVID path. The existing synthetic scenario substitutes the inventory provider. [PEReaderExtensions API](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.metadata.pereaderextensions.getmetadatareader?view=net-10.0)
+- Headless output is first inventoried after Build, at Headless setup. A replacement in ignored output paths between Build completion and that inventory can match through Headless. Bind the output inventory to verified Build completion and require the same digest before and after Headless.
+- The effective toolchain binding still hashes the observed dotnet launcher and Git SDK selector. A stable digest can still admit an unapproved SDK tree or an unaffected product-subtree comparison with a changed effective import outside those subtrees. Bind the approved executable, SDK/MSBuild/runtime and restore provenance and the consumed import/config inputs, or restrict the execution tree to the approved product-and-tooling composition with an applicable protected input record.
+- The callback requires processCompletionUtc for EXITED. The pinned helper can verify HasExited and still lack ExitTime, which is optional in the agreed event. Accept a verified EXITED event with unavailable completion time and cover that exact helper shape.
+
+**Validation and handoff.** Static PowerShell parse PASS and synthetic suite **NOT_EXECUTED** are owner-reported. Architecture used read-only source/object inspection. The public root-verifier hold is confirmed. The named custodian remains confirmed, the verifier/predicate/private route remain open, and no execution qualification is established. Dungeon and Release should return the corrected source for review while the separate preflight design proceeds.
+
 ## Dungeon pre-start root attestation disposition
 
 **Disposition** Minimum technical contract defined. Dungeon has no approved root predicate, verifier, or private attestation route. Execution remains blocked on these prerequisites. Architecture reviewed source and operations guidance and performed no root inspection or executable validation. [Validation environment authority](https://github.com/TorroisBr/Simulation/blob/6df9167c32ab57e15814155c63fec9d7674119e3/docs/operations/VALIDATION_ENVIRONMENT_HEALTH.md)
@@ -152,5 +163,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261210-07 | Architecture General → Dungeon Studio Orchestrator and Release | Correct caller Git status handling, actual helper event mapping, complete stable input binding and attested root use. | `NEEDS_CHANGES` on `ee400bf0`; dependency `519a4d9d` remains static PASS. |
 | ARCH-20261210-08 | Architecture General → Release and Dungeon Studio Orchestrator | Apply the bounded scratch/evidence pre-start attestation contract and provide the Dungeon verifier, root predicate and private route. | Custodian identity confirmed. Approved preflight and execution remain pending. |
 | ARCH-20261210-09 | Architecture General → Simulation UI Orchestrator and Release | Correct list-clear synchronization, bind breadcrumb target identity, and constrain search to the approved fields. | `NEEDS_CHANGES` on `45397c33`; City executable qualification remains pending. |
+| ARCH-20261210-10 | Architecture General → Dungeon Studio Orchestrator and Release | Correct actual MVID extraction, bind Build outputs and approved effective SDK inputs, and accept the helper's verified EXITED event without an exit timestamp. | `NEEDS_CHANGES` on `ea7cc5f7`. The public entry remains held by the separate root-verifier prerequisite. |
 
 Release owns routing of the remaining Dungeon preflight decisions. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
