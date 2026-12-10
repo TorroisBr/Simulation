@@ -235,3 +235,8 @@ Architecture decided to reuse `dotnet-sdk-installation/v1` and add a closed call
 ## Dungeon caller source-draft progress — 2026-12-10
 
 Dungeon reports an uncommitted working-tree successor from the preserved `f3f2597` base. The draft changes are limited to the caller module, focused tests, and README. Reported corrections clear/record startup-hook and other execution overrides, follow literal MSBuild imports from ancestor configuration, enumerate hidden Headless outputs without descending through reparse entries, and persist the Build-output snapshot before rereading inputs. PowerShell static parsing and `git diff --check` are reported PASS. No immutable successor or exact-tip review exists yet; synthetic tests and SDK/build/product validation remain NOT_EXECUTED. Provenance receipt/API integration and the approved root/private route remain pending. No process, root, or ACL operation occurred.
+
+
+## Dungeon provenance module candidate — 2026-12-10
+
+Infrastructure reports local candidate `e65f9a3b00b68b4df1b36e2e2f8b619137b45301` / tree `aac9ec5751f2415dea0187ba7dc00bb485747f6c`, parent `f3f25972a9590532238f581455ded48f7f040ad8`, two-file scope. It adds a Dungeon-specific provenance module and focused receipt tests with API `Get-DungeonLockedRestoreInputInventory` and `Assert-DungeonLockedRestoreReceipt`, targeting the approved `dungeon-locked-restore-receipt/v1` contract. Static PowerShell parsing and staged diff-check are reported PASS; synthetic tests are NOT_EXECUTED. The caller has not integrated this API. Release requested independent exact-tip Architecture review against the local immutable commit/tree. Root/verifier handoff and execution remain held.
