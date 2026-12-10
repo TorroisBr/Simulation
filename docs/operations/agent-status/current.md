@@ -60,3 +60,10 @@ Continue caller source corrections independently while preserving f3 and the unc
 - Architecture confirmed the predecessor findings for Int64 parsing, fixture copying, RunId shape, originating restore invocation, and SDK manifest reference are corrected. Infrastructure is preparing a narrow successor. Static parsing and diff-check are reported PASS; the synthetic suite remains NOT_EXECUTED.
 - The Dungeon caller remains unchanged on base `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc`, with three modified draft files and no immutable candidate SHA. No API integration or SDK/build/test/root/process operation occurred.
 - Next action: integrate only after a fresh exact-tip Architecture PASS. Approved resolver/root custody and explicit execution authorization remain separate gates.
+
+## Corrected provenance successor review request — 2026-12-10
+
+- Infrastructure committed a local successor after Architecture identified permissive array-valued schema/reference comparisons and missing observed NuGet audit, effective restore settings, and package-cache identity. Its unpublished source identity is withheld here pending review.
+- Fresh exact-tip Architecture review has been requested. Infrastructure reports PowerShell AST parsing and committed diff-check PASS; synthetic tests remain NOT_EXECUTED. No SDK, restore, build, test, child process, root, ACL, publication, or product operation occurred.
+- The Dungeon caller remains unchanged on its f3 base with the same three-file draft; no provenance API integration or candidate commit exists.
+- Next: integrate only after exact-tip PASS, then request caller review. Resolver/root custody and explicit execution authorization remain required before any execution.
