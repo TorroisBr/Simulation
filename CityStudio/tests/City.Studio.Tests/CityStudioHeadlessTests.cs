@@ -329,6 +329,7 @@ public sealed class CityStudioHeadlessTests
 
             Assert.That(session.Select(original, originalBuilding).Error?.Code, Is.EqualTo("city.stale-action"));
             Assert.That(session.Navigate(original, originalLot).Error?.Code, Is.EqualTo("city.stale-action"));
+            Assert.That(session.Back(original).Error?.Code, Is.EqualTo("city.stale-action"));
             Assert.That(session.SetCamera(original, oldCamera), Is.False);
             Assert.That(session.NavigateToTrail(original, 0).Error?.Code, Is.EqualTo("city.stale-action"));
             Assert.That(session.Selection, Is.SameAs(currentSelection));

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -33,6 +34,7 @@ public sealed class MainWindow : Window
     private readonly TextBlock _pinnedLabel = new() { Text = "Selected (outside search)", FontWeight = FontWeight.SemiBold, IsVisible = false };
     private readonly CityCanvas _canvas = new();
     private string? _currentPath;
+    private EventHandler<RoutedEventArgs>? _backClickHandler;
     private bool _refreshingViews;
 
     internal CitySession Session => _session;
@@ -95,7 +97,6 @@ public sealed class MainWindow : Window
                 ApplySelection(selected.Snapshot, selected, navigate: false, reveal: true);
         };
         _searchInput.TextChanged += (_, _) => RefreshElementLists();
-        _backButton.Click += (_, _) => GoBack();
         _canvas.TransformChanged += (snapshot, camera) => _session.SetCamera(snapshot, camera);
         _canvas.SelectionPicked += SelectById;
         _canvas.SizeChanged += (_, _) =>
@@ -378,10 +379,9 @@ public sealed class MainWindow : Window
             : $"Selected {item.FriendlyLabel} in {snapshot.Document.DocumentId}.");
     }
 
-    private void GoBack()
+    private void GoBack(CitySnapshot expectedSnapshot)
     {
-        if (_session.Current is not { } snapshot) return;
-        var result = _session.Back(snapshot);
+        var result = _session.Back(expectedSnapshot);
         if (!result.Succeeded)
         {
             SetStatus(FormatError(result.Error!));
@@ -389,7 +389,7 @@ public sealed class MainWindow : Window
         }
 
         RefreshSelectionViews();
-        RevealCurrentSelection(snapshot);
+        RevealCurrentSelection(expectedSnapshot);
     }
 
     private void GoToBreadcrumb(CitySnapshot expectedSnapshot, int index)
@@ -407,6 +407,7 @@ public sealed class MainWindow : Window
 
     private void RevealCurrentSelection(CitySnapshot snapshot)
     {
+        if (!ReferenceEquals(snapshot, _session.Current)) return;
         if (_session.Selection is not { } selected) return;
         if (_canvas.Transform is { } transform &&
             CityViewport.TryReveal(snapshot, selected, transform, _canvas.Bounds.Width, _canvas.Bounds.Height, out var revealed))
@@ -468,6 +469,11 @@ public sealed class MainWindow : Window
     private void UpdateHistoryControls()
     {
         _backButton.IsEnabled = _session.NavigationTrail.Count > 1;
+        if (_backClickHandler is not null) _backButton.Click -= _backClickHandler;
+        _backClickHandler = _session.Current is { } expectedSnapshot
+            ? (_, _) => GoBack(expectedSnapshot)
+            : null;
+        if (_backClickHandler is not null) _backButton.Click += _backClickHandler;
         _breadcrumbs.Children.Clear();
         var trail = _session.NavigationTrail;
         for (var index = 0; index < trail.Count; index++)
