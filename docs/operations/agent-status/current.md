@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 03:09:51 UTC
+**Updated** 2026-12-10 03:17:09 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** Dungeon capture successor `064bfa0c` reviewed, **NEEDS_CHANGES** on natural-exit custody after liveness-query failure. City Studio 1 correction and City-first publication qualification remain pending.
+**Status** Dungeon capture successor `14683888` reviewed, **NEEDS_CHANGES** on custody when the recovery wait itself fails. City Studio 1 correction and City-first publication qualification remain pending.
 
 ## Independently verified
 
@@ -54,6 +54,14 @@ The module code confirms it uses an unbounded wait and expects an existing evide
 
 **Handoff** Tooling owner to return a narrow successor with natural-exit custody on the UNKNOWN and liveness-query failure paths and a focused regression. Dungeon and Release should keep integration and executable qualification pending. No SDK, tests, product process, root creation, or ACL change was performed in this review.
 
+## Dungeon bounded process capture review of 14683888
+
+**Disposition** `NEEDS_CHANGES` on local-only commit `146838886702c50dc63c6370934e7e631ccd403d`, tree `4039170c0838c4dd72ab55ad7f8aa6286e49ccc1`, parent `064bfa0c302aa1442455850893e83ac11c10a53f`. Independently verified exact identity, two-file scope, and exact and cumulative diff checks. The successor resolves the liveness-query finding. The bounded normal and recovery paths wait directly for natural exit and record completion from a returned wait. The new fixture injects an observation failure for a started child and checks the durable UNKNOWN callback, retained native exit zero and non-continuation. PowerShell static parse PASS is owner-reported. The synthetic suite remains **NOT_EXECUTED** pending the approved test-root predicate. No executable validation ran in this review.
+
+**Remaining custody finding.** The recovery wait can itself throw. The catch retains its diagnostic and leaves the confirmed-exit flag false. If the streams finish, the function returns COMPLETION_UNKNOWN and its unconditional finally disposes the Process and evidence reservation with no confirmed exit or custody handoff. A stream reaching EOF does not establish process exit. Keep custody through a verified natural exit or an explicit approved transfer of the same owned process and evidence reservation. Keep the stage inconclusive, block downstream work, and cover the exceptional wait path. The new regression injects a liveness observation failure, so it does not exercise a failed recovery wait. [Process.WaitForExit exception contract](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.waitforexit)
+
+**Handoff** Tooling owner to return a narrow exact successor covering failure of the recovery wait. Release and Dungeon Studio Orchestrator should retain the helper integration hold. Existing no-kill, no-retry and first-observation rules remain in force. Review scope grants no execution, root or ACL authorization.
+
 ## City Studio 1 exact-tip design review
 
 **Disposition** `NEEDS_CHANGES` on handoff `CS1-DESIGN-REVIEW-93E07574`. Independently inspected the local-only design commit `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, parent `033a816ecc6358b8758969bbdf1906f5225a9bc4`, against City Foundation v1 base `75d72047e56339382b10e39bd7fde941bec40291`. The cumulative diff adds only the design document and passes `git diff --check`. The owner reported the candidate local-only. Its branch was absent from the remote listing at review time. [City owner handoff](https://github.com/TorroisBr/Simulation/blob/adc52ac81362f69151fa2f1f1c5929e969d2a943/docs/operations/agent-status/current.md)
@@ -80,5 +88,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261210-01 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct the bounded capture deadline, journal binding and no-start result, then return the exact successor for review. | `NEEDS_CHANGES`; executable qualification remains pending the approved test-root route and applicable authorization. |
 | ARCH-20261210-02 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct closure scope, implement the confirmed first-observation mapping, and repair the synthetic fixtures. | `NEEDS_CHANGES` on `6b4656fa`; caller integration and executable qualification remain pending. |
 | ARCH-20261210-03 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve process and evidence ownership through natural exit when liveness sampling fails. | `NEEDS_CHANGES` on `064bfa0c`; first-observation semantics confirmed, executable qualification pending. |
+| ARCH-20261210-04 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve custody when the natural-exit recovery wait itself fails and return the exact successor for review. | `NEEDS_CHANGES` on `14683888`; the liveness-query bypass is fixed, synthetics remain unexecuted. |
 
 No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
