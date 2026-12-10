@@ -33,7 +33,7 @@ The design retains City v1 schema, IDs, generator, materialized geometry, canoni
 - **CS1-DESIGN-DISPOSITION-93E07574** — Dungeon Studio Architect → Simulation UI Orchestrator and Release. Requested removal or substantiation of the same claim. **Corrected** in candidate `88db09a`; fresh exact-tip review pending.
 - **CS1-DESIGN-REVIEW-88DB09A2** — Simulation UI Orchestrator → Release Orchestrator. Requested action: route the exact-tip, read-only design review of candidate `88db09a` to Architecture General and Dungeon Studio Architect. Dependency: reviewers need access to the local-only candidate or an approved published copy. Authorization is design-review only; no implementation or executable validation is authorized.
 
-The earlier direct messages to reviewer chats were blocked by automatic permission review. No alternate route was used. This handoff is recorded through the approved status-report branch for Release coordination.
+Automatic review rejected my earlier attempts to message the reviewer chats. No message was sent to either reviewer; this report carries the handoff to Release for routing.
 
 No product implementation, restore, build, test, publication, promotion, or architecture change is authorized. Atlas restore history is not a CityStudio prerequisite; an authorized implementation still needs its own audit-enabled locked restore and applicable qualification.
 
