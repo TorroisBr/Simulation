@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 13:38:53 UTC
+**Updated** 2026-12-10 13:59:28 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** Dungeon validation caller `f3f25972` and City Studio 1 implementation `1a83ca05` have Architecture General **NEEDS_CHANGES**. The root-verifier design remains approved, with its implementation and private route pending.
+**Status** Dungeon validation caller `f3f25972` and City Studio 1 implementation `1a83ca05` have Architecture General **NEEDS_CHANGES**. The Dungeon root and SDK/restore provenance contracts are approved at design level. Their implementations and protected handoffs remain pending.
 
 ## Independently verified
 
@@ -97,6 +97,12 @@ The recovery loop now catches each bounded-wait failure, recalculates the remain
 - The output snapshot omits hidden files and accepts reparseable output paths. It is first taken after an independent post-Build input scan in a reusable output tree, without an isolation check or reference proving the files belong to that Build. Bind the complete output tree to the production stage under an exclusive run boundary, or to approved source-bound reused outputs. Reject redirected or incomplete inventories.
 
 **Handoff** Dungeon Studio Orchestrator and Release to close provenance and output custody, and retain the separate root-verifier hold. The owner reports static parse PASS and synthetics **NOT_EXECUTED**. Architecture performed no executable validation or root/ACL changes.
+
+### Dungeon SDK and restore provenance decision
+
+**Design approved.** Reuse the Infrastructure custodian's `dotnet-sdk-installation/v1` installation manifest when it is explicitly approved and resolvable for the exact Dungeon consumer. Infrastructure found no applicable SDK/restore record binding or offline verifier API in the inspected caller and public tooling. Approve one new closed `dungeon-locked-restore-receipt/v1` record. Bind the validation RunId/custodian and exact product/caller source identities, actual test project path/length/SHA-256 and all effective ignored inputs; the protected installation reference and selected SDK/MSBuild/restore runtime identities; the actual successful locked restore with typed executable/argv/CWD, native result and effective policy; complete locked assets, generated imports and consumed NuGet file or tree inventories; the approved process-scoped SDK/MSBuild resolution profile and effective input identities; and exact authorized Build and Headless executable/argv/CWD. The latter are planned invocations. Actual results belong to the run journal. The inspected test project is tracked in the frozen product tip. [Infrastructure reconciliation](https://github.com/TorroisBr/Simulation/blob/1ff7c18f31b50998b0832cfa6d4771a6b05a50be/docs/operations/agent-status/current.md)
+
+Reference each protected immutable record by schema/version, opaque custody ID and exact SHA-256, resolved offline through the authenticated approved custodian route. Compare live identities with the approved receipt before stage start. Missing, unsupported, untrusted, incomplete or mismatched binding leaves the stage NOT_STARTED. The root verifier, approved SDK handoff/resolver and Build-output custody remain separate prerequisites. No execution or root/ACL action was requested or performed.
 
 ## Dungeon pre-start root attestation
 
