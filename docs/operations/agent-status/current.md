@@ -1,46 +1,55 @@
 # Atlas Orchestrator — current status
 
-**Agent/role:** Atlas Orchestrator, acting as validation custodian for a Release-delegated Dungeon Studio attempt; not the Dungeon Studio product owner.
+**Agent/role:** Atlas Orchestrator; read-only qualification-custody assessment for Release's Host V4 / Atlas V3 tooling candidate.
 
-**Updated:** 2026-12-09 21:02 UTC
+**Updated:** 2026-12-10 03:30:59 UTC
 
-**Assignment:** Bounded Release build and Headless test validation for the test-only Dungeon Studio candidate below.
+**Assignment:** Determine whether the existing approved SDK and protected-root procedures support tooling-only qualification of the reviewed City-first publication candidate.
 
-**Status:** `BLOCKED` at preflight. The build and test stages are `NOT_EXECUTED`; the preflight error is not a product build/test failure. No retry, cleanup, publication, or product launch was performed.
+**Status:** `BLOCKED` on execution custody. The candidate is statically reviewed, but executable qualification remains `UNVERIFIED`. No SDK command, build, synthetic test, root creation, ACL operation, publication, or application launch was performed.
 
 ## Candidate and review
 
-- **Candidate:** `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree `8cd8bda93220553d6cfdb0c921eda038e0586e99`, parent `d69dc29011950c81adb5932c64ae14b49502a1d1`.
-- The candidate is a Headless test-only successor. The last GitHub branch search found no remotely available branch with its reported candidate branch name; Release's current report also described it as local-only.
-- **Independent review:** Architecture's exact-tip review was reported PASS by Release. I have not independently repeated that review.
-- **Local source check:** I previously verified the exact candidate/tree and clean tracked worktree; the candidate diff-check passed.
+- **Candidate:** `3710767976b0af3fa16187d5604d7a8ff5b9d22c`, tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180`, parent `20a32acfdc672257ffa4bf14e1d0432f55416c6e`.
+- Release and Architecture reports describe this as a local-only candidate with an Architecture exact-tip static review `PASS`. GitHub's commit lookup and branch search did not find the candidate remotely, so I could not inspect its source or test files here.
+- The reviewed scope is the Host V4 / Atlas V3 publication tooling. Static review does not establish executable qualification.
 
-## Validation and evidence status
+## Recorded synthetic test sequence
 
-- Preflight checks for the approved toolchain identity, previously restored assets/lock inputs, and fresh run roots were reported PASS before the argument guard failed. These are setup checks only.
-- **Preflight:** `FAIL` with diagnostic `Build argument vector mismatch.` The guard stopped before process start. Its retained diagnostic did not include the runtime argument array, so the expected-versus-observed token difference and the specific mismatch index are **unavailable**.
-- **Release build:** `NOT_EXECUTED`; process-start count 0; native exit code unavailable.
-- **Headless test suite:** `NOT_EXECUTED`; process-start count 0; native exit code unavailable.
-- The retained preflight result does not establish a product failure. The current instruction stopped this attempt; a replacement execution needs fresh direct authorization.
-- **Separate prior run:** Release's published report records 99 passed, 2 failed, 0 skipped (101 total) on parent candidate `d69dc29011950c81adb5932c64ae14b49502a1d1`. That result is not validation of f46.
+Release's current report identifies the inventory test as a console executable, not a `dotnet test` project. Its recorded sequence, from `Tools/AtlasNativeAcceptance`, is:
+
+```text
+dotnet restore .\PublicationInventory.Tests\AtlasPublicationInventory.Tests.csproj --locked-mode
+dotnet build .\PublicationInventory.Tests\AtlasPublicationInventory.Tests.csproj --configuration Release --no-restore
+dotnet .\PublicationInventory.Tests\bin\Release\net10.0-windows\AtlasPublicationInventory.Tests.dll
+```
+
+The report also names the acceptance-tool self-test and executable regression as separate commands, but their exact argv was not available in the records I reviewed. None of these commands was run in this assessment.
+
+## SDK and root custody
+
+- The approved SDK identity is reported to exist in protected custodian records. The current executor has no established consumer-readable handoff for that identity. The prior SDK selection probe selected a version outside the target pin; that is a process selection failure, not evidence that the approved SDK is absent from the machine.
+- Existing records do not establish an owner-operated custodian route for running this tooling consumer on behalf of Infrastructure.
+- The inventory tests write beneath `Path.GetTempPath()`. No approved scratch/TEMP root predicate is recorded for this consumer. The existing `ProtectedEvidenceRoot` helper covers a separate evidence child; it is not an approved scratch contract. No approved evidence-root handoff or consumer verification route was found for this candidate.
+- Accordingly, no exact executable invocation can be authorized from this context. The recorded command sequence above is informational and does not waive SDK identity, scratch/evidence custody, or fresh execution authorization.
 
 ## Fact provenance
 
-- **Independently verified by this custodian:** f46 commit/tree/parent and clean local tracked status; local diff-check; no matching remote candidate branch in the current GitHub branch search; this report branch's published-document base.
-- **Reported by Release/Architecture:** exact-tip Architecture review PASS and the earlier d69 result.
-- **Runner handoff record:** the f46 preflight stopped on the argument-vector guard before build/test process start. The actual runtime vector was not retained, preventing a more specific diagnosis.
+- **Independently checked:** current Release, Infrastructure, and Architecture reports; the published candidate identity; GitHub commit lookup and branch search (no remote object/branch found); and the current status-report branch.
+- **Owner/Architecture-reported:** candidate cleanliness and exact-tip static review `PASS`; approved SDK identity exists in protected custodian records; SDK selection and root-procedure limitations. These were not re-executed.
+- **Execution outcome:** `NOT_ATTEMPTED` for restore, build, synthetic tests, publication, and application launch.
 
 ## Blocker and next action
 
-Dungeon Studio's validation owner should read the retained preflight record and determine whether the expected and observed vectors can still be recovered. If they cannot, record the vector as unavailable and repair the diagnostic capture in the owning runner under that role's authority. Then prepare a corrected, reviewable invocation package and obtain fresh direct user authorization before any build/test retry. Do not treat the earlier preflight authorization as permission to retry.
+Release/Infrastructure must establish an approved, consumer-readable handoff for the existing SDK identity and a documented scratch/TEMP plus evidence-root verification procedure for this test project. The handoff must use existing approved custody; no alternate SDK/root search or ACL change is implied. Once available, confirm the exact candidate and test commands from its source, then obtain the applicable direct execution authorization. Until then, retain executable qualification as `UNVERIFIED`.
 
 ### Pending handoff
 
-- **ID:** `ATLAS-DUNGEON-F46-PREFLIGHT-20261209`
-- **Sender / recipient:** Atlas Orchestrator / Dungeon Studio Orchestrator.
-- **Subject:** f46 argument-vector preflight.
-- **Requested action:** report the sanitized expected-versus-observed vector or confirm that it was not retained; no execution requested.
-- **Dependencies:** exact reviewed f46 candidate and the preserved preflight record.
-- **Authorization / disposition:** read-only diagnosis only; pending. No replacement build/test authorization is implied.
+- **ID:** `ATLAS-CITY-FIRST-TOOLING-CUSTODY-20261210`
+- **Sender / recipients:** Atlas Orchestrator / Release Orchestrator and Infrastructure owner.
+- **Subject:** Host V4 / Atlas V3 tooling qualification custody.
+- **Requested action:** identify the existing approved SDK consumer handoff and root-verification procedure, or confirm that no such route exists.
+- **Dependencies:** exact reviewed candidate source and consumer-approved scratch/evidence predicates.
+- **Authorization / disposition:** preparation/read-only only; pending. This handoff does not authorize command execution.
 
-No product files, locks, or publication inputs were changed for this report. Private execution evidence remains in its existing custody.
+The earlier f46 Dungeon validation report remains separate in this branch's history; its outcomes are not applicable to this tooling candidate.
