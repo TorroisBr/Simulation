@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 01:24 UTC
+**Updated:** 2026-12-10 01:36 UTC
 
 ## Assignment and status
 
@@ -36,6 +36,18 @@ For the integrated exact tip, exercise stage order and no-next-step behavior for
 
 - Candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c`, tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180`, based on `f2d3194d9c38b097d5069995d656e6afb9a44552`. Architecture static exact-tip review is reported PASS. Executable qualification remains **UNVERIFIED** because the approved SDK consumer handoff and test-root parent/predicate are not available to this runner.
 - The prior SDK-selection probe selected an SDK that did not satisfy the target scope's pin. This establishes a process selection failure, not machine-wide SDK absence. No alternate SDK was probed or substituted.
+
+### Tooling-only synthetic qualification preflight
+
+- The candidate's documented inventory regression is a console executable, not a test-SDK `dotnet test` project. From `Tools/AtlasNativeAcceptance`, the exact sequence is locked restore of `PublicationInventory.Tests/AtlasPublicationInventory.Tests.csproj`, Release build with `--no-restore`, then execution of `PublicationInventory.Tests/bin/Release/net10.0-windows/AtlasPublicationInventory.Tests.dll` using the approved pinned SDK host. The README separately documents the acceptance-tool `--self-test` and executable regression commands.
+- Source inspection confirms the inventory console creates its synthetic root under `Path.GetTempPath()`; therefore process-scoped TEMP/TMP determines where those fixtures land. The repository's general E:-only, unique run-root layout is a location convention, but the exact V4/V3 custodian runbook says no approved generic scratch-root access predicate/helper is currently established and instructs the operator to stop if one is unavailable. The runbook's protected evidence-child creator does not define TEMP/scratch policy.
+- The candidate identifies a separate process-result/stream capture helper, and the runbook requires native exits and outputs to be preserved. That helper's synthetic qualification has not run. Thus the SDK/custodian sequence is documented, but a complete scratch preflight and qualified capture route are not established yet. No SDK command or synthetic test ran in this assessment.
+
+### Dungeon deadline proposal
+
+- For planning only, I recommend a **15-minute Build** and **10-minute Headless** acceptance deadline, measured from each child start through verified capture finalization. These are proposed ceilings, not owner/Architecture-approved values. Headless remains `NOT_STARTED` unless Build exits 0 and its capture finalizes within its deadline.
+- At a deadline, record the stage as inconclusive; never terminate or detach a live child. Keep ownership of its process and stream capture until natural exit, and do not begin the next stage. A return deadline that releases the caller would require a separately approved supervisor.
+- No Dungeon-specific approved root verifier/attestation was identified. The Atlas publication evidence-child helper is profile-scoped and does not establish a Dungeon scratch or evidence policy.
 
 ## Evidence provenance and authorization
 
