@@ -168,3 +168,8 @@ Architecture's minimum Dungeon pre-start attestation binds RunId and executor id
 ## Infrastructure custody-route disposition — 2026-12-10 04:11:27 UTC
 
 Infrastructure confirmed no existing approved Dungeon-specific route satisfies Architecture's attestation contract. The Host evidence-child helper does not authorize Dungeon scratch/TEMP. The earlier Windows-account custodian designation was CW-5-scoped only. Once the user gives fresh Dungeon-scoped custodian confirmation, Release must name the custodian and executor, approve root roles and the verifier, and establish the private evidence handoff before any child starts. Infrastructure recorded this disposition on `codex/status/infrastructure` commit `a4fe846ae062a2dc5c907604969ab9efa1895cb7`; no roots were inspected or changed, and synthetic tests remain NOT_EXECUTED.
+
+
+## Dungeon custodian designation — 2026-12-10 04:13:05 UTC
+
+The product owner directly confirmed that their Windows account may serve as the local evidence custodian for the Dungeon runner. This resolves the Dungeon-scoped custodian identity only; it does not authorize root creation, ACL modification, SDK commands, builds, tests, or process launches. Infrastructure is preparing the exact approved verifier/root-policy and private handoff against Architecture's attestation contract; that route remains unapproved. Caller synthetic qualification stays NOT_EXECUTED.
