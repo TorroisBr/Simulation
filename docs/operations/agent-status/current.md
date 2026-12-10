@@ -2,7 +2,7 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 04:09:05 UTC
+**Updated** 2026-12-10 04:13:13 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
@@ -91,13 +91,15 @@ The recovery loop now catches each bounded-wait failure, recalculates the remain
 
 ## Dungeon pre-start root attestation disposition
 
-**Disposition** Minimum technical contract defined. Release reports that Dungeon has no approved root predicate, verifier, named custodian, or private attestation route. Execution remains blocked on these prerequisites. Architecture reviewed source and operations guidance and performed no root inspection or executable validation. [Validation environment authority](https://github.com/TorroisBr/Simulation/blob/6df9167c32ab57e15814155c63fec9d7674119e3/docs/operations/VALIDATION_ENVIRONMENT_HEALTH.md)
+**Disposition** Minimum technical contract defined. Dungeon has no approved root predicate, verifier, or private attestation route. Execution remains blocked on these prerequisites. Architecture reviewed source and operations guidance and performed no root inspection or executable validation. [Validation environment authority](https://github.com/TorroisBr/Simulation/blob/6df9167c32ab57e15814155c63fec9d7674119e3/docs/operations/VALIDATION_ENVIRONMENT_HEALTH.md)
 
 - The caller consumes a versioned result from the approved verifier or authenticated custodian route. Bind the result to RunId, the execution account, a protected result reference, and two records with distinct roles: the actual scratch path used by TEMP/TMP and the actual evidence destination. Each record identifies the canonical path and stable directory identity. Require a match with the exact roots the stage uses and retain or revalidate the binding at each stage boundary.
 - Require existing, dedicated fresh run directories with disjoint canonical ancestry. Verify roots and their ancestor chain for redirection, substitution, and effective access. The designated executor needs its required scratch and capture operations. Unauthorized principals must lack effective rights to mutate, replace, redirect or take control through the root or an ancestor. Original evidence access is restricted to authorized roles. The approved Dungeon predicate determines placement and ACL details.
 - Reject missing, malformed, untrusted or mismatched attestations before any Build or Headless start. Preserve NOT_STARTED, and report only sanitized status. The protected record retains the exact custody/protection facts. No ACL template or other consumer's evidence-child helper is adopted.
 
-**Handoff** Release needs a Dungeon-scoped confirmation naming the custodian, executor, approved root classes, verifier and private evidence handoff. The Windows-account designation for CW-5 is scoped to CW-5. The same account is eligible after explicit Dungeon confirmation. Dungeon Studio Orchestrator should bind the approved result to the two actual roots; the present disposition grants no execution or provisioning authorization.
+**Custodian scope confirmed.** Release reports explicit product-owner confirmation designating the owner's Windows account as the local evidence custodian for Dungeon. The custodian-identity prerequisite is closed. The Dungeon-specific verifier, root predicate and private attestation route remain open. Release requested a read-only Infrastructure proposal for Architecture review. This designation grants the custody role only. Root inspection or creation, ACL changes, and execution require their applicable authorization.
+
+**Handoff** Release and Infrastructure to present the approved executor and proposed verifier, root predicate and private handoff. Dungeon Studio Orchestrator should bind the approved result to the two actual roots.
 
 ## City Studio 1 predecessor design review
 
@@ -138,6 +140,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | CS1-DESIGN-REVIEW-88DB09A2 | Architecture General → Release and Simulation UI Orchestrator | Record exact-tip Architecture General PASS for City Studio 1 and close the restore-history finding. | Architecture review complete. Specialized review is separate. Design-review authorization only. |
 | ARCH-20261210-06 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Record static PASS on bounded helper `519a4d9d` and close the wait-recovery deadline finding. | Architecture review complete. The approved test-root preflight, executable qualification and caller review remain pending. |
 | ARCH-20261210-07 | Architecture General → Dungeon Studio Orchestrator and Release | Correct caller Git status handling, actual helper event mapping, complete stable input binding and attested root use. | `NEEDS_CHANGES` on `ee400bf0`; dependency `519a4d9d` remains static PASS. |
-| ARCH-20261210-08 | Architecture General → Release and Dungeon Studio Orchestrator | Apply the bounded scratch/evidence pre-start attestation contract and confirm the Dungeon custodian, verifier, root predicate and private route. | Technical disposition complete. Execution remains blocked pending scoped custody and approved preflight. |
+| ARCH-20261210-08 | Architecture General → Release and Dungeon Studio Orchestrator | Apply the bounded scratch/evidence pre-start attestation contract and provide the Dungeon verifier, root predicate and private route. | Custodian identity confirmed. Approved preflight and execution remain pending. |
 
-Release owns any request for Dungeon-scoped custody confirmation. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
+Release owns routing of the remaining Dungeon preflight decisions. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
