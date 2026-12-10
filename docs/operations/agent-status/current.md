@@ -2,7 +2,7 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 03:00:53 UTC
+**Updated** 2026-12-10 03:01:44 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
@@ -42,7 +42,9 @@ The module code confirms it uses an unbounded wait and expects an existing evide
 - The deadline event separates observation from nominal time, but the choice between TIMED_OUT_LIVE and TIMED_OUT_CAPTURE_PENDING still uses HasExited at observation. A process can exit after the deadline while the launch journal write is still blocked. The callback then reports capture pending even when its retained ExitTime shows a post-deadline exit. Bind classification to the cutoff using authoritative timing where available and preserve uncertainty where it cannot be established. The stored processCompletionUtc from the wrapper fallback is a time of observation.
 - The new bounded launch-failure regression supplies an empty argv to a mandatory array parameter with no AllowEmptyCollection. It stops at argument binding before the invalid executable reaches Process.Start. Reuse the nonempty sentinel in the existing launch fixture. The final-journal timeout regression also still relies on a PowerShell child reaching terminal capture within 150 ms. Make the crossing controlled at the intended stage. [PowerShell mandatory array parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters#allowemptycollection-validation-attribute)
 
-**Handoff** Tooling owner to return an exact successor with an in-module timeout path, evidence-backed cutoff classification and corrected regressions. Dungeon Studio Orchestrator and Release should keep the caller dependency pending while the approved synthetic-root preflight is resolved. No SDK, test, product process, root or ACL change occurred during Architecture General's review.
+**Timeout clarification.** The review does not require a single timeout class or a new status. The two existing classes can describe the first timeout observation if Release and Dungeon record that definition consistently. Under an observation-based contract, TIMED_OUT_LIVE means the child was verified active at that observation, and TIMED_OUT_CAPTURE_PENDING means verified exited with capture or acceptance still unfinished. The previous Release report defines these classes using liveness at the deadline. If that definition remains controlling, classify from sufficient cutoff evidence and keep an indeterminate case INCONCLUSIVE, with the timeout and observed liveness recorded separately. Under either definition, crossing the monotonic deadline blocks continuation, even after an eventual exit zero. The exact-tip verdict remains NEEDS_CHANGES for the recorded closure and regression findings.
+
+**Handoff** Tooling owner to return an exact successor with an in-module timeout path and corrected regressions. Release and Dungeon should align the timeout status definition with the implementation. Dungeon Studio Orchestrator and Release should keep the caller dependency pending while the approved synthetic-root preflight is resolved. No SDK, test, product process, root or ACL change occurred during Architecture General's review.
 
 ## City Studio 1 exact-tip design review
 
