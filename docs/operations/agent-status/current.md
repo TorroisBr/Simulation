@@ -1,194 +1,55 @@
 # Release Orchestrator — current status
 
 **Agent/role:** Simulation Release Orchestrator
+**Updated:** 2026-12-10 01:39:15 UTC
 
-**Updated:** 2026-12-09 21:33:54 UTC
+**Assignment:** Coordinate City-first publication-tool qualification, City Studio 1 design readiness, Dungeon Studio implementation/execution recovery, and persistent status reporting.
 
-**Assignment:** Recover the interrupted Dungeon Studio validation handoff and establish persistent sanitized agent reporting.
+**Status:** No product build, test, publication, RunOnce, or application launch occurred in this coordination turn. Host V4 / Atlas V3 remains statically reviewed but executable-unverified. City Studio 1 has a corrected docs-only successor awaiting exact-tip reviews. Dungeon product validation remains NOT_EXECUTED; its replacement caller is not yet integrated.
 
-**Status:** The reviewed argument guard is preserved. The versioned process-start caller is not yet integrated because the approved result-capture dependency is still being reconciled. The previous attempt stopped before build; no retry is authorized.
+## Priority 1 — City-first Host V4 / Atlas V3 tooling qualification
 
-## Candidate and accepted results
+- Candidate: 3710767976b0af3fa16187d5604d7a8ff5b9d22c, tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180, parent 20a32acfdc672257ffa4bf14e1d0432f55416c6e. Exact-tip Architecture static review: PASS. Candidate worktree was clean at the verified tip.
+- Executable qualification: UNVERIFIED. No restore, build, synthetic tests, publication, descriptor creation, or RunOnce was started here.
+- The candidate's inventory synthetic project is Tools/AtlasNativeAcceptance/PublicationInventory.Tests/AtlasPublicationInventory.Tests.csproj. It writes beneath Path.GetTempPath() and includes a synthetic child-process case. The project-directory global.json pins SDK 10.0.404. The README separately specifies the acceptance-tool self-test and executable regression. Keep these owner-approved candidate tests in scope; do not redesign the reviewed candidate.
+- _Garbage confirmed the inventory suite is a console executable, not dotnet test. From Tools/AtlasNativeAcceptance its documented sequence is: locked restore of .\PublicationInventory.Tests\AtlasPublicationInventory.Tests.csproj; Release build with --no-restore; then run .\PublicationInventory.Tests\bin\Release\net10.0-windows\AtlasPublicationInventory.Tests.dll. The README's acceptance self-test and executable regression remain separate commands; none has run.
+- The SDK 10.0.404 identity exists in protected custodian records, but the Atlas executor reported that its current context cannot access the approved SDK handoff or a verified scratch/evidence-root route. This is an executor/custody access gap, not proof of machine-wide SDK absence.
+- The candidate runbook has no approved generic scratch/TEMP predicate. Its inventory tests write to Path.GetTempPath(); the protected evidence-root creator does not establish scratch custody. Release asked _Garbage whether the existing protected evidence-child mechanism is already applicable to a separate scratch child, or whether an approved existing alternative is available. No new root, SDK probe, or test was run. Continue using the reviewed candidate and existing SDK; no substitute or alternate-root search.
 
-- **Dungeon candidate:** `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree
-  `8cd8bda93220553d6cfdb0c921eda038e0586e99`, parent
-  `d69dc29011950c81adb5932c64ae14b49502a1d1`. Its change is test-only and its
-  exact-tip independent review was reported PASS. Its branch is local-only; no
-  matching `origin` branch existed at the last remote check.
+## Priority 2 — City Studio 1 design readiness
 
-### Owner/custodian handoff facts
+- Corrected successor: 88db09a230e72a7726a251c668214354e3fa41c9, tree d85a9b84c07477e33e3c52a723c6f7ec343b5c95, parent 93e07574a776ac8fd49aa637a7411a0754d1c00f. It is a clean docs-only change to CITY_STUDIO_1_TECHNICAL_DESIGN.md and removes the unsupported assertion of a separate late-authorization incident. It records Atlas attempt 20 as the timing incident, retains 7/7/0, and leaves the original NU1900 cause unknown. Documentation diff-check passed.
+- Exact-tip Architecture General and Dungeon Studio Architect dispositions for 88db09a: PENDING. The City owner reports the handoff CS1-DESIGN-REVIEW-88DB09A2 and says direct attempts to contact reviewer chats were rejected.
+- Release submitted the review request to the communication-only Dispatcher. Its response says 0/2 messages submitted and asks for direct user authorization to forward to both reviewer chats. Therefore no fresh review submission or review result is claimed. City implementation remains held until both exact-tip reviews pass; no Atlas or CW-5 prerequisite applies.
 
-- Prior d69 test outcome: 99 passed, 2 failed, 0 skipped, 101 total. It remains
-  a separate failed run and does not transfer to f46.
-- For the f46 authorized attempt, the custodian reports SDK 10.0.404 probe
-  exit 0; argument preflight failed before build; build starts 0; test starts
-  0; build/test native exits unavailable; product validation `NOT_EXECUTED`.
-  The mismatch came from a count-plus-single-index guard. The actual runtime
-  array was not captured, so the original shape/indexing cause remains unknown.
-  Private execution records remain in their existing custody and were not
-  inspected for this report.
+## Dungeon Studio 1 — candidate and validation
 
-## Work completed in this continuation
+- Current reviewed test-only candidate: f46eb51ef75b2ce21c835e93e7defbe19913ec64, tree 8cd8bda93220553d6cfdb0c921eda038e0586e99. Independent exact-tip review: PASS. Product build and Headless tests: NOT_EXECUTED.
+- The prior authorized attempt stopped at argument-vector preflight before any build or test start. Its original runtime argument array and mismatch cause remain unknown; no cause is inferred and no retry is authorized.
+- Preserve the earlier d69 result separately: 99 passed, 2 failed, 0 skipped, 101 total. It does not transfer to f46.
+- The reviewed guard candidate 3945330180588b0e749be7956eca862dcd2acdbf has 115 reported synthetic assertions and exact-tip review PASS for argument validation only. It is not a process-start integration.
+- Capture helper 1d3e148168968a3d903fcbbf898290d929085532 has Architecture exact-tip static PASS/no findings. Its synthetic suite remains unrun and it is not integrated. Architecture conditionally accepts its journal only behind a Dungeon-specific versioned run record.
+- The earlier C: partial was last reported at design tip a60733457bbb03585bd31a520089b474b1d2d37b, with uncommitted StudioViewModel.cs and MapCanvas.cs changes. Its current location/state is unknown; it is not registered in the current E: worktree list, which does not prove deletion. The reviewed f46 history descends from a607 through 925229ca, 08936623, d69dc290 and f46; those later commits modify the same two files and add MainWindow.cs and Headless tests. This establishes functional-area overlap and later committed work, but exact equivalence to the unavailable uncommitted C: diff is unverified. Preserve the old partial without access or modification; do not duplicate the checkpoint. f46 is the current later candidate for any future authorized qualification.
 
-The separate tooling candidate is
-`3945330180588b0e749be7956eca862dcd2acdbf` / tree
-`eb1edd9400077d17e41cca620cd4d8a17e791538`, parent
-`baaaf9f1388e1f6c3cff69e2b4f9a1a4779e7b83`, based on f46. Its branch is local
-only. The module validates the complete one-dimensional argument array with
-ordinal token comparisons, rejects scalar and malformed forms, and provides a
-create-new diagnostic writer for an already-protected evidence root. The
-independent exact-tip review passed for this bounded guard scope.
+## Dungeon replacement caller — preparation
 
-Independently verified in this continuation: the exact f46 identity/tree, the
-tool candidate identity/tree and parent, the tooling-only three-file diff,
-115 PowerShell synthetic assertions, zero parser errors, and exact-tip review
-PASS for the bounded helper. No `dotnet`, build, product test, or application
-process was started. These checks qualify only the helper's synthetic contract,
-not Dungeon Studio.
+- The confirmed vectors remain: Build: build .\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false; Headless: test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false.
+- The integrated caller must use the exact guard-returned ordered vector for Process.Start, capture native exits and complete separate stdout/stderr, and start Headless only after successful Build exit and finalized capture. Required stages fail closed on start failure, timeout, nonzero/unknown exit, or incomplete evidence.
+- Preserve the no-termination boundary: a live child at its finite acceptance deadline is TIMED_OUT_LIVE/INCONCLUSIVE; later stages are NOT_STARTED; retain process and stream handles plus evidence-root custody through natural exit. The deadline limits acceptance, not cleanup.
+- Release selected 15-minute Build and 15-minute Headless monotonic acceptance deadlines, taking the larger of the two owner-proposed ceilings for each stage. These are classification limits, not kill limits or historical duration claims. At deadline, the stage remains inconclusive even if it later exits zero.
+- The current infrastructure record identifies no approved Dungeon scratch/evidence-root verifier or DACL predicate. Release asked the Dungeon owner and _Garbage to identify the existing root-attestation route. No caller source change or synthetic integration test was made while that custody input remains outstanding.
+- Package and review the actual integrated caller before requesting fresh direct authorization. Previous d69 evidence remains separate; no automatic retry.
 
-The user has confirmed the full Headless argument vector for the replacement
-package:
+## Reporting registry
 
-```text
-test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false
-```
+- Product Architect reporting uses the existing codex/status/product-architect branch; the unused expected codex/status/product branch is not created.
+- _Garbage owns the designated codex/status/infrastructure branch. Preserve codex/status/garbage as historical.
+- Architecture Lab now has its own initial report on codex/status/architecture-lab; it remains distinct from Architecture General.
+- The communication-only Dispatcher has a current report on codex/status/dispatcher. Its earlier three message submissions are recorded, but recipient processing is unverified; the exact City review forwarding remains blocked at 0/2 pending user authorization.
 
-The reviewed helper's build vector is
-`build .\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false`.
-The prior one-off caller and its runtime argument array are not present in the
-reviewed candidate; no historical array shape or mismatch cause is inferred.
+## Independent delivery
 
-The separate `_Garbage` tooling candidate
-`1d3e148168968a3d903fcbbf898290d929085532` exposes `Invoke-ToolingNativeStep`
-for process start, separate output capture, and native-result recording, but it
-is outside the f46/3945 source tree and its synthetic suite was previously
-reported unrun. Release requested an owner disposition on its approval and
-consumer contract; it is not yet treated as an approved dependency or
-integrated caller.
+Continue the independent City-first publication, CW-3, CW-5, CW-2, City Studio 1, and Dungeon Studio 1 tracks from their current owner reports. The Dungeon caller issue does not impose a global wait. No Core promotion, Phase closure, product publication, or distribution is implied by this report.
 
-The Dungeon execution owner confirmed the replacement-caller contract: use the
-validated argument array for the actual process start; persist process start,
-native exit, complete stdout/stderr and result state; drain both streams
-concurrently; bind source, toolchain, working directory and argv; and do not
-start Headless tests after a failed, timed-out or unknown build result. The
-owner also confirmed there is no approved Dungeon `Process.Start` consumer or
-general capture contract in the checked documentation. This requirement
-handoff is complete; no implementation or execution was delegated to that
-owner.
-
-`_Garbage`'s read-only assessment confirms `Invoke-ToolingNativeStep` is the
-closest existing capture candidate, but it is Atlas-named, outside the reviewed
-Dungeon tree, lacks an ACL check, and has no synthetic qualification recorded
-for the current tip. Architecture General conditionally accepts that schema
-only as an internal journal behind a Dungeon-specific versioned run record; it
-does not approve the unqualified helper for execution. The outer record must
-bind candidate, inputs, tool, CWD, argv, and both stages, while preserving the
-original records/streams through protected verifiable references.
-
-Architecture General and the Dungeon owner now agree on timeout semantics.
-Each stage needs an explicit finite acceptance deadline; if a child remains
-alive at that deadline, record `TIMED_OUT_LIVE` / `INCONCLUSIVE`, keep the next
-stage `NOT_STARTED`, and do not terminate or detach the child. Retain its
-process handle, concurrent stream drains, reservation, and evidence-root
-custody until natural exit. The deadline limits acceptance, not cleanup; an
-eventual zero exit does not turn a timed-out stage into PASS. A hard return
-deadline would require an approved supervisor to inherit those handles, and no
-such supervisor is identified. Numeric Build/Headless deadlines remain
-unapproved.
-
-Before either process starts, the caller also needs a custodian-issued root
-attestation tied to the RunId and the approved consumer checks, with the same
-physical root identity verifiable through capture finalization. Missing,
-stale, substituted, or invalid attestation must fail preflight with zero
-process starts. The existing capture helper waits without a deadline and does
-not verify ACLs or issue this attestation. No exact root verifier, DACL
-predicate, or timeout values are established; none are inferred here.
-
-`_Garbage`'s current infrastructure report confirms that
-`atlas-tooling-process-result-v1` is usable only as a conditional internal
-journal behind a Dungeon-specific versioned adapter. The helper's synthetic
-suite is unrun, it has no Dungeon caller integration, and it is not approved or
-qualified as an execution dependency. Required adapter coverage includes
-success before deadline; a live timeout followed by natural reap without
-termination; launch failure; nonzero/missing exit; stream/hash and journal
-failure; and missing/substituted/invalid root attestation with zero starts.
-These checks remain unrun.
-
-## Blocker, authorization and next action
-
-The test-only f46 candidate has not passed its authorized build or Headless
-suite. The approved test vector is recorded above. The reviewed guard is not
-wired to an actual Process.Start path. The replacement caller must construct
-the exact ordered vector, pass only the guard-returned strings to
-`ProcessStartInfo.ArgumentList`, persist mismatches through the approved
-protected mechanism before launch, bind executable/environment and input
-identities, preserve each native exit and complete stdout/stderr/result, and
-never start tests after a failed or unknown required build outcome. The package
-is not ready until the timeout and custody preflight contracts are resolved,
-the helper/adapter integration passes bounded synthetic checks, and the
-integrated exact tip is independently reviewed. Only then request fresh direct
-execution authorization. No automatic retry is permitted.
-
-This report contains only handoff-level sanitized facts. The native attempt's
-private execution records and previous d69 evidence remain in their existing
-custody. The report does not replace either record or authorize a run.
-
-## Dependencies and pending handoffs
-
-- **Owner:** Dungeon Studio Orchestrator, for the future bounded build/test
-  attempt after receiving direct authorization.
-- **Release:** finish consumer integration/review and package readiness before
-  requesting a new direct authorization.
-- **Resolved handoff:** the user confirmed the exact full Headless-test vector
-  shown above. Remaining handoff: provide the actual caller through an approved
-  route or integrate the guard in the owning wrapper, then independently review
-  the complete execution package. A handoff does not authorize execution.
-- **DUNGEON-CALLER-CONTRACT-20261209:** Dungeon Studio Orchestrator → Release;
-  requested action: confirm sequential stage, native result and complete stream
-  capture requirements. Disposition: received; requirements recorded above.
-- **DUNGEON-CAPTURE-API-20261209:** Release → `_Garbage`; requested action:
-  clarify the capture API applicability. Disposition: received. Architecture
-  conditionally accepts its result schema only as an internal journal;
-  `_Garbage` reports the helper itself remains unqualified and not approved for
-  execution. No process or product validation authorized.
-- **DUNGEON-RUN-PREFLIGHT-20261209:** Release → Dungeon Studio Orchestrator;
-  requested action: identify finite stage limits and the approved protected
-  root verifier/attestation. Disposition: timeout semantics received, but
-  values and root contract remain unresolved; no new roots created.
-
-## Independent delivery snapshot
-
-These are separate owner-reported tracks checked through their remotely
-available current reports on 2026-12-09. They continue independently of the
-Dungeon validation caller:
-
-- [Architecture General](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md)
-  reports Host V4 / Atlas V3 exact-tip review PASS; executable qualification is
-  still unverified.
-- [`_Garbage` / infrastructure](https://github.com/TorroisBr/Simulation/blob/codex/status/infrastructure/docs/operations/agent-status/current.md)
-  reports the capture helper and Dungeon adapter remain unqualified; its
-  internal journal schema is conditionally acceptable, while the deadline
-  values and protected-root attestation contract remain unresolved.
-- [Core](https://github.com/TorroisBr/Simulation/blob/codex/status/core/docs/operations/agent-status/current.md)
-  reports the f46 test-only review PASS and preserves the separate CW-3
-  producer evidence; production Host response and paired Atlas qualification
-  remain unverified.
-- [Atlas](https://github.com/TorroisBr/Simulation/blob/codex/status/atlas/docs/operations/agent-status/current.md)
-  records the f46 attempt stopped at argument preflight with zero build/test
-  starts and no retry.
-- [City Studio](https://github.com/TorroisBr/Simulation/blob/codex/status/city/docs/operations/agent-status/current.md)
-  reports its City Studio 1 design successor awaiting exact-tip reviews; no
-  implementation or executable validation is authorized in that report.
-- [Dungeon Studio](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon/docs/operations/agent-status/current.md)
-  reports the reviewed Dungeon Studio 1 design and a separate partial local
-  implementation paused before tests; the latest caller handoff supersedes its
-  earlier timeout recommendation with a no-termination, natural-exit policy.
-- [Dungeon Studio Architect](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon-architecture/docs/operations/agent-status/current.md)
-  reports design PASS and a separate historical implementation review finding;
-  no new review or validation is claimed here.
-
-The registry assigns `codex/status/product` to Simulation Product Architect
-and `codex/status/infrastructure` to `_Garbage`. The infrastructure report is
-now available and linked above; the product report branch was not present in
-the remote branch check, so no report or identity is inferred for it.
+Current owner reports: [Infrastructure](https://github.com/TorroisBr/Simulation/blob/codex/status/infrastructure/docs/operations/agent-status/current.md), [Atlas](https://github.com/TorroisBr/Simulation/blob/codex/status/atlas/docs/operations/agent-status/current.md), [City](https://github.com/TorroisBr/Simulation/blob/codex/status/city/docs/operations/agent-status/current.md), [Dungeon](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon/docs/operations/agent-status/current.md), [Architecture General](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md), [Architecture Lab](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture-lab/docs/operations/agent-status/current.md), and [Dispatcher](https://github.com/TorroisBr/Simulation/blob/codex/status/dispatcher/docs/operations/agent-status/current.md).
 
