@@ -1,7 +1,7 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-10 02:32 UTC
+**Updated:** 2026-12-10 02:33 UTC
 
 **Assignment:** Prepare the bounded Dungeon validation caller for the approved f46 candidate.  
 **Status:** PREPARATION IN PROGRESS — an uncommitted outer-runner module and synthetic test source are on an isolated local branch. Infrastructure's first bounded capture successor received `NEEDS_CHANGES`; integration is held until a corrected immutable helper tip receives fresh passing review. No SDK, build, product test, or product process was run.
@@ -28,6 +28,7 @@
 - Argument guard review applies only to that guard tip; the outer-runner module and its test source have no independent review yet.
 - Infrastructure capture helper candidate `ee7e33c97b85ef30496cdd4a22a4654172f71e80`, tree `929fc6f71be6108bb1f6964ea30a0a2da259a093`, parent `1d3e148168968a3d903fcbbf898290d929085532` received Architecture exact-tip `NEEDS_CHANGES`. It changes the capture module and its tests only; it is not integrated.
 - Architecture findings require the 15-minute deadline to cover final journal verification, prohibit observable provisional PASS or late success, preserve explicit `NOT_STARTED` on pre-start failure, handle PowerShell JSON timestamp conversion and contain Int64 normalization to the bounded path. Infrastructure is preparing a corrected successor.
+- Infrastructure proposed explicit `processWasLiveAtObservation`, `deadlineUtc`, and `deadlineObservedUtc` fields because blocking verification may delay the first sample past the nominal limit. Dungeon confirmed it will store the nominal and observed times separately, describe liveness only as an observation, and validate the observed status without claiming state at the exact cutoff. This proposal is not yet an immutable helper candidate.
 - Release selected 15-minute monotonic acceptance limits for both Build and full Headless, measured through capture finalization. The reviewed helper proposal preserves `atlas-tooling-process-result-v1` and adds `atlas-tooling-bounded-process-result-v1`. Its event names `deadlineUtc` and `observedProcessCompletionUtc`, with `elapsedMilliseconds` typed as double; the current Dungeon draft expects normalized field names/types and is preserved unchanged until a corrected helper passes review.
 - Timeout semantics are confirmed: `TIMED_OUT_LIVE` versus `TIMED_OUT_CAPTURE_PENDING`; both are `INCONCLUSIVE`, retain custody through natural process/capture completion, never promote a late exit to PASS, and prevent Headless from starting after a Build timeout.
 - No approved run-specific protected-root verifier/attestation is available. The caller fails closed until the evidence custodian supplies an approved root and verifier.
