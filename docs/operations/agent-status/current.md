@@ -250,3 +250,8 @@ Architecture reviewed local module candidate `e65f9a3b00b68b4df1b36e2e2f8b619137
 ## Dungeon provenance/caller API alignment — 2026-12-10
 
 Infrastructure is preparing a corrected receipt-module successor after Architecture’s findings. Dungeon is aligning its uncommitted caller draft to the closed API: the module accepts four input kinds and four-key file identities, while the earlier draft emitted a new ancestor-import kind and redundant import field. The caller will retain the external import location through the approved hashed input representation and avoid duplicate entries. RunId format is being checked against the caller contract. No new immutable candidate or review exists yet; synthetic tests and all SDK/build/product execution remain NOT_EXECUTED.
+
+
+## Dungeon caller RunId draft correction — 2026-12-10
+
+Dungeon reports the uncommitted caller draft now validates RunId as lowercase 32-character hexadecimal, with deterministic synthetic IDs. Static PowerShell parsing and `git diff --check` are reported PASS. The caller remains uncommitted and its synthetic tests remain NOT_EXECUTED. It has not integrated rejected provenance module `e65f9a3`; the caller’s current ancestor-import representation is held pending Infrastructure’s corrected reviewed API contract.
