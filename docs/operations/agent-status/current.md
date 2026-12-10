@@ -52,3 +52,11 @@ Continue caller source corrections independently while preserving f3 and the unc
 - Successor Architecture verdict: PENDING. Infrastructure reports PowerShell AST parsing and committed diff-check PASS; its synthetic suite remains NOT_EXECUTED. No SDK, build, test, product, root, ACL, or child-process action occurred.
 - Dungeon caller remains on base `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc` with the same three-file draft. It has not integrated the provenance API and has no immutable caller candidate SHA.
 - Continue preserving the caller draft. Integrate only after exact-tip Architecture PASS; keep all execution held until approved resolver/root custody and explicit execution authorization are available.
+
+## Provenance successor review — 2026-12-10
+
+- Architecture returned exact-tip **NEEDS_CHANGES** for the local Infrastructure successor. Its unpublished source identity is omitted from this public report under the source-isolation policy.
+- Findings: (1) a JSON array can pass scalar schema comparison in PowerShell; schema and protected-reference/resolver-response identity values must be required to be strings before comparison. (2) The observed restore projection omits the effective NuGet audit policy, restore settings, and physical package-cache identity; these must be bound to the actual restore and tested against mutually colluding expected/receipt claims that differ from observation.
+- Architecture confirmed the predecessor findings for Int64 parsing, fixture copying, RunId shape, originating restore invocation, and SDK manifest reference are corrected. Infrastructure is preparing a narrow successor. Static parsing and diff-check are reported PASS; the synthetic suite remains NOT_EXECUTED.
+- The Dungeon caller remains unchanged on base `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc`, with three modified draft files and no immutable candidate SHA. No API integration or SDK/build/test/root/process operation occurred.
+- Next action: integrate only after a fresh exact-tip Architecture PASS. Approved resolver/root custody and explicit execution authorization remain separate gates.
