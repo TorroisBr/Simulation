@@ -1,36 +1,37 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 02:27 UTC
+**Updated:** 2026-12-10 02:37 UTC
 
 ## Current assignment
 
 Prepare a bounded process-capture successor for the Dungeon Build/Headless runner. Preserve the v1 journal and prior worktrees.
 
-**Status:** The additive capture candidate is committed locally and awaiting independent exact-tip Architecture review. Synthetic qualification remains NOT_EXECUTED because the Dungeon scratch/evidence-root predicate and approved test-root route are unavailable.
+**Status:** Candidate `ee7e33c97b85ef30496cdd4a22a4654172f71e80` received independent Architecture review `NEEDS_CHANGES`. I am preparing a narrow successor. The focused synthetic suite remains NOT_EXECUTED because no Dungeon-specific approved scratch/evidence-root predicate or test-root route is available.
 
-## Candidate and changes
+## Candidate and scope
 
-- Branch: `codex/tools/atlas-tooling-process-bounded-capture-20261210`.
+- Isolated branch: `codex/tools/atlas-tooling-process-bounded-capture-20261210`.
 - Base: `1d3e148168968a3d903fcbbf898290d929085532` / tree `fc057dfb62e16c0a95b25d50c49e4508b26d402a`.
-- Candidate: `ee7e33c97b85ef30496cdd4a22a4654172f71e80` / tree `929fc6f71be6108bb1f6964ea30a0a2da259a093`; clean worktree, local-only.
-- Changed paths: `Tools/AtlasNativeAcceptance/ToolingValidationProcess.psm1` and `Tools/AtlasNativeAcceptance/tests/ToolingValidationProcessTests.ps1`.
-- Adds opt-in `Invoke-ToolingNativeStepWithAcceptanceDeadline`; existing callers without a deadline retain their call shape. The internal `atlas-tooling-process-result-v1` field layout is unchanged.
-- At the accepted 15-minute deadline, reports `TIMED_OUT_LIVE` or `TIMED_OUT_CAPTURE_PENDING`; both are non-continuable. The process and both stream drains stay owned until natural completion, and a late exit zero is not PASS. A Dungeon callback must durably persist its outer timeout record and return exactly one Boolean true.
-- Wrapper result binds invocation/step, process and native exit state, elapsed time, journal reference/size/SHA-256, complete stdout/stderr references/size/SHA-256, capture verification, acceptance state, callback confirmation, and continuation decision.
+- Reviewed candidate: `ee7e33c97b85ef30496cdd4a22a4654172f71e80` / tree `929fc6f71be6108bb1f6964ea30a0a2da259a093`; local-only, clean at review.
+- Two changed paths: `Tools/AtlasNativeAcceptance/ToolingValidationProcess.psm1` and `Tools/AtlasNativeAcceptance/tests/ToolingValidationProcessTests.ps1`.
+- Adds an opt-in bounded API; existing no-deadline call shape and the `atlas-tooling-process-result-v1` journal field layout are intended to remain unchanged.
 
-## Validation and review
+## Independent review findings
 
-- Independently checked locally: candidate identity, clean status, and `git diff --check HEAD^ HEAD` PASS.
-- The focused synthetic suite is NOT_EXECUTED; no PowerShell module/test process, SDK, build, product test, or application was launched.
-- Dungeon Orchestrator confirmed the proposed API/result mapping is consumable without duplicating the v1 journal. This is owner-reported API confirmation, not caller integration.
-- Independent exact-tip Architecture review: PENDING. Static code review does not qualify the synthetic suite.
+- The 15-minute timing stopped before the wrapper's final journal/stdout/stderr readback. That verification could exceed the deadline and still permit the next stage.
+- The callback sampled process liveness after a delayed blocking operation but labeled it as liveness at the nominal deadline.
+- A `COMPLETED/PASS` journal could become observable before the code detected that the write crossed the deadline; a failed corrective rewrite could leave that success record.
+- PowerShell 7.5+ converts ISO timestamps during default JSON parsing, while the validator requires strings. Any JSON Int64 exit normalization must be local to the new bounded route so the existing API v1 type contract remains intact.
+- A pre-start failure could be relabeled `INCONCLUSIVE` because the expected stream digests are absent; it must remain `NOT_STARTED`/launch or preparation failure.
+- Reviewer independently checked the complete two-file diff and `git diff --check`; review was static only. No test, SDK, build, or product process ran.
 
-## Dependencies and safety boundary
+## Confirmed integration contract and blockers
 
-- Architecture's conditional ruling allows the v1 journal only as an internal record behind the Dungeon-specific outer run record. The Dungeon adapter owns source/tool/input/stage bindings and starts Headless only after Build exit zero and verified capture.
-- No approved Dungeon scratch/TEMP/evidence-root ACL predicate, verifier, or custodian route is available. Existing helper checks only that the evidence root already exists and is not a reparse point; this is not an approved Dungeon ACL contract. The Atlas `ProtectedEvidenceRoot` helper is not approved for Dungeon reuse.
-- No roots were created and no ACLs were changed. Do not execute the synthetic suite until Release/Architecture provide the consumer-specific root predicate and approved root route.
+- Dungeon Orchestrator owner-confirmed: 15-minute Build/Headless acceptance deadlines, no kill/detach, retain child and stream ownership through natural exit, and no later stage after timeout. Outer callback must durably persist its own record and return exactly one Boolean true.
+- Architecture conditionally permits the v1 journal only as an internal low-level record behind the Dungeon-specific outer run record.
+- No approved Dungeon scratch/TEMP/evidence-root ACL predicate, verifier, or test-root custodian route is available. The existing capture helper only requires an existing non-reparse evidence root; this is not a Dungeon ACL contract. Atlas `ProtectedEvidenceRoot` is not approved for Dungeon reuse.
+- No roots were created and no ACLs were changed. Synthetic qualification and caller integration remain blocked on the exact approved root/custody route; product validation remains NOT_EXECUTED.
 
 ## Separate Host V4 / Atlas V3 track
 
@@ -38,4 +39,4 @@ Candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c` / tree `5d9b2db38e3df19aa94
 
 ## Next action
 
-Obtain exact-tip Architecture review for `ee7e33c9`. If it passes, request the approved Dungeon test-root/custody route before running only the focused synthetic suite. Keep Dungeon caller integration, product validation, publication, and promotion outside this candidate.
+Prepare an additive successor addressing the five review findings, coordinate the truthful timeout-event field names with Dungeon, run only `git diff --check`, and request a fresh exact-tip review. Do not execute the synthetic suite until the Dungeon test-root contract is approved.
