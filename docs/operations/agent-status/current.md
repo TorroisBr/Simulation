@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 03:21:39 UTC
+**Updated:** 2026-12-10 03:25:10 UTC
 
 ## Current assignment
 
 Prepare a bounded process-capture successor for the Dungeon Build/Headless runner. Preserve the v1 journal and prior worktrees.
 
-**Status:** Corrected successor 866e750e90ef83cc9ac4df69477448dbf3aeff05 is committed locally and clean; exact-tip Architecture review is requested. Static PowerShell parsing and committed diff-check pass. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
+**Status:** Corrected successor 519a4d9d64f8787f4525383c8bf6d60665ed307c is committed locally and clean; exact-tip Architecture review is requested. Static PowerShell parsing and committed diff-check pass. Synthetic qualification remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate and test-root route are unresolved. No SDK/build/test/product process ran.
 
 ## Candidate and scope
 
@@ -23,7 +23,7 @@ Prepare a bounded process-capture successor for the Dungeon Build/Headless runne
 
 - Static PowerShell parser: PASS for both changed files. Committed git diff --check: PASS.
 - Synthetic process-capture suite: NOT_EXECUTED. Do not treat the added synthetic cases as passing.
-- Independent exact-tip Architecture review of 866e750: REQUESTED; result pending.
+- Independent exact-tip Architecture review of 519a4d9: REQUESTED; result pending.
 - No SDK command, build, test process, product launch, root creation or ACL change occurred.
 
 ## Confirmed integration contract and blockers
@@ -62,4 +62,12 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Architecture review of `146838886702c50dc63c6370934e7e631ccd403d` / tree `4039170c0838c4dd72ab55ad7f8aa6286e49ccc1` returned NEEDS_CHANGES: a failure from the recovery `WaitForExit()` itself could still release process/reservation custody without confirmed natural exit.
 - Successor `866e750e90ef83cc9ac4df69477448dbf3aeff05` / tree `d19548ddd261435f755c79bc8ea4281079591428`, parent 1468388, adds a bounded-path natural-wait retry that retains ownership until a successful wait return, records recovered wait-failure type in the existing journal fields, and adds a synthetic started-child case injecting both observation and first-wait failures.
 - Changed paths remain the process-capture module and synthetic test script. Static PowerShell parse and exact commit diff-check PASS. Synthetic suite remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate is unresolved. Fresh exact-tip Architecture review has been requested.
+- No SDK/build/test/product process, root creation, ACL change, caller integration, or publication occurred.
+
+
+## Bounded wait-recovery successor — 2026-12-10 03:25:10 UTC
+
+- Architecture review of `866e750e90ef83cc9ac4df69477448dbf3aeff05` / tree `d19548ddd261435f755c79bc8ea4281079591428` returned NEEDS_CHANGES: repeated bounded wait failures could enter natural waiting before the deadline callback had durably recorded the timeout.
+- Successor `519a4d9d64f8787f4525383c8bf6d60665ed307c` / tree `6f27fc2dc522e17e2e3722ef48a9bbad51cec69b`, parent 866e750, retries bounded process waits against the monotonic deadline, records the first failure, and calls the deadline callback before switching to natural wait. Its synthetic case injects two pre-deadline wait failures and a post-record natural-wait failure, then checks ordering and non-continuable late exit.
+- Changed paths remain the existing process-capture module and synthetic test script. Static PowerShell parse and exact commit diff-check PASS. Synthetic suite remains NOT_EXECUTED because the approved Dungeon scratch/evidence-root predicate is unresolved. Fresh exact-tip Architecture review is requested.
 - No SDK/build/test/product process, root creation, ACL change, caller integration, or publication occurred.
