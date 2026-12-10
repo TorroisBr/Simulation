@@ -153,3 +153,8 @@ Atlas Orchestrator checked the existing approved custodian records and confirmed
 ## City Studio 1 implementation branch update — 2026-12-10 04:06:15 UTC
 
 Simulation UI Orchestrator published the first implementation commit on isolated branch `codex/city/studio-1-implementation-20261210`: tip `52db3a9c3dfd7946417ef1c52ba6a5bca410695e`, tree `f054f58d8a5f5266ec17c1955e15823e929b2702`, parent `8d36c261a8444498a41df8a685a898b9ae2aba18`. The owner reports the first tranche covers snapshot-bound selection, derived labels/search, typed-reference navigation, filter-preserved selection, and view-only reveal. This is an in-progress candidate, not final or reviewed. The City-specific SDK handoff is unavailable; no restore, build, test, publish, or native acceptance has started, and the owner will not use SDK 9.0.315.
+
+
+## Dungeon root-custody blocker disposition — 2026-12-10 04:08:35 UTC
+
+Infrastructure’s read-only reconciliation found no approved Dungeon-specific root verifier, scratch/TEMP predicate, named custodian, or private attestation route. The required pre-start attestation must bind RunId to the actual evidence and scratch/TEMP roots, their ancestry, effective access, and run isolation. The conditional Host evidence-child helper does not authorize Dungeon scratch or roots. No roots or ACLs were touched. Infrastructure recorded this at `codex/status/infrastructure` commit `19ceeaf725963970ea46fe9126a56d344b74f0cc`. Release requested Architecture’s bounded disposition for the minimum interface/predicate and whether the user’s earlier local-custodian designation for CW-5 applies to this Dungeon consumer. Synthetic qualification remains NOT_EXECUTED until that is resolved.
