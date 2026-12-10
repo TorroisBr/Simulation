@@ -1,7 +1,7 @@
 # Release Orchestrator — current status
 
 **Agent/role:** Simulation Release Orchestrator
-**Updated:** 2026-12-10 01:39:15 UTC
+**Updated:** 2026-12-10 01:43:53 UTC
 
 **Assignment:** Coordinate City-first publication-tool qualification, City Studio 1 design readiness, Dungeon Studio implementation/execution recovery, and persistent status reporting.
 
@@ -14,7 +14,7 @@
 - The candidate's inventory synthetic project is Tools/AtlasNativeAcceptance/PublicationInventory.Tests/AtlasPublicationInventory.Tests.csproj. It writes beneath Path.GetTempPath() and includes a synthetic child-process case. The project-directory global.json pins SDK 10.0.404. The README separately specifies the acceptance-tool self-test and executable regression. Keep these owner-approved candidate tests in scope; do not redesign the reviewed candidate.
 - _Garbage confirmed the inventory suite is a console executable, not dotnet test. From Tools/AtlasNativeAcceptance its documented sequence is: locked restore of .\PublicationInventory.Tests\AtlasPublicationInventory.Tests.csproj; Release build with --no-restore; then run .\PublicationInventory.Tests\bin\Release\net10.0-windows\AtlasPublicationInventory.Tests.dll. The README's acceptance self-test and executable regression remain separate commands; none has run.
 - The SDK 10.0.404 identity exists in protected custodian records, but the Atlas executor reported that its current context cannot access the approved SDK handoff or a verified scratch/evidence-root route. This is an executor/custody access gap, not proof of machine-wide SDK absence.
-- The candidate runbook has no approved generic scratch/TEMP predicate. Its inventory tests write to Path.GetTempPath(); the protected evidence-root creator does not establish scratch custody. Release asked _Garbage whether the existing protected evidence-child mechanism is already applicable to a separate scratch child, or whether an approved existing alternative is available. No new root, SDK probe, or test was run. Continue using the reviewed candidate and existing SDK; no substitute or alternate-root search.
+- The candidate runbook has no approved generic scratch/TEMP predicate. Its inventory tests write to Path.GetTempPath(); _Garbage confirmed the existing ProtectedEvidenceRoot helper applies only to the separate evidence child and is not an approved scratch contract. No approved alternative has been identified. No new root, SDK probe, or test was run. Continue using the reviewed candidate and existing SDK; no substitute or alternate-root search.
 
 ## Priority 2 — City Studio 1 design readiness
 
@@ -38,6 +38,7 @@
 - Preserve the no-termination boundary: a live child at its finite acceptance deadline is TIMED_OUT_LIVE/INCONCLUSIVE; later stages are NOT_STARTED; retain process and stream handles plus evidence-root custody through natural exit. The deadline limits acceptance, not cleanup.
 - Release selected 15-minute Build and 15-minute Headless monotonic acceptance deadlines, taking the larger of the two owner-proposed ceilings for each stage. These are classification limits, not kill limits or historical duration claims. At deadline, the stage remains inconclusive even if it later exits zero.
 - The current infrastructure record identifies no approved Dungeon scratch/evidence-root verifier or DACL predicate. Release asked the Dungeon owner and _Garbage to identify the existing root-attestation route. No caller source change or synthetic integration test was made while that custody input remains outstanding.
+- Read-only source reconciliation found that the current 1d3 helper waits synchronously without a deadline and returns only after child exit; it exposes no live process/stream handles to an outer caller. That API cannot implement the accepted no-termination timeout classification while retaining handles through natural exit. Release asked _Garbage for the smallest bounded integration path; the owner is reconciling that API with the 15/15 contract. The Dungeon owner is preparing a new isolated E: candidate only after the required environment preflight. No caller source change or synthetic integration test is yet reported.
 - Package and review the actual integrated caller before requesting fresh direct authorization. Previous d69 evidence remains separate; no automatic retry.
 
 ## Reporting registry
