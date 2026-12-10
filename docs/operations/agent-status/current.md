@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 13:37:09 UTC
+**Updated:** 2026-12-10 13:39:51 UTC
 
 ## Current assignment
 
 Resolve bounded scratch/evidence custody handoffs for Host V4 / Atlas V3 and Dungeon synthetic qualification, while preserving reviewed candidates and execution boundaries.
 
-**Status:** Host V4 / Atlas V3 candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable qualification NOT_EXECUTED, blocked by the SDK consumer handoff and scratch/TEMP custody route. Dungeon capture helper 519a4d9d64f8787f4525383c8bf6d60665ed307c remains Architecture PASS, synthetics NOT_EXECUTED. Dungeon caller base ea7cc5f703c36bf9d16db01ccf809dc109864cc9 remains Architecture NEEDS_CHANGES; its current three-file uncommitted successor has a bounded helper-API compatibility check with no mapping mismatch found, but has no exact tip or fresh review. Caller synthetics remain NOT_EXECUTED. The product owner confirms their Windows account as Dungeon evidence custodian only. Architecture approved verifier design, but implementation authority, executor identity, and private verifier handoff remain open. No SDK, test, root, ACL, or product process ran.
+**Status:** Host V4 / Atlas V3 candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable qualification NOT_EXECUTED, blocked by the SDK handoff and scratch/TEMP route. Dungeon capture helper 519a4d9d64f8787f4525383c8bf6d60665ed307c remains Architecture PASS, synthetics NOT_EXECUTED. Release reports the Dungeon verifier-preparation assignment active. Dungeon owner reports caller candidate f3f25972a9590532238f581455ded48f7f040ad8 / tree 2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc, parent ea7cc5f703c36bf9d16db01ccf809dc109864cc9; Architecture review requested, synthetics NOT_EXECUTED, public entry fail-closed. Infrastructure has no verifier implementation commit/candidate; only the design proposal and bounded prior API comparison. Executor identity, role-to-principal mapping, and protected private attestation route remain open. No SDK, test, root, ACL, or product process ran.
 
 ## Candidate and scope
 
@@ -116,3 +116,10 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Timeout event mapping matches the helper schema: LIVE plus `TIMED_OUT_LIVE` and live=true; EXITED plus `TIMED_OUT_CAPTURE_PENDING` and live=false, allowing completion time to be absent or empty; UNKNOWN plus `INCONCLUSIVE` and nullable liveness. The callback persists the outer record before returning true. Invalid/missing events fail closed.
 - Stage acceptance maps the helper result's `acceptanceStatus`, `deadlineRecordConfirmed`, `deadlineEvent`, `canContinue`, process state/outcome/native-exit, and evidence references. PASS requires completed-within-deadline, verified capture, native exit 0, and canContinue=true. Timeout remains INCONCLUSIVE after a late zero; Headless remains NOT_STARTED unless Build fully passes.
 - This is a bounded API/stage-mapping check only. The base candidate remains Architecture NEEDS_CHANGES for other caller findings; current uncommitted files have no exact candidate identity, fresh review, or synthetic execution. No process, test, root or ACL operation occurred.
+
+## Dungeon caller and verifier assignment reconciliation — 2026-12-10 13:39:51 UTC
+
+- Owner-reported by Dungeon: current caller candidate `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc`, parent `ea7cc5f703c36bf9d16db01ccf809dc109864cc9`, three-file delta. Architecture exact-tip review is requested; static PowerShell parse and commit diff-check are owner-reported PASS. Synthetic tests remain NOT_EXECUTED and the public entry remains fail-closed.
+- Release's current status report describes Infrastructure's Dungeon verifier-preparation assignment as active. Infrastructure has not started a verifier implementation candidate; current durable source work remains the design proposal at `16fb6f4afaf61c63b699f5ea46517efdc52ec4ff` and the prior bounded API compatibility note, which applied to the `ea7cc` caller draft, not the newer `f3f2597` tip.
+- Architecture design approval exists at `a19b19e3e6b2626bd42208d36254c606083aafc3`. Concrete remaining inputs are the actual executor identity, the role-to-principal mapping for the protected child policy, and the protected private attestation-record resolver/handoff (schema/version, opaque record ID and immutable digest). The owner-designated Windows account remains custodian only.
+- No roots were inspected or changed, no ACL was modified, and no SDK, test, build, process, or product operation ran.
