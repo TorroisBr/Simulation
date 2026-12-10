@@ -24,7 +24,7 @@ public sealed class CitySelectionItem
         DocumentId = snapshot.Document.DocumentId ?? string.Empty;
         ResultDiscriminator = snapshot.ResultSha256.Length >= 8 ? snapshot.ResultSha256[..8] : snapshot.ResultSha256;
         DisplayText = $"{FriendlyLabel}  [{Id}]  · {DocumentId} · {ResultDiscriminator}";
-        SearchText = string.Join("\n", KindName, FriendlyLabel, Id, ContextText, DocumentId, ResultDiscriminator);
+        SearchText = string.Join("\n", KindName, FriendlyLabel, Id, ContextText);
     }
 
     public CitySnapshot Snapshot { get; }

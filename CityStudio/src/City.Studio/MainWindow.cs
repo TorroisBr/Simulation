@@ -86,15 +86,21 @@ public sealed class MainWindow : Window
         {
             if (!_canvas.Fit()) SetStatus("Fit is waiting for a visible viewport size.");
         };
-        _elements.SelectionChanged += (_, _) =>
+        _elements.SelectionChanged += (_, e) =>
         {
-            if (!_refreshingViews && _elements.SelectedItem is CitySelectionItem selected)
-                ApplySelection(selected.Snapshot, selected, navigate: false, reveal: true);
+            if (_refreshingViews) return;
+            var selected = _elements.SelectedItem as CitySelectionItem;
+            var expectedSnapshot = selected?.Snapshot ?? e.RemovedItems.OfType<CitySelectionItem>().FirstOrDefault()?.Snapshot;
+            if (expectedSnapshot is not null)
+                ApplySelection(expectedSnapshot, selected, navigate: false, reveal: selected is not null);
         };
-        _pinnedSelection.SelectionChanged += (_, _) =>
+        _pinnedSelection.SelectionChanged += (_, e) =>
         {
-            if (!_refreshingViews && _pinnedSelection.SelectedItem is CitySelectionItem selected)
-                ApplySelection(selected.Snapshot, selected, navigate: false, reveal: true);
+            if (_refreshingViews) return;
+            var selected = _pinnedSelection.SelectedItem as CitySelectionItem;
+            var expectedSnapshot = selected?.Snapshot ?? e.RemovedItems.OfType<CitySelectionItem>().FirstOrDefault()?.Snapshot;
+            if (expectedSnapshot is not null)
+                ApplySelection(expectedSnapshot, selected, navigate: false, reveal: selected is not null);
         };
         _searchInput.TextChanged += (_, _) => RefreshElementLists();
         _canvas.TransformChanged += (snapshot, camera) => _session.SetCamera(snapshot, camera);
@@ -392,9 +398,9 @@ public sealed class MainWindow : Window
         RevealCurrentSelection(expectedSnapshot);
     }
 
-    private void GoToBreadcrumb(CitySnapshot expectedSnapshot, int index)
+    private void GoToBreadcrumb(CitySnapshot expectedSnapshot, CitySelectionItem displayedEntry, int index)
     {
-        var result = _session.NavigateToTrail(expectedSnapshot, index);
+        var result = _session.NavigateToTrail(expectedSnapshot, index, displayedEntry);
         if (!result.Succeeded)
         {
             SetStatus(FormatError(result.Error!));
@@ -479,15 +485,15 @@ public sealed class MainWindow : Window
         for (var index = 0; index < trail.Count; index++)
         {
             var capturedIndex = index;
-            var capturedSnapshot = trail[index].Snapshot;
+            var capturedEntry = trail[index];
+            var capturedSnapshot = capturedEntry.Snapshot;
             var button = new Button
             {
-                Content = trail[index].FriendlyLabel,
-                Tag = capturedIndex,
+                Content = capturedEntry.FriendlyLabel,
                 IsEnabled = index != trail.Count - 1,
                 Padding = new Thickness(4, 2),
             };
-            button.Click += (_, _) => GoToBreadcrumb(capturedSnapshot, (int)button.Tag!);
+            button.Click += (_, _) => GoToBreadcrumb(capturedSnapshot, capturedEntry, capturedIndex);
             _breadcrumbs.Children.Add(button);
         }
     }

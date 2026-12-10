@@ -216,9 +216,9 @@ public sealed class CitySession
         return CityActionResult.Success();
     }
 
-    public CityActionResult NavigateToTrail(CitySnapshot expectedSnapshot, int index)
+    public CityActionResult NavigateToTrail(CitySnapshot expectedSnapshot, int index, CitySelectionItem displayedEntry)
     {
-        if (!ReferenceEquals(expectedSnapshot, Current))
+        if (!ReferenceEquals(expectedSnapshot, Current) || !ReferenceEquals(displayedEntry.Snapshot, expectedSnapshot))
         {
             return CityActionResult.Failure(new CityDiagnostic("city.stale-action", "/navigation", "This breadcrumb belongs to a City document that is no longer open."));
         }
@@ -229,6 +229,11 @@ public sealed class CitySession
         }
 
         var entry = _navigationTrail[index];
+        if (entry.Kind != displayedEntry.Kind || !StringComparer.Ordinal.Equals(entry.Id, displayedEntry.Id))
+        {
+            return CityActionResult.Failure(new CityDiagnostic("city.stale-action", "/navigation", "This breadcrumb no longer points to the element displayed when it was created."));
+        }
+
         if (!TryResolve(expectedSnapshot, entry, out var resolved))
         {
             return CityActionResult.Failure(new CityDiagnostic("city.element-not-found", "/navigation", "The breadcrumb element can no longer be resolved."));

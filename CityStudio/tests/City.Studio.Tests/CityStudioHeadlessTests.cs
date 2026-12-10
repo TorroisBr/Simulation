@@ -241,6 +241,8 @@ public sealed class CityStudioHeadlessTests
         Assert.That(building.DisplayText, Does.Contain(snapshot.ResultSha256[..8]));
         Assert.That(building.ContextText, Does.Contain("Lot l-0-0-0-0"));
         Assert.That(CitySelection.BuildFacts(snapshot, building), Does.Contain(snapshot.ResultSha256));
+        Assert.That(CitySelection.Search(snapshot, snapshot.Document.DocumentId), Is.Empty);
+        Assert.That(CitySelection.Search(snapshot, snapshot.ResultSha256[..8]), Is.Empty);
 
         var originalCulture = CultureInfo.CurrentCulture;
         try
@@ -296,6 +298,29 @@ public sealed class CityStudioHeadlessTests
     }
 
     [AvaloniaTest]
+    public void Breadcrumb_rejects_a_reused_history_position_with_a_different_entry_identity()
+    {
+        var session = new CitySession();
+        Assert.That(session.Generate("0").Succeeded, Is.True);
+        var snapshot = session.Current!;
+        var displayedEntry = CitySelection.Find(snapshot, CityEntityKind.Building, "f-0-0-0-0")!;
+        Assert.That(session.Select(snapshot, displayedEntry).Succeeded, Is.True);
+
+        var replacementEntry = CitySelection.Find(snapshot, CityEntityKind.Block, "b-0-0")!;
+        Assert.That(session.Select(snapshot, replacementEntry).Succeeded, Is.True);
+        var selectionBefore = session.Selection;
+        var trailBefore = session.NavigationTrail.ToArray();
+
+        var staleBreadcrumb = session.NavigateToTrail(snapshot, 0, displayedEntry);
+
+        Assert.That(staleBreadcrumb.Error?.Code, Is.EqualTo("city.stale-action"));
+        Assert.That(session.Selection, Is.SameAs(selectionBefore));
+        Assert.That(session.NavigationTrail.Count, Is.EqualTo(trailBefore.Length));
+        Assert.That(session.NavigationTrail[0].Kind, Is.EqualTo(trailBefore[0].Kind));
+        Assert.That(session.NavigationTrail[0].Id, Is.EqualTo(trailBefore[0].Id));
+    }
+
+    [AvaloniaTest]
     public void Reopening_identical_bytes_rejects_actions_bound_to_the_previous_snapshot_instance()
     {
         var session = new CitySession();
@@ -331,7 +356,7 @@ public sealed class CityStudioHeadlessTests
             Assert.That(session.Navigate(original, originalLot).Error?.Code, Is.EqualTo("city.stale-action"));
             Assert.That(session.Back(original).Error?.Code, Is.EqualTo("city.stale-action"));
             Assert.That(session.SetCamera(original, oldCamera), Is.False);
-            Assert.That(session.NavigateToTrail(original, 0).Error?.Code, Is.EqualTo("city.stale-action"));
+            Assert.That(session.NavigateToTrail(original, 0, originalBuilding).Error?.Code, Is.EqualTo("city.stale-action"));
             Assert.That(session.Selection, Is.SameAs(currentSelection));
             Assert.That(session.NavigationTrail.Zip(currentTrail).All(pair => ReferenceEquals(pair.First, pair.Second)), Is.True);
             Assert.That(session.Camera, Is.EqualTo(currentCamera));
@@ -363,10 +388,27 @@ public sealed class CityStudioHeadlessTests
         Assert.That(window.CanvasSelectedId, Is.EqualTo(building.Id));
         Assert.That(window.InspectorText, Does.Contain(snapshot.Document.DocumentId));
 
+        window.PinnedSelectionList.SelectedItem = null;
+        Assert.That(session.Selection, Is.Null);
+        Assert.That(session.NavigationTrail, Is.Empty);
+        Assert.That(window.CanvasSelectedId, Is.Null);
+        Assert.That(window.ElementsList.SelectedItem, Is.Null);
+        Assert.That(window.PinnedSelectionList.SelectedItem, Is.Null);
+        Assert.That(window.InspectorText, Does.Not.Contain($"Stable ID: {building.Id}"));
+
         window.SearchInput.Text = building.Id;
         Assert.That(window.PinnedSelectionList.IsVisible, Is.False);
         Assert.That(window.ElementsList.ItemsSource!.Cast<CitySelectionItem>().Count(item => item.Id == building.Id), Is.EqualTo(1));
+        Assert.That(window.ElementsList.SelectedItem, Is.Null);
+
+        window.ElementsList.SelectedItem = window.ElementsList.ItemsSource!.Cast<CitySelectionItem>().Single(item => item.Id == building.Id);
         Assert.That(((CitySelectionItem)window.ElementsList.SelectedItem!).Id, Is.EqualTo(building.Id));
+        Assert.That(session.SelectionId, Is.EqualTo(building.Id));
+        window.ElementsList.SelectedItem = null;
+        Assert.That(session.Selection, Is.Null);
+        Assert.That(window.PinnedSelectionList.SelectedItem, Is.Null);
+        Assert.That(window.CanvasSelectedId, Is.Null);
+        Assert.That(window.InspectorText, Does.Not.Contain($"Stable ID: {building.Id}"));
         window.Close();
     }
 
