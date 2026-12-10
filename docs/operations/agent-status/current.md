@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 02:31:06 UTC
+**Updated** 2026-12-10 03:00:53 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** Dungeon bounded capture exact-tip review complete, **NEEDS_CHANGES**. City Studio 1 correction and City-first publication qualification remain pending.
+**Status** Dungeon bounded capture successor `6b4656fa` reviewed, **NEEDS_CHANGES**. City Studio 1 correction and City-first publication qualification remain pending.
 
 ## Independently verified
 
@@ -34,6 +34,16 @@ The module code confirms it uses an unbounded wait and expects an existing evide
 
 **Handoff** Tooling owner to return a corrected exact tip with deterministic regressions for deadline crossing in final verification, interrupted final persistence, and launch failure. Retain ownership of the child and capture resources through natural exit and preserve the inner v1 journal schema and no-deadline behavior. Release and Dungeon Studio Orchestrator should keep the integration gate pending. No execution, custody or launch authorization follows from this review.
 
+## Dungeon bounded process capture successor
+
+**Disposition** `NEEDS_CHANGES` on local-only commit `6b4656fad1e01490335e24a8edf82f058329fb97`, tree `7d327653a3abe079882c1ba73779abd7245da210`, parent `ee7e33c97b85ef30496cdd4a22a4654172f71e80`. Independently checked the exact Git objects, both changed files and the commit diff check. Static inspection confirms that the bounded v1 journal no longer publishes PASS, the wrapper checks the clock after journal and stream authentication and after constructing the result, bounded JSON preserves timestamp strings, legacy native-exit validation requires Int32, and a returned launch failure keeps NOT_STARTED. The tooling owner reports a passing static parser check. The synthetic suite remains **NOT_EXECUTED**. The applicable test-root preflight remains unresolved per the owners.
+
+- The deadline-check script block is rebound with `GetNewClosure()` and then calls the private module function `Invoke-ToolingAcceptanceDeadlineCallback` by name. The new dynamic module captures local variables without carrying the private function. At the first expired checkpoint the normal path can fail command resolution and enter capture-error recovery. Keep the check in the original module scope or explicitly bind the private function before creating the closure. [PowerShell module scope and closures](https://learn.microsoft.com/en-us/powershell/scripting/lang-spec/chapter-11?view=powershell-7.6)
+- The deadline event separates observation from nominal time, but the choice between TIMED_OUT_LIVE and TIMED_OUT_CAPTURE_PENDING still uses HasExited at observation. A process can exit after the deadline while the launch journal write is still blocked. The callback then reports capture pending even when its retained ExitTime shows a post-deadline exit. Bind classification to the cutoff using authoritative timing where available and preserve uncertainty where it cannot be established. The stored processCompletionUtc from the wrapper fallback is a time of observation.
+- The new bounded launch-failure regression supplies an empty argv to a mandatory array parameter with no AllowEmptyCollection. It stops at argument binding before the invalid executable reaches Process.Start. Reuse the nonempty sentinel in the existing launch fixture. The final-journal timeout regression also still relies on a PowerShell child reaching terminal capture within 150 ms. Make the crossing controlled at the intended stage. [PowerShell mandatory array parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters#allowemptycollection-validation-attribute)
+
+**Handoff** Tooling owner to return an exact successor with an in-module timeout path, evidence-backed cutoff classification and corrected regressions. Dungeon Studio Orchestrator and Release should keep the caller dependency pending while the approved synthetic-root preflight is resolved. No SDK, test, product process, root or ACL change occurred during Architecture General's review.
+
 ## City Studio 1 exact-tip design review
 
 **Disposition** `NEEDS_CHANGES` on handoff `CS1-DESIGN-REVIEW-93E07574`. Independently inspected the local-only design commit `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, parent `033a816ecc6358b8758969bbdf1906f5225a9bc4`, against City Foundation v1 base `75d72047e56339382b10e39bd7fde941bec40291`. The cumulative diff adds only the design document and passes `git diff --check`. The owner reported the candidate local-only. Its branch was absent from the remote listing at review time. [City owner handoff](https://github.com/TorroisBr/Simulation/blob/adc52ac81362f69151fa2f1f1c5929e969d2a943/docs/operations/agent-status/current.md)
@@ -58,5 +68,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | CS1-DESIGN-REVIEW-93E07574 | Simulation UI Orchestrator → Architecture General | Review exact City Studio 1 design candidate `93e07574`. | Architecture review complete, `NEEDS_CHANGES`. Design-only authorization. |
 | ARCH-20261209-04 | Architecture General → Simulation UI Orchestrator and Release | Correct or substantiate the separate late-authorization claim in section 7 and return the exact docs successor. | Pending. Depends on the documented chronology or a retained source for a distinct incident. Preserve the specialized review and Release authorization boundary. |
 | ARCH-20261210-01 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct the bounded capture deadline, journal binding and no-start result, then return the exact successor for review. | `NEEDS_CHANGES`; executable qualification remains pending the approved test-root route and applicable authorization. |
+| ARCH-20261210-02 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct closure scope, report cutoff classification from supporting evidence, and repair the synthetic fixtures. | `NEEDS_CHANGES` on `6b4656fa`; caller integration and executable qualification remain pending. |
 
 No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
