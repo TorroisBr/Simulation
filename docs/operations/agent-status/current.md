@@ -1,7 +1,7 @@
 # Release Orchestrator — current status
 
 **Agent/role:** Simulation Release Orchestrator
-**Updated:** 2026-12-10 01:43:53 UTC
+**Updated:** 2026-12-10 01:44:37 UTC
 
 **Assignment:** Coordinate City-first publication-tool qualification, City Studio 1 design readiness, Dungeon Studio implementation/execution recovery, and persistent status reporting.
 
@@ -38,7 +38,8 @@
 - Preserve the no-termination boundary: a live child at its finite acceptance deadline is TIMED_OUT_LIVE/INCONCLUSIVE; later stages are NOT_STARTED; retain process and stream handles plus evidence-root custody through natural exit. The deadline limits acceptance, not cleanup.
 - Release selected 15-minute Build and 15-minute Headless monotonic acceptance deadlines, taking the larger of the two owner-proposed ceilings for each stage. These are classification limits, not kill limits or historical duration claims. At deadline, the stage remains inconclusive even if it later exits zero.
 - The current infrastructure record identifies no approved Dungeon scratch/evidence-root verifier or DACL predicate. Release asked the Dungeon owner and _Garbage to identify the existing root-attestation route. No caller source change or synthetic integration test was made while that custody input remains outstanding.
-- Read-only source reconciliation found that the current 1d3 helper waits synchronously without a deadline and returns only after child exit; it exposes no live process/stream handles to an outer caller. That API cannot implement the accepted no-termination timeout classification while retaining handles through natural exit. Release asked _Garbage for the smallest bounded integration path; the owner is reconciling that API with the 15/15 contract. The Dungeon owner is preparing a new isolated E: candidate only after the required environment preflight. No caller source change or synthetic integration test is yet reported.
+- Read-only source reconciliation found that the current 1d3 helper waits synchronously without a deadline and returns only after child exit; it exposes no live process/stream handles to an outer caller. That API cannot implement the accepted no-termination timeout classification while retaining handles through natural exit. Release asked _Garbage for the smallest bounded integration path; its response is pending.
+- The Dungeon owner created isolated E: caller-preparation branch codex/dungeon/validation-caller-20261210 from f46 and fast-forwarded only the reviewed guard candidate. The worktree is clean at 3945330180588b0e749be7956eca862dcd2acdbf / tree eb1edd9400077d17e41cca620cd4d8a17e791538. No Dungeon-specific outer run record or caller source is integrated yet. The owner confirmed the ignored test project input hash; it must be rechecked at the eventual preflight. No SDK/build/product-test run occurred, and the old partial remains untouched.
 - Package and review the actual integrated caller before requesting fresh direct authorization. Previous d69 evidence remains separate; no automatic retry.
 
 ## Reporting registry
