@@ -1,7 +1,7 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-10 01:24:32 UTC
+**Updated:** 2026-12-10 01:34:53 UTC
 
 **Assignment:** Implement the approved Dungeon Studio 1 room and passage navigation checkpoint.  
 **Status:** PAUSED — preserving the partial implementation until Release arranges a compliant isolated checkout. A separate validation-caller requirements handoff was completed; no execution was authorized.
@@ -31,8 +31,9 @@
 ## Process-capture design follow-up
 
 - Release reported that Architecture General accepts `atlas-tooling-process-result-v1` only as an internal journal behind a Dungeon-specific outer run adapter. The outer adapter must bind candidate, complete inputs, tool, CWD, argv, Build and Headless, with protected verifiable stream references; Headless may begin only after Build exit 0 and finalized capture.
-- I recommended separate finite Build and Headless wall-clock limits, plus a bounded termination grace; missing limits must fail preflight. Timeout/start/nonzero/unknown exit or incomplete Build capture means Headless `NOT_STARTED`; timeout never counts as PASS. Numeric limits are not established by the evidence reviewed and remain for the validation owner to approve.
-- I recommended a designated existing protected root, approved ACL verifier, unique create-new run directory/artifacts, and bounded write/flush/readback plus post-run readability/hash/byte verification. No approved root/verifier was identified in the reviewed docs; absent that designation, execution must fail preflight.
+- I proposed explicit acceptance deadlines of **10 minutes for Build** and **15 minutes for full Headless**, each measured from successful process start with a monotonic clock. They are classification deadlines only: no termination; at expiry record `TIMED_OUT_LIVE/INCONCLUSIVE`, mark later stages `NOT_STARTED`, retain process/stream/root custody until natural exit, and never promote a late exit to PASS. These are proposed budgets, not measured historical durations, and await Release/validation-owner acceptance.
+- Required outer-run bindings sent to Release: f46 commit/tree and a full influencing-input inventory; owner-reported ignored test-project SHA-256 `e458b3f3737fe6a3fcf7a423eb0b5ebc528a540a56f4ca945b1a5038c0c1f318`; exact CWD and both confirmed argument vectors; SDK/runtime/host and tool identities; Build-produced test/dependency assembly SHA/MVIDs; native stage state/exit, complete stream references/bytes/hashes, and actual test result counts. No argument vectors were changed.
+- No approved protected root/verifier is identified yet. `_Garbage` is a potential custodian already being consulted, not a confirmed authority; Release must designate the actual custodian and obtain a run-specific root/ACL/readback attestation. Without it, preflight must fail.
 - These are design requirements only. No root, process, build or test was touched; no execution authorization was granted.
 
 ## Validation
