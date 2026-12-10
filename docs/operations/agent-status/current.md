@@ -1,13 +1,13 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 13:19:12 UTC
+**Updated:** 2026-12-10 13:37:09 UTC
 
 ## Current assignment
 
 Resolve bounded scratch/evidence custody handoffs for Host V4 / Atlas V3 and Dungeon synthetic qualification, while preserving reviewed candidates and execution boundaries.
 
-**Status:** Host V4 / Atlas V3 candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable qualification NOT_EXECUTED, blocked by the SDK consumer handoff and scratch/TEMP custody route. Dungeon capture helper 519a4d9d64f8787f4525383c8bf6d60665ed307c remains Architecture PASS, synthetics NOT_EXECUTED. Dungeon caller candidate ee400bf06d32d7338e3b5e2afbaa836a196d7cb3 / tree 99de182e0146d16e92e3af4fc6c45ead6638b02c has Architecture NEEDS_CHANGES; synthetics remain NOT_EXECUTED. Architecture approved the Dungeon verifier design at a19b19e3e6b2626bd42208d36254c606083aafc3, but implementation authority, executor identity, and private verifier handoff remain open. The product owner confirms their Windows account as Dungeon evidence custodian only. No SDK, test, root, ACL, or product process ran.
+**Status:** Host V4 / Atlas V3 candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable qualification NOT_EXECUTED, blocked by the SDK consumer handoff and scratch/TEMP custody route. Dungeon capture helper 519a4d9d64f8787f4525383c8bf6d60665ed307c remains Architecture PASS, synthetics NOT_EXECUTED. Dungeon caller base ea7cc5f703c36bf9d16db01ccf809dc109864cc9 remains Architecture NEEDS_CHANGES; its current three-file uncommitted successor has a bounded helper-API compatibility check with no mapping mismatch found, but has no exact tip or fresh review. Caller synthetics remain NOT_EXECUTED. The product owner confirms their Windows account as Dungeon evidence custodian only. Architecture approved verifier design, but implementation authority, executor identity, and private verifier handoff remain open. No SDK, test, root, ACL, or product process ran.
 
 ## Candidate and scope
 
@@ -108,3 +108,11 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Architecture states Release retains authority for later implementation and execution. No direct implementation authorization is established in this task. Executor designation and the protected private verifier/attestation route are also open.
 - Existing helpers do not satisfy the contract end-to-end: the Host evidence-root helper is not approved for Dungeon or TEMP; the process-capture helper handles child result/stream capture but not root attestation. A bounded Dungeon-specific verifier/result interface is required, with the effective-access policy version and protected immutable record reference validated by the approved custodian route.
 - **Next action:** obtain Release implementation authorization and the executor/private-attestation handoff. Then prepare the versioned verifier and synthetic tests without real-root operations; keep caller synthetics NOT_EXECUTED until the approved route is available. No roots or ACLs were touched.
+
+## Dungeon caller capture API compatibility check — 2026-12-10 13:37:09 UTC
+
+- Read-only comparison of the Dungeon caller worktree at committed base `ea7cc5f703c36bf9d16db01ccf809dc109864cc9` plus three uncommitted caller files against immutable reviewed helper `519a4d9d64f8787f4525383c8bf6d60665ed307c` / tree `6f27fc2dc522e17e2e3722ef48a9bbad51cec69b`. The caller's helper copy is byte-identical to the reviewed helper; no helper source changed.
+- The call maps invocation/step identity, executable, argument vector, working directory, evidence root, 15-minute deadline, callback, and expected marker to `Invoke-ToolingNativeStepWithAcceptanceDeadline`.
+- Timeout event mapping matches the helper schema: LIVE plus `TIMED_OUT_LIVE` and live=true; EXITED plus `TIMED_OUT_CAPTURE_PENDING` and live=false, allowing completion time to be absent or empty; UNKNOWN plus `INCONCLUSIVE` and nullable liveness. The callback persists the outer record before returning true. Invalid/missing events fail closed.
+- Stage acceptance maps the helper result's `acceptanceStatus`, `deadlineRecordConfirmed`, `deadlineEvent`, `canContinue`, process state/outcome/native-exit, and evidence references. PASS requires completed-within-deadline, verified capture, native exit 0, and canContinue=true. Timeout remains INCONCLUSIVE after a late zero; Headless remains NOT_STARTED unless Build fully passes.
+- This is a bounded API/stage-mapping check only. The base candidate remains Architecture NEEDS_CHANGES for other caller findings; current uncommitted files have no exact candidate identity, fresh review, or synthetic execution. No process, test, root or ACL operation occurred.
