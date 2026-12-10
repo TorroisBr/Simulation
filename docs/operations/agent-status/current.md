@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 03:25:02 UTC
+**Updated** 2026-12-10 03:25:48 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** City Studio 1 final design tip `88db09a2` receives Architecture General **PASS**. Dungeon capture successor `866e750e` remains **NEEDS_CHANGES** on deadline observation during wait recovery. City-first publication qualification is pending.
+**Status** City Studio 1 design tip `88db09a2` and Dungeon bounded capture helper `519a4d9d` receive Architecture General **PASS** in their respective static reviews. Dungeon executable qualification and City-first publication qualification remain pending.
 
 ## Independently verified
 
@@ -70,6 +70,14 @@ The module code confirms it uses an unbounded wait and expects an existing evide
 
 **Handoff** Tooling owner to return an exact successor that preserves timeout observation while retrying a failed wait. Dungeon and Release should retain the integration hold. No execution or test-root authorization follows from this review.
 
+## Dungeon bounded process capture review of 519a4d9d
+
+**Disposition** `PASS`, no findings, on local-only commit `519a4d9d64f8787f4525383c8bf6d60665ed307c`, tree `6f27fc2dc522e17e2e3722ef48a9bbad51cec69b`, parent `866e750e90ef83cc9ac4df69477448dbf3aeff05`. Independently verified commit identity, scope limited to the capture module and its synthetic test script, and exact and cumulative `git diff --check`.
+
+The recovery loop now catches each bounded-wait failure, recalculates the remaining monotonic budget, and invokes the timeout callback before entering natural wait if the deadline elapsed. The same child, streams, and reservation stay owned. The UNKNOWN mapping remains generic INCONCLUSIVE without a liveness assertion, and a late native zero cannot permit continuation. Static inspection verified that the regression exercises two pre-deadline bounded-wait failures, an UNKNOWN observation, and a natural-wait failure after durable timeout recording. It asserts record ordering against the child exit marker and checks that the captured zero stays non-continuable. Owner-reported PowerShell parse is PASS. The synthetic suite remains **NOT_EXECUTED** pending the approved Dungeon test-root predicate.
+
+**Handoff** The exact helper passes Architecture static review. Release and Dungeon Studio Orchestrator should record the helper dependency by exact tip. Executable qualification and review of the integrated caller remain separate. No SDK, build, test, product process, root creation, or ACL change occurred during Architecture General's review.
+
 ## City Studio 1 predecessor design review
 
 **Disposition** `NEEDS_CHANGES` on handoff `CS1-DESIGN-REVIEW-93E07574`. Independently inspected the local-only design commit `93e07574a776ac8fd49aa637a7411a0754d1c00f`, tree `33daa4744eb2c88b6a3e94c0c1bc6d714f4609e0`, parent `033a816ecc6358b8758969bbdf1906f5225a9bc4`, against City Foundation v1 base `75d72047e56339382b10e39bd7fde941bec40291`. The cumulative diff adds only the design document and passes `git diff --check`. The owner reported the candidate local-only. Its branch was absent from the remote listing at review time. [City owner handoff](https://github.com/TorroisBr/Simulation/blob/adc52ac81362f69151fa2f1f1c5929e969d2a943/docs/operations/agent-status/current.md)
@@ -105,7 +113,8 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261210-02 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Correct closure scope, implement the confirmed first-observation mapping, and repair the synthetic fixtures. | `NEEDS_CHANGES` on `6b4656fa`; caller integration and executable qualification remain pending. |
 | ARCH-20261210-03 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve process and evidence ownership through natural exit when liveness sampling fails. | `NEEDS_CHANGES` on `064bfa0c`; first-observation semantics confirmed, executable qualification pending. |
 | ARCH-20261210-04 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve custody when the natural-exit recovery wait itself fails and return the exact successor for review. | `NEEDS_CHANGES` on `14683888`; the liveness-query bypass is fixed, synthetics remain unexecuted. |
-| ARCH-20261210-05 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve deadline observation and durable callback when the bounded wait fails before timeout. | `NEEDS_CHANGES` on `866e750e`; natural-wait retry preserves custody and synthetics remain unexecuted. |
+| ARCH-20261210-05 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Preserve deadline observation and durable callback when the bounded wait fails before timeout. | Closed by static PASS on `519a4d9d`. Synthetics remain unexecuted. |
 | CS1-DESIGN-REVIEW-88DB09A2 | Architecture General → Release and Simulation UI Orchestrator | Record exact-tip Architecture General PASS for City Studio 1 and close the restore-history finding. | Architecture review complete. Specialized review is separate. Design-review authorization only. |
+| ARCH-20261210-06 | Architecture General → tooling owner, Dungeon Studio Orchestrator and Release | Record static PASS on bounded helper `519a4d9d` and close the wait-recovery deadline finding. | Architecture review complete. The approved test-root preflight, executable qualification and caller review remain pending. |
 
 No product-owner decision is currently requested by Architecture General. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
