@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 01:38 UTC
+**Updated:** 2026-12-10 01:44 UTC
 
 ## Assignment and status
 
@@ -17,6 +17,12 @@
 - **Validation/review status:** I recovered Architecture General's exact-tip static review message: `1d3e148` received PASS/no findings after the compatibility fixes. This is static review, not executable qualification. The helper's synthetic suite remains unrun; no Dungeon caller is integrated.
 
 ### Recommended smallest adapter behavior
+
+### Recommended smallest adapter behavior
+
+The Dungeon owner's read-only finding confirms that the current capture call waits synchronously without a deadline and returns only after process exit; it does not expose live process or stream handles. Therefore it cannot, as-is, report a deadline as `TIMED_OUT_LIVE` while retaining live capture ownership.
+
+The smallest coherent route is one versioned Dungeon Build/Headless adapter that consumes the reviewed guard's exact returned argument array for the actual `ProcessStartInfo.ArgumentList`, plus a bounded capture path in the same process-capture module. Keep the current v1 journal contract unchanged. The integrated capture call must own the process and both stream drains, emit the outer `TIMED_OUT_LIVE/INCONCLUSIVE` marker at the 15-minute stage deadline, continue holding process/stream/reservation/root custody until natural exit, finalize the existing journal, and never start the next stage after a timeout. This is a recommendation only; no code has changed.
 
 Keep the existing v1 journal and behavior unchanged. A bounded, versioned Dungeon adapter should supply a finite per-stage acceptance deadline and consume the journal only after full result and stream verification. It should bind a custodian-produced root attestation to the RunId and recheck the same physical root identity before writing and after capture. The attestation must satisfy the actual consumer's approved protected-root checks; no predicate or numeric timeout value is inferred here. Scratch/TEMP remains separately scoped where required.
 
@@ -47,7 +53,7 @@ For the integrated exact tip, exercise stage order and no-next-step behavior for
 
 - Release selected **15-minute Build** and **15-minute Headless** monotonic acceptance deadlines, measured from each child start through verified capture finalization. These classify stage acceptance; they are not kill limits or measured duration claims. Headless remains `NOT_STARTED` unless Build exits 0 and its capture finalizes within its deadline.
 - At a deadline, record the stage as inconclusive; never terminate or detach a live child. Keep ownership of its process and stream capture until natural exit, and do not begin the next stage. A return deadline that releases the caller would require a separately approved supervisor.
-- No Dungeon-specific approved root verifier/attestation was identified. The Atlas publication evidence-child helper is profile-scoped and does not establish a Dungeon scratch or evidence policy.
+- No Dungeon-specific approved root verifier/attestation was identified. The Atlas publication evidence-child helper is profile-scoped and does not establish a Dungeon scratch or evidence policy. Reuse for Dungeon requires an explicit consumer/custodian decision and separate approved scratch/TEMP policy; no parent ACL change is authorized or needed for this assessment.
 
 ## Evidence provenance and authorization
 
