@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
@@ -23,14 +24,24 @@ public sealed class MainWindow : Window
     private readonly Button _fitButton = new() { Content = "Fit", IsEnabled = false };
     private readonly TextBlock _status = new() { Text = "Enter a seed and generate a City." };
     private readonly TextBlock _facts = new() { Text = "No City project is open.", TextWrapping = TextWrapping.Wrap };
+    private readonly TextBox _searchInput = new() { PlaceholderText = "Search elements" };
+    private readonly Button _backButton = new() { Content = "Back", IsEnabled = false };
+    private readonly StackPanel _breadcrumbs = new() { Orientation = Orientation.Horizontal, Spacing = 4 };
+    private readonly StackPanel _relatedLinks = new() { Spacing = 4 };
     private readonly ListBox _elements = new() { Name = "CityElements", SelectionMode = SelectionMode.Single };
+    private readonly ListBox _pinnedSelection = new() { Name = "CitySelectedOutsideSearch", SelectionMode = SelectionMode.Single, IsVisible = false };
+    private readonly TextBlock _pinnedLabel = new() { Text = "Selected (outside search)", FontWeight = FontWeight.SemiBold, IsVisible = false };
     private readonly CityCanvas _canvas = new();
-    private IReadOnlyList<CitySelectionItem> _elementItems = Array.Empty<CitySelectionItem>();
     private string? _currentPath;
+    private bool _refreshingViews;
 
     internal CitySession Session => _session;
     internal ListBox ElementsList => _elements;
+    internal ListBox PinnedSelectionList => _pinnedSelection;
+    internal TextBox SearchInput => _searchInput;
     internal TextBox SeedInput => _seedInput;
+    internal string? CanvasSelectedId => _canvas.SelectedId;
+    internal string InspectorText => _facts.Text ?? string.Empty;
     internal string StatusMessage => _status.Text ?? string.Empty;
 
     public MainWindow() : this(new CitySession())
@@ -40,6 +51,21 @@ public sealed class MainWindow : Window
     internal MainWindow(CitySession session)
     {
         _session = session;
+        var selectionTemplate = new FuncDataTemplate<CitySelectionItem>((item, _) =>
+        {
+            if (item is null) return new TextBlock();
+            var row = new StackPanel { Spacing = 1 };
+            row.Children.Add(new TextBlock { Text = item.FriendlyLabel, TextWrapping = TextWrapping.Wrap });
+            row.Children.Add(new TextBlock
+            {
+                Text = $"{item.Id} · {item.DocumentId} · {item.ResultDiscriminator}",
+                FontSize = 11,
+                TextWrapping = TextWrapping.Wrap,
+            });
+            return row;
+        });
+        _elements.ItemTemplate = selectionTemplate;
+        _pinnedSelection.ItemTemplate = selectionTemplate;
         Title = "City Studio";
         Width = 1180;
         Height = 760;
@@ -60,13 +86,17 @@ public sealed class MainWindow : Window
         };
         _elements.SelectionChanged += (_, _) =>
         {
-            var selected = _elements.SelectedItem as CitySelectionItem;
-            _session.Select(selected?.Id);
-            _canvas.SelectedId = selected?.Id;
-            _canvas.InvalidateVisual();
-            UpdateInspector();
+            if (!_refreshingViews && _elements.SelectedItem is CitySelectionItem selected)
+                ApplySelection(selected.Snapshot, selected, navigate: false, reveal: true);
         };
-        _canvas.TransformChanged += _session.SetCamera;
+        _pinnedSelection.SelectionChanged += (_, _) =>
+        {
+            if (!_refreshingViews && _pinnedSelection.SelectedItem is CitySelectionItem selected)
+                ApplySelection(selected.Snapshot, selected, navigate: false, reveal: true);
+        };
+        _searchInput.TextChanged += (_, _) => RefreshElementLists();
+        _backButton.Click += (_, _) => GoBack();
+        _canvas.TransformChanged += (snapshot, camera) => _session.SetCamera(snapshot, camera);
         _canvas.SelectionPicked += SelectById;
         _canvas.SizeChanged += (_, _) =>
         {
@@ -101,12 +131,20 @@ public sealed class MainWindow : Window
         Grid.SetRowSpan(_canvas, 2);
         layout.Children.Add(_canvas);
 
+        var inspectorContent = new StackPanel { Spacing = 8 };
+        var historyHeader = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        historyHeader.Children.Add(_backButton);
+        historyHeader.Children.Add(_breadcrumbs);
+        inspectorContent.Children.Add(historyHeader);
+        inspectorContent.Children.Add(_facts);
+        inspectorContent.Children.Add(new TextBlock { Text = "Related elements", FontWeight = FontWeight.SemiBold });
+        inspectorContent.Children.Add(_relatedLinks);
         var inspector = new Border
         {
             Padding = new Thickness(12),
             BorderThickness = new Thickness(1),
             BorderBrush = new SolidColorBrush(Color.Parse("#D0D4D8")),
-            Child = _facts
+            Child = new ScrollViewer { Content = inspectorContent }
         };
         Grid.SetColumn(inspector, 1);
         layout.Children.Add(inspector);
@@ -115,6 +153,13 @@ public sealed class MainWindow : Window
         var listTitle = new TextBlock { Text = "Elements", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 4, 0, 6) };
         DockPanel.SetDock(listTitle, Dock.Top);
         elementPanel.Children.Add(listTitle);
+        DockPanel.SetDock(_searchInput, Dock.Top);
+        elementPanel.Children.Add(_searchInput);
+        DockPanel.SetDock(_pinnedLabel, Dock.Top);
+        elementPanel.Children.Add(_pinnedLabel);
+        _pinnedSelection.Height = 58;
+        DockPanel.SetDock(_pinnedSelection, Dock.Top);
+        elementPanel.Children.Add(_pinnedSelection);
         elementPanel.Children.Add(_elements);
         Grid.SetColumn(elementPanel, 1);
         Grid.SetRow(elementPanel, 1);
@@ -263,44 +308,208 @@ public sealed class MainWindow : Window
     internal void PublishCurrentSnapshot()
     {
         var snapshot = _session.Current!;
+        _refreshingViews = true;
+        try
+        {
+            _searchInput.Text = string.Empty;
+        }
+        finally
+        {
+            _refreshingViews = false;
+        }
+
         _seedInput.Text = snapshot.Document.Origin!.Seed.ToString(CultureInfo.InvariantCulture);
-        _canvas.Document = snapshot.Document;
+        _canvas.Snapshot = snapshot;
         _canvas.SelectedId = null;
-        _elementItems = CitySelection.CreateList(snapshot.Document);
-        _elements.ItemsSource = _elementItems;
-        _elements.SelectedItem = null;
         _saveButton.IsEnabled = true;
         _fitButton.IsEnabled = true;
-        UpdateInspector();
+        RefreshSelectionViews();
         _canvas.Fit();
     }
 
-    internal void SelectById(string? id)
+    internal void SelectById(CitySnapshot snapshot, string? id)
     {
-        _session.Select(id);
-        _canvas.SelectedId = _session.SelectionId;
-        _elements.SelectedItem = _session.SelectionId is null
-            ? null
-            : _elementItems.FirstOrDefault(item => StringComparer.Ordinal.Equals(item.Id, _session.SelectionId));
-        _canvas.InvalidateVisual();
+        if (id is null)
+        {
+            ApplySelection(snapshot, null, navigate: false, reveal: false);
+            return;
+        }
+
+        var selected = CitySelection.FindById(snapshot, id);
+        if (selected is null)
+        {
+            SetStatus("The map selection could not be resolved in the displayed City document.");
+            return;
+        }
+
+        ApplySelection(snapshot, selected, navigate: false, reveal: false);
+    }
+
+    private void ApplySelection(CitySnapshot snapshot, CitySelectionItem? item, bool navigate, bool reveal)
+    {
+        var result = navigate
+            ? item is null
+                ? CityActionResult.Failure(new CityDiagnostic("city.invalid-input", "/navigation", "A related City element must be selected."))
+                : _session.Navigate(snapshot, item)
+            : _session.Select(snapshot, item);
+        if (!result.Succeeded)
+        {
+            SetStatus(FormatError(result.Error!));
+            return;
+        }
+
+        RefreshSelectionViews();
+        if (reveal && _session.Selection is { } selected)
+        {
+            if (_canvas.Transform is { } transform &&
+                CityViewport.TryReveal(snapshot, selected, transform, _canvas.Bounds.Width, _canvas.Bounds.Height, out var revealed))
+            {
+                _canvas.SetTransform(snapshot, revealed);
+            }
+            else
+            {
+                SetStatus($"Selected {selected.FriendlyLabel}; it could not be brought into view with the current canvas.");
+                return;
+            }
+        }
+
+        SetStatus(item is null
+            ? "City element selection cleared."
+            : $"Selected {item.FriendlyLabel} in {snapshot.Document.DocumentId}.");
+    }
+
+    private void GoBack()
+    {
+        if (_session.Current is not { } snapshot) return;
+        var result = _session.Back(snapshot);
+        if (!result.Succeeded)
+        {
+            SetStatus(FormatError(result.Error!));
+            return;
+        }
+
+        RefreshSelectionViews();
+        RevealCurrentSelection(snapshot);
+    }
+
+    private void GoToBreadcrumb(CitySnapshot expectedSnapshot, int index)
+    {
+        var result = _session.NavigateToTrail(expectedSnapshot, index);
+        if (!result.Succeeded)
+        {
+            SetStatus(FormatError(result.Error!));
+            return;
+        }
+
+        RefreshSelectionViews();
+        RevealCurrentSelection(expectedSnapshot);
+    }
+
+    private void RevealCurrentSelection(CitySnapshot snapshot)
+    {
+        if (_session.Selection is not { } selected) return;
+        if (_canvas.Transform is { } transform &&
+            CityViewport.TryReveal(snapshot, selected, transform, _canvas.Bounds.Width, _canvas.Bounds.Height, out var revealed))
+        {
+            _canvas.SetTransform(snapshot, revealed);
+            SetStatus($"Showing {selected.FriendlyLabel} from the navigation trail.");
+        }
+        else
+        {
+            SetStatus($"Selected {selected.FriendlyLabel}; it could not be brought into view with the current canvas.");
+        }
+    }
+
+    private void RefreshSelectionViews()
+    {
+        _canvas.SelectedId = _session.Selection?.Id;
+        RefreshElementLists();
         UpdateInspector();
+        _canvas.InvalidateVisual();
+    }
+
+    private void RefreshElementLists()
+    {
+        var snapshot = _session.Current;
+        _refreshingViews = true;
+        try
+        {
+            if (snapshot is null)
+            {
+                _pinnedLabel.IsVisible = false;
+                _pinnedSelection.IsVisible = false;
+                _pinnedSelection.ItemsSource = Array.Empty<CitySelectionItem>();
+                _elements.ItemsSource = Array.Empty<CitySelectionItem>();
+                _elements.SelectedItem = null;
+                return;
+            }
+
+            var elementItems = CitySelection.Search(snapshot, _searchInput.Text);
+            var selection = _session.Selection is { } active && ReferenceEquals(active.Snapshot, snapshot) ? active : null;
+            var selectedMatch = selection is null
+                ? null
+                : elementItems.FirstOrDefault(item => item.Kind == selection.Kind && StringComparer.Ordinal.Equals(item.Id, selection.Id));
+            var pinned = selection is not null && !string.IsNullOrEmpty(_searchInput.Text) && selectedMatch is null;
+
+            _elements.ItemsSource = elementItems;
+            _elements.SelectedItem = selectedMatch;
+            _pinnedSelection.ItemsSource = pinned ? new[] { selection! } : Array.Empty<CitySelectionItem>();
+            _pinnedSelection.SelectedItem = pinned ? selection : null;
+            _pinnedLabel.IsVisible = pinned;
+            _pinnedSelection.IsVisible = pinned;
+            UpdateHistoryControls();
+        }
+        finally
+        {
+            _refreshingViews = false;
+        }
+    }
+
+    private void UpdateHistoryControls()
+    {
+        _backButton.IsEnabled = _session.NavigationTrail.Count > 1;
+        _breadcrumbs.Children.Clear();
+        var trail = _session.NavigationTrail;
+        for (var index = 0; index < trail.Count; index++)
+        {
+            var capturedIndex = index;
+            var capturedSnapshot = trail[index].Snapshot;
+            var button = new Button
+            {
+                Content = trail[index].FriendlyLabel,
+                Tag = capturedIndex,
+                IsEnabled = index != trail.Count - 1,
+                Padding = new Thickness(4, 2),
+            };
+            button.Click += (_, _) => GoToBreadcrumb(capturedSnapshot, (int)button.Tag!);
+            _breadcrumbs.Children.Add(button);
+        }
     }
 
     private void UpdateInspector()
     {
-        if (_session.Current is null)
+        var snapshot = _session.Current;
+        _relatedLinks.Children.Clear();
+        if (snapshot is null)
         {
             _facts.Text = "No City project is open.";
             return;
         }
 
-        var snapshot = _session.Current;
-        _facts.Text = CitySelection.BuildFacts(snapshot.Document, CitySelection.Find(snapshot.Document, _session.SelectionId ?? string.Empty)) +
-                      Environment.NewLine + Environment.NewLine + $"Result SHA-256: {snapshot.ResultSha256}";
+        var selection = _session.Selection;
+        _facts.Text = CitySelection.BuildFacts(snapshot, selection);
+        if (selection is null || !ReferenceEquals(selection.Snapshot, snapshot)) return;
+
+        foreach (var link in _session.GetRelatedLinks(snapshot, selection))
+        {
+            var button = new Button { Content = link.DisplayText, Tag = link, HorizontalAlignment = HorizontalAlignment.Stretch };
+            button.Click += (_, _) => ApplySelection(snapshot, ((CityNavigationLink)button.Tag!).Target, navigate: true, reveal: true);
+            _relatedLinks.Children.Add(button);
+        }
     }
 
     private void SetStatus(string text) => _status.Text = text;
 
     private static string FormatError(CityDiagnostic error) =>
-        $"{error.Code} ({error.Pointer}): {error.Message}";
+        $"{error.Message} ({error.Code}, {error.Pointer})";
 }

@@ -5,6 +5,8 @@ namespace City.Studio;
 
 public static class CityViewport
 {
+    private const double RevealInset = 24d;
+
     public static bool TryFit(CityDocument document, double width, double height, out ViewportTransform transform)
     {
         transform = default;
@@ -56,5 +58,118 @@ public static class CityViewport
         if (!candidate.TryProject(candidate.LocalOrigin, out _)) return false;
         updated = candidate;
         return true;
+    }
+
+    public static bool TryReveal(
+        CitySnapshot snapshot,
+        CitySelectionItem target,
+        ViewportTransform current,
+        double width,
+        double height,
+        out ViewportTransform updated)
+    {
+        updated = current;
+        if (!ReferenceEquals(snapshot, target.Snapshot) ||
+            !double.IsFinite(width) || !double.IsFinite(height) || width <= 0 || height <= 0 ||
+            !TryGetBounds(snapshot, target, out var bounds))
+            return false;
+
+        if (!current.TryProject(new ViewportPoint(bounds.XMin, bounds.YMax), out var first) ||
+            !current.TryProject(new ViewportPoint(bounds.XMax, bounds.YMin), out var second))
+            return false;
+
+        var left = Math.Min(first.X, second.X);
+        var right = Math.Max(first.X, second.X);
+        var top = Math.Min(first.Y, second.Y);
+        var bottom = Math.Max(first.Y, second.Y);
+        var projectedWidth = right - left;
+        var projectedHeight = bottom - top;
+        if (!double.IsFinite(left) || !double.IsFinite(right) || !double.IsFinite(top) || !double.IsFinite(bottom) ||
+            !double.IsFinite(projectedWidth) || !double.IsFinite(projectedHeight) || projectedWidth <= 0 || projectedHeight <= 0)
+            return false;
+
+        var paddingX = Math.Min(RevealInset, width / 4d);
+        var paddingY = Math.Min(RevealInset, height / 4d);
+        var availableWidth = width - paddingX * 2d;
+        var availableHeight = height - paddingY * 2d;
+        double deltaX;
+        double deltaY;
+        if (projectedWidth > availableWidth || projectedHeight > availableHeight)
+        {
+            deltaX = width / 2d - (left + right) / 2d;
+            deltaY = height / 2d - (top + bottom) / 2d;
+        }
+        else
+        {
+            deltaX = left < paddingX ? paddingX - left : right > width - paddingX ? width - paddingX - right : 0d;
+            deltaY = top < paddingY ? paddingY - top : bottom > height - paddingY ? height - paddingY - bottom : 0d;
+        }
+
+        return TryPan(current, deltaX, deltaY, out updated);
+    }
+
+    private static bool TryGetBounds(CitySnapshot snapshot, CitySelectionItem target, out CityRect bounds)
+    {
+        bounds = default;
+        var document = snapshot.Document;
+        switch (target.Kind)
+        {
+            case CityEntityKind.Building:
+            {
+                var item = document.Buildings.FirstOrDefault(value => StringComparer.Ordinal.Equals(value.Id, target.Id));
+                if (item is null) return false;
+                bounds = item.Rect;
+                break;
+            }
+            case CityEntityKind.Lot:
+            {
+                var item = document.Lots.FirstOrDefault(value => StringComparer.Ordinal.Equals(value.Id, target.Id));
+                if (item is null) return false;
+                bounds = item.Rect;
+                break;
+            }
+            case CityEntityKind.Block:
+            {
+                var item = document.Blocks.FirstOrDefault(value => StringComparer.Ordinal.Equals(value.Id, target.Id));
+                if (item is null) return false;
+                bounds = item.Rect;
+                break;
+            }
+            case CityEntityKind.Street:
+            {
+                var street = document.Streets.FirstOrDefault(value => StringComparer.Ordinal.Equals(value.Id, target.Id));
+                if (street is null || street.FromId is null || street.ToId is null) return false;
+                var from = document.Intersections.FirstOrDefault(value => StringComparer.Ordinal.Equals(value.Id, street.FromId));
+                var to = document.Intersections.FirstOrDefault(value => StringComparer.Ordinal.Equals(value.Id, street.ToId));
+                if (from is null || to is null) return false;
+                try
+                {
+                    bounds = CitySelection.GetStreetSurface(street, from, to);
+                }
+                catch (OverflowException)
+                {
+                    return false;
+                }
+                break;
+            }
+            case CityEntityKind.Intersection:
+            {
+                var item = document.Intersections.FirstOrDefault(value => StringComparer.Ordinal.Equals(value.Id, target.Id));
+                if (item is null) return false;
+                try
+                {
+                    bounds = new CityRect(checked(item.X - 400), checked(item.Y - 400), checked(item.X + 400), checked(item.Y + 400));
+                }
+                catch (OverflowException)
+                {
+                    return false;
+                }
+                break;
+            }
+            default:
+                return false;
+        }
+
+        return bounds.TryGetDimensions(out _, out _);
     }
 }
