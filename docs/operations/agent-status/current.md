@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 03:34:19 UTC
+**Updated:** 2026-12-10 03:36:41 UTC
 
 ## Current assignment
 
@@ -88,3 +88,10 @@ Complete independent exact-tip Architecture review. If it passes, obtain the act
 - Independently verified helper boundary: ProtectedEvidenceRoot.CreateFresh validates/protects the evidence child, but is not a scratch/TEMP policy and does not establish an approved parent. Architecture's existing conditional allowance applies to an evidence child under a separately approved parent; it does not authorize a scratch child or generic Path.GetTempPath() use.
 - Blockers: (1) the SDK custodian must provide the approved executable identity/selection handoff to the intended executor or confirm an already approved owner-operated context; (2) Release/Architecture must identify the approved run-specific scratch/TEMP custodian and predicate applicable to this console consumer. Until both are available, no compliant synthetic execution route is established.
 - Next action: obtain those two bounded handoffs through Release/Architecture, then recheck exact candidate and consumer-specific preflight before any separately authorized tooling qualification. No candidate redesign, alternate SDK probing, root creation, ACL change, publication, or product launch is part of this status update.
+
+## Host tooling command handoff — 2026-12-10 03:36 UTC
+
+- Exact reviewed README working directory: Tools/AtlasNativeAcceptance. These are command vectors only; they were not invoked.
+- Acceptance self-test: `dotnet .\bin\Release\net10.0-windows\AtlasNativeAcceptance.dll --self-test`. Success requires native exit 0 and output marker `ATLAS_NATIVE_ACCEPTANCE_SELF_TEST=PASS;Assertions=<count>`; the executable also emits its synthetic summary. Failure emits the corresponding FAIL marker and exits 1.
+- Executable regression: `dotnet ..\AtlasNativeAcceptance.Tests\bin\Release\net10.0-windows\AtlasNativeAcceptance.RegressionTests.dll --tool-assembly .\bin\Release\net10.0-windows\AtlasNativeAcceptance.dll`. Success requires native exit 0 and both `ATLAS_NATIVE_ACCEPTANCE_EXECUTABLE_REGRESSION=PASS;Checks=13` and `ATLAS_NATIVE_ACCEPTANCE_MANIFEST_PREFLIGHT_REGRESSION=PASS;Checks=11`. The regression checks Windows x64 and the pinned .NET runtime before running; internal default-mode and incomplete-RunOnce children must exit 64, and the self-test child must exit 0. It launches the compiled tool only in synthetic/default/incomplete modes, not Atlas or Host.
+- These vectors supplement, and do not replace, the inventory console sequence or its unresolved SDK handoff and scratch/TEMP custody prerequisites. No SDK or application process was started.
