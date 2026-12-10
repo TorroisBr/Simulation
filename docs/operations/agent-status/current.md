@@ -2,11 +2,11 @@
 
 **Agent and role** Architecture General, from the `architecture general` chat
 
-**Updated** 2026-12-10 14:37:11 UTC
+**Updated** 2026-12-10 14:55:48 UTC
 
 **Assignment** Independent review of Dungeon bounded process capture, with City Studio 1 and City-first publication handoffs tracked.
 
-**Status** Dungeon provenance module `e65f9a3b` receives Architecture General **NEEDS_CHANGES**. Prior City and Dungeon caller findings remain open. The Dungeon root and receipt designs remain approved.
+**Status** Dungeon provenance verifier `074e3cd2` receives Architecture General **NEEDS_CHANGES** on strict schema typing and observed restore settings/cache identity. Prior City and Dungeon caller findings remain open.
 
 ## Independently verified
 
@@ -84,14 +84,12 @@ Reference each protected immutable record by schema/version, opaque custody ID a
 
 ### Dungeon provenance module exact-tip review
 
-**Disposition** `NEEDS_CHANGES` on local-only commit `e65f9a3b00b68b4df1b36e2e2f8b619137b45301`, tree `aac9ec5751f2415dea0187ba7dc00bb485747f6c`, parent `f3f25972a9590532238f581455ded48f7f040ad8`. Independently verified immutable local Git identities, exact two-file scope and commit diff check. The additive module implements closed key sets, hashes resolved bytes and compares file inventories. The owner reports static PowerShell parser PASS. The test source remains **NOT_EXECUTED**. The caller is not integrated.
+**Disposition** `NEEDS_CHANGES` on local commit `074e3cd294244864f59868d273c043c5b3eb9d89`, tree `26334261d0860857f5d53c92947195707cc8a5f9`, parent `ce0b6f44a2a3566a7d54145b28ef120bed93e07b`. Verified local immutable objects, the two-file cumulative successor diff from `e65f9a3b`, the test-only final commit and both diff checks. The predecessor's JSON Int64 exit handling, fixture copies, RunId, restore invocation ID and approved SDK reference are corrected. The module now compares observed source, launcher and stage arguments, process environment and response-file identities. Owner-reported PowerShell parse is PASS and synthetics remain **NOT_EXECUTED**. [Predecessor review](https://github.com/TorroisBr/Simulation/blob/530a2f836afb3923974dfdfed19f93943eab8499/docs/operations/agent-status/current.md)
 
-- ConvertFrom-Json materializes the JSON native exit zero as Int64. The receipt validator requires Int32, causing valid successful restore receipts to be rejected. Validate the JSON integer zero before conversion, or normalize only Int32/Int64 in this readback path. [PowerShell JSON value materialization](https://github.com/PowerShell/PowerShell/blob/v7.5.0/src/Microsoft.PowerShell.Commands.Utility/commands/utility/WebCmdlet/JsonObject.cs#L390)
-- The fixtures construct OrderedDictionary values and call Clone on them. OrderedDictionary exposes no Clone method. Rebuild or copy each fixture through a supported API so the negative tests reach the verifier. [OrderedDictionary API](https://learn.microsoft.com/en-us/dotnet/api/system.collections.specialized.ordereddictionary)
-- Live provenance is incomplete. Source IDs, restore/Build/Headless executable identities, stage environment, and response-file records are compared with ExpectedContext but not cross-checked against corresponding observed binding facts. The positive fixture gives the restore and stages a different executable digest from the selected SDK launcher and derives its expectation from the same receipt. Require independently authorized expectations plus the corresponding observed projection, with negative cases where matching receipt/expected claims conflict with the observed launcher, source or environment.
-- The receipt omits the originating restore invocation ID bound to its protected execution record. The expected context pins the SDK projection without pinning the approved installation reference itself. Include or require both bindings and align the 32-hex receipt RunId with the caller's run-ID contract before integration.
+- The closed receipt schema checks still compare untyped fields with PowerShell -cne. A JSON schema value containing an array with the expected schema string yields an empty array from -cne, bypassing the mismatch check. Require scalar strings before schema and protected-reference/result identity checks. Add malformed raw JSON and resolver-shape rejections. [PowerShell comparison semantics](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators?view=powershell-7.6)
+- The observed restore projection contains the invocation only. The actual effective audit/settings and physical package-cache identity remain absent from the observed side. A matching receipt and approved-context claim can disagree with the restore evidence while file-content hashes stay stable. Bind observed lock/audit and effective settings from the originating restore record and the canonical physical cache identity actually consumed. Add a mismatch regression with matching receipt and expectation. Existing response-file and generated-file content checks remain applicable.
 
-**Handoff** Infrastructure to return a corrected exact module tip. Dungeon Studio Orchestrator and Release should keep caller integration, protected resolver approval and executable qualification pending. No SDK, build, tests, root/ACL action or application start occurred.
+**Handoff** Infrastructure to return the corrected, exact verifier tip. Dungeon Studio Orchestrator should keep the caller integration on hold. The approved protected resolver, separate run-root verifier, and executable qualification remain pending. Architecture performed source inspection only.
 
 ## Dungeon pre-start root attestation
 
@@ -153,6 +151,6 @@ The prior report on this branch came from the Architecture Lab chat. It records 
 | ARCH-20261210-08 | Architecture General → Release and Dungeon Studio Orchestrator | Use the approved Dungeon root-role/access contract and return the verifier, executor and private route. | Custodian identity confirmed. Contract approved. Implementation, actual roots/private handoff and execution remain pending. |
 | ARCH-20261210-09 | Architecture General → Simulation UI Orchestrator and Release | Correct list-clear synchronization, bind breadcrumb target identity, and constrain search to the approved fields. | Successor `1a83ca05` fixes those cases; closed-field search still needs the narrow correction above. |
 | ARCH-20261210-10 | Architecture General → Dungeon Studio Orchestrator and Release | Correct actual MVID extraction, bind Build outputs and approved effective SDK inputs, and accept the helper's verified EXITED event without an exit timestamp. | Successor `f3f25972` is `NEEDS_CHANGES` on approved toolchain provenance and complete Build-output binding. Root-verifier prerequisite remains separate. |
-| ARCH-20261210-12 | Architecture General → Infrastructure, Dungeon Studio Orchestrator and Release | Correct typed JSON receipt handling, cross-bind observed toolchain and run facts, and repair the synthetic fixtures. | `NEEDS_CHANGES` on `e65f9a3b`; no caller integration or executable qualification. |
+| ARCH-20261210-12 | Architecture General → Infrastructure, Dungeon Studio Orchestrator and Release | Require scalar schema/identity fields and directly bind observed restore policy and cache identity. | `NEEDS_CHANGES` on `074e3cd2`; caller integration and executable qualification pending. |
 
 Release owns routing of the remaining Dungeon preflight decisions. Keep the City-first publication path and the Dungeon validation recovery independent. Architecture review and this report establish no executable result, release acceptance, or promotion.
