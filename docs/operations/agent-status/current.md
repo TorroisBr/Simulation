@@ -96,3 +96,9 @@ Current owner reports: [Infrastructure](https://github.com/TorroisBr/Simulation/
 - Infrastructure committed `064bfa0c302aa1442455850893e83ac11c10a53f`, tree `beee50db466175b27797dbdb3728428c0c8b3d3f`, parent `6b4656fad1e01490335e24a8edf82f058329fb97`; exactly the existing capture module and its synthetic tests changed. Worktree clean; PowerShell parsing of both files and committed diff-check PASS.
 - The successor captures liveness as LIVE/EXITED/UNKNOWN at the first timeout observation, keeps unknown INCONCLUSIVE, and corrects the closure and test fixtures flagged in the prior review. Architecture exact-tip review is requested. Synthetic execution remains NOT_EXECUTED pending approved Dungeon scratch/evidence-root custody.
 - No helper integration or Dungeon caller commit exists yet; the caller remains on its reviewed argument-guard base. No SDK/build/test/product process, root creation, ACL change, or launch occurred.
+
+## Capture helper review follow-up — 2026-12-10 03:10 UTC
+
+- Architecture reviewed `064bfa0c302aa1442455850893e83ac11c10a53f` / tree `beee50db466175b27797dbdb3728428c0c8b3d3f` and returned **NEEDS_CHANGES**. The closure scope, event mapping, and launch-failure fixture corrections are accepted; exact two-file scope and diff-check pass. Synthetic tests remain NOT_EXECUTED.
+- Remaining blocker: after recording liveness UNKNOWN, recovery may query `HasExited` again; a repeated exception can bypass `WaitForExit()` and release the process/reservation without verified natural exit. Infrastructure is preparing a successor and a started-child regression that verifies natural exit, `canContinue=false`, and retained custody until exit. Dungeon caller remains held and unchanged.
+- No SDK/build/test/product process, root creation, ACL change, or launch occurred.
