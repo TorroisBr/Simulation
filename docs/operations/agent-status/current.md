@@ -4,7 +4,7 @@
 
 **Assignment:** Bounded read-only Core seam and owner reconciliation for Connected World CW-2.
 
-**Status:** Core source inventory is complete. Architecture General confirmed the first-proof boundary, shared type-value seam, direct-mutation repairs, and versioned topology witness. The exact caller inventory has been handed to Architecture General and Architecture Lab for P8/P10 source-owner review; current Phase records do not identify separate active reviewer assignments. No product implementation, build, test, or process launch occurred. This checkpoint is design and ownership reconciliation only.
+**Status:** The source inventory and consolidated extraction/seal/compatibility/acceptance plan are complete. Architecture General has assigned Architecture Lab to review P8-C Location/City-Site binding compatibility and retained P10-A/B identity, graph, publication and rollback review. Those dispositions are pending. Implementation is held until both reviews and the Architecture integration disposition are complete. No product implementation, build, test, or process launch occurred.
 
 ## Baseline and authority
 
@@ -21,6 +21,11 @@
 - Writer inventory: private-draft construction in `P10RuinLocalTopologyGenesis`, `P10BGeneratedRuinGenesis`, `LocalTopologyNavigation`, and `WorldObserverDemoBootstrap`; post-start AddLocalPlace/AddLocalConnection world commands route through `LocalTopologyStore.TryAddPlace/TryAddConnection`; P10-B publishes through a cross-store undo journal. Existing Unity tests cover published AddPlace/AddConnection rejection, mediated store mutations, publication rollback, and P10-A/B genesis. I found no published-state rejection test for TrySetParent/AddEntryPoint.
 - P8 `SpatialAuthorityStore` owns registered Locations, typed topology-owner-to-LocationId bindings, and its own revision. P8-C owns the site-anchor compatibility contract. P10-A owns the LocationId-neutral topology seam and authored Ruin/site graph identity; P10-B owns staged generated-Ruin publication. `ExplorableSiteStore.Revision` does not witness graph changes.
 
+## Additional identity/admission constraint
+
+- `LocalTopologyFoundation.cs` also depends on Assets `CityRuntime`, `RuntimeIdentityRegistry`, and the diagnostic stable-key helper. The Unity registry wraps the shared Core `DailyV1RuntimeIdentityIndex` but adds typed object lookup/registration. The shared boundary must resolve installed City/Site owners and atomically register/remove local member identities without taking Assets types as dependencies; preserve stable-key bytes.
+- `DailyV1SelectedRuntimeOwnerGraph` requires exact-zero ExplorableSite, LocalPlace, and LocalConnection identities, and the Daily advance path records those owner sections as explicitly empty. Do not weaken those guards. Connected World needs separate closed admission with exact owner-to-topology membership/census validation over the existing Core identity index. The specific stage/admission composition is part of the pending P10-A/B plus Architecture integration review.
+
 ## Architecture disposition and bounded design
 
 Architecture General confirmed:
@@ -32,7 +37,7 @@ Architecture General confirmed:
 - The real same-cut witness binds `SiteInstanceId` and `DefinitionId` to the installed topology owner's kind/runtime ID and registered P8 `LocationId`, with an owner-scoped revision and deterministic inventory/digest of places, parents, entries, and directed connections. Validate before and after copying against the same completed boundary, census, and mutation epoch. The site-store revision alone is insufficient. Any future admitted topology write must advance the topology owner's revision and census at commit.
 - Architecture General's final `topologyStamp` decision: use a separate versioned canonical Core encoding; treat the existing diagnostic rows as the field/order reference only and keep their legacy bytes unchanged. Hash one validated sealed site graph. Include encoding version, stable site/definition IDs, registered P8 LocationId, places, parent/entry facts, and directed connections with traversal costs and optional type IDs. Sort place and connection records ordinally by stable semantic ID and use those IDs for parent/endpoint references. Reject invalid, missing, duplicate, or dangling identities before hashing. The private same-cut witness carries installed runtime owner, topology revision, census, and mutation epoch; Atlas receives only `sha256:<64 lowercase hex digits>`.
 
-Phase 8 and Phase 10 State identify domain authorities, but current status records do not identify separate active P8/P10 reviewer assignments. The exact source inventory has been sent to Architecture General and Architecture Lab asking them to confirm compatibility and name the accountable domain reviewers. That confirmation is pending.
+Architecture General assigned Architecture Lab to review P8-C registered Location and typed City/Site anchor compatibility, and assigned itself to review P10-A/B authored identity, directed graph, publication/rollback, and existing-caller compatibility. Those exact-tip domain dispositions are pending. The shared owner/identity adapter and the separate ConnectedWorld membership/census path must preserve P8/P10 contracts and Daily-v1 exact-zero admissions.
 
 ## Separate CW-3 status
 
