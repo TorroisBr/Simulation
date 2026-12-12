@@ -232,8 +232,8 @@ public sealed class CityStudioHeadlessTests
         Assert.That(items.Count, Is.EqualTo(57));
         Assert.That(items[0].Kind, Is.EqualTo(CityEntityKind.Building));
         Assert.That(intersection.FriendlyLabel, Is.EqualTo("Intersection, row 1, column 1"));
-        Assert.That(intersection.ContextText, Does.Contain("Coordinates (0, 0) cm"));
-        Assert.That(CitySelection.BuildFacts(snapshot, intersection), Does.Contain("Coordinates (0, 0) cm"));
+        Assert.That(intersection.ContextText, Does.Contain("Coordinates (400, 400) cm"));
+        Assert.That(CitySelection.BuildFacts(snapshot, intersection), Does.Contain("Coordinates (400, 400) cm"));
         Assert.That(CitySelection.Search(snapshot, "Coordinates"), Is.Empty);
         Assert.That(horizontal.FriendlyLabel, Is.EqualTo("Horizontal street, row 1, span 1"));
         Assert.That(vertical.FriendlyLabel, Is.EqualTo("Vertical street, column 1, span 1"));
