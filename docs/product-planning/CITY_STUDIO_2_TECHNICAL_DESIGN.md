@@ -1,54 +1,50 @@
 # City Studio 2 — Authored Semantics Technical Design
 
-**Status:** Design candidate for review. No City 2 product implementation or executable validation is authorized or claimed by this document.
+**Status:** Design successor submitted for independent review. Product Architect review is PASS for the prior candidate. Architecture General returned NEEDS_CHANGES for the prior candidate. No City 2 implementation or executable validation is authorized or claimed.
 
-**Candidate base:** approved product-planning commit 9aa6086a175177f24bed52a149ec7cc4573b3155.
+**Successor of:** 0280b6f0e71bbe59a2390e3b53e43814c4b0e2c2, tree e6f080e117949e7b71cc644b2c74f1f0c9272173.
 
-**Scope:** a standalone, offline authoring workflow that adds a named district and a named shop or tavern operating at an existing City v1 building. It adds no City geometry and makes no Simulation, Atlas, Dungeon, or runtime association.
+**Approved product baseline:** 9aa6086a175177f24bed52a149ec7cc4573b3155, tree 0efb24b2bfe3b6ac4c3f16b831abe76e2163e27f.
 
-## 1. Authority and verified constraints
+## 1. Authority and review disposition
 
-This design follows the approved product planning package at 9aa6086a175177f24bed52a149ec7cc4573b3155:
+The approved City 2 roadmap asks for a named district and an establishment associated with an existing physical building, typed/stable IDs, reviewed cardinalities, minimal create/edit/link/unlink commands, compatible opening, and Save/reopen/Undo behavior that preserves City v1 geometry and IDs.
 
-- docs/product-planning/02-roadmaps.md, City 2: name a district; associate an establishment with an existing building; use stable IDs and reviewed cardinalities; add minimal create/edit/link/unlink commands; preserve City v1 and generator provenance; permit multiple establishments in a building and changes of use without changing building identity; save/reopen and undo an association edit without changing footprint or IDs.
-- docs/product-planning/03-inspectors-and-navigation.md: CV1 denotes the closed City project schema 1; CA is a proposed authored profile. District membership is typed authored data. A building footprint remains City v1 data. Map placement for districts is shown only when supported by validated geometry.
-- docs/product-planning/04-product-contracts-and-gaps.md: a building may host multiple uses; an establishment may operate at several places or have no fixed premises. “Hosts”, “operates at”, and “owns” are separate, time-scoped concepts in any future world model.
-- docs/product-planning/05-review-handoffs.md: Architecture General must review stable local IDs, district/building associations, cardinalities, compatibility, migration, commands, and undo.
-- Accepted City v1 contract at source commit 75d72047e56339382b10e39bd7fde941bec40291: docs/architecture/vertical-slice/CITY_FOUNDATION_V1_DOMAIN.md. The closed v1 codec rejects unknown fields and schema versions. Its resultSha256 identifies the canonical city object, including its origin and materialized geometry. City structural IDs and generator provenance are part of that contract.
-- City v1 implementation at the same source commit: CityStudio/src/City.Core/CityTypes.cs and CityStudio/src/City.ProjectFiles/CityProjectCodec.cs. The immutable CityBuilding already owns a lot reference and rectangle; City 2 must reference that entity rather than create a second physical-building authority.
-- The simulation architecture keeps ownership distinct from custody/control and jurisdiction (sections 41–42). City 2 authors no runtime ownership, occupancy, or control fact.
+The accepted City v1 source baseline is 75d72047e56339382b10e39bd7fde941bec40291, tree 225475d8c8f5a6a3830d4204c10e53dcdebac8b3, with CityStudio subtree d01ba58e24c9b51dfc6e22854e54d70a75799665. Its domain contract is docs/architecture/vertical-slice/CITY_FOUNDATION_V1_DOMAIN.md. City.Core owns the immutable materialized geometry and City.ProjectFiles enforces the closed schema-1 canonical format, origin, IDs, and result digest. City 2 adds no writer path into that geometry contract.
 
-The City 1 design is reviewed at 88db09a230e72a7726a251c668214354e3fa41c9. Its selection/navigation behavior is a later implementation integration dependency: City 2 should consume the selected typed City reference and active-snapshot-bound actions. City 1 executable qualification is currently reported NOT_EXECUTED pending its approved consumer toolchain handoff. That qualification does not block this semantic design.
+The reviewed City Studio 1 design is 88db09a230e72a7726a251c668214354e3fa41c9, tree d85a9b84c07477e33e3c52a723c6f7ec343b5c95. Its snapshot-aware selection/navigation is an integration dependency for later City Studio UI work. City 1 executable qualification remains NOT_EXECUTED pending the approved consumer toolchain handoff; it does not block pure City 2 domain/codec work.
 
-## 2. Bounded product contract
+Product Architect reviewed the prior exact tip and returned PASS for roadmap fit. Its recommended first workflow and clarifications are incorporated here: use a versioned companion; permit overlapping block groups; require at least one block per persisted district; use optional controlled district classifications; keep physical Building, Use, and Establishment distinct; allow zero-to-many establishment premises; and keep title, tenancy, occupancy, and mandatory prices outside this slice. No product-owner decision is requested for those defaults. Reopen a product decision only if a single-file deliverable or exclusive geographic districts become a material requirement.
 
-A City 2 profile supports:
+Architecture General reviewed the prior exact tip and returned NEEDS_CHANGES. This successor addresses its findings:
 
-1. Creating a named district associated with existing City blocks.
-2. Adding authored display details to an existing City building.
-3. Recording one or more uses hosted by an existing building.
-4. Creating a named shop or tavern establishment and linking it to one or more existing buildings with an explicitly typed operates-at relation.
-5. Editing and unlinking those authored records, navigating each reference in both directions, and saving/reopening without changing the City v1 file.
+1. District membership is unique per exact District–Block pair. CreateDistrict receives caller-provided membership IDs and block IDs. Removing the last membership of a surviving district is rejected; deleting a district and its dependent membership edges is atomic.
+2. The companion now has closed record shapes, canonical value rules, and a digest over its format/schema version, base identity/digest, authoring identity, and authored object, excluding only the digest field.
+3. Selection, commands, Undo/Redo, Open, and Save bind to the exact active City/authoring snapshot pair. A stale companion never supplies an overlay. Save rejects an externally changed base or companion before replacing it.
 
-This workflow is offline. Authored records describe the document; they are not observations about a running simulation and do not become Simulation entities.
+The reviewed reports are Architecture General branch commit de5cf36bbbcdca6dbafcbf8da733704252230ad0 and Product Architect branch commit 6bf6de1a7698a3aada1d8bd7df76dcaf42f42f72. Fresh review is requested on this exact successor.
 
-### Explicit exclusions
+## 2. Bounded user workflow
 
-- New streets, blocks, lots, buildings, footprints, or geometry editing.
-- Generator, rules, seed, City v1 IDs, origin fields, or canonical City v1 bytes changing as a side effect of semantic authoring.
-- Runtime Building or Establishment stores, population, ownership, tenancy, activity, occupancy, Simulation IDs, WorldId, Atlas bindings, or live observations.
-- A generic relationship graph or universal building component.
-- District polygons, area estimates, or map extents derived from membership. A district is an authored grouping of existing references, not new geometry.
-- Authored establishment names and associations in City 1.
-- Save As, cross-file project relocation, profile synchronization, merge, or collaborative editing. These need a separate pairing/identity contract.
+The first walkthrough:
 
-## 3. Persistence recommendation: versioned companion profile
+1. Open a saved City v1 file and select an existing block.
+2. Create a named district from that selected block; a persisted district must contain at least one block.
+3. Select an existing building, add its authored name/description, and add two distinct uses.
+4. Create a named shop or tavern and link it to the selected building.
+5. Navigate between the building and establishment in both directions. Show other memberships as links.
+6. Save the companion, close Studio, and reopen the same City/companion pair.
+7. Unlink the establishment’s one premise and Undo that new edit in the reopened session. Verify that IDs, exact links, City v1 bytes, and geometry remain unchanged.
 
-### Recommendation for review
+Focused cases also cover multiple premises and an establishment with no linked premises. The first walkthrough uses one establishment-to-building link.
 
-Keep the .city.json file byte-for-byte City v1 and persist authored data in a sibling versioned file, conventionally name.city.authoring.json. The City 2 Studio opens the City v1 file first, then discovers and validates its optional companion. A City v1 file without a companion remains a complete and usable City v1 document.
+A District is a typed grouping of existing blocks. The map may highlight those existing blocks and the inspector may show overlapping memberships as links, but the application draws no inferred district boundary and reports no computed district area.
 
-The companion envelope is proposed as follows, with fields in this order:
+## 3. Persistence: versioned companion profile
+
+Keep the City v1 .city.json file byte-for-byte unchanged. Persist authored data in a sibling file named from the City file, for example town.city.authoring.json. The City v1 document remains independently valid and usable. City 2 opens it first and then evaluates the optional companion.
+
+The companion root has this closed shape and field order:
 
     {
       "format": "simulation.city.authoring",
@@ -56,9 +52,8 @@ The companion envelope is proposed as follows, with fields in this order:
       "baseFormat": "simulation.city.project",
       "baseSchemaVersion": 1,
       "baseDocumentId": "city.orthogonal-grid/v1/0",
-      "baseResultSha256": "<City v1 result digest>",
-      "authoringDocumentId": "<persisted UUID>",
-      "authoringSha256": "<SHA-256 of canonical authored object>",
+      "baseResultSha256": "<lowercase City v1 result digest>",
+      "authoringDocumentId": "<lowercase canonical UUID>",
       "authored": {
         "districts": [],
         "districtMemberships": [],
@@ -66,144 +61,142 @@ The companion envelope is proposed as follows, with fields in this order:
         "uses": [],
         "establishments": [],
         "operatesAt": []
-      }
+      },
+      "authoringSha256": "<lowercase digest>"
     }
 
-The exact City v1 documentId and resultSha256 pair binds the companion to the geometry it references. authoringSha256 covers the canonical UTF-8 bytes of the authored object from { through }, excluding a trailing LF. The whole companion must also re-encode to the exact canonical bytes accepted by its versioned codec. Unknown fields, duplicate keys, malformed IDs, unsupported versions, and noncanonical bytes fail closed.
+The exact record shapes and field order are:
 
-The companion arrays are sorted by stable ID using ordinal comparison; reference arrays are sorted ordinally and contain no duplicates. JSON is UTF-8 without BOM, compact, uses the profile’s fixed field order, and ends in one LF. Apply a finite byte/depth limit in the profile contract, with City v1’s existing 65,536-byte and depth-8 limits as the initial recommendation.
-
-The sidecar is the only file City 2 changes during semantic Save. It is written to a temporary sibling and atomically replaces the companion only after validation and complete write. The City v1 source file is never rewritten by City 2. Existing overwrite confirmation remains required when replacing an existing companion. If the City file’s ID or result digest no longer matches, the companion is not applied or rewritten; City 2 keeps the City visible and reports a stale-profile diagnostic. It must not regenerate, silently rebind, or discard authored content.
-
-### Alternatives considered
-
-| Option | Benefits | Costs and compatibility |
+| Record | Required fields in order | Optional fields |
 | --- | --- | --- |
-| Versioned companion profile (recommended) | City v1 bytes, digest, origin, and IDs remain untouched. Existing City v1 Studio can continue opening the base file. Semantic Save is a single-file atomic replacement. | Two files must remain paired. A missing or mismatched companion is an explicit state. Old City Studio does not display the companion. |
-| Embed authoring in project schema 2 | One-file copy and atomic Save; all authored facts travel with the geometry. | City v1 readers reject the new schema. The migration must introduce a second project codec/version and a clear downgrade boundary. A schema 2 writer must preserve the v1 City subobject and its resultSha256 exactly. |
+| District | id:string, name:string, classifications:string[] | None; classifications is always present and may be empty. |
+| DistrictMembership | id:string, districtId:string, blockId:string | None. |
+| BuildingDetails | buildingId:string | name:string, description:string; at least one must be present. |
+| Use | id:string, buildingId:string, purpose:string | description:string. |
+| Establishment | id:string, name:string, kind:string | description:string. |
+| OperatesAt | id:string, establishmentId:string, buildingId:string | None. |
 
-Product/Architecture should confirm that the companion-file tradeoff is acceptable. If a single-file deliverable is required, choose a versioned project schema before implementation; do not support both persistence models in the first City 2 slice.
+Optional description fields are omitted when absent or empty; null is never serialized. Unknown fields and duplicate keys are rejected.
 
-### Open, migration, and downgrade behavior
+### Canonical value rules
 
-- Opening a valid City v1 file with no companion opens it unchanged. Creating authored data is an explicit action that creates authoringDocumentId once and marks a new companion as pending Save.
-- Opening a companion validates its version, canonical bytes, content digest, base format/schema, baseDocumentId, and baseResultSha256 before attaching any authored state.
-- A missing, invalid, unsupported, or stale companion never prevents the valid City v1 geometry from remaining visible. It is not silently overwritten.
-- A future companion version is reported as unsupported and remains untouched. No automatic downgrade or lossy rewrite is permitted.
-- City 2 does not change generator identity, rules, seed, origin, City document ID, materialized arrays, geometry digest, or City v1 bytes during profile creation, editing, Save, Open, or Undo.
-- City 1’s current codec remains closed schema 1 and does not learn about companion fields. Opening the base file in City 1 remains supported; the authored companion is intentionally invisible there.
-- Save As and moving/renaming a pair are excluded. A later handoff must define their transaction and orphan-recovery behavior before those actions are implemented.
+- format is exactly simulation.city.authoring; schemaVersion and baseSchemaVersion are integer 1; baseFormat is exactly simulation.city.project.
+- baseDocumentId must equal the attached City v1 document ID. baseResultSha256 must equal its 64-character lowercase hexadecimal result digest.
+- authoringDocumentId is a lowercase canonical UUID in hyphenated form. Entity and relation IDs are the lowercase exact type prefix plus a lowercase canonical UUID: district/, membership/, use/, establishment/, or operates-at/. Each ID is caller-allocated once and retained.
+- City v1 references are exact existing IDs from the attached base file. No new geometry ID is admitted.
+- A District name, BuildingDetails name, and Establishment name contain 1–120 Unicode scalar values when present or required. A Use purpose contains 1–80. Optional descriptions contain 1–2048. Text is valid Unicode already normalized to NFC, has no control characters, and has no leading or trailing whitespace. The writer emits non-ASCII characters as UTF-8 and escapes only quotation marks and reverse solidus.
+- District classifications are optional unique sorted codes from: residential, commercial, artisan, industrial, administrative. An empty list is valid and means unclassified. Codes are stable data; localized display labels belong to presentation.
+- Establishment kind is exactly shop or tavern. Use purpose is independent authored text and is never inferred from the Establishment kind.
+- Every record array is sorted by its stable ID using ordinal comparison. Classification codes are ordinal-sorted. Duplicate typed IDs and duplicate District–Block or Establishment–Building edges are rejected.
+- JSON is strict UTF-8 without BOM, compact, follows the field orders above, and ends with one LF. The profile v1 limit is 65,536 bytes and JSON depth 8. Duplicate properties, invalid UTF-8, noncanonical bytes, and unknown versions fail closed.
 
-## 4. Authored identity and typed relationships
+authoringSha256 is SHA-256 over the compact canonical UTF-8 encoding, without trailing LF, of the root object formed from all root fields in their listed order except authoringSha256. It therefore binds format, both schema identities, baseDocumentId, baseResultSha256, authoringDocumentId, and the complete authored object. The final file includes authoringSha256 as the last root field, uses lowercase hexadecimal, and must re-encode byte-for-byte. The digest detects accidental or stale content; it is not an authenticity signature.
 
-### Identity rules
+### Pairing and compatibility
 
-- The City v1 physical building remains CityBuilding, identified inside its source geometry by (baseDocumentId, buildingId). It is never copied into an authored Building record.
-- authoringDocumentId is a UUID created once for the companion and persists across edits and reopen. Authored identity is (authoringDocumentId, typed authored ID).
-- District, membership, use, establishment, and operates-at IDs are opaque, persisted, type-prefixed UUIDs, for example district/<uuid> and operates-at/<uuid>. IDs are supplied to the pure domain command; the Studio allocates them once at command creation. IDs are not derived from names, list positions, geometry, seed, or mutable parent IDs.
-- Renaming, reclassification, relinking, array reorder, Save, Open, and Undo do not regenerate retained IDs. Each typed ID and each relation ID is unique within its type in one authored profile.
-- Geometry references use the exact City v1 building or block ID, validated against the attached base document. No geometry ID is minted or reidentified by City 2.
+- The companion is applied only when the City v1 base and both base identity values match. City v1 resultSha256 continues to identify its canonical City object, including generator origin and materialized geometry.
+- A City v1 file with no companion opens as a normal geometry-only City. Authoring becomes available through an explicit Create Authored Profile action.
+- A mismatched, invalid, or unsupported companion is protected from overwrite and contributes no overlay to the candidate City. The valid City geometry remains browseable with a precise status explaining the companion problem. Authored inspectors and editing commands remain unavailable until a valid pair is attached. Offer an explicit action to open the known matching City/profile pair or select a compatible copy where known.
+- The v1 codec remains closed and unchanged. Older City Studio versions can open the base .city.json and will not display the companion.
+- A future companion schema version is an explicit migration, never an Open-time rewrite. Build and validate a migrated in-memory candidate first, preserve authoringDocumentId and compatible typed IDs, then atomically replace only after an explicit migration/Save action. On failure, retain the original companion. Older readers leave an unsupported companion untouched and can still open the City v1 base geometry-only.
+- Save As, moving/renaming a pair, merging companion files, and automatic repair are outside this slice. Do not implement a second embedded schema-2 format in parallel.
 
-### Data distinctions
+## 4. Typed identity and cardinalities
 
-| Concept | City 2 meaning | Persisted in the first profile? |
-| --- | --- | --- |
-| **Building** | The existing physical footprint and lot reference in City v1. | Geometry only in .city.json; optional authored name/description keyed by its v1 ID in the companion. |
-| **Use** | An authored function/purpose hosted by one existing building. A building can host several distinct uses. | Yes; each use has its own stable ID and one required buildingId. |
-| **Establishment** | An authored business or institution, such as a shop or tavern, with its own name and category. It is not a building or a use. | Yes; shop and tavern are the first supported category codes. |
-| **OperatesAt** | An authored statement that one establishment operates at one existing building. It is not a lease, title, or runtime occupancy fact. | Yes; a typed relation with its own stable ID. |
-| **Tenancy** | A separate party-to-place occupancy/contract relation with its own temporal semantics. It does not follow from operatesAt. | No. Party identity, scope, interval, and concurrent-tenancy rules need a separate decision. |
-| **Ownership** | A separate title relation. It does not follow from use, operation, possession, control, or jurisdiction. | No. Owner identity, time intervals, and any co-ownership/share semantics need a separate decision. |
-
-City 2 creates no party identity model. It cannot encode tenancy or ownership as free-text fields or infer them from an establishment link.
-
-### Proposed records and cardinalities
-
-| Record / edge | Cardinality and validation |
+| Concept / relation | Cardinality and rule |
 | --- | --- |
-| City profile → District | Zero or more districts. A persisted district has a nonempty name and at least one block membership. |
-| District ↔ Block membership | One membership record points to exactly one District ID and one existing Block ID. A District has one or more memberships; a Block may belong to zero or more districts. Membership is non-exclusive in this proposal and creates no boundary geometry. |
-| Building details → Building | Zero or one detail record per existing Building ID. It contains optional authored display name and description. There is no second Building identity. |
-| Building → Use | A Building may host zero or more Uses; each Use belongs to exactly one existing Building and has one nonempty purpose code/label. |
-| Establishment ↔ Building via OperatesAt | An Establishment may operate at zero or more Buildings; a Building may have zero or more Establishments. Each relation points to exactly one existing Establishment and Building. Duplicate identical endpoint pairs are rejected. |
-| Use ↔ Establishment | No direct edge in the first profile. A building’s uses and an establishment’s operating locations remain separate facts; implementation must not silently equate them. |
-| Tenancy / Ownership | No City 2 cardinality is admitted. Their endpoints and time/share cardinalities remain open for a later owner-reviewed contract. |
+| City profile → District | Zero or more. Each persisted District has a nonempty name and at least one membership. |
+| District ↔ Block | One DistrictMembership points to exactly one District and one existing Block. A District has one or more memberships. A Block may belong to zero or more Districts, so authored block groups may overlap. Each exact District–Block pair may appear once. |
+| BuildingDetails → Building | Zero or one authored details record per existing CityBuilding ID. The physical Building remains the City v1 footprint and lot reference. |
+| Building → Use | A Building may host zero or more Uses. Each Use references exactly one existing Building and has one purpose. A Building may host two distinct uses. |
+| Establishment ↔ Building via OperatesAt | An Establishment has zero or more premises; a Building has zero or more linked Establishments. Each OperatesAt row names exactly one existing Establishment and Building. Duplicate endpoint pairs are rejected. |
+| Use ↔ Establishment | No direct relation in this slice. Creating or linking an Establishment never adds, removes, or edits a Building Use. |
+| Tenancy / Ownership | Not represented or inferred. Party identity, temporal scope, occupancy and title/share rules need a separate contract. |
 
-**Product decision requested:** confirm whether district membership may overlap as above. If districts must partition City space, that is a different semantic and geometry contract and is outside this checkpoint.
+City v1 Building identity remains (baseDocumentId, CityBuilding ID). Authored identity is (authoringDocumentId, typed authored ID). Names, display order, seed, geometry, and parent IDs never derive authored IDs. Relation IDs remain stable across edits and Undo/Redo.
 
-Classifications are optional authored codes on a District. The first profile should use documented, case-sensitive codes (not display labels) with a short allowed set approved by Product. The precise initial vocabulary and localization/display labels remain to be selected; unknown future codes must not be silently relabeled. Names and descriptions are presentation text, never identifiers.
+### Immutable command boundary
 
-## 5. Minimal command boundary
+Domain commands are pure transformations over an exact CitySnapshot and AuthoringSnapshot. They receive all IDs from the caller; the command never silently allocates or regenerates IDs. Validation completes before publishing a new immutable authored revision. A rejected command leaves the active pair and all prior state intact.
 
-Commands are pure, immutable transformations over (CitySnapshot, AuthoringSnapshot). They validate all references and cardinalities before publication. A rejected command returns diagnostics and leaves both prior snapshots unchanged. Each successful command emits one new authored revision; the City v1 snapshot and geometry object remain the same.
-
-| Command | Effect |
+| Command | Contract |
 | --- | --- |
-| CreateDistrict(id, name, classifications, blockIds) | Create a named District and its initial typed block-membership records. Require at least one existing block for a saved valid profile. |
-| EditDistrict(id, name, classifications) | Change authored text/classification only. |
-| LinkBlockToDistrict(membershipId, districtId, blockId) / UnlinkBlockFromDistrict(membershipId) | Add/remove one exact typed membership. No geometry is created or changed. |
-| SetBuildingDetails(buildingId, name?, description?) | Add, edit, or remove the optional authored detail for that existing footprint. |
-| CreateUse(id, buildingId, purpose) / EditUse(id, purpose) / RemoveUse(id) | Add or change one typed building use. |
-| CreateEstablishment(id, name, kind, description?) / EditEstablishment(...) | Create or edit a shop or tavern record without creating a physical building. |
-| LinkEstablishmentToBuilding(relationId, establishmentId, buildingId) / UnlinkEstablishmentFromBuilding(relationId) | Add/remove one exact OperatesAt edge. It does not change Use, Tenancy, Ownership, or runtime occupancy. |
+| CreateDistrict(districtId, name, classifications, initialMemberships) | initialMemberships is a nonempty sequence of caller-provided (membershipId, existingBlockId) pairs. Reject duplicate membership IDs, duplicate block IDs in this District, or unknown blocks. |
+| LinkBlockToDistrict(membershipId, districtId, blockId) | Reject an existing exact District–Block pair, unknown IDs, and reused membership IDs. |
+| UnlinkBlockFromDistrict(membershipId) | Reject removal when that membership is the District’s last membership. |
+| DeleteDistrict(districtId, membershipIds) | Remove the District and exactly its listed memberships as one validated transaction. A partial edge deletion is rejected. |
+| SetBuildingDetails(buildingId, name?, description?) | Add/edit/remove optional authored details for an existing Building only. |
+| CreateUse(useId, buildingId, purpose) / EditUse(useId, purpose) / RemoveUse(useId) | Create/edit/remove one stable authored Use. |
+| CreateEstablishment(id, name, kind, description?) / EditEstablishment(...) | Create/edit a shop or tavern record. |
+| LinkEstablishmentToBuilding(relationId, establishmentId, buildingId) / UnlinkEstablishmentFromBuilding(relationId) | Add/remove one exact OperatesAt edge. No tenancy, title, runtime occupancy, or use mutation follows. |
 
-Delete commands for District, Use, or Establishment are permitted only when their relations are removed in the same validated transaction or already absent. Every removal is explicit. City geometry cannot be deleted or edited through City 2 commands.
+## 5. Open, Save, stale-pair, and publication behavior
 
-The Studio’s map and list continue to navigate existing typed City references. City 2 does not change Shared Viewport. A selected district reveals its existing member blocks using their existing rectangles only; it has no generated district outline or fabricated area. Selecting a linked Building or Establishment uses the City 1 active-snapshot selection/navigation contract. The authored source is labelled as such in inspectors.
+City 1 executable qualification remains a later Studio integration dependency. This semantic/profile and pure-domain/codec design does not wait for that qualification.
 
-## 6. Undo, Save, and reopen invariants
+| Operation | Required behavior |
+| --- | --- |
+| Open a different valid City | First resolve unsaved work in the current pair through Save, Discard, or Cancel. Cancel keeps the current pair. If Save fails, abort the switch and keep the current pair and unsaved edits. After the user resolves it, publish the new City with a matching companion, or publish the valid City geometry-only when the companion is missing, stale, invalid, or unsupported. A stale companion never carries the previous authored overlay onto the new base. |
+| Open an invalid new City file | Keep the current pair and its unsaved edits; show the City v1 decode error. Do not evaluate the adjacent companion. |
+| Reload the current pair | Decode the candidate pair before publication. If City or companion loading fails, retain the last valid displayed pair and all unsaved edits; show an actionable error. Never partially publish. |
+| Save the current pair | Capture the exact active pair and its authored revision. Revalidate the City and companion on disk immediately before replacement. Reject Save if the base file or companion changed since Open/last Save, if the in-memory callback refers to an older pair, or if the sidecar is mismatched/unsupported. Preserve the current displayed pair and unsaved edits, protect existing files, and report the conflict. |
+| Successful Save | Validate the whole authored profile, write a temporary sibling, then atomically replace/create only the companion. Preserve the .city.json bytes. Update the sidecar’s disk baseline after commit; preserve selection, navigation trail, and Undo history for the active pair. |
+| Open a replacement pair | Publish only after all applicable validation completes. Assign a new in-memory publication token and clear old selection, navigation trail, and Undo history. If the companion is absent or rejected, publish a new geometry-only pair and expose no authored overlay. |
 
-- Undo/Redo records authored revisions only. It restores prior authored IDs and relations exactly; it never calls the generator or reconstructs geometry.
-- Undoing a link removes only that relation. The City snapshot, geometry, v1 element IDs, generator origin, City file bytes, and City result digest remain identical.
-- Save validates the current City v1 base and authored profile, then atomically writes/replaces only the sidecar. A failed validation or pre-commit I/O error preserves the prior sidecar and current in-memory snapshots.
-- Reopen validates the original .city.json with the City v1 codec, then validates and binds the sidecar by document ID and result digest. It does not regenerate.
-- The acceptance case creates a district, a use, an establishment, and an OperatesAt link to an existing building; saves; closes; reopens both files; and verifies all authored IDs, references, City v1 IDs, origin, digest, geometry arrays, and source .city.json bytes. It then unlinks and undoes the association edit and verifies that only the authored revision changes.
-- A mismatch, unsupported sidecar, or failed Save preserves the last valid displayed City and authored snapshot and reports the exact diagnostic. There is no automatic rebind, regenerate, partial save, or silent discard.
+Save compares the current base file digest with the digest captured when opened and verifies its City document ID/result digest. It also compares the sidecar’s current file digest with its last observed baseline; for a newly created companion, the expected baseline is absence. Acquire a no-sharing write handle or equivalent guard before the final check and atomic replacement. If another process has the file open in a way that prevents the guard, classify Save as a conflict/failure without replacing it. No automatic merge, rebind, or overwrite is permitted.
 
-## 7. Implementation ownership and review sequence
+An active publication token binds the exact CitySnapshot instance, AuthoringSnapshot instance (or explicit absence), and session publication generation. Selection callbacks, map/list actions, navigation, commands, Save, Undo, and Redo must carry that token and reject if it is no longer active. Opening identical bytes again creates a new token; content hashes alone do not authorize an old callback. Each accepted command, Undo, and Redo publishes a new AuthoringSnapshot generation, so callbacks against the prior authored revision reject. Successful Save updates disk baselines without discarding the current in-memory pair or its undo history.
 
-If this design passes review and persistence choice is accepted, the bounded implementation should own only:
+## 6. Undo, Save/reopen, and data preservation
 
-- City.Core: typed authored IDs/records, immutable authored snapshot, command validation, reference/cardinality diagnostics. Keep geometry generation and v1 geometry validation unchanged.
-- City.ProjectFiles: the versioned companion codec and atomic single-file sidecar Save. Keep the City v1 codec and canonical fixtures unchanged.
-- City.Studio: authored-session commands, district/establishment/use list and inspectors, association navigation, authored-source labels, and Undo/Redo over authored revisions.
-- City.Tests, City.Studio.Tests, and applicable project lockfiles only if implementation adds a package (no package is proposed).
-- A later City 1 integration step consumes its snapshot-aware selection/navigation API. No Atlas shell, Atlas Viewer, Shared Viewport source, Simulation runtime, or unrelated project/locks are part of this file cut.
+Undo/Redo stores authored revisions only. It never calls the generator, mutates City v1 geometry, or reconstructs a footprint. Undo of an OperatesAt edit affects only that relation. Removing the last block from a District is rejected; deleting a District with its memberships is one transaction.
 
-Implementation order: freeze reviewed profile and cardinalities; add pure domain types/commands and focused tests; add codec and compatibility/failure tests; wire Studio selection/inspectors/Undo; then perform integrated City 1 consumer and native acceptance. The City 1 executable gate is an integration prerequisite for the UI-consumer claim, not for City 2 domain semantics or codec development.
+The acceptance workflow verifies:
+
+- A named District with an initial block membership, existing BuildingDetails, two distinct Uses, one named shop/tavern Establishment, and one OperatesAt link.
+- The exact City v1 file bytes, City result digest, document ID, origin, geometry arrays, and existing City v1 element IDs before and after all City 2 operations.
+- Close and reopen of the valid pair preserves every authored ID and exact reference without regeneration.
+- In the reopened session, unlink one premise and Undo that new edit. The exact relation and authored IDs return; the City v1 file and geometry remain unchanged.
+- Additional focused cases for multiple premises, no linked premises, overlapping district groups, duplicate membership rejection, and last-membership rejection.
+
+## 7. Implementation ownership and sequence
+
+Pure domain and codec work can be implemented and tested in an isolated City-only checkpoint after this successor receives the required independent review and Release authorization. It does not need to touch Studio UI or wait on native City 1 qualification:
+
+- City.Core: typed authored IDs/records, immutable AuthoringSnapshot, cardinality/reference rules, commands, and diagnostics. Keep City v1 generator, geometry types, and geometry validator unchanged.
+- City.ProjectFiles: closed companion codec, canonical writer/reader, digest validation, and guarded atomic companion Save. Keep the v1 project codec and fixtures unchanged.
+- City.Tests: domain, codec, v1 compatibility, and Save-failure coverage.
+- City.Studio and City.Studio.Tests: later integration only, consuming the accepted City 1 selection/navigation API and active pair token. Keep this ownership separate from domain/codec work.
+- Shared Viewport, Atlas shell/viewer, Simulation runtime, City v1 generation, and unrelated project/lock files are not owned by this slice.
 
 ## 8. Focused verification plan (not executed)
 
-**Domain**
+**Domain and identity**
 
-- Stable typed IDs survive edit, link/unlink, reorder, Save/Open, and Undo; names and order never produce IDs.
-- Every cardinality and duplicate-edge rule above has valid and invalid cases. Unknown target IDs and cross-base references fail without publishing a partial revision.
-- Multiple establishments can link to one existing Building; one establishment can link to multiple Buildings; multiple Uses remain separately identified.
-- No City command changes geometry, v1 IDs, document identity, origin, or digest.
+- Caller-provided IDs survive create/edit/link/unlink, reorder, Save/Open, and Undo/Redo.
+- CreateDistrict rejects no members, duplicate initial membership IDs, duplicate Block IDs for one District, and unknown blocks. District/Block pair uniqueness and last-membership protection are tested.
+- Domain and codec tests prove multiple/overlapping district groups, multiple Uses per Building, many-to-many OperatesAt with unique endpoint pairs, and zero-premise Establishments.
+- Rejected commands publish no partial revision. Every action against an old City/Authoring pair token is rejected, including reopening identical base and companion bytes.
 
 **Codec and persistence**
 
-- Golden City v1 files for seeds 0, -1, 21, and 42 open unchanged. Hash their source bytes before and after City 2 operations; the values must match exactly.
-- Canonical companion roundtrip preserves IDs and stable ordering. Negative cases cover malformed UTF-8/JSON, duplicate fields/IDs, unsupported version, noncanonical order/bytes, digest mismatch, invalid references, invalid cardinalities, size/depth limits, stale baseDocumentId/digest, and interrupted atomic replacement.
-- Missing companion opens as City v1 only. Invalid, stale, or future companion is diagnosed without hiding the valid City or overwriting the companion.
-- Failed commands and failed Save preserve the prior valid in-memory snapshots and existing companion bytes.
+- Golden City v1 documents for seeds 0, -1, 21, and 42 retain exact original bytes, IDs, origin, and geometry through City 2 domain, codec, Save/Open, and Undo tests.
+- Companion shape/value tests cover every required and optional field, order, string normalization/limits, all five classification codes plus unclassified, UUID spelling, duplicates, invalid references, unsupported schema, malformed UTF-8/JSON, digest changes to each bound field, noncanonical bytes, byte/depth limits, and stale base ID/result digest.
+- Open tests distinguish a new base with a rejected companion (new geometry-only pair) from a failed reload of the current pair (retain last valid authored state and unsaved edits).
+- Save tests change the City base or sidecar on disk after Open and verify rejection before replacement, retention of current unsaved edits, and protection of the changed file. Test expected-absent sidecar becoming present before Save.
+- Atomic replacement failures preserve the prior sidecar and current pair.
 
-**Studio**
+**Studio integration after City 1 consumer qualification**
 
-- Create and inspect a District, select its member block, navigate from Building to linked Establishment and back, and preserve focus/selection through supported City 1 navigation.
-- Verify map selection uses only existing City geometry and never draws district or building geometry beyond the City v1 footprint.
-- Save/reopen and undo a link; assert all City v1 identities, origin, digest, geometry, and source bytes remain unchanged.
+- Run the first walkthrough above, including return navigation, Save/reopen, unlink, and Undo in the reopened session.
+- Confirm map actions use existing City geometry only, district membership highlights existing blocks, and no district boundary or area is fabricated.
+- Verify displayed statuses distinguish geometry-only, matching authored pair, stale companion, unsupported companion, failed current-pair reload, and failed Save.
+- Exercise multiple and zero premises in focused UI cases.
 
-No tests, restore, build, publish, Studio launch, or native acceptance were run for this design candidate.
+No implementation, restore, build, tests, publish, Studio launch, or native acceptance was performed for this design revision.
 
-## 9. Decisions and gates
+## 9. Review and handoff state
 
-Before City 2 implementation begins, Product/Architecture review must settle:
+Product Architect’s PASS recommendations are incorporated. Architecture General’s three exact-tip findings on the prior candidate have been addressed. The City 1 selection/navigation behavior remains a Studio integration dependency; City 1 executable qualification does not gate pure domain or codec work.
 
-1. Whether a sibling companion is acceptable, or a single-file schema 2 is required.
-2. Whether District membership may overlap; this candidate permits it and restricts members to existing Blocks.
-3. The first District classification vocabulary and whether classifications are free-form or controlled codes.
-4. Whether the proposed typed Use and OperatesAt distinction fits the intended shop/tavern workflow. Tenancy and Ownership remain excluded either way.
-5. The supported City 1 consumer selection/navigation API and its executable qualification for Studio integration.
-
-This is a reviewable design candidate, not an implementation approval. No SIMULATION_ARCHITECTURE.md, City product source, schema, lockfile, or test has been changed by this design task.
+Submit this immutable successor for fresh Architecture General exact-tip review and Product Architect confirmation. City 2 implementation remains unauthorized pending the existing review/Release process. No SIMULATION_ARCHITECTURE.md, City product source, City v1 schema, lockfile, or test has been changed.
