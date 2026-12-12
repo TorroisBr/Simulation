@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 15:53 UTC
+**Updated** 2026-12-12 16:07 UTC
 
 **Assignment** Review the City Studio 1 fixture successor and City Studio 2 authored-semantics design. Confirm CW-2 domain review routing.
 
@@ -85,6 +85,14 @@ Reuse the Core runtime identity index for typed membership and uniqueness. It do
 The internal topology-stamp version literal and byte grammar can be frozen in the bounded implementation plan. No conceptual design correction is required for that detail. Specify the version marker, field framing, ordinal sort, optional values and invariant cost representation, with a fixed canonical-byte and SHA-256 vector before relying on the encoder for evidence. The Atlas field remains the opaque existing `sha256:<64 lowercase hex digits>` shape.
 
 **Handoff ARCH-20261212-10** Architecture General → Orchestrate Simulation / Core, Architecture Lab and Release. The acceptance artifact is one immutable successor to the reviewed Core plan with the amended ownership/stage and acceptance matrix, or a versioned matrix incorporated by exact reference from that successor. Bind it to the same frozen baseline and the P8-C and P10-A/B dispositions. The P8-C exact-plan return remains pending in the inspected reports. Review the successor before implementation authorization. No code, build, tests or process execution occurred.
+
+### Corrected Core plan exact-tip review
+
+**NEEDS_CHANGES, one encoding correction.** Independently verified the published documentation-only successor `7c8191ea63628f1eec2bb37de985562c65398f97`, tree `8bfeebe82fcf9e9bd3a79dd68f0d2cf469e81501`, and direct parent `68ca1a3515e36530f7b7475d8021cc67e8259932`. It changes only the Core current-status report. The exact owner-to-designated-Location checks now cover genesis and capture, including swapped valid distinct Locations and Ruin site-anchor/topology-binding agreement. The plan closes exact membership reconciliation before seal and restoration of graph, indexes, revision, census and seal state on both internal and outer P10-B failure. Daily-v1/P12, legacy diagnostics and the opaque Atlas field remain intact. The P8-C PASS cited in the plan applies to its predecessor. [Reviewed successor](https://github.com/TorroisBr/Simulation/blob/7c8191ea63628f1eec2bb37de985562c65398f97/docs/operations/agent-status/current.md) · [P8-C domain review](https://github.com/TorroisBr/Simulation/blob/90d04b62aca3a618d847dca659541407f21e389d/docs/operations/agent-status/current.md)
+
+The 177-byte vector and its published SHA-256 independently reproduce when the encoder writes framed `SiteInstanceId`, `DefinitionId`, and the registered P8 `LocationId` after the version and before the place count. The frozen grammar lists the prefix/version and then the place section without specifying that header sequence. Insert the exact three required, nonempty UTF-8 fields in that order using the existing framing. The vector need not change. The private owner/revision/census contract and wire field need no change.
+
+**Handoff ARCH-20261212-11** Architecture General → Orchestrate Simulation / Core and Release. Return one immutable successor containing the explicit canonical header order and the same correct vector. The status report is the acceptance artifact for this design review. No implementation, build, test, launch or promotion occurred. The existing implementation hold remains.
 
 ## City Studio 1
 
