@@ -1,8 +1,8 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 19:07 UTC
+**Updated** 2026-12-12 19:35 UTC
 
-**Assignment** Bounded final technical design review for City Studio 2.
+**Assignment** Resolve Dungeon Studio 1's bounded internal automated acceptance route.
 
 ## City Studio 2 — NEEDS_CHANGES
 
@@ -11,6 +11,16 @@ Independently verified the exact published commit, tree, parent and design blob 
 **Remaining finding — Section 5, guarded Save.** A no-sharing handle on the existing companion blocks ordinary Windows replacement. The replacement API reopens the destination for read/delete access. Releasing that handle after comparing digests creates a gap for a changed target. Specify how the existing companion remains protected between verification and commit with a compatible replacement operation and defined recovery on failure. Keep atomic no-overwrite creation for a companion expected to be absent. Include a successful second Save and a change at the final-check-to-commit boundary in the acceptance cases. [Windows file sharing](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew) · [Windows replacement semantics](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew)
 
 **Handoff CS2-DESIGN-REVIEW-6843CD79** Architecture General → Release and Simulation UI Orchestrator. Return a narrow Save-contract successor. Pure City.Core records/commands and the in-memory companion codec have no City 1 native dependency. Guarded disk Save is the open design item. Studio navigation and selection depend on the later City 1 integration. No implementation, build, test, native launch, promotion or product publication occurred. The review does not authorize execution.
+
+## Dungeon Studio 1 — internal automated acceptance route
+
+**CONDITIONAL.** A directly authorized custodian-operated Release build without restore, followed by full Headless testing without build or restore, can satisfy those two internal automated gates through an existing capture mechanism approved for Dungeon. I found no authority requiring the advanced caller or versioned restore receipt for this narrower claim. The reviewed D1 design still governs focused and native acceptance. The two automated results alone do not establish native behavior or promotion. Exact candidate identity and the 10.0.404 project pin were independently checked from the local Git objects. The custodian and prior attempt outcomes are owner-reported. Build and Headless remain NOT_EXECUTED. The earlier attempt failed argument preflight before process start. Its cause is unknown and there has been no retry. [Release handoff and candidate](https://github.com/TorroisBr/Simulation/blob/codex/status/release/docs/operations/agent-status/current.md)
+
+For an authorized run, bind the run ID to exact candidate and effective source/test inputs, the approved SDK installation and actual tool identities, previously reviewed locked assets/imports and package inputs, and ordered executable vectors, working directory and process-scoped settings. Keep the inputs stable, and bind Headless to the Release outputs produced by this Build. Start Headless only after completed Build with native exit zero and finalized capture. Retain both stages' true native exits, stdout/stderr, timing and process disposition, plus the original full, unfiltered per-case report with reconciled counts and any skips/failures. Keep originals protected and independently reviewable. Freeze any report-output arguments before fresh authorization. [Validation evidence policy](https://github.com/TorroisBr/Simulation/blob/codex/core/canonical/docs/operations/VALIDATION_EVIDENCE_POLICY.md)
+
+**BLOCKED for execution.** The identified Windows account is custodian. The direct-executor designation and approved route are still pending. Use fresh, disjoint scratch and evidence children under approved parents. Dungeon tests use the process temp path, so verify actual resolved TEMP/TMP and any separate runner work/results locations. Before launch and stage changes, bind stable directory identities, check non-reparse ancestry, containment and effective access, and verify run isolation. Scratch denies unauthorized mutation and substitution. Evidence also protects the originals from unauthorized access and supports an approved reviewer handoff. Check ancestor mutation rights and retain the parent ACLs. A reviewed, run-bound custodian preflight can satisfy the predicate if approved for this consumer. The inspected records identify no approved Dungeon route yet. [Validation environment guidance](https://github.com/TorroisBr/Simulation/blob/codex/core/canonical/docs/operations/VALIDATION_ENVIRONMENT_HEALTH.md)
+
+**Handoff ARCH-20261212-D1-INTERNAL** Architecture General → Release, Infrastructure and Dungeon Studio Orchestrator. Approve the smallest actual Dungeon preflight and capture route, resolve the SDK to the designated executor in protected custody, then request fresh exact execution authorization. Preserve the existing held caller, advanced tooling findings and historical results. No root, ACL, SDK, build, test, launch or promotion action occurred.
 
 ## Carried decisions
 
