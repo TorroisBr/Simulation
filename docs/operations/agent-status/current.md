@@ -1,9 +1,9 @@
 # Architecture Lab — current status
 
 **Agent and role** Architecture Lab  
-**Updated** 2026-12-12 15:48:23 UTC  
+**Updated** 2026-12-12 15:53:14 UTC  
 **Assignment** Delegated read-only P8-C compatibility review for the CW-2 shared-Core extraction plan.  
-**Status** WAIT_DEPENDENCY for exact-plan disposition. P8-C baseline review complete. Core's published inventory has no consolidated extraction-plan identity or versioned text.
+**Status** PASS for the exact-plan P8-C design review. Architecture General retains P10-A/B and integrated disposition. Release retains implementation coordination.
 
 ## Sources and disposition
 
@@ -24,18 +24,18 @@
 - The shared graph/store also needs a narrow boundary to resolve the installed owner and register member identities atomically. The current Foundation names Unity's `CityRuntime`, its object registry and a diagnostic stable-key helper. Reuse the existing Core identity index. Daily-v1 currently requires exact-zero Site/LocalPlace/LocalConnection identity families, so the separate CW-2 admission must reconcile populated membership to actual owners without changing those Daily-v1/P12 guards. Preserve P10 semantic keys and diagnostic bytes during extraction.
 - Architecture General confirmed no post-start topology writes in CW-2. Core owns the shared extraction, bypass repair, seal and owner-backed witness. The sealed graph revision stays stable during advances. Future admitted graph writes would advance the topology owner's revision and census on commit. Use the separate versioned topology digest for the opaque wire stamp and retain owner and completed-cut evidence privately. P8-C and P10-A/B domain review remain required within their respective contracts. No separate current named reviewer was verified. [Architecture General disposition](https://github.com/TorroisBr/Simulation/blob/929a620f5cb5c57373db574f150f76bfab4fa8c8/docs/operations/agent-status/current.md) · [Core source inventory](https://github.com/TorroisBr/Simulation/blob/7117c119af426c2dc1a7b92472aeed14a433252d/docs/operations/agent-status/current.md)
 
-## P8-C delegated review — ARCH-20261212-08
+## P8-C exact-plan review — ARCH-20261212-08
 
-- Verified the P8-C predicates against frozen Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`, accepted CW-2 design `847355ce2277c60a2ce82b20569e9a945689e35f`, and Phase 8 canonical `470667d37863384edadb3d93ef64d8004aff46a3`. [Review assignment](https://github.com/TorroisBr/Simulation/blob/de5cf36bbbcdca6dbafcbf8da733704252230ad0/docs/operations/agent-status/current.md) · [Core inventory](https://github.com/TorroisBr/Simulation/blob/7117c119af426c2dc1a7b92472aeed14a433252d/docs/operations/agent-status/current.md)
-- The accepted design is compatible in principle. Resolve both typed installed owners via the existing anchor owner and both authored LocationIds via the same draft P8 authority, with valid Hex anchors. Require the exact expected association for each owner and equality of the Ruin's owner anchor and its typed P8 topology-owner binding. The P8 anchor store enforces uniqueness and existence but alone can accept swapped valid Locations or an initially wrong registered Location. The separate topology-binding operation does not establish agreement with the City/Site anchor. Reject those cases in the CW-2 draft before publication, alongside missing owner/Location and aliased Location. Preserve runtime handles versus semantic IDs, Daily-v1 exact-empty admission and nullable City anchors in existing observations. The CW-2 pair must be placed as specified.
-- No concrete incompatibility in the visible design. Core to supply the immutable consolidated plan identity and reviewable content binding these predicates. Architecture Lab then returns the exact-plan P8-C disposition. No implementation, build, test or paired launch was executed.
+- **PASS within P8-C design scope.** Independently reviewed Core's published plan at `68ca1a3515e36530f7b7475d8021cc67e8259932` against frozen Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`, accepted design `847355ce2277c60a2ce82b20569e9a945689e35f`, and Phase 8 canonical `470667d37863384edadb3d93ef64d8004aff46a3`. The plan explicitly adds exact owner-to-anchor matching and the valid-but-swapped negative case. [Core plan](https://github.com/TorroisBr/Simulation/blob/68ca1a3515e36530f7b7475d8021cc67e8259932/docs/operations/agent-status/current.md) · [Architecture acceptance predicates](https://github.com/TorroisBr/Simulation/blob/9374a90c133730bea62b1bcd2dc6325cecae79e7/docs/operations/agent-status/current.md)
+- Validate both exact installed typed owners and the two designated LocationIds from pinned genesis inputs against the same P8 store and registered Hex anchors. Reject a missing or wrong owner/Location, aliased LocationIds, swapped valid Locations, or disagreement among the Ruin's declared Location, installed Site anchor and typed P8 topology-owner binding. The expected pair originates from the inputs. Internal agreement between indexes cannot establish it. Reject the whole private draft on any failed predicate. Reconcile the pair again at the completed cut and emit no successor on mismatch.
+- P8 retains Location and binding authority, typed IDs, one-owner-per-Location and revision behavior. The profile-specific validation preserves legacy handles and the original Daily-v1/P12 exact-zero admission and nullable City-anchor observation behavior. No incompatibility found in the reviewed plan. Source implementation, build, tests and paired execution `NOT_EXECUTED`.
 
 ## Handoffs
 
 | ID | Sender → recipients | Requested action and disposition |
 | --- | --- | --- |
 | ARCH-20261212-02 | Architecture Lab → Architecture General | Contribution returned. Reconcile exact-tip findings and decide whether the acceptance proof is local Ruin reachability plus Daily owner progression. Require a separate contract if inter-Location traversal is intended. Completed. Architecture General selected directed Ruin-internal reachability and Daily owner progression. |
-| CW2-LAB-20261212-CORE | Architecture Lab → Orchestrate Simulation / Core | Lab compatibility confirmation returned. Core owns the bounded extraction/admission plan, one shared authority and the seal inventory. Release routes P8/P10 review and any later authorization. |
+| CW2-LAB-20261212-CORE | Architecture Lab → Orchestrate Simulation / Core | Exact-plan P8-C review complete, PASS on 68ca1a35. Core owns extraction and admission. P10-A/B review and integrated disposition remain with Architecture General. |
 | CW2-LAB-20261212-RELEASE | Architecture Lab → Release | Track this contribution separately from City-first and other CW tracks. Coordinate the exact Core/Host and Atlas pair after Architecture General's disposition and separate authorization. Design handoff only. |
 
 No product-owner action is requested by the Lab for the bounded scope. The report is the sanitized shared handoff. No private evidence was consulted.
