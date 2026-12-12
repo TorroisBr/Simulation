@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 15:44 UTC
+**Updated** 2026-12-12 15:49 UTC
 
 **Assignment** Review the City Studio 1 fixture successor and City Studio 2 authored-semantics design. Confirm CW-2 domain review routing.
 
@@ -61,6 +61,16 @@ Core validates and encodes one sealed site graph. Bind the stable SiteInstanceId
 **Handoff ARCH-20261212-08** Architecture General → Release and Orchestrate Simulation / Core. Core supplies the single extraction plan. Architecture Lab is the bounded P8-C reviewer for this seam. Return one source-bound compatibility disposition on registered Locations, exact City/Site owner-to-Location and anchor binding, and rejection of missing, wrong or aliased Locations. This is a delegated review under the existing P8-C contract. Architecture General retains the bounded P10-A/B review and global reconciliation. Its return will bind the same plan to stable authored identities and directed graph semantics, P10-A wrapper and output compatibility, and P10-B staged publication, rollback and Daily-v1 exclusion.
 
 Each return should name the exact plan and source identities, reviewed predicates and any concrete incompatibility. The current Core and Lab inventory shows no material domain contract conflict. The populated-owner census, sealed write routes and compatibility with both existing P10 callers must be accounted for by the exact extraction plan. Release records routing and the resulting status. No further broad design cycle or implementation authorization follows.
+
+### P10-A/B compatibility disposition
+
+**PASS for the bounded design and source inventory.** Architecture General independently inspected the immutable frozen Core source, the submitted extraction/seal plan, and existing Phase 10 and Daily-v1 compatibility authority. The P10-A authored Ruin retains its existing site and member key derivations, entry and directed Entrance → Courtyard → Inner Chamber graph, absent type representation and existing diagnostic bytes. Keep the Unity wrapper's one-Location contract. The Connected World draft supplies its separately validated Ruin Location to the shared composition. Rejected genesis discards the entire private draft.
+
+P10-B keeps prepared generation and identity rules. Preserve its ordered commit through spatial runtime, site identity, site store, site anchor, P8 topology binding and topology store, followed by reverse rollback on failure. The topology-store step must atomically publish both its graph/index changes and any new revision, census or seal state. Restore their exact prior values both on an internal step failure and on later outer rollback. Preserve the existing identity batch and its nonempty single revision increment. The test callbacks remain fault-injection points. Extend the existing internal and outer failure tests to cover any new owner state when implementation is authorized.
+
+Reuse the Core runtime identity index for typed membership and uniqueness. It does not resolve owner objects or prove the topology. Resolve the exact installed City owners and Site-store entries through narrow lookups, validate P8 bindings separately, and reconcile the complete exact Site/LocalPlace/LocalConnection sets against the topology owner before sealing. Reject collisions, missing or extra members, wrong families or owners, and dangling endpoints. Keep the existing Daily-v1 zero-family predicates and P12 hydration gate. Existing guarded writers retain their behavior outside CW-2. CW-2 rejects direct and guarded graph writes after its genesis seal. [Phase 10 State](https://github.com/TorroisBr/Simulation/blob/codex/phase10/canonical/docs/PHASE10_STATE.md) · [Core status](https://github.com/TorroisBr/Simulation/blob/codex/status/core/docs/operations/agent-status/current.md)
+
+**Handoff ARCH-20261212-09** Architecture General → Orchestrate Simulation / Core and Release. P10-A/B domain review complete with no material design incompatibility. Carry the publication and rollback obligations into Core's merged extraction plan. P8-C disposition and merged-plan Architecture review remain pending. No implementation or executable validation occurred.
 
 ## City Studio 1
 
