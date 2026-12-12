@@ -2,9 +2,9 @@
 
 **Updated:** 2026-12-12 (São Paulo)
 
-**Assignment:** Bounded read-only Core seam and owner reconciliation for Connected World CW-2.
+**Assignment:** CW-2 shared-Core topology seam design and Architecture review handoff; implementation held.
 
-**Status:** The source inventory and consolidated extraction/seal/compatibility/acceptance plan are complete. Architecture General has assigned Architecture Lab to review P8-C Location/City-Site binding compatibility and retained P10-A/B identity, graph, publication and rollback review. Those dispositions are pending. Implementation is held until both reviews and the Architecture integration disposition are complete. No product implementation, build, test, or process launch occurred.
+**Status:** A single immutable successor to the consolidated CW-2 plan is recorded below. Architecture Lab's exact-plan P8-C review is **PASS/no incompatibility**. Architecture General's review of predecessor plan `68ca1a3515e36530f7b7475d8021cc67e8259932` was **NEEDS_CHANGES**; its bounded owner-binding, rollback-stage, and topology-stamp findings are incorporated below. Fresh exact-tip Architecture General integration review is pending. Implementation remains held. No product implementation, build, test, or process launch occurred.
 
 ## Baseline and authority
 
@@ -24,7 +24,7 @@
 ## Additional identity/admission constraint
 
 - `LocalTopologyFoundation.cs` also depends on Assets `CityRuntime`, `RuntimeIdentityRegistry`, and the diagnostic stable-key helper. The Unity registry wraps the shared Core `DailyV1RuntimeIdentityIndex` but adds typed object lookup/registration. The shared boundary must resolve installed City/Site owners and atomically register/remove local member identities without taking Assets types as dependencies; preserve stable-key bytes.
-- `DailyV1SelectedRuntimeOwnerGraph` requires exact-zero ExplorableSite, LocalPlace, and LocalConnection identities, and the Daily advance path records those owner sections as explicitly empty. Do not weaken those guards. Connected World needs separate closed admission with exact owner-to-topology membership/census validation over the existing Core identity index. The specific stage/admission composition is part of the pending P10-A/B plus Architecture integration review.
+- `DailyV1SelectedRuntimeOwnerGraph` requires exact-zero ExplorableSite, LocalPlace, and LocalConnection identities, and the Daily advance path records those owner sections as explicitly empty. Do not weaken those guards. Connected World needs separate closed admission with exact owner-to-topology membership/census validation over the existing Core identity index. The corrected stage/admission and rollback sequence is specified in the immutable successor below and remains subject to fresh Architecture General integration review.
 
 ## Architecture disposition and bounded design
 
@@ -38,7 +38,46 @@ Architecture General confirmed:
 - P8-C anchor negative: with two otherwise valid, distinct registered Locations, swapping the City and Ruin owner-to-Location bindings must reject. Uniqueness/cardinality alone is insufficient; the selected owner-to-anchor association must match exactly. This is a test predicate only and does not change P8 or Daily-v1.
 - Architecture General's final `topologyStamp` decision: use a separate versioned canonical Core encoding; treat the existing diagnostic rows as the field/order reference only and keep their legacy bytes unchanged. Hash one validated sealed site graph. Include encoding version, stable site/definition IDs, registered P8 LocationId, places, parent/entry facts, and directed connections with traversal costs and optional type IDs. Sort place and connection records ordinally by stable semantic ID and use those IDs for parent/endpoint references. Reject invalid, missing, duplicate, or dangling identities before hashing. The private same-cut witness carries installed runtime owner, topology revision, census, and mutation epoch; Atlas receives only `sha256:<64 lowercase hex digits>`.
 
-Architecture General assigned Architecture Lab to review P8-C registered Location and typed City/Site anchor compatibility, and assigned itself to review P10-A/B authored identity, directed graph, publication/rollback, and existing-caller compatibility. Those exact-tip domain dispositions are pending. The shared owner/identity adapter and the separate ConnectedWorld membership/census path must preserve P8/P10 contracts and Daily-v1 exact-zero admissions.
+Architecture Lab's exact-plan P8-C registered-Location and typed City/Site anchor compatibility review is **PASS/no incompatibility**; it specifically accepts rejecting swapped otherwise-valid distinct Locations. Architecture General's P10-A/B domain compatibility disposition remains **PASS**, while its integrated exact-plan readiness review of predecessor `68ca1a3515e36530f7b7475d8021cc67e8259932` is **NEEDS_CHANGES**. The corrected owner-boundary, stage, and rollback details are recorded below for fresh exact-tip integration review. The shared owner/identity adapter and separate ConnectedWorld membership/census path must preserve P8/P10 contracts and Daily-v1 exact-zero admissions.
+
+### Corrected consolidated Core plan successor
+
+**Predecessor disposition:** Architecture General exact-plan review was **NEEDS_CHANGES**; the current successor's integrated review is **PENDING**. The immutable plan remains bound to frozen noncanonical Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`. Architecture Lab's P8-C exact-plan review is **PASS/no incompatibility** (report commit `90d04b62aca3a618d847dca659541407f21e389d`). The successor resolves the exact Architecture General findings without changing product files or authorizing implementation.
+
+#### Pinned owner-to-Location binding at genesis and capture
+
+- Genesis inputs designate the exact existing City owner and authored Ruin owner and their respective registered P8 LocationIds. At genesis, resolve each installed typed owner and require its P8 owner-to-Location binding to equal that owner's designated input. Resolve both through the same P8 authority and require both registered and distinct. Perform these exact comparisons even if both Locations are valid/distinct and the internal indexes agree.
+- The City remains the existing unanchored Daily-v1 fixture, but this proof gives it an explicit designated P8 owner-to-Location association. The Ruin Site anchor LocationId must equal both the topology owner's P8 binding and the designated Ruin LocationId.
+- Reject missing or wrong owners; missing, unregistered, aliased, or valid-but-wrong Locations; Site-anchor/topology-binding mismatch; and swapping the two valid designated Locations. Uniqueness/cardinality and internally consistent indexes alone do not establish the pinned association.
+- Repeat exact owner-to-designated-Location checks at completed-cut capture against the same pinned genesis inputs. A mismatch during genesis discards the whole private draft; a mismatch during capture emits no successor. Existing City anchors may remain null outside this explicit CW-2 association. P8, Daily-v1, and P12 semantics stay unchanged.
+
+#### Exact admission, seal, and rollback stages
+
+- Before seal, reconcile the exact populated `Site`, `LocalPlace`, and `LocalConnection` identity sets against installed typed owners, topology membership, graph references, and the Core identity index. Reject missing, extra, duplicate, wrong-family, wrong-owner, or dangling members.
+- Seal the full genesis roster, anchors, and graph only after those checks pass. The Connected World profile rejects post-start topology writes through direct and guarded mutation routes. Keep Daily-v1's existing exact-zero site/topology admission unchanged.
+- If the internal P10-B topology-store publication step fails, restore the exact prior graph, member indexes, topology revision, census sections, and seal state. Apply the same restoration if a later outer transaction/journal step fails after topology publication. Successful publication commits graph/index/revision/census/seal coherently. Extend fault-injection coverage for both failure points; the existing journal alone does not prove rollback of newly introduced owner state.
+
+#### Frozen topology-stamp encoding proposal
+
+Freeze and test these canonical bytes before relying on the stamp for evidence. Preserve existing diagnostic serialization bytes; Atlas treats the new field as opaque `sha256:<64 lowercase hex digits>`.
+
+- Prefix: eight ASCII bytes `SIMLTOP\0`, followed by unsigned 16-bit big-endian version `1`.
+- String framing: strict UTF-8 bytes, no BOM and no Unicode normalization; each string is unsigned 32-bit big-endian byte length followed by those exact bytes. Required semantic IDs are nonempty. Optional type IDs and root-parent values are empty strings.
+- Place section: unsigned 32-bit big-endian count; records ordered ordinally by `SemanticId`. Each record is byte tag `0x50`, framed `SemanticId`, framed optional `TypeDefinitionId`, framed `ParentSemanticId`, then one `IsEntryPoint` byte (`0` or `1`).
+- Connection section: unsigned 32-bit big-endian count; records ordered ordinally by `SemanticId`. Each record is byte tag `0x43`, framed `SemanticId`, `OriginSemanticId`, and `DestinationSemanticId`, four big-endian bytes of IEEE-754 binary32 traversal-cost bits, then framed optional `TypeDefinitionId`. Reject nonpositive or nonfinite cost values before encoding.
+- Before hashing, reject empty/duplicate semantic IDs, missing or dangling parent/endpoints, parent cycles, malformed encodings, invalid graph structure, and count/length overflow. References resolve only to the exact unique semantic IDs. The private same-cut witness—not the digest—carries installed runtime owner, owner revision, census, and mutation epoch.
+
+Reference vector for the encoder test: SiteInstanceId `site-001`, DefinitionId `definition-ruin-001`, registered LocationId `location-002`; places `entry` (no type, root, entry point) and `interior` (type `room-type`, parent `entry`, not an entry point); one directed connection `edge-entry-interior` from `entry` to `interior`, cost `1.0f`, no type. Expected canonical length is 177 bytes; hex `53494d4c544f5000000100000008736974652d30303100000013646566696e6974696f6e2d7275696e2d3030310000000c6c6f636174696f6e2d303032000000025000000005656e7472790000000000000000015000000008696e746572696f7200000009726f6f6d2d7479706500000005656e74727900000000014300000013656467652d656e7472792d696e746572696f7200000005656e74727900000008696e746572696f723f80000000000000`; expected SHA-256 `c9b5c43a95dec8abb8919fc8f5f7f41d7849268294e1fd743e57846b387900a4`. This vector is a design-time reference, not a product test; freeze it in the implementation tests before relying on the encoder.
+
+#### Focused acceptance sequence
+
+1. Compose the fixed existing unanchored City and one authored P10-A Ruin in a private draft, with their exact designated distinct registered P8 Locations. Cover missing/wrong owner, missing/aliased/unregistered/wrong Location, Ruin Site-anchor mismatch, and the swapped-valid-Location case. Genesis rejection leaves no partial draft.
+2. Require directed Ruin-internal entry-to-required-interior reachability. Before seal and at each completed cut, validate exact populated membership, pinned owner-to-Location pairs, same-cut owner/revision/census witness, and topology digest. Post-genesis direct and guarded writes reject.
+3. Inject internal P10-B store failure and later outer rollback; verify prior graph, indexes, revision, census, and seal state are restored exactly.
+4. Run two pinned fresh sequences through Day 1–3. Equivalent graphs yield the same canonical bytes independent of enumeration order; semantic graph changes change the digest; invalid inventories fail closed. Confirm real same-owner Day 1→2 Market stock progression with matching revision/P12 census and coherent Day 3.
+5. Keep the separate nonpersistent profile and its closed `geography/v1`, `cities/v1`, and `explorable-sites/v1` capabilities. Do not modify Daily-v1/P12. City-to-Ruin travel, persistence, population, and broader query infrastructure remain excluded.
+
+**Next action:** request a fresh exact-tip Architecture General integration review of this corrected plan. Until that review passes, CW-2 implementation, build, test, Host/Atlas/Unity execution, promotion, and Phase closure remain unperformed and held.
 
 ## Separate CW-3 status
 
@@ -48,6 +87,6 @@ Architecture General assigned Architecture Lab to review P8-C registered Locatio
 
 ## Validation and next action
 
-- CW-2 build/tests/Host/Atlas execution: **NOT_EXECUTED** for this read-only audit.
-- No Core product source was changed; no candidate, promotion, or Phase closure resulted.
-- Next: complete P8/P10 source-owner review of the sent mutation-route and shared-source inventory, then return the bounded design handoff and any incompatibility before implementation planning. No implementation or execution is authorized by this checkpoint.
+- CW-2 build/tests/Host/Atlas execution: **NOT_EXECUTED**. This update is documentation-only.
+- No Core product source was changed; no product candidate, promotion, or Phase closure resulted.
+- P8-C exact-plan review: **PASS/no incompatibility**. Architecture General exact-plan review of predecessor `68ca1a3515e36530f7b7475d8021cc67e8259932`: **NEEDS_CHANGES**. Its corrections are recorded above; fresh exact-tip Architecture General integration review is pending. Implementation remains held.
