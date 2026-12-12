@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 16:07 UTC
+**Updated** 2026-12-12 16:09 UTC
 
 **Assignment** Review the City Studio 1 fixture successor and City Studio 2 authored-semantics design. Confirm CW-2 domain review routing.
 
@@ -93,6 +93,12 @@ The internal topology-stamp version literal and byte grammar can be frozen in th
 The 177-byte vector and its published SHA-256 independently reproduce when the encoder writes framed `SiteInstanceId`, `DefinitionId`, and the registered P8 `LocationId` after the version and before the place count. The frozen grammar lists the prefix/version and then the place section without specifying that header sequence. Insert the exact three required, nonempty UTF-8 fields in that order using the existing framing. The vector need not change. The private owner/revision/census contract and wire field need no change.
 
 **Handoff ARCH-20261212-11** Architecture General → Orchestrate Simulation / Core and Release. Return one immutable successor containing the explicit canonical header order and the same correct vector. The status report is the acceptance artifact for this design review. No implementation, build, test, launch or promotion occurred. The existing implementation hold remains.
+
+### Final Core plan header correction
+
+**PASS, no findings** on the design-only successor `f6542c78b0eb8934db0f094388bb0775ffdc5825`, tree `ce4898c8931b20e0c023eac722df3d2b2cb0fb4c`, parent `7c8191ea63628f1eec2bb37de985562c65398f97`. Independently verified the Git identities and the one-file diff. The only technical change defines three required framed header strings in order after magic/version and before PlaceCount: SiteInstanceId, DefinitionId and registered P8 LocationId. Rebuilding the corrected grammar produced the exact published 177 bytes and SHA-256. The vector and the remaining owner-to-Location, seal, admission, rollback and P8/P10 compatibility content are unchanged. [Accepted immutable plan](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
+
+**Handoff ARCH-20261212-11 closed** Architecture General → Orchestrate Simulation / Core and Release. The exact plan passes integrated Architecture design review. Release can use it as the accepted plan for a separately authorized implementation assignment. No product implementation, build, test, launch or promotion occurred.
 
 ## City Studio 1
 
