@@ -1,41 +1,45 @@
 # Orchestrate Simulation / Core — current status
 
-**Agent/role:** Orchestrate Simulation / Core
+**Updated:** 2026-12-12 (São Paulo)
 
-**Updated:** 2026-12-12 14:06 UTC
+**Assignment:** Bounded read-only Core seam and owner reconciliation for Connected World CW-2.
 
-**Assignment:** Read-only CW-3 population-profile status reconciliation and handoff.
+**Status:** Core source inventory is complete. Architecture General confirms the first-proof boundary and owner/witness requirements. The source handoff has been sent to Architecture General and Architecture Lab for P8/P10 contract review. No product implementation, build, test, or process launch occurred. The current task is design and ownership reconciliation only.
 
-**Status:** Producer source candidate identified; paired consumer and production Net10 Host response qualification are not established by the current published records. No build, test, restore, or process launch occurred for this reconciliation.
+## Baseline and authority
 
-## CW-3 candidate and source contract
+- Frozen development baseline: Core commit `6a4ec56d8baeb7b90ae71d951fa05980d23b4226`, tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`. It remains noncanonical.
+- The approved first proof is the existing unanchored City plus one authored P10-A Ruin in a private draft at two distinct registered P8 Locations; prove directed Ruin-internal entry-to-interior reachability; discard the whole draft on any failure; run two pinned fresh Day 1–3 sequences, prove the actual Day 1→2 same-owner Market stock change with matching revision/P12 census, then a coherent Day 3 cut. City-to-Ruin travel, persistence, and population are outside this handoff.
+- The separate nonpersistent profile exports only `geography/v1`, `cities/v1`, and `explorable-sites/v1`. Daily-v1 admission and P12 remain unchanged.
 
-- **Frozen base:** Core development baseline `6a4ec56d8baeb7b90ae71d951fa05980d23b4226`, tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`. It remains noncanonical.
-- **Producer implementation:** `61788037d1d22d8e12f26b4f61089abaab621c76`, tree `e727dcdeb532da66e7d56b8c5a714e1708c313a1`, parent 6a4. This adds the opt-in `atlas.daily-map-stock-population/v1` profile to the existing `UnityBootstrap-Daily-v1` runtime.
-- **Focused-test successor/current candidate:** `e00b7146a2a158a2a55a4a061f73e14181d78755`, tree `a6194b13e7fbd8f09d3db9f4231299afb0223231`, parent 6178803. Its two changed paths are `tests/Simulation.Core.Tests/DailyV1LabObservationProducerTests.cs` and `tests/Simulation.Core.Tests/DailyV1StdioChildHostTests.cs`. The source checkout's local branch `codex/core/cw3-city-population-v1-20261207` points at e00b714; the candidate is not recorded as canonical.
-- The implementation keeps `atlas.daily-map-stock/v1` as the default and does not add population fields to that legacy profile. The opt-in uses the existing verb plus `--observation-profile atlas.daily-map-stock-population/v1`. The added capability is `city-population/v1`, closed to `scope`, `coverage`, and `rows`; each row carries `cityId`, aggregate `population`, and `populationRevision`. The intended source contract binds each City's installed SettlementPopulationRuntime value/revision to its same-cut P12-D witness and complete City roster. A present zero is an observed aggregate.
-- Architecture's prior PASS is a design/profile-contract disposition, not an exact-tip review of the e00 product-code candidate. I found no exact-tip independent product-candidate review in the current published Core, Atlas, Architecture General, or Release reports.
+## Source-backed Core findings
 
-## Validation and evidence status
+- `src/Simulation.Core/Simulation.Core.csproj` compiles the P8 `SpatialAuthority` and `ExplorableSiteRuntime/Store`, but does not include `Assets/_Project/Scripts/LocalTopologyFoundation.cs`, `SpatialAuthorityTopologyAdapter.cs`, or P10-A/B composition.
+- The topology runtime currently retains Unity `LocalPlaceTypeData` and `LocalConnectionTypeData` ScriptableObject references (`Assets/_Project/Scripts/Data/LocalTopologyData.cs`). A shared-source seam needs Core-owned immutable type values/IDs, with Unity authoring assets converted at the boundary; optional type absence and current stable IDs must remain compatible.
+- Published direct `AddPlace` and `AddConnection` reject writes. Public `TrySetParent` and `AddEntryPoint` still mutate a published graph without the store or mutation guard. No LocalTopology owner revision/census exists. Store-mediated additions do use the mutation guard and identity/store indexes, but do not advance a topology revision.
+- Writer inventory: private-draft construction in `P10RuinLocalTopologyGenesis`, `P10BGeneratedRuinGenesis`, `LocalTopologyNavigation`, and `WorldObserverDemoBootstrap`; post-start AddLocalPlace/AddLocalConnection world commands route through `LocalTopologyStore.TryAddPlace/TryAddConnection`; P10-B publishes through a cross-store undo journal. Existing Unity tests cover published AddPlace/AddConnection rejection, mediated store mutations, publication rollback, and P10-A/B genesis. I found no published-state rejection test for TrySetParent/AddEntryPoint.
+- P8 `SpatialAuthorityStore` owns registered Locations, typed topology-owner-to-LocationId bindings, and its own revision. P8-C owns the site-anchor compatibility contract. P10-A owns the LocationId-neutral topology seam and authored Ruin/site graph identity; P10-B owns staged generated-Ruin publication. `ExplorableSiteStore.Revision` does not witness graph changes.
 
-- The current published Core report at its previous revision records a focused producer result of **2/2**, owner-reported. It does not identify the exact command, native exit, test-run identity, or a retained run binding in that report; I have not independently reproduced it.
-- The e00 commit itself is a test-only follow-up; its existence does not prove those tests ran. Focused validation is therefore recorded here as **owner-reported 2/2; independently unverified**.
-- Neither the in-process producer evidence nor the child-host test source establishes that the production .NET 10 Host accepted the exact selector and emitted the captured response body. That production response-body qualification remains open.
-- No paired Atlas consumer qualification is recorded. The existing daily-map-stock profile remains the compatibility default; no claim is made that Atlas currently admits, selects, or consumes the population profile.
+## Architecture disposition and bounded design
 
-## Consumer dependencies and next actions
+Architecture General confirmed:
 
-1. **Core exact-tip review and test provenance:** obtain an independent review of the exact e00 tree. Bind the reported 2/2 result to the exact candidate, invocation, native exit, and retained test record; run no replacement tests under this status request.
-2. **Production Host boundary:** separately establish actual .NET 10 child-Host behavior for the opt-in argument vector and captured population-profile response, including same-cut City roster/witness semantics and unchanged bare-verb legacy behavior. Any process execution remains subject to its own authorization.
-3. **Atlas consumer:** Atlas must expose an explicit per-run opt-in, propagate the fixed profile through its controller/session factory to the existing Host verb/arguments, validate profile and observation succession without fallback, and preserve legacy selection as the default. Consumer tests must cover propagation, initial/successor profile mismatch rejection, and zero versus unobserved display semantics.
-4. **Paired qualification:** only after the source review, test provenance, production Host body, and Atlas consumer are bound together can the paired internal consumer be qualified. Keep population aggregate claims separate from named-Person counts or causal explanations.
+- P8 owns Locations, anchors, and the typed topology-owner binding.
+- P10 owns the authored Ruin, stable site/graph identities, entry points, and directed connections.
+- Orchestrate Simulation / Core owns the shared extraction and repairs to the published-state bypasses. The first Connected World profile admits no post-start topology writes; its site roster, anchors, and Ruin graph are sealed at genesis.
+- Resolve Unity assets to their existing definition IDs and copy only runtime-used fields into immutable Core values. Reuse P10-A identity derivation and pass the explicit registered Ruin Location from the private draft. Preserve the Unity single-Location wrapper and P10-B compatibility.
+- The real same-cut witness binds `SiteInstanceId` and `DefinitionId` to the installed topology owner's kind/runtime ID and registered P8 `LocationId`, with an owner-scoped revision and deterministic inventory/digest of places, parents, entries, and directed connections. Validate before and after copying against the same completed boundary, census, and mutation epoch. The site-store revision alone is insufficient. Any future admitted topology write must advance the topology owner's revision and census at commit.
 
-## Previous completed review
+Phase 8 and Phase 10 State identify domain authorities, but current status records do not identify separate active P8/P10 reviewer assignments. The exact source inventory has been sent to Architecture General and Architecture Lab asking them to confirm compatibility and name the accountable domain reviewers. That confirmation is pending.
 
-The bounded static review of Dungeon Studio candidate `f46eb51ef75b2ce21c835e93e7defbe19913ec64` / tree `8cd8bda93220553d6cfdb0c921eda038e0586e99` (parent `d69dc29011950c81adb5932c64ae14b49502a1d1`) was PASS with no findings within its test-only scope. The review covered the snapped room-create fixture and displayed passage-directory focus ordering. Its build/tests were `NOT_EXECUTED`; this review did not qualify that candidate. Release's current report says its later argument preflight stopped before build, and retains the earlier d69 result separately.
+## Separate CW-3 status
 
-## Boundaries
+- Population producer candidate: `e00b7146a2a158a2a55a4a061f73e14181d78755` / tree `a6194b13e7fbd8f09d3db9f4231299afb0223231`, based on 6a4. It is separate from CW-2.
+- Existing Core report records focused producer validation as owner-reported 2/2; the exact invocation/retained run binding was not independently verified in that report. This does not establish production .NET 10 Host response-body conformance or paired Atlas qualification.
+- The legacy daily-map-stock profile remains unchanged/default. Paired population-consumer qualification remains open.
 
-This is a sanitized status and handoff, not product qualification, canonical promotion, Phase closure, Host authorization, or Atlas authorization. No source was changed and no tests or processes were started for this reconciliation.
+## Validation and next action
 
-Current reports checked: [Release](https://github.com/TorroisBr/Simulation/blob/codex/status/release/docs/operations/agent-status/current.md), [Core (prior report)](https://github.com/TorroisBr/Simulation/blob/codex/status/core/docs/operations/agent-status/current.md), [Atlas](https://github.com/TorroisBr/Simulation/blob/codex/status/atlas/docs/operations/agent-status/current.md), [Architecture General](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md), and [Architecture Lab](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture-lab/docs/operations/agent-status/current.md).
+- CW-2 build/tests/Host/Atlas execution: **NOT_EXECUTED** for this read-only audit.
+- No Core product source was changed; no candidate, promotion, or Phase closure resulted.
+- Next: complete P8/P10 source-owner review of the sent mutation-route and shared-source inventory, then return the bounded design handoff and any incompatibility before implementation planning. No implementation or execution is authorized by this checkpoint.
