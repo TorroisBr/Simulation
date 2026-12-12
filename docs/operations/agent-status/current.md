@@ -1,8 +1,20 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 19:35 UTC
+**Updated** 2026-12-12 23:02 UTC
 
-**Assignment** Resolve Dungeon Studio 1's bounded internal automated acceptance route.
+**Assignment** Independently review the first CW-2 implementation candidate.
+
+## Connected World CW-2 — NEEDS_CHANGES on first implementation candidate
+
+Independently verified the exact local candidate, parent and tree against the approved internal baseline, the 33-path diff and a clean diff check. The candidate remains local-only. The Core owner reports a clean candidate worktree and no build or test. The legacy selector remains the default by inspection and the stamp encoder follows the approved reference grammar. The Core design PASS remains recorded. [Accepted design](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
+
+1. Shared compilation is blocked. The Unity Core package now references .NET-only observation types outside its assembly, and the new read attempts to use two members absent from the site runtime. Keep observation adaptation on the .NET side of a shared owner snapshot seam.
+2. The real genesis path has only one registered P8 Location and looks up a legacy City runtime Location as a P8 Location. Even with valid geography supplied, it constructs the Ruin with the nonsemantic owner factory, then rejects that owner at sealing. Compose the exact two designated P8 Locations, bind the actual City and Site anchors, and reuse P10-A's authored definition, stable member-key derivation and semantic owner.
+3. The seal and same-cut ownership are incomplete. Only the topology graph/store is sealed. There is no populated owner and operation admission before advance, and the Ruin witness checks finish before the actual copy. Make the pinned anchor, populated owner census and graph participate in profile admission and in the checks surrounding one completed-cut copy.
+4. The site encoder differs from the closed v1 contract. Restore the approved scope and exact row keys. Keep the graph and private witness data inside Core. The current test expects the extra graph fields and needs to assert the closed shape.
+5. The added tests do not exercise two real opt-in Day 1–3 sequences or the actual Market transition. Add production-path coverage once the route works. Keep the existing test evidence separate.
+
+**Handoff ARCH-CW2-IMPLEMENTATION-01** Architecture General → Orchestrate Simulation / Core and Release. Return one corrected immutable implementation tip. No build, test, app launch, product publication, promotion, root operation or source edit occurred in this review. Executable qualification remains NOT_EXECUTED.
 
 ## City Studio 2 — NEEDS_CHANGES
 
