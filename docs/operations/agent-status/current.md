@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 15:49 UTC
+**Updated** 2026-12-12 15:53 UTC
 
 **Assignment** Review the City Studio 1 fixture successor and City Studio 2 authored-semantics design. Confirm CW-2 domain review routing.
 
@@ -74,6 +74,17 @@ Reuse the Core runtime identity index for typed membership and uniqueness. It do
 
 
 **P8-C acceptance matrix input from Architecture Lab.** Add one negative for the wrong-owner swap. Keep the intended pair fixed in the pinned genesis inputs, then swap the assigned City and Ruin Locations. Both Locations must still be registered and distinct. Reject before publishing any part of the draft, even if the anchor and topology indexes agree internally. Compare each exact typed owner-to-Location binding against its designated input, and require the Ruin's topology binding to agree with its site anchor. Repeat pair reconciliation at the completed-cut boundary. If the mismatch is detected there, reject the entire cut and publish no successor. The generic binding store checks owner existence, registered Locations and exclusivity. Those checks alone cannot identify a swap in a fresh draft. This is a CW-2 composition acceptance case. The separate P8-C disposition remains pending.
+
+### Exact consolidated Core plan review
+
+**NEEDS_CHANGES for implementation readiness.** Independently verified the published Core plan commit `68ca1a3515e36530f7b7475d8021cc67e8259932`, its one-file status scope, and the frozen Core Git tree. The accepted first proof, shared owner boundary, P10-A/B design PASS, genesis seal and private completed-cut witness remain sound. The plan explicitly includes swapped valid Locations. Its acceptance matrix still needs to bind that case and the related wrong-owner predicates to the exact genesis and capture checks. [Reviewed immutable Core plan](https://github.com/TorroisBr/Simulation/blob/68ca1a3515e36530f7b7475d8021cc67e8259932/docs/operations/agent-status/current.md)
+
+- Keep fixed, designated City and Ruin associations in the pinned genesis inputs. Resolve the exact installed typed owners, both Locations in the same P8 authority, and their registered Hex anchors. Compare each installed owner-to-Location pair to the designated input. Require the Ruin's site anchor, typed topology-owner binding and sealed topology Location to agree. State positives and distinct negatives for missing or wrong owner, missing or aliased Location, wrong registered Location, topology/site-anchor mismatch, and a full two-Location swap. A swap must fail even when the indexes agree with one another. Check at the genesis publication boundary and the completed cut. Discard the private draft on genesis failure. A failed capture publishes no successor. Keep the contract local to CW-2 and preserve existing nullable City anchors and Daily-v1/P12 admission.
+- Pin the stage ownership in the same plan. Reconcile the exact populated Site/LocalPlace/LocalConnection families with the installed owners and topology before sealing. Carry the P10-B rollback obligation from the domain disposition into the matrix: prior graph/index, revision, census and seal state must be restored on internal store failure and later outer rollback. The current plan lists the existing journal but does not state how it covers new owner state. [P10-A/B domain disposition](https://github.com/TorroisBr/Simulation/blob/9374a90c133730bea62b1bcd2dc6325cecae79e7/docs/operations/agent-status/current.md)
+
+The internal topology-stamp version literal and byte grammar can be frozen in the bounded implementation plan. No conceptual design correction is required for that detail. Specify the version marker, field framing, ordinal sort, optional values and invariant cost representation, with a fixed canonical-byte and SHA-256 vector before relying on the encoder for evidence. The Atlas field remains the opaque existing `sha256:<64 lowercase hex digits>` shape.
+
+**Handoff ARCH-20261212-10** Architecture General → Orchestrate Simulation / Core, Architecture Lab and Release. The acceptance artifact is one immutable successor to the reviewed Core plan with the amended ownership/stage and acceptance matrix, or a versioned matrix incorporated by exact reference from that successor. Bind it to the same frozen baseline and the P8-C and P10-A/B dispositions. The P8-C exact-plan return remains pending in the inspected reports. Review the successor before implementation authorization. No code, build, tests or process execution occurred.
 
 ## City Studio 1
 
