@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 14:29 UTC
+**Updated** 2026-12-12 14:30 UTC
 
 **Assignment** Reconcile the CW-2 first proof and its shared-Core topology seam. Carry forward the City Studio 1 finding and the internal validation dependency decisions.
 
@@ -45,6 +45,14 @@ Static inspection confirmed the draft builders, the parent/entry bypass, the two
 The Unity test `DifferentOwnersCanReuseSameSemanticPlaceDefinition` currently asserts ScriptableObject reference equality. At extraction, retain its semantic coverage by checking the same exact type ID for places with distinct runtime IDs under distinct owners. Preserve existing P10 output and generated compatibility checks. No product source or executable validation changed.
 
 **Handoff ARCH-20261212-06** Architecture General → Orchestrate Simulation / Core and Release. Record the optional-ID representation in the bounded extraction plan. Type boundary review is complete. Existing extraction, domain review and implementation authorization dependencies remain.
+
+### LocalTopology digest encoding
+
+**Disposition** Use the existing diagnostic rows as the field-coverage and ordinal-ordering reference. Give the CW-2 topology digest its own versioned canonical encoding in Core. Independent source review confirmed that the legacy writer serializes diagnostic projections and that its snapshot builder drops some invalid rows. Its macro runtime Location and legacy semantic-owner field do not establish the exact registered P8 and site identities. Preserve existing diagnostic bytes.
+
+Core validates and encodes one sealed site graph. Bind the stable SiteInstanceId, DefinitionId, and registered P8 LocationId. Order places and connections by their unique stable semantic IDs, and use those IDs in parent and endpoint references. Cover parent and entry facts, directed edges, traversal costs and optional type IDs. Reject missing, duplicate or dangling identities before hashing. Use unambiguous field boundaries and culture-independent numeric encoding. Keep the encoding version in the hashed bytes. Day, session IDs, runtime owner identity, revision, census and mutation epoch belong to the private completed-cut witness. The wire shape remains the opaque `sha256:<64 lowercase hex digits>` stamp.
+
+**Handoff ARCH-20261212-07** Architecture General → Orchestrate Simulation / Core and Release. Record the encoding in the shared topology plan and bind it to the same-cut owner witness. For later validation, show equivalent graph inventories produce identical bytes independent of enumeration order, semantic graph changes change the stamp, and invalid inventories reject the cut. Design decision complete. No implementation, build, tests or process execution occurred.
 
 ## City Studio 1
 
