@@ -1,7 +1,7 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner
-**Updated:** 2026-12-12 14:44:32 UTC
+**Updated:** 2026-12-12 15:45:53 UTC
 **Assignment:** Complete the bounded City Studio 1 review correction and prepare the separately authorized City Studio 2 design-only candidate.
 **Status:** City Studio 1 fixture correction is published and awaiting exact-tip implementation review; its restore/build/tests/publish/native acceptance remain **NOT_EXECUTED** pending the approved City consumer handoff. City Studio 2 design candidate is published and awaiting independent review. No City 2 implementation or executable validation has occurred.
 
@@ -61,11 +61,11 @@ Release should route the exact-tip review of `9191d5ea` and coordinate the appro
 
 ## City Studio 2 design track
 
-- **Candidate:** 0280b6f0e71bbe59a2390e3b53e43814c4b0e2c2 / tree e6f080e117949e7b71cc644b2c74f1f0c9272173, parent approved product-planning base 9aa6086a175177f24bed52a149ec7cc4573b3155 / tree 0efb24b2bfe3b6ac4c3f16b831abe76e2163e27f. Branch codex/city/studio-2-design-20261212 is pushed and remote availability was verified.
+- **Candidate:** 0280b6f0e71bbe59a2390e3b53e43814c4b0e2c2 / tree e6f080e117949e7b71cc644b2c74f1f0c9272173, parent approved product-planning base 9aa6086a175177f24bed52a149ec7cc4573b3155 / tree 0efb24b2bfe3b6ac4c3f16b831abe76e2163e27f. Design file docs/product-planning/CITY_STUDIO_2_TECHNICAL_DESIGN.md has blob 437468518d151e3faf1fc61499d9157375d4c714. Branch codex/city/studio-2-design-20261212 is pushed and remote availability was verified at the exact tip.
 - **Scope:** design only for a named district and establishment-on-existing-building workflow, with typed/stable authored IDs, explicit cardinalities, separate Building/Use/Establishment/OperatesAt/Tenancy/Ownership meanings, migration/compatibility, bounded commands, and Save/reopen/Undo invariants.
 - **Recommendation:** a versioned sibling authoring profile bound to the exact City v1 document ID and result digest; City v1 bytes remain untouched. The alternative is an embedded project schema 2, which makes old City v1 readers reject the file. Companion acceptance, district overlap, classification vocabulary, and Use/OperatesAt semantics are explicitly left for Product/Architecture review.
 - **Independently verified:** the candidate changes one documentation file only; staged diff whitespace check and commit diff check passed. The City 2 worktree is clean. No product code, tests, restore, build, publish, Studio launch, or native acceptance was performed.
-- **Review:** exact-tip Architecture General and Product Architect review is pending. This design is not implementation approval.
+- **Review:** Exact-tip review input is published and verified; candidate is READY_FOR_REVIEW for the bounded product/architecture design review. Architecture General and Product Architect dispositions are pending. This is not implementation approval.
 - **Dependency:** City 1 snapshot-aware selection/navigation is an integration dependency for later Studio implementation. Its executable qualification remains NOT_EXECUTED pending the approved consumer toolchain handoff; that does not block City 2 semantic design or pure domain/codec preparation after review.
 
 ## Pending handoffs
@@ -74,4 +74,4 @@ Release should route the exact-tip review of `9191d5ea` and coordinate the appro
 | --- | --- | --- | --- |
 | `CS1-IMPL-REVIEW-9191D5EA` | Simulation UI Orchestrator → Release / Architecture General | Route a fresh exact-tip review of the fixture-only correction to candidate `9191d5ea`. | Candidate is published; review routing/result pending. No executable validation is claimed. |
 | `CS1-SDK-HANDOFF` | Release / authorized custodian → City Studio owner | Establish the approved City-specific consumer toolchain handoff. | Pending; restore/build/tests/publish/native acceptance remain **NOT_EXECUTED**. |
-| `CS2-DESIGN-REVIEW-0280B6F0` | Simulation UI Orchestrator → Release → Architecture General / Product Architect | Route exact-tip review of the authored-semantics design and resolve the listed persistence/cardinality/classification decisions. | Review only; no City 2 implementation or executable validation is authorized by this candidate. |
+| CS2-DESIGN-REVIEW-0280B6F0 | Simulation UI Orchestrator → Release → Architecture General / Product Architect | Review commit 0280b6f0e71bbe59a2390e3b53e43814c4b0e2c2, tree e6f080e117949e7b71cc644b2c74f1f0c9272173, branch codex/city/studio-2-design-20261212, file docs/product-planning/CITY_STUDIO_2_TECHNICAL_DESIGN.md, blob 437468518d151e3faf1fc61499d9157375d4c714. Assess value/scope, authored identity/cardinality, and compatibility against the approved roadmap. | Candidate is READY_FOR_REVIEW; Product/Architecture dispositions pending. No implementation or execution requested. |
