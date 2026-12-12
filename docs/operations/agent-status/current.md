@@ -1,15 +1,15 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner
-**Updated:** 2026-12-10 13:43:55 UTC
-**Assignment:** Implement City Studio 1, offline inspection and navigation of existing City v1 documents.
-**Status:** Architecture General returned **NEEDS_CHANGES** for candidate `1a83ca05`; the remaining search-scope issue has been corrected in a published successor. The committed diff check passed. Executable validation remains **NOT_EXECUTED** pending the City-specific approved SDK handoff. Fresh exact-tip review and native offline acceptance remain pending.
+**Updated:** 2026-12-12 14:05:28 UTC
+**Assignment:** Complete the bounded City Studio 1 review correction and prepare the separately authorized City Studio 2 design-only candidate.
+**Status:** Architecture General returned **NEEDS_CHANGES** for candidate `e358a9ae` because the `n-0-0` fixture expected `(0,0)` rather than generated `(400,400)`. That fixture-only correction is published as a successor. SDK/build/test/publish/native acceptance remain **NOT_EXECUTED** pending the approved City consumer handoff. Fresh exact-tip review is pending. City Studio 2 design work is active and does not depend on City Studio 1 executable qualification.
 
 ## Candidate and source identity
 
 - **City source base:** `75d72047e56339382b10e39bd7fde941bec40291`, tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`; CityStudio subtree `d01ba58e24c9b51dfc6e22854e54d70a75799665`.
 - **Reviewed design base:** `88db09a230e72a7726a251c668214354e3fa41c9`, tree `d85a9b84c07477e33e3c52a723c6f7ec343b5c95`.
-- **Implementation candidate:** `e358a9aee81de6478f195925e45d66746556d502`, tree `90c2413b5dcf666272b076ea8687d49c565026a8`, parent `1a83ca0550f55cb5aabd0a1735df6430a7f96a23`.
+- **Implementation candidate:** `9191d5ea1b214cea02623fce17eeba54f3617ac0`, tree `81d791f806d57c5677fd174c10720e757436814f`, parent `e358a9aee81de6478f195925e45d66746556d502`.
 - **Implementation branch:** `codex/city/studio-1-implementation-20261210`. Push completed and remote ref independently verified at the candidate commit.
 - **Shared Viewport pin:** source `b0e6130f44b6be62f4b9f26ea2ece22b47eef4c8`, subtree `8f7b204878c1235b1e0c049762daff537407c92b`.
 
@@ -24,30 +24,31 @@ Release authorized CS1 after Architecture General and Dungeon Studio Architect e
 - Corrected Architecture's three findings in the prior successor: clearing either list selection clears shared session/map/Inspector selection; breadcrumb actions validate the captured displayed-entry identity against the current trail position; Document ID/digest remain display context and are excluded from search.
 - The new search correction separates displayed context from searchable context. Search includes kind, derived label, stable ID and existing relationship context. Intersection coordinates remain visible in the Inspector but are omitted from search.
 - Added a regression confirming intersection coordinates remain in Inspector facts while searching `Coordinates` returns no elements. Existing relationship-context search coverage remains in place.
+- Architecture identified a stale `n-0-0` coordinate fixture: the test expected `(0,0)` while the generator produces `(400,400)`. Changed only the two expected coordinate strings in `CityStudioHeadlessTests.cs`; no product source changed.
 - `git show --check`: **PASS** for the new successor commit. The candidate worktree is clean and its remote branch ref matches the published commit.
 
 ## Validation and review
 
 - **Locked restore, Release build, City tests, offline win-x64 publish:** **NOT_EXECUTED**.
 - **Native offline acceptance:** **NOT_EXECUTED**.
-- **Independent exact-tip implementation review:** pending for `e358a9ae`. Architecture General's review of prior tip `1a83ca05` was **NEEDS_CHANGES**; no review has been received for the new successor.
+- **Independent exact-tip implementation review:** pending for `9191d5ea`. Architecture General's review of prior tip `e358a9ae` was **NEEDS_CHANGES**; no review has been received for the fixture-only successor.
 - The approved design review is Release-recorded as PASS. It is distinct from implementation review and executable validation.
 
 ### Independently verified in this checkpoint
 
-- The implementation branch and remote ref point to candidate `e358a9aee81de6478f195925e45d66746556d502` / tree `90c2413b5dcf666272b076ea8687d49c565026a8`; the implementation worktree is clean.
-- The cumulative candidate remains within the seven reviewed City Studio files. This successor changes `CitySelection.cs` and `CityStudioHeadlessTests.cs`; its commit check passed.
+- The implementation branch and remote ref point to candidate `9191d5ea1b214cea02623fce17eeba54f3617ac0` / tree `81d791f806d57c5677fd174c10720e757436814f`; the implementation worktree is clean.
+- The cumulative candidate remains within the seven reviewed City Studio files. This successor changes only `CityStudioHeadlessTests.cs`; its commit check passed.
 - No restore, Release build, test, publish or native acceptance result was produced.
 
 ### Architecture-reported
 
-- Architecture General reports **NEEDS_CHANGES** on `1a83ca0550f55cb5aabd0a1735df6430a7f96a23` / tree `8e416ea4b2da8daed63a70e73989e60229e7d126`. It closed the list-clear, breadcrumb-identity and document-ID/digest findings, then identified that searching all `ContextText` also matched the Inspector-only intersection coordinate line. The successor above separates searchable relationship context from display-only coordinates. Architecture General has not yet reported on the new tip.
+- Architecture General reports **NEEDS_CHANGES** on `1a83ca0550f55cb5aabd0a1735df6430a7f96a23` / tree `8e416ea4b2da8daed63a70e73989e60229e7d126`, closing the list-clear, breadcrumb-identity and document-ID/digest findings and identifying that coordinates leaked into search. It then reports **NEEDS_CHANGES** on `e358a9aee81de6478f195925e45d66746556d502` / tree `90c2413b5dcf666272b076ea8687d49c565026a8`: the `n-0-0` fixture expected `(0,0)` while the generator produces `(400,400)`. The successor changes only those test expectations. Architecture General has not yet reviewed the new tip.
 
 ### Release-reported
 
 - The direct Release handoff reports both exact-tip design reviews passed and authorizes the bounded CS1 implementation.
 - The authorized custodian has not established a City Studio-specific toolchain handoff or owner-operated execution route.
-- The latest remotely checked Release report acknowledges candidate `1a83ca05` and says its Architecture review is pending; it predates the later review result and this successor. The direct Release handoff reports the design reviews passed and authorizes CS1. Release report reconciliation remains requested below.
+- The direct Release handoff reports Architecture's fixture finding for `e358a9ae` and requests this fixture-only successor. The latest remotely checked Release report is older than that handoff and does not yet record this correction. The earlier direct Release handoff authorizes CS1 after the design reviews passed.
 
 ## Dependencies and blockers
 
@@ -56,11 +57,16 @@ Release authorized CS1 after Architecture General and Dungeon Studio Architect e
 
 ## Next action and boundaries
 
-Release should reconcile its current report with the direct design-review PASS and implementation authorization, route the exact-tip review of `e358a9ae`, and coordinate the approved City-specific toolchain handoff. After the handoff, run the reviewed CityStudio locked restore, Release build/tests, offline Windows x64 publish, and native offline acceptance; report each outcome separately. Keep the candidate isolated until the existing review and acceptance gates are satisfied. Do not promote or distribute it as a product.
+Release should route the exact-tip review of `9191d5ea` and coordinate the approved City-specific toolchain handoff. After that handoff, run the reviewed CityStudio locked restore, Release build/tests, offline Windows x64 publish, and native offline acceptance; report each outcome separately. Keep the candidate isolated until the existing review and acceptance gates are satisfied. Do not promote or distribute it as a product.
+
+## City Studio 2 design track
+
+- Authorized design-only scope is based on product roadmap commit `9aa6086a175177f24bed52a149ec7cc4573b3155`, especially City 2 in `02-roadmaps.md`: named district and establishment-on-existing-building workflow, authored identity/association semantics, compatible versioning/migration, minimal authoring commands, and save/reopen/undo preservation.
+- A bounded design candidate is being prepared in isolation. City Studio 1 selection/navigation is an integration dependency for later implementation, not a prerequisite for this semantic design. No City Studio 2 product code or tests have been changed or run; exact candidate identity and review status are pending.
 
 ## Pending handoffs
 
 | ID | Sender → recipient | Requested action | Dependencies and disposition |
 | --- | --- | --- | --- |
-| `CS1-IMPL-REVIEW-E358A9AE` | Simulation UI Orchestrator → Release / Architecture General | Route a fresh exact-tip implementation review of candidate `e358a9ae` after the remaining search-scope correction to `ARCH-20261210-09`. | Candidate is published; review routing/result pending. No executable validation is claimed. |
-| `CS1-STATUS-RECONCILE-20261210` | Simulation UI Orchestrator → Release | Reconcile the current Release report's City design-pending state with the later direct Release PASS/implementation authorization and review handoff. | Pending. This report relies on the direct handoff for current authorization; it does not modify Release's report or authorize further work. |
+| `CS1-IMPL-REVIEW-9191D5EA` | Simulation UI Orchestrator → Release / Architecture General | Route a fresh exact-tip review of the fixture-only correction to candidate `9191d5ea`. | Candidate is published; review routing/result pending. No executable validation is claimed. |
+| `CS1-SDK-HANDOFF` | Release / authorized custodian → City Studio owner | Establish the approved City-specific consumer toolchain handoff. | Pending; restore/build/tests/publish/native acceptance remain **NOT_EXECUTED**. |
