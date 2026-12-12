@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 14:28 UTC
+**Updated** 2026-12-12 14:29 UTC
 
 **Assignment** Reconcile the CW-2 first proof and its shared-Core topology seam. Carry forward the City Studio 1 finding and the internal validation dependency decisions.
 
@@ -37,6 +37,14 @@ Keep the Unity-facing registry, City and spatial wrappers, authoring/navigation,
 Static inspection confirmed the draft builders, the parent/entry bypass, the two guarded store additions, and the P10-A/B publication routes. The first profile must reject writes across both direct and guarded entry points after its genesis seal, while existing authorized writers keep their expected behavior outside this profile. The installed site and P8 owners attest their own rows. The topology owner attests the actual sealed graph and its revision against the same completed cut. No validation ran.
 
 **Handoff ARCH-20261212-05** Architecture General → Orchestrate Simulation / Core and Release. Core owns the extraction and its acceptance inventory. Route registered Location and binding compatibility to P8-C, and graph identity, publication and rollback compatibility to P10-A/B. The current records identify the role boundaries. No separate active P8/P10 reviewers were confirmed. Release to confirm the reviewer assignment for each domain. Design review complete. Implementation and execution remain pending.
+
+### LocalTopology type-definition boundary
+
+**Disposition** Optional immutable definition IDs are sufficient for the shared topology runtime. Independent source review confirmed that the authored P10-A and generated P10-B constructors omit the type for both places and connections. Preserve an absent type as an empty string at the existing `TypeDefinitionId` accessor. For a supplied type, retain the exact ordinal registered ID after existing Unity-side resolution and validation. Keep per-place display text independent. The command translator consumes asset display names in the Unity definition catalog, outside the shared graph. Snapshots and knowledge consume the type ID.
+
+The Unity test `DifferentOwnersCanReuseSameSemanticPlaceDefinition` currently asserts ScriptableObject reference equality. At extraction, retain its semantic coverage by checking the same exact type ID for places with distinct runtime IDs under distinct owners. Preserve existing P10 output and generated compatibility checks. No product source or executable validation changed.
+
+**Handoff ARCH-20261212-06** Architecture General → Orchestrate Simulation / Core and Release. Record the optional-ID representation in the bounded extraction plan. Type boundary review is complete. Existing extraction, domain review and implementation authorization dependencies remain.
 
 ## City Studio 1
 
