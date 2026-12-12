@@ -1,48 +1,25 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-10 15:01:36 UTC
+**Updated:** 2026-12-12 05:12:33 UTC
 
 ## Current assignment
 
-Prepare the approved Dungeon SDK/locked-restore provenance verifier and coordinate its later caller integration, while preserving existing caller and Host/Atlas candidates and all execution/custody boundaries.
+Reconcile infrastructure needs proportionately for extended internal development, preserve accepted candidates/contracts, and identify the minimum SDK and consumer-specific scratch/evidence handoffs. No SDK, build, test, process, root, ACL, publication, or product operation is authorized here.
 
-**Status:** Architecture exact-tip review of the local predecessor `074e3cd294244864f59868d273c043c5b3eb9d89` / tree `26334261d0860857f5d53c92947195707cc8a5f9` returned NEEDS_CHANGES for array-valued schema/reference identities and missing observed NuGet audit/effective-restore/cache facts. A narrow local successor addresses those findings; static PowerShell parsing and committed diff checks pass. Synthetic tests remain **NOT_EXECUTED**, and fresh exact-tip review is outstanding. Caller `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc` remains Architecture NEEDS_CHANGES for complete Build-output binding and caller integration. No SDK, restore, build, test, process, root, ACL, publication, or product operation ran.
+**Status:** The bounded process helper `519a4d9d64f8787f4525383c8bf6d60665ed307c` remains Architecture static-review PASS; its synthetic suite is **NOT_EXECUTED**. The latest local-only Dungeon provenance successor is clean and static-checked, but Architecture returned **NEEDS_CHANGES**. Its exact local source identity is omitted from this public report; the Architecture report records the review and findings. No provenance synthetic qualification or caller integration is claimed.
 
-## Candidate and scope
+## Proportionate development-support checkpoint — 2026-12-12
 
-- Caller/base identity remains `f3f25972a9590532238f581455ded48f7f040ad8` / tree `2f8fa13d3941aa822524bfdb32dbfb08e8ec34bc`; its owner worktree remains separate and unmodified by this provenance candidate.
-- The isolated local-only successor still changes only `Tools/DungeonStudioValidation/DungeonStudioValidationProvenance.psm1` and `Tools/DungeonStudioValidation/tests/ProvenanceReceipt.Tests.ps1`. Its current unreviewed commit identity is omitted from this public report.
-- API: `Get-DungeonLockedRestoreInputInventory -ValidationBinding` and `Assert-DungeonLockedRestoreReceipt -ReceiptReference -ResolveProtectedRecord -ExpectedContext -ObservedExecution -ValidationBinding`, using the approved closed schemas `dotnet-sdk-installation/v1` and `dungeon-locked-restore-receipt/v1`.
-- Expected context explicitly pins the 32-lowercase-hex RunId, originating restore invocation ID and immutable SDK manifest reference. The separate observed execution projection includes source/tool/runtime, restore invocation, process environment, NuGet audit/effective settings, physical package-root identity, response files and Build/Headless vectors; these are cross-checked against the current binding and receipt.
-- The bounded process helper `519a4d9d64f8787f4525383c8bf6d60665ed307c` remains independently reviewed PASS; its synthetic tests are unexecuted.
-- Host V4 / Atlas V3 candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c` / tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180` remains executable-qualification NOT_EXECUTED.
+- **Latest provenance finding:** malformed array fixtures are enumerated by PowerShell output-producing branches and arrive as scalars, so they do not exercise the intended rejection. Additional scalar discriminator checks remain exposed for restore outcome, observed outcome, binding override state, and selected tool path/kind. Preserve the approved `dotnet-sdk-installation/v1` and `dungeon-locked-restore-receipt/v1` contracts; correct the fixtures and type guards before integration. [Architecture status](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md)
+- **Host V4 / Atlas V3:** candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c` remains Architecture static-review PASS; executable qualification is **UNVERIFIED**. Preserve its source and design.
+- **SDK handoff:** the approved SDK installation identity is reported to exist in protected custodian custody, but it has not been handed to the intended executor through an approved route. This is an executor/custody access limitation, not evidence of machine-wide SDK absence. The minimum handoff is an authenticated reference to the exact approved installation identity and selection procedure for the pinned project; keep the executable locator and identity details private.
+- **Scratch/evidence custody:** the product owner’s Windows account is designated Dungeon evidence custodian, not executor. Dungeon still lacks the approved verifier/private attestation route and a designated executor. The Host evidence-child helper does not authorize Dungeon TEMP/TMP or a scratch root. Host/Atlas tooling likewise lacks an approved scratch/TEMP predicate; evidence-child validation alone is insufficient. [Release status](https://github.com/TorroisBr/Simulation/blob/codex/status/release/docs/operations/agent-status/current.md)
+- **Immediate dependency disposition:** Release/Architecture should identify the actual executor and route the exact SDK handoff to it, then approve the minimal consumer-specific process-scoped TEMP/TMP and evidence-root predicate/custody attestation before any evidence-producing run. Keep roots separate/fresh and verify the actual consumer contract; do not probe alternate SDKs or infer an ACL rule from another consumer.
+- **Proportionality:** for ordinary internal development, prioritize reliable use of the consumer’s existing build/test commands once the exact SDK and authorized local run environment are available. Do not expand publication or full provenance qualification solely to support routine feature work. This does not waive any approved gate: the Dungeon qualification caller remains fail-closed until its accepted restore receipt, actual observed inputs, Build-output binding, and root/custody requirements are met; Host/Atlas publication remains unqualified until its own gates pass.
+- **Deferred work:** preserve advanced immutable provenance, Host/Atlas publication qualification, and commercial distribution/rights review for milestones that actually require those claims. Do not weaken existing schemas or record old contracts as superseded.
+- **Coordination:** a direct request to Release and Architecture General for applicability confirmation was declined by automatic review as insufficiently authorized for those destinations. No message was sent or retried; the owner/Release applicability disposition remains open.
 
-## Validation and independent review
-
-- PowerShell AST parsing for both modified files: PASS. Committed `git diff --check`: PASS.
-- Architecture review of predecessor 074: **NEEDS_CHANGES**. Current successor exact-tip review has not completed.
-- Provenance synthetic suite: **NOT_EXECUTED**. No functional qualification is claimed.
-- No private SDK identities, record contents, evidence locations, or credentials are published.
-
-## Dependencies and authorization boundary
-
-- Approved immutable SDK/restore schemas exist, but the actual offline custodian resolver route and record handoff remain unavailable.
-- Caller integration must provide independent actual facts from the locked restore, including NuGet audit/effective settings and physical package-cache identity. It must also close inherited execution-affecting inputs and complete Build-output custody.
-- Dungeon root attestation and approved synthetic scratch/evidence custody are separate gates. The user-designated Windows account is custodian only; this does not authorize root creation, ACL changes, SDK commands, or process execution.
-- Any missing or mismatched identity leaves validation NOT_STARTED.
-
-## Next action
-
-Obtain fresh exact-tip review of the local successor and the approved offline resolver handoff. Then integrate the reviewed API with the caller's actual restore facts, close full effective-input and Build-output binding, and run synthetics only under an approved test-root route. Keep SDK, restore/build/test, root/ACL, publication and product execution stopped.
-
-## Separate Host V4 / Atlas V3 track
-
-Candidate 3710767976b0af3fa16187d5604d7a8ff5b9d22c / tree 5d9b2db38e3df19aa94ddf5fc9b81a490a879180 remains Architecture static-review PASS and executable-unverified. No SDK, build, synthetic test, publication or RunOnce occurred.
-
-## Next action
-
-Obtain the authoritative closed SDK/restore provenance schema, immutable-record identity, and offline verifier/resolver contract needed by the Dungeon caller. It must bind the approved SDK/toolchain, exact source/global.json selection, locked-restore invocation/result, locks, generated restore outputs, and package-root identity without exposing private values. Keep the caller fail-closed until supplied. Resolve the separate Dungeon root-custody predicate before any synthetic execution; no process, SDK, build or test is authorized by this report.
 ## Corrected timeout-observation successor — 2026-12-10 03:08 UTC
 
 - Architecture review of `6b4656fad1e01490335e24a8edf82f058329fb97` / tree `7d327653a3abe079882c1ba73779abd7245da210` returned NEEDS_CHANGES. The successor `064bfa0c302aa1442455850893e83ac11c10a53f` / tree `beee50db466175b27797dbdb3728428c0c8b3d3f`, parent 6b4656f, fixes the private-callback scope, adds tri-state process observation (LIVE/EXITED/UNKNOWN with nullable liveness), maps UNKNOWN to generic INCONCLUSIVE, and corrects the launch-failure and final-journal timeout regressions.
