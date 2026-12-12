@@ -5,7 +5,7 @@
 
 ## Current assignment
 
-Reconcile infrastructure needs proportionately for extended internal development, preserve accepted candidates/contracts, and identify the minimum SDK and consumer-specific scratch/evidence handoffs. No SDK, build, test, process, root, ACL, publication, or product operation is authorized here.
+Classify Host/Atlas internal tooling qualification separately from receipt-bound publication and future distribution; preserve the candidate and identify its exact custody prerequisites. No SDK, build, test, process, root, ACL, publication, or product operation is authorized here.
 
 **Status:** The bounded process helper `519a4d9d64f8787f4525383c8bf6d60665ed307c` remains Architecture static-review PASS; its synthetic suite is **NOT_EXECUTED**. The latest local-only Dungeon provenance successor is clean and static-checked, but Architecture returned **NEEDS_CHANGES**. Its exact local source identity is omitted from this public report; the Architecture report records the review and findings. No provenance synthetic qualification or caller integration is claimed.
 
@@ -19,6 +19,16 @@ Reconcile infrastructure needs proportionately for extended internal development
 - **Proportionality:** for ordinary internal development, prioritize reliable use of the consumer’s existing build/test commands once the exact SDK and authorized local run environment are available. Do not expand publication or full provenance qualification solely to support routine feature work. This does not waive any approved gate: the Dungeon qualification caller remains fail-closed until its accepted restore receipt, actual observed inputs, Build-output binding, and root/custody requirements are met; Host/Atlas publication remains unqualified until its own gates pass.
 - **Deferred work:** preserve advanced immutable provenance, Host/Atlas publication qualification, and commercial distribution/rights review for milestones that actually require those claims. Do not weaken existing schemas or record old contracts as superseded.
 - **Coordination:** a direct request to Release and Architecture General for applicability confirmation was declined by automatic review as insufficiently authorized for those destinations. No message was sent or retried; the owner/Release applicability disposition remains open.
+
+## Host V4 / Atlas V3 bounded qualification disposition — 2026-12-12
+
+- Candidate `3710767976b0af3fa16187d5604d7a8ff5b9d22c` / tree `5d9b2db38e3df19aa94ddf5fc9b81a490a879180` remains Architecture static-review PASS; executable qualification remains **UNVERIFIED**. No candidate or status was changed.
+- **Internal artifact/tool qualification:** only the tests needed to support the specific internal-use claim are in scope. The documented synthetic sequence is locked restore of `Tools/AtlasNativeAcceptance/PublicationInventory.Tests/AtlasPublicationInventory.Tests.csproj`, Release build with `--no-restore`, execution of the compiled inventory test DLL, followed by the documented Acceptance self-test and executable regression. These commands were not run.
+- **SDK gate:** the approved SDK installation identity is reported available in protected custodian custody, but an authorized handoff to the intended executor is not established. Use that exact identity and project-pinned SDK selection; this is a custody/handoff issue, not proof of machine-wide SDK absence. Do not install, probe, or substitute another SDK.
+- **Run-root gate:** the inventory console uses `Path.GetTempPath()`. The approved Host evidence-child helper does not authorize a scratch/TEMP root or its parent. Before any qualification, Release must identify the designated executor and an existing approved scratch/TEMP and evidence-custody route for this consumer. No root or ACL was inspected or changed.
+- **Receipt-bound publication/RunOnce:** Host descriptor/receipt V4, Atlas manifest/receipt V3, complete package inventory, protected custody, and independent Create/Verify remain required when making the actual City-first publication or RunOnce claim. Keep those gates attached to that route; static review does not establish an executable or artifact result. [Architecture applicability disposition](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md)
+- **Commercial distribution:** rights/notices and source-publication decisions are separate future release gates; they are not prerequisites for the current internal tooling qualification and are not satisfied by it.
+- **Outcome:** all executable qualification remains pending. No SDK command, restore/build/test, publication, RunOnce, process launch, root operation, or ACL change occurred.
 
 ## Corrected timeout-observation successor — 2026-12-10 03:08 UTC
 
