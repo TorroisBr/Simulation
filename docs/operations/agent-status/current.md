@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 15:43 UTC
+**Updated** 2026-12-12 15:44 UTC
 
 **Assignment** Review the City Studio 1 fixture successor and City Studio 2 authored-semantics design. Confirm CW-2 domain review routing.
 
@@ -58,7 +58,9 @@ Core validates and encodes one sealed site graph. Bind the stable SiteInstanceId
 
 **Disposition** Bounded independent review confirms the domain split and the absence of verified active reviewer assignments. Core owns one source-bound extraction and admission plan. Release should route its P8-C portion to review exact distinct registered Locations, City/Site handles and anchor/owner binding, including missing, wrong or aliased Locations. Route its P10-A/B portion to review stable authored Ruin/graph identity and directed reachability, P10-A output and Unity wrapper compatibility, and P10-B staged publication, rollback and Daily-v1 exclusion. Use Architecture Lab's existing compatibility review as input. Architecture General retains cross-domain reconciliation. No phase reopening, product decision, or change to the first-proof, topology seal or digest contracts. [Architecture Lab status](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture-lab/docs/operations/agent-status/current.md) · [Phase 8 State](https://github.com/TorroisBr/Simulation/blob/codex/phase8/canonical/docs/PHASE8_STATE.md) · [Phase 10 State](https://github.com/TorroisBr/Simulation/blob/codex/phase10/canonical/docs/PHASE10_STATE.md)
 
-**Handoff ARCH-20261212-08** Architecture General → Release and Orchestrate Simulation / Core. Release to confirm accountable reviewers for the two domain scopes. Core supplies the single extraction plan. Domain reviews and implementation authorization remain pending.
+**Handoff ARCH-20261212-08** Architecture General → Release and Orchestrate Simulation / Core. Core supplies the single extraction plan. Architecture Lab is the bounded P8-C reviewer for this seam. Return one source-bound compatibility disposition on registered Locations, exact City/Site owner-to-Location and anchor binding, and rejection of missing, wrong or aliased Locations. This is a delegated review under the existing P8-C contract. Architecture General retains the bounded P10-A/B review and global reconciliation. Its return will bind the same plan to stable authored identities and directed graph semantics, P10-A wrapper and output compatibility, and P10-B staged publication, rollback and Daily-v1 exclusion.
+
+Each return should name the exact plan and source identities, reviewed predicates and any concrete incompatibility. The current Core and Lab inventory shows no material domain contract conflict. The populated-owner census, sealed write routes and compatibility with both existing P10 callers must be accounted for by the exact extraction plan. Release records routing and the resulting status. No further broad design cycle or implementation authorization follows.
 
 ## City Studio 1
 
@@ -73,6 +75,10 @@ Core validates and encodes one sealed site graph. Bind the stable SiteInstanceId
 3. Sections 3, 5 and 6 need a consistent session and stale-write contract. Successful Open of a different valid base publishes that base with only a companion validated for it. An invalid/stale companion is left intact and supplies no overlay there. Failed Open and Save retain the prior complete pair. Bind commands, selection and Undo/Redo to the exact active snapshot pair, including reopen of identical bytes. Before sidecar replacement, revalidate the base and observed sidecar identity/content. If either changed, reject the write. Overwrite confirmation does not validate a changed target.
 
 **Product handoff CS2-DESIGN-REVIEW-0280B6F0** Architecture General → Product Architect, Simulation UI Orchestrator and Release. Review the companion-file tradeoff, overlapping authored block groups, and separate Use and OperatesAt links. Recommend keeping District classification vocabulary outside the first named-district proof unless the Product Architect identifies a first-workflow need and supplies the closed codes. These choices fit the approved offline outcome within accountable product/design review. Escalate to the product owner only if the review identifies a material change, such as a mandatory single-file deliverable or exclusive spatial districts. Exact-tip Product Architect disposition is pending. City owner to return a bounded technical successor. City 1 executable qualification applies to integrated UI acceptance. No build, tests, implementation, product publication or promotion occurred for these reviews. [Approved product plan](https://github.com/TorroisBr/Simulation/blob/9aa6086a175177f24bed52a149ec7cc4573b3155/docs/product-planning/02-roadmaps.md)
+
+## Dungeon Studio 2
+
+**Cross-domain screening complete.** Architecture General checked the exact local design's scope against the specialized PASS in the Dungeon Studio Architect report. The new authoring schema stays within the standalone Dungeon document. The design preserves the existing physical geometry and topology authorities and requires explicit consumer support for any future Atlas delivery. There is no material unresolved cross-domain question that warrants a second equivalent design review. Retain the specialized PASS, D1 qualification prerequisite, and separate Release authorization for D2 implementation or integration. No executable validation occurred. [Specialized Dungeon Studio Architect report](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon-architecture/docs/operations/agent-status/current.md)
 
 ## Open validation dependencies
 
