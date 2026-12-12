@@ -10,6 +10,7 @@
 
 - Frozen development baseline: Core commit `6a4ec56d8baeb7b90ae71d951fa05980d23b4226`, tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`. It remains noncanonical.
 - The approved first proof is the existing unanchored City plus one authored P10-A Ruin in a private draft at two distinct registered P8 Locations; prove directed Ruin-internal entry-to-interior reachability; discard the whole draft on any failure; run two pinned fresh Day 1–3 sequences, prove the actual Day 1→2 same-owner Market stock change with matching revision/P12 census, then a coherent Day 3 cut. City-to-Ruin travel, persistence, and population are outside this handoff.
+- The read-only inspection checkout is not byte-identical to 6a4 in `Simulation.Core.csproj`: it removes two unrelated DailyV1NoSave compile entries. The exact 6a4 project includes them but still has no LocalTopology/P10 compile entries. Every other listed topology, adapter, P10, spatial-authority, site-store, diagnostic snapshot/writer, and published-mutation test path compared byte-for-byte identical to 6a4.
 - The separate nonpersistent profile exports only `geography/v1`, `cities/v1`, and `explorable-sites/v1`. Daily-v1 admission and P12 remain unchanged.
 
 ## Source-backed Core findings
