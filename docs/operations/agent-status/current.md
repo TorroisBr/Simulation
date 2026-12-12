@@ -4,7 +4,7 @@
 
 **Assignment:** CW-2 shared-Core topology seam design and Architecture review handoff; implementation held.
 
-**Status:** A single immutable successor to the consolidated CW-2 plan is recorded below. Architecture Lab's exact-plan P8-C review is **PASS/no incompatibility**. Architecture General's review of predecessor plan `68ca1a3515e36530f7b7475d8021cc67e8259932` was **NEEDS_CHANGES**; its bounded owner-binding, rollback-stage, and topology-stamp findings are incorporated below. Fresh exact-tip Architecture General integration review is pending. Implementation remains held. No product implementation, build, test, or process launch occurred.
+**Status:** The consolidated CW-2 plan remains bound to frozen noncanonical Core 6a4. Architecture Lab's exact-plan P8-C review is **PASS/no incompatibility**. Architecture General reviewed exact successor `7c8191ea63628f1eec2bb37de985562c65398f97` and returned **NEEDS_CHANGES** solely because the stamp grammar omitted the owner identity fields already present in its vector. This successor specifies those header fields. Fresh exact-tip re-review is pending; implementation remains held. No product implementation, build, test, or process launch occurred.
 
 ## Baseline and authority
 
@@ -42,7 +42,7 @@ Architecture Lab's exact-plan P8-C registered-Location and typed City/Site ancho
 
 ### Corrected consolidated Core plan successor
 
-**Predecessor disposition:** Architecture General exact-plan review was **NEEDS_CHANGES**; the current successor's integrated review is **PENDING**. The immutable plan remains bound to frozen noncanonical Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`. Architecture Lab's P8-C exact-plan review is **PASS/no incompatibility** (report commit `90d04b62aca3a618d847dca659541407f21e389d`). The successor resolves the exact Architecture General findings without changing product files or authorizing implementation.
+**Review chronology:** Architecture General's review of `68ca1a3515e36530f7b7475d8021cc67e8259932` was **NEEDS_CHANGES**. Its exact-tip review of successor `7c8191ea63628f1eec2bb37de985562c65398f97` was also **NEEDS_CHANGES**, with one remaining finding: the canonical bytes include SiteInstanceId, DefinitionId, and registered LocationId after the version, but the prose grammar did not say so. Architecture Lab's P8-C exact-plan review is **PASS/no incompatibility** (report commit `90d04b62aca3a618d847dca659541407f21e389d`). This successor adds the missing ordered header rule; re-review is pending. The plan stays bound to frozen noncanonical Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8` and does not change product files or authorize implementation.
 
 #### Pinned owner-to-Location binding at genesis and capture
 
@@ -62,6 +62,7 @@ Architecture Lab's exact-plan P8-C registered-Location and typed City/Site ancho
 Freeze and test these canonical bytes before relying on the stamp for evidence. Preserve existing diagnostic serialization bytes; Atlas treats the new field as opaque `sha256:<64 lowercase hex digits>`.
 
 - Prefix: eight ASCII bytes `SIMLTOP\0`, followed by unsigned 16-bit big-endian version `1`.
+- Header owner fields: immediately after the version, emit exactly three required, nonempty framed strings in this order: `SiteInstanceId`, `DefinitionId`, registered P8 `LocationId`. The `PlaceCount` follows these three fields.
 - String framing: strict UTF-8 bytes, no BOM and no Unicode normalization; each string is unsigned 32-bit big-endian byte length followed by those exact bytes. Required semantic IDs are nonempty. Optional type IDs and root-parent values are empty strings.
 - Place section: unsigned 32-bit big-endian count; records ordered ordinally by `SemanticId`. Each record is byte tag `0x50`, framed `SemanticId`, framed optional `TypeDefinitionId`, framed `ParentSemanticId`, then one `IsEntryPoint` byte (`0` or `1`).
 - Connection section: unsigned 32-bit big-endian count; records ordered ordinally by `SemanticId`. Each record is byte tag `0x43`, framed `SemanticId`, `OriginSemanticId`, and `DestinationSemanticId`, four big-endian bytes of IEEE-754 binary32 traversal-cost bits, then framed optional `TypeDefinitionId`. Reject nonpositive or nonfinite cost values before encoding.
@@ -89,4 +90,4 @@ Reference vector for the encoder test: SiteInstanceId `site-001`, DefinitionId `
 
 - CW-2 build/tests/Host/Atlas execution: **NOT_EXECUTED**. This update is documentation-only.
 - No Core product source was changed; no product candidate, promotion, or Phase closure resulted.
-- P8-C exact-plan review: **PASS/no incompatibility**. Architecture General exact-plan review of predecessor `68ca1a3515e36530f7b7475d8021cc67e8259932`: **NEEDS_CHANGES**. Its corrections are recorded above; fresh exact-tip Architecture General integration review is pending. Implementation remains held.
+- P8-C exact-plan review: **PASS/no incompatibility**. Architecture General exact-plan reviews of `68ca1a3515e36530f7b7475d8021cc67e8259932` and `7c8191ea63628f1eec2bb37de985562c65398f97` returned **NEEDS_CHANGES**; the latter's sole finding was the omitted ordered owner-field grammar now corrected above. Fresh exact-tip re-review is pending. Implementation remains held.
