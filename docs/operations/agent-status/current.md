@@ -1,8 +1,8 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 14:30 UTC
+**Updated** 2026-12-12 15:43 UTC
 
-**Assignment** Reconcile the CW-2 first proof and its shared-Core topology seam. Carry forward the City Studio 1 finding and the internal validation dependency decisions.
+**Assignment** Review the City Studio 1 fixture successor and City Studio 2 authored-semantics design. Confirm CW-2 domain review routing.
 
 ## Connected World CW-2
 
@@ -54,9 +54,25 @@ Core validates and encodes one sealed site graph. Bind the stable SiteInstanceId
 
 **Handoff ARCH-20261212-07** Architecture General → Orchestrate Simulation / Core and Release. Record the encoding in the shared topology plan and bind it to the same-cut owner witness. For later validation, show equivalent graph inventories produce identical bytes independent of enumeration order, semantic graph changes change the stamp, and invalid inventories reject the cut. Design decision complete. No implementation, build, tests or process execution occurred.
 
+### P8-C and P10-A/B domain review routing
+
+**Disposition** Bounded independent review confirms the domain split and the absence of verified active reviewer assignments. Core owns one source-bound extraction and admission plan. Release should route its P8-C portion to review exact distinct registered Locations, City/Site handles and anchor/owner binding, including missing, wrong or aliased Locations. Route its P10-A/B portion to review stable authored Ruin/graph identity and directed reachability, P10-A output and Unity wrapper compatibility, and P10-B staged publication, rollback and Daily-v1 exclusion. Use Architecture Lab's existing compatibility review as input. Architecture General retains cross-domain reconciliation. No phase reopening, product decision, or change to the first-proof, topology seal or digest contracts. [Architecture Lab status](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture-lab/docs/operations/agent-status/current.md) · [Phase 8 State](https://github.com/TorroisBr/Simulation/blob/codex/phase8/canonical/docs/PHASE8_STATE.md) · [Phase 10 State](https://github.com/TorroisBr/Simulation/blob/codex/phase10/canonical/docs/PHASE10_STATE.md)
+
+**Handoff ARCH-20261212-08** Architecture General → Release and Orchestrate Simulation / Core. Release to confirm accountable reviewers for the two domain scopes. Core supplies the single extraction plan. Domain reviews and implementation authorization remain pending.
+
 ## City Studio 1
 
-**NEEDS_CHANGES** on published handoff `CS1-IMPL-REVIEW-E358A9AE`. Independent source review verified that intersection coordinates remain Inspector display facts and that the approved relationship search is preserved. The test expects `n-0-0` at `(0, 0)`. The generator and validator fix the fixture at `(400, 400)`. Release reports that the City owner has been asked for the test correction. The owner's restore, build, tests and native qualification remain unexecuted. [City candidate](https://github.com/TorroisBr/Simulation/commit/e358a9aee81de6478f195925e45d66746556d502) · [City status](https://github.com/TorroisBr/Simulation/blob/codex/status/city/docs/operations/agent-status/current.md)
+**PASS, static, on `CS1-IMPL-REVIEW-9191D5EA`.** Independently verified commit `9191d5ea1b214cea02623fce17eeba54f3617ac0`, tree `81d791f806d57c5677fd174c10720e757436814f`, parent `e358a9aee81de6478f195925e45d66746556d502`, and a clean diff check. The generator sets the first axes to 400 and the validator requires them. Only the two assertions in CityStudioHeadlessTests change. The exclusion of coordinates from search and previously accepted product source are intact. Release and Simulation UI can close the static finding. The owner reports restore/build/tests/offline publish/native acceptance remain NOT_EXECUTED pending the approved City handoff. [Candidate](https://github.com/TorroisBr/Simulation/commit/9191d5ea1b214cea02623fce17eeba54f3617ac0)
+
+## City Studio 2
+
+**NEEDS_CHANGES on `CS2-DESIGN-REVIEW-0280B6F0`.** Independently verified the published one-file design commit `0280b6f0e71bbe59a2390e3b53e43814c4b0e2c2`, tree `e6f080e117949e7b71cc644b2c74f1f0c9272173`, parent `9aa6086a175177f24bed52a149ec7cc4573b3155`, and a clean diff check. The proposed versioned companion is the compatible route for this checkpoint. The closed City v1 codec and physical CityBuilding remain authoritative. Separate typed Uses, Establishments and OperatesAt links are sound. The design adds no live world authority or geometry. [Exact design](https://github.com/TorroisBr/Simulation/blob/0280b6f0e71bbe59a2390e3b53e43814c4b0e2c2/docs/product-planning/CITY_STUDIO_2_TECHNICAL_DESIGN.md)
+
+1. Sections 4–5 need one membership per exact District–Block pair. CreateDistrict must receive the initial membership IDs with the block IDs, consistent with caller-allocated stable IDs and pure commands. Reject removal of the last membership while the district survives. Keep deletion and dependent edge removal atomic.
+2. Section 3 needs the closed row shapes and canonical value rules, including property order, UUID spelling, optional fields and text encoding. Make the profile integrity digest bind the canonical version, base document ID and result digest, authoring document ID and authored object, excluding the digest field itself. Re-encoding alone will not detect a canonical envelope identity change when only the authored object is hashed.
+3. Sections 3, 5 and 6 need a consistent session and stale-write contract. Successful Open of a different valid base publishes that base with only a companion validated for it. An invalid/stale companion is left intact and supplies no overlay there. Failed Open and Save retain the prior complete pair. Bind commands, selection and Undo/Redo to the exact active snapshot pair, including reopen of identical bytes. Before sidecar replacement, revalidate the base and observed sidecar identity/content. If either changed, reject the write. Overwrite confirmation does not validate a changed target.
+
+**Product handoff CS2-DESIGN-REVIEW-0280B6F0** Architecture General → Product Architect, Simulation UI Orchestrator and Release. Review the companion-file tradeoff, overlapping authored block groups, and separate Use and OperatesAt links. Recommend keeping District classification vocabulary outside the first named-district proof unless the Product Architect identifies a first-workflow need and supplies the closed codes. These choices fit the approved offline outcome within accountable product/design review. Escalate to the product owner only if the review identifies a material change, such as a mandatory single-file deliverable or exclusive spatial districts. Exact-tip Product Architect disposition is pending. City owner to return a bounded technical successor. City 1 executable qualification applies to integrated UI acceptance. No build, tests, implementation, product publication or promotion occurred for these reviews. [Approved product plan](https://github.com/TorroisBr/Simulation/blob/9aa6086a175177f24bed52a149ec7cc4573b3155/docs/product-planning/02-roadmaps.md)
 
 ## Open validation dependencies
 
