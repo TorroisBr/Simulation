@@ -1,8 +1,8 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 (São Paulo)
+**Updated** 2026-12-12 14:23 UTC
 
-**Assignment** Reconcile the Connected World CW-2 first proof. Carry forward the City Studio 1 finding and the internal validation dependency decisions.
+**Assignment** Reconcile the CW-2 first proof and its shared-Core topology seam. Carry forward the City Studio 1 finding and the internal validation dependency decisions.
 
 ## Connected World CW-2
 
@@ -15,6 +15,18 @@ Run the same pinned genesis and Day 1–3 sequence twice. Prove the real Day 1 �
 City-to-Ruin travel is outside this proof. A later travel checkpoint needs authoritative P8 origin and arrival endpoints, a directed admitted passage, an explicit arrival-to-Ruin-entry transition, and evidence of the actual transit operation. Co-location in one world establishes neither a route nor travel.
 
 **Handoff ARCH-20261212-03** Release and Orchestrate Simulation to route the bounded shared-Core topology work with P8/P10 owners. The remaining enabling work is to bring LocalTopologyStore into shared compilation, seal direct and indirect writes, and specify the exact site/cut witness. Lab/Host selects and transports the closed profile. Atlas validates and presents the observed site facts. Paired qualification follows implementation. No implementation, build, test or launch occurred. [Architecture Lab handoff](https://github.com/TorroisBr/Simulation/blob/816022b34323ab199dc37a8ea93a9c017f6fb099/docs/operations/agent-status/current.md)
+
+### Shared Core topology and owner witness
+
+**Disposition** Bounded design seam confirmed. Architecture General independently checked the immutable frozen Core baseline and the accepted CW-2 design. The Core project compiles P8 spatial authority and the ExplorableSite runtime/store. The LocalTopology runtime/store, its P8 adapter and P10-A composer are outside that compile set. The topology runtime retains Unity type assets. Public parent and entry mutators bypass both the published-state check and the store. The existing site census reports the exact site store, its count and revision. It cannot witness graph changes. The existing Daily-v1 profile keeps the site owner empty.
+
+P8 owns registered Locations, anchors and the typed topology-owner binding. P10 owns the authored Ruin, stable place/connection identities and its local graph. Share one Core graph/store and the minimum P8 binding bridge. The Unity boundary resolves authored type assets to their existing definition IDs and copies any runtime-used values into immutable Core data. Preserve optional type absence and existing semantics. Reuse P10-A authored inputs and their identity derivation, with the CW-2 draft explicitly supplying its registered Ruin Location. The existing one-Location Unity wrapper retains its own contract.
+
+Seal the CW-2 site roster, City/site anchors and whole local graph at genesis publication. Keep parent and entry writes draft-only and close the guarded store and indirect command/registration routes for this profile. Other daily owners keep their admitted operations. The real Day 1 → Day 2 Market mutation remains the progression proof.
+
+Before and after a completed-boundary copy, match the exact installed site, identity/anchor and topology owners and their applicable revisions and coverage against the same session, boundary token, census and mutation epoch. The private topology witness binds the genuine SiteInstanceId and DefinitionId, typed owner kind/runtime ID, registered P8 LocationId, owner-scoped revision and deterministic inventory of actual validated places, parents, entries and directed connections. The sealed revision stays stable through advances. A future admitted graph write would have to commit through the topology owner and advance its revision and census witness in the admitted mutation boundary. The site-store revision alone cannot attest it. Keep public `topologyStamp` under the existing closed design and the full witness private. [Phase 8 State](https://github.com/TorroisBr/Simulation/blob/codex/phase8/canonical/docs/PHASE8_STATE.md) · [Phase 10 State](https://github.com/TorroisBr/Simulation/blob/codex/phase10/canonical/docs/PHASE10_STATE.md)
+
+**Handoff ARCH-20261212-04** Architecture General → Orchestrate Simulation / Core and Release. Core owns shared extraction, sealing the direct mutators and the witness implementation. Route P8 spatial binding and P10 topology/identity review to their domain authorities. The inspected records identify the domain contracts and Core's accountable role. Separate current named P8/P10 reviewers were not verified. Return the bounded dependency and seal inventory, including compatibility of the existing P10-A and P10-B consumers, before implementation authorization. Design disposition complete. Implementation and paired qualification remain pending. No build, test or process execution occurred.
 
 ## City Studio 1
 
