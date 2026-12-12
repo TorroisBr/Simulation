@@ -2,9 +2,9 @@
 
 **Updated:** 2026-12-12 (São Paulo)
 
-**Assignment:** CW-2 shared-Core topology seam design and Architecture review handoff; implementation held.
+**Assignment:** CW-2 shared-Core topology seam design and Architecture review handoff; design review complete, implementation held.
 
-**Status:** The consolidated CW-2 plan remains bound to frozen noncanonical Core 6a4. Architecture Lab's exact-plan P8-C review is **PASS/no incompatibility**. Architecture General reviewed exact successor `7c8191ea63628f1eec2bb37de985562c65398f97` and returned **NEEDS_CHANGES** solely because the stamp grammar omitted the owner identity fields already present in its vector. This successor specifies those header fields. Fresh exact-tip re-review is pending; implementation remains held. No product implementation, build, test, or process launch occurred.
+**Status:** The accepted CW-2 design remains bound to frozen noncanonical Core 6a4. Architecture Lab's P8-C exact-plan review and Architecture General's final integrated exact-tip design review are **PASS/no findings** on design commit `f6542c78b0eb8934db0f094388bb0775ffdc5825` / tree `ce4898c8931b20e0c023eac722df3d2b2cb0fb4c`. Implementation remains held pending a separate implementation authorization. No product implementation, build, test, or process launch occurred.
 
 ## Baseline and authority
 
@@ -38,11 +38,11 @@ Architecture General confirmed:
 - P8-C anchor negative: with two otherwise valid, distinct registered Locations, swapping the City and Ruin owner-to-Location bindings must reject. Uniqueness/cardinality alone is insufficient; the selected owner-to-anchor association must match exactly. This is a test predicate only and does not change P8 or Daily-v1.
 - Architecture General's final `topologyStamp` decision: use a separate versioned canonical Core encoding; treat the existing diagnostic rows as the field/order reference only and keep their legacy bytes unchanged. Hash one validated sealed site graph. Include encoding version, stable site/definition IDs, registered P8 LocationId, places, parent/entry facts, and directed connections with traversal costs and optional type IDs. Sort place and connection records ordinally by stable semantic ID and use those IDs for parent/endpoint references. Reject invalid, missing, duplicate, or dangling identities before hashing. The private same-cut witness carries installed runtime owner, topology revision, census, and mutation epoch; Atlas receives only `sha256:<64 lowercase hex digits>`.
 
-Architecture Lab's exact-plan P8-C registered-Location and typed City/Site anchor compatibility review is **PASS/no incompatibility**; it specifically accepts rejecting swapped otherwise-valid distinct Locations. Architecture General's P10-A/B domain compatibility disposition remains **PASS**, while its integrated exact-plan readiness review of predecessor `68ca1a3515e36530f7b7475d8021cc67e8259932` is **NEEDS_CHANGES**. The corrected owner-boundary, stage, and rollback details are recorded below for fresh exact-tip integration review. The shared owner/identity adapter and separate ConnectedWorld membership/census path must preserve P8/P10 contracts and Daily-v1 exact-zero admissions.
+Architecture Lab's exact-plan P8-C registered-Location and typed City/Site anchor compatibility review is **PASS/no incompatibility**; it specifically accepts rejecting swapped otherwise-valid distinct Locations. Architecture General's P10-A/B domain compatibility disposition is **PASS**, and its integrated exact-tip design review is **PASS/no findings** on `f6542c78b0eb8934db0f094388bb0775ffdc5825`. The shared owner/identity adapter and separate ConnectedWorld membership/census path must preserve P8/P10 contracts and Daily-v1 exact-zero admissions. The design PASS does not authorize implementation.
 
 ### Corrected consolidated Core plan successor
 
-**Review chronology:** Architecture General's review of `68ca1a3515e36530f7b7475d8021cc67e8259932` was **NEEDS_CHANGES**. Its exact-tip review of successor `7c8191ea63628f1eec2bb37de985562c65398f97` was also **NEEDS_CHANGES**, with one remaining finding: the canonical bytes include SiteInstanceId, DefinitionId, and registered LocationId after the version, but the prose grammar did not say so. Architecture Lab's P8-C exact-plan review is **PASS/no incompatibility** (report commit `90d04b62aca3a618d847dca659541407f21e389d`). This successor adds the missing ordered header rule; re-review is pending. The plan stays bound to frozen noncanonical Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8` and does not change product files or authorize implementation.
+**Review chronology:** Architecture General's reviews of predecessor plans `68ca1a3515e36530f7b7475d8021cc67e8259932` and `7c8191ea63628f1eec2bb37de985562c65398f97` were **NEEDS_CHANGES**; the latter requested the ordered owner fields in the stamp header. The final immutable design `f6542c78b0eb8934db0f094388bb0775ffdc5825` / tree `ce4898c8931b20e0c023eac722df3d2b2cb0fb4c` now has Architecture General **PASS/no findings** (review recorded in Architecture status commit `7fcc278c75ff5d0fc0d5c3eb2a211420ebe8dadd`). Architecture Lab's P8-C exact-plan review is **PASS/no incompatibility** (report commit `90d04b62aca3a618d847dca659541407f21e389d`). The accepted plan remains bound to frozen noncanonical Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`. It changes no product files and does not itself authorize implementation.
 
 #### Pinned owner-to-Location binding at genesis and capture
 
@@ -78,7 +78,7 @@ Reference vector for the encoder test: SiteInstanceId `site-001`, DefinitionId `
 4. Run two pinned fresh sequences through Day 1–3. Equivalent graphs yield the same canonical bytes independent of enumeration order; semantic graph changes change the digest; invalid inventories fail closed. Confirm real same-owner Day 1→2 Market stock progression with matching revision/P12 census and coherent Day 3.
 5. Keep the separate nonpersistent profile and its closed `geography/v1`, `cities/v1`, and `explorable-sites/v1` capabilities. Do not modify Daily-v1/P12. City-to-Ruin travel, persistence, population, and broader query infrastructure remain excluded.
 
-**Next action:** request a fresh exact-tip Architecture General integration review of this corrected plan. Until that review passes, CW-2 implementation, build, test, Host/Atlas/Unity execution, promotion, and Phase closure remain unperformed and held.
+**Next action:** begin CW-2 implementation only under a separate explicit implementation assignment, using accepted design `f6542c78b0eb8934db0f094388bb0775ffdc5825` and preserving the exact 6a4 baseline. Any implementation candidate still needs its own focused validation and independent exact-tip review. No build/test/Host/Atlas/Unity execution, promotion, or Phase closure occurred in this design checkpoint.
 
 ## Separate CW-3 status
 
@@ -90,4 +90,4 @@ Reference vector for the encoder test: SiteInstanceId `site-001`, DefinitionId `
 
 - CW-2 build/tests/Host/Atlas execution: **NOT_EXECUTED**. This update is documentation-only.
 - No Core product source was changed; no product candidate, promotion, or Phase closure resulted.
-- P8-C exact-plan review: **PASS/no incompatibility**. Architecture General exact-plan reviews of `68ca1a3515e36530f7b7475d8021cc67e8259932` and `7c8191ea63628f1eec2bb37de985562c65398f97` returned **NEEDS_CHANGES**; the latter's sole finding was the omitted ordered owner-field grammar now corrected above. Fresh exact-tip re-review is pending. Implementation remains held.
+- P8-C exact-plan review: **PASS/no incompatibility**. Architecture General integrated exact-tip design review: **PASS/no findings** on `f6542c78b0eb8934db0f094388bb0775ffdc5825` / tree `ce4898c8931b20e0c023eac722df3d2b2cb0fb4c`. CW-2 implementation remains held pending a separate explicit implementation authorization.
