@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 14:23 UTC
+**Updated** 2026-12-12 14:28 UTC
 
 **Assignment** Reconcile the CW-2 first proof and its shared-Core topology seam. Carry forward the City Studio 1 finding and the internal validation dependency decisions.
 
@@ -27,6 +27,16 @@ Seal the CW-2 site roster, City/site anchors and whole local graph at genesis pu
 Before and after a completed-boundary copy, match the exact installed site, identity/anchor and topology owners and their applicable revisions and coverage against the same session, boundary token, census and mutation epoch. The private topology witness binds the genuine SiteInstanceId and DefinitionId, typed owner kind/runtime ID, registered P8 LocationId, owner-scoped revision and deterministic inventory of actual validated places, parents, entries and directed connections. The sealed revision stays stable through advances. A future admitted graph write would have to commit through the topology owner and advance its revision and census witness in the admitted mutation boundary. The site-store revision alone cannot attest it. Keep public `topologyStamp` under the existing closed design and the full witness private. [Phase 8 State](https://github.com/TorroisBr/Simulation/blob/codex/phase8/canonical/docs/PHASE8_STATE.md) · [Phase 10 State](https://github.com/TorroisBr/Simulation/blob/codex/phase10/canonical/docs/PHASE10_STATE.md)
 
 **Handoff ARCH-20261212-04** Architecture General → Orchestrate Simulation / Core and Release. Core owns shared extraction, sealing the direct mutators and the witness implementation. Route P8 spatial binding and P10 topology/identity review to their domain authorities. The inspected records identify the domain contracts and Core's accountable role. Separate current named P8/P10 reviewers were not verified. Return the bounded dependency and seal inventory, including compatibility of the existing P10-A and P10-B consumers, before implementation authorization. Design disposition complete. Implementation and paired qualification remain pending. No build, test or process execution occurred.
+
+### Core source and caller inventory review
+
+**Disposition** Inventory confirmed with one extraction correction. The frozen source and existing P8/P10 contracts support one shared topology runtime/store and the narrow P8 owner binding. Converting Unity-authored types is necessary but insufficient. The existing graph/store also depends on the Unity-facing runtime identity registry and City projection. The P10-A composition wrapper depends on the legacy spatial runtime. The semantic-key encoder is bundled with Unity diagnostics.
+
+Keep the Unity-facing registry, City and spatial wrappers, authoring/navigation, and demo outside the Core graph. Bind the shared topology store to narrow owner lookup and member registration against the session's existing identity authority. The Core index already identifies Sites, LocalPlaces and LocalConnections. Bring only the pure length-prefixed key encoding needed by P10 into shared source, preserving key bytes. Keep P10-B's current cross-store rollback and test callbacks on its existing route. Those callbacks provide no topology revision or census evidence.
+
+Static inspection confirmed the draft builders, the parent/entry bypass, the two guarded store additions, and the P10-A/B publication routes. The first profile must reject writes across both direct and guarded entry points after its genesis seal, while existing authorized writers keep their expected behavior outside this profile. The installed site and P8 owners attest their own rows. The topology owner attests the actual sealed graph and its revision against the same completed cut. No validation ran.
+
+**Handoff ARCH-20261212-05** Architecture General → Orchestrate Simulation / Core and Release. Core owns the extraction and its acceptance inventory. Route registered Location and binding compatibility to P8-C, and graph identity, publication and rollback compatibility to P10-A/B. The current records identify the role boundaries. No separate active P8/P10 reviewers were confirmed. Release to confirm the reviewer assignment for each domain. Design review complete. Implementation and execution remain pending.
 
 ## City Studio 1
 
