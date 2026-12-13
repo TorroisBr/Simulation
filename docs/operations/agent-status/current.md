@@ -1,8 +1,8 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-12 22:59 UTC  
+**Updated:** 2026-12-12  
 **Assignment:** Implement the authorized CW-2 shared-Core topology seam from accepted design f6542c78b0eb8934db0f094388bb0775ffdc5825.  
-**Status:** Implementation candidate committed locally; independent exact-tip review requested and pending.
+**Status:** First implementation candidate received independent Architecture NEEDS_CHANGES; bounded correction work is active.
 
 ## Baseline and design authority
 
@@ -21,10 +21,10 @@
 - Independently verified from Git: candidate SHA, tree, parent, clean worktree, and 33-path scope.
 - `git diff HEAD^ --check`: PASS.
 - Build and tests: NOT_EXECUTED. No Host, Atlas, Unity, or other product process was started; no evidence was produced.
-- Architecture General exact-tip implementation review has been requested for 44a792910576da0a86477603d38d612c699071a1 / tree 5d9c74534711f901f3acbcafd26d55e2169bf718; disposition is pending.
+- Architecture General independently reviewed 44a792910576da0a86477603d38d612c699071a1 / tree 5d9c74534711f901f3acbcafd26d55e2169bf718 and returned NEEDS_CHANGES in handoff ARCH-CW2-IMPLEMENTATION-01. Findings cover shared Core/.NET assembly boundaries and invalid site members; real P8 City/Ruin genesis and P10-A semantic ownership; populated admission and same-cut capture; closed observation row shape; and missing production-path Day 1–3/Market regressions.
 
 ## Dependencies and next action
 
-- Await the independent exact-tip review. Resolve any findings additively and request a fresh exact-tip review.
-- After review, prepare a focused build/test execution package and request the required Release authorization before running product validation. The current assignment does not authorize SDK/build/test execution or Host/Atlas/Unity launch, protected evidence operations, paired qualification, promotion, or Phase closure.
+- Prepare an additive correction successor on the existing isolated branch, preserving 44a7929. Do not change the accepted design or the independent CW-3 population candidate.
+- After source corrections, request a fresh exact-tip Architecture General review. Prepare a focused validation package; actual build/test execution and protected evidence still require the Release route. The current assignment does not authorize SDK/build/test execution or Host/Atlas/Unity launch, protected evidence operations, paired qualification, promotion, or Phase closure.
 - The approved acceptance sequence still requires two deterministic fresh Day 1–3 runs, real same-owner Market progression with matching revision/P12 census, and coherent Day 3 capture. Those runtime predicates remain unvalidated here.
