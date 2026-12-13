@@ -1,8 +1,8 @@
 # Architecture General — current status
 
-**Updated** 2026-12-13 15:49 UTC
+**Updated** 2026-12-13 16:35 UTC
 
-**Assignment** Independent exact-tip review of the latest CW-2 admission and seal correction.
+**Assignment** Independent exact-tip review of the City Studio 2 pure domain and codec implementation. Existing CW-2 and City 2 disk Save handoffs are carried below.
 
 ## Connected World CW-2 — NEEDS_CHANGES
 
@@ -28,6 +28,17 @@ I verified published commit `3b802800fba4a858e2aedb747595a1133565ac43`, tree `40
 2. State the recovery postcondition. An inaccessible or ambiguous destination is recovery required, with retained verified siblings and unsaved edits. Restore only a verified recovery sibling to a confirmed absent destination with no overwrite. On successful restore, define how its new file identity is re-established as the disk baseline or explicitly reconciled before another Save. Bind clean state to the authored revision actually committed and preserve newer edits if they can occur while Save is running. Cover the second Save, a destination created after the last absence check, and a named-target verification or recovery failure.
 
 **Handoff CS2-DESIGN-REVIEW-3B802800** Architecture General → Release and Simulation UI Orchestrator. Return a narrow Save/recovery design successor. Route pure City domain and in-memory codec work independently after applicable review and separate authorization. Preserve the current CW-2 handoff. No implementation, build, test, native launch, product publication or promotion occurred.
+
+### City Studio 2 pure domain and companion codec implementation — NEEDS_CHANGES
+
+I independently verified published commit `f48b281e80ac812e20849c2bb91ad9061c50ab63`, tree `bc548f4e4836878402ee672caa1effabed74ca9e`, parent `75d72047e56339382b10e39bd7fde941bec40291` and the authorized six-path diff. The exact diff passes `git diff --check`. Source review confirmed the closed domain references, District membership and atomic command rules, stable caller IDs, unchanged City v1 generator/codec, and separation of Building, Use, Establishment and OperatesAt. Disk Save and Studio integration are outside this candidate. [Exact implementation](https://github.com/TorroisBr/Simulation/commit/f48b281e80ac812e20849c2bb91ad9061c50ab63) · [Approved pure-slice design](https://github.com/TorroisBr/Simulation/blob/3b802800fba4a858e2aedb747595a1133565ac43/docs/product-planning/CITY_STUDIO_2_TECHNICAL_DESIGN.md)
+
+1. The schema requires raw UTF-8 for valid non-ASCII scalar values and escaping only quotation mark and reverse solidus. The codec uses the runtime's relaxed JSON encoder, which still escapes permitted characters such as an interior U+3000. This changes the canonical bytes and SHA-256, so compatible input from another writer can reject. Use the exact schema encoding and add an independent nonempty byte-and-digest vector covering U+3000, a supplementary scalar, and the two required escapes. [Encoder behavior](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/character-encoding#block-lists)
+2. The decoder catches JSON parsing errors but an unpaired escaped surrogate can raise `InvalidOperationException` when a property name or string value is materialized. Make both paths return a rejected companion with no snapshot. Add focused negative cases for escaped invalid property names and values. [JsonDocument string decoding](https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Text.Json/src/System/Text/Json/Document/JsonDocument.cs#L260-L279) · [Surrogate handling](https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Text.Json/src/System/Text/Json/Reader/JsonReaderHelper.Unescaping.cs#L490-L526)
+
+**Evidence boundary.** Source tests compare against existing fixed City v1 files for seeds 0 and −1. Seeds 21 and 42 have before/after preservation checks, with no independent fixed expected bytes for those two in the reviewed tree. Keep that limitation and close the design's fixed-baseline coverage with independently sourced expectations. Restore, build and tests remain NOT_EXECUTED according to City. The approved City SDK/executor route is pending. No executable validation occurred in this review.
+
+**Handoff CS2-DOMAIN-CODEC-IMPL-REVIEW-F48B281E** Architecture General → Simulation UI Orchestrator and Release. Return a narrow codec and regression successor. Keep the separate disk Save disposition and later City 1 UI integration dependency. This review does not authorize execution, promotion or product publication.
 
 ## Dungeon Studio 1 — internal automated acceptance route
 
