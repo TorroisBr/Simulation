@@ -1,19 +1,20 @@
 # Architecture General — current status
 
-**Updated** 2026-12-13 03:25 UTC
+**Updated** 2026-12-13 15:38 UTC
 
-**Assignment** Independent exact-tip review of the latest CW-2 Core implementation correction.
+**Assignment** Independent exact-tip review of the latest CW-2 admission and seal correction.
 
 ## Connected World CW-2 — NEEDS_CHANGES
 
-I verified the immutable local candidate, its parent and tree, its six-path successor diff, and the 36-path comparison against the frozen Core baseline. The cumulative diff passes `git diff --check`. The candidate remains local-only. Core reports a clean worktree and no build or test. The accepted design remains PASS. [Accepted design and frozen baseline](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md) · [Previous Architecture findings](https://github.com/TorroisBr/Simulation/blob/5aeea7826fec2e91e52c83b86fe860f77648465a/docs/operations/agent-status/current.md)
+I verified the immutable local tip, parent, tree, 11-path successor diff, and 38-path comparison against the frozen Core baseline. The successor and cumulative diff checks pass. The candidate remains local-only. Core reports a clean worktree and no executable validation. The accepted design remains PASS. [Accepted design](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md) · [Prior review](https://github.com/TorroisBr/Simulation/blob/afb4fd18994bbbc7520b571e3903e3430db9a635/docs/operations/agent-status/current.md)
 
-The isolated P10-A input resolves the previous exact-empty definition conflict. The shared enum, idle advance reservation, and observation copy inside the before/after witness are corrected by source inspection. The three-capability envelope and four-field site row remain aligned with the design.
+The correction captures the legacy P12-C spatial snapshot before Connected World augments the same spatial owner. It binds the exact site store during capture and rejects ordinary site, Location and anchor undo while sealed. The remaining findings are:
 
-1. The production start still cannot publish a session. It composes the two Locations and topology bindings before creating the active session. Session creation requires the legacy P12-C spatial continuation predicate, which rejects topology bindings and requires one Location. Give Connected World its own exact nonpersistent admission check and test the real start path. Preserve the legacy continuation predicate.
-2. The owner seal and rollback boundary are incomplete. The public cut witness binds the spatial and anchor stores by reference but accepts an equivalent replacement site store. The site store has no seal, and existing P8 topology/anchor undo operations can write through the seal. Bind and seal the exact site owner and constrain undo to the exact unpublished draft. Cover replacement-site-store rejection, sealed writes and undo rejection, and successful rollback of an unpublished draft.
+1. Two C# compilation blockers are visible in source. The containing store calls the nested seal token's private constructor. The initial-publication method redeclares the same pattern variable in overlapping declaration spaces. Correct both without weakening exact token equality.
+2. Production startup still rejects the populated P8-C anchor census. The shared anchor provider reads the two real typed bindings, but Daily-v1 labels that section explicitly empty and rejects nonzero cardinality. The separate Connected World identity registry already keeps the legacy Site/LocalPlace/LocalConnection index families empty. Bind Connected World startup, advance and completed-cut readback to its exact live anchor witness while preserving the Daily-v1 and P12 continuation contracts.
+3. Publication and rollback are still separate state transitions. The active session becomes visible before the rollback guard is set, and the Connected World identity registry can remove the exact installed members without the seal token. Make the published state authoritative for every affected undo route and synchronize it with the session exchange. Keep the composed runtime local until sealing succeeds so a failed composition returns no runtime. Extend the replacement-site-store test with identical rows and revision so it detects an identity check regression.
 
-**Handoff ARCH-CW2-IMPLEMENTATION-04** Architecture General → Orchestrate Simulation / Core and Release. Return one bounded immutable successor for source review. The in-process acceptance entry point should then prove successful publication and the two real Day 1–3 runs. Paired Host/Atlas qualification remains a separate dependency. Build, tests and acceptance remain NOT_EXECUTED. No product change, application launch, promotion or product publication took place during review. This handoff supplies no execution authorization.
+**Handoff ARCH-CW2-IMPLEMENTATION-05** Architecture General → Orchestrate Simulation / Core and Release. Return a bounded immutable successor. The existing production-path acceptance entry can exercise publication, the rollback guard and two fresh Day 1–3 sequences after source PASS and separate execution authorization. Build, tests and acceptance remain NOT_EXECUTED. No product modifications, launch, promotion or product publication occurred during review. The handoff supplies no execution authorization.
 
 ## City Studio 2 — NEEDS_CHANGES
 
