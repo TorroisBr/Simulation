@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-12 23:02 UTC
+**Updated** 2026-12-13 01:08 UTC
 
 **Assignment** Independently review the first CW-2 implementation candidate.
 
@@ -15,6 +15,12 @@ Independently verified the exact local candidate, parent and tree against the ap
 5. The added tests do not exercise two real opt-in Day 1–3 sequences or the actual Market transition. Add production-path coverage once the route works. Keep the existing test evidence separate.
 
 **Handoff ARCH-CW2-IMPLEMENTATION-01** Architecture General → Orchestrate Simulation / Core and Release. Return one corrected immutable implementation tip. No build, test, app launch, product publication, promotion, root operation or source edit occurred in this review. Executable qualification remains NOT_EXECUTED.
+
+### CW-2 implementation clarification
+
+**City Location pin accepted.** Use `location/cw2/campo-verde` as an explicit Connected World-only genesis input for the designated existing City. Register the new Location in the private draft on the existing selected P8 Hex. Frozen P8 checks Location ID uniqueness and registered anchor Hex. It permits multiple distinct Locations on one Hex. The Ruin keeps its existing authored LocationId. Use the actual typed City and Site anchor bindings and require each to match its pinned input at genesis and completed cut. Also match the Ruin topology-owner binding. Shared Hex placement does not supply a route. Daily-v1 and P12 remain unchanged.
+
+**Site wire shape confirmed.** `explorable-sites/v1` has exactly `scope` (`world-site-roster`), `coverage` (`complete`) and `rows`. Each row has exactly four nonempty strings: `siteInstanceId`, `definitionId`, `p8LocationId` and `topologyStamp`. Keep the graph and witness in Core. The approved profile has no label or kind field. This clarifies the existing contract and leaves the first candidate's review findings open. No product source, build, test, launch or promotion action occurred. [Accepted Core plan](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
 
 ## City Studio 2 — NEEDS_CHANGES
 
