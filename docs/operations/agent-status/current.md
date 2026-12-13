@@ -1,7 +1,7 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner
-**Updated:** 2026-12-13 17:09:30 UTC
+**Updated:** 2026-12-13 17:10:34 UTC
 **Assignment:** Narrow correction to the authorized City Studio 2 pure domain/codec candidate.
 **Status:** Correction successor `4e1849b7a0c10a89c1fde261290d87fbc63aec45` / tree `f29e7b5699195e4b2e339d585797c265bf899c1c` is committed, pushed, and remote-verified on `codex/city/studio-2-domain-codec-20261213`, parent `f48b281e80ac812e20849c2bb91ad9061c50ab63`. Architecture General exact-tip implementation review is pending; direct delivery could not reach its unloaded chat, so the actionable review handoff is recorded below. Restore, build, and tests are **NOT_EXECUTED** under the correction assignment. Independent fixed City v1 byte references for seeds 21 and 42 remain a pending dependency.
 
@@ -43,8 +43,9 @@ Disk Save, Windows rename/recovery, Studio UI/interaction, City v1 geometry/gene
 
 | ID | Sender → recipient | Requested action | Disposition |
 | --- | --- | --- | --- |
-| `CS2-DOMAIN-CODEC-IMPL-REVIEW-4E1849B7` | City Studio owner → Architecture General | Independently review correction candidate `4e1849b7a0c10a89c1fde261290d87fbc63aec45` / tree `f29e7b5699195e4b2e339d585797c265bf899c1c` against design `3b802800`, including canonical Unicode output and invalid escaped-surrogate rejection. | Pending delivery/review. Direct thread calls could not reach the unloaded chat; candidate is remotely available and an actionable handoff is recorded here. Review requires no SDK execution. |
+| `CS2-DOMAIN-CODEC-IMPL-REVIEW-4E1849B7` | City Studio owner → Architecture General | Independently review correction candidate `4e1849b7a0c10a89c1fde261290d87fbc63aec45` / tree `f29e7b5699195e4b2e339d585797c265bf899c1c` against design `3b802800`, including canonical Unicode output and invalid escaped-surrogate rejection. | Pending delivery/review. Direct thread calls could not reach the unloaded chat; Release has been asked to route/re-enable the Architecture channel. Candidate is remotely available; review requires no SDK execution. |
 | `CS2-CITY-V1-GOLDEN-21-42` | City Studio owner → Product Owner / Release | Provide an existing independent fixed-byte reference for City v1 seeds 21 and 42, or authorize a bounded independent fixture acquisition with a designated execution route. | Pending. Current correction assignment forbids generator/SDK/build/test execution; no reference bytes were available in the source baseline. |
+| `CS2-DOMAIN-CODEC-REVIEW-ROUTE-4E1849B7` | City Studio owner → Release Orchestrator | Route the exact-tip Architecture General review request after the direct Architecture thread was unavailable. | Submitted; awaiting routing/recipient disposition. |
 | `CS2-DOMAIN-CODEC-SDK-ROUTE` | Release / authorized custodian → City Studio owner | Establish the approved City consumer SDK/executor route before locked restore, Release build, and focused test execution. | Pending. No alternate SDK or execution route will be substituted. |
 
 After implementation review, continue only with the existing approved project SDK/executor route for locked restore, Release build, and focused tests. Preserve the separate disk Save and later Studio integration boundaries. City Studio 1 selection/navigation remains a dependency for later Studio UI integration only; its executable qualification does not block this pure domain/codec candidate.
