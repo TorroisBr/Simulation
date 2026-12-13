@@ -11,6 +11,9 @@ public sealed class CityAuthoringCodecTests
     private static readonly AuthoringDocumentId EmptyProfileId = AuthoringDocumentId.FromGuid(Guid.Parse("11111111-1111-1111-1111-111111111111"));
     private const string EmptyProfileDigest = "08c474f7bc1e5666e237c29c86eb170a72eee57848dcc6cfa5f9bef0f201bd89";
     private const string EmptyProfileWithoutDigest = "{\"format\":\"simulation.city.authoring\",\"schemaVersion\":1,\"baseFormat\":\"simulation.city.project\",\"baseSchemaVersion\":1,\"baseDocumentId\":\"city.orthogonal-grid/v1/0\",\"baseResultSha256\":\"10f2b37432177806fc9b44b7bb27d0ef5e0b888a49b5ecf8486f4f98b61ce62\",\"authoringDocumentId\":\"11111111-1111-1111-1111-111111111111\",\"authored\":{\"districts\":[],\"districtMemberships\":[],\"buildingDetails\":[],\"uses\":[],\"establishments\":[],\"operatesAt\":[]}}";
+    // Independent schema vector: the fixed digest is over these UTF-8 bytes, without a trailing newline.
+    private const string UnicodeProfileDigest = "ae3b388d08b401c18a7b86619e5d051531ad2bed118adb6b90770f4949a6f7b0";
+    private const string UnicodeProfileWithoutDigest = "{\"format\":\"simulation.city.authoring\",\"schemaVersion\":1,\"baseFormat\":\"simulation.city.project\",\"baseSchemaVersion\":1,\"baseDocumentId\":\"city.orthogonal-grid/v1/0\",\"baseResultSha256\":\"10f2b37432177806fc9b44b7bb27d0ef5e0b888a49b5ecf8486f4f98b61ce62\",\"authoringDocumentId\":\"11111111-1111-1111-1111-111111111111\",\"authored\":{\"districts\":[{\"id\":\"district/00000000-0000-0000-0000-000000000001\",\"name\":\"Ward\u3000\U0002000B\\\"\\\\Path\",\"classifications\":[]}],\"districtMemberships\":[{\"id\":\"membership/00000000-0000-0000-0000-000000000002\",\"districtId\":\"district/00000000-0000-0000-0000-000000000001\",\"blockId\":\"b-0-0\"}],\"buildingDetails\":[],\"uses\":[],\"establishments\":[],\"operatesAt\":[]}}";
 
     private static CityDocument Generate(long seed = 0) => CityGenerator.TryGenerate(seed).Document!;
 
@@ -38,6 +41,30 @@ public sealed class CityAuthoringCodecTests
         Assert.That(decoded.AuthoringSha256, Is.EqualTo(EmptyProfileDigest));
         Assert.That(decoded.Snapshot!.BaseSnapshot, Is.SameAs(city));
         Assert.That(CityAuthoringCodec.TryEncode(decoded.Snapshot).Bytes, Is.EqualTo(encoded.Bytes));
+    }
+
+    [Test]
+    public void Nonempty_unicode_profile_matches_independent_canonical_bytes_and_digest_vector()
+    {
+        var city = Generate(0);
+        var name = "Ward\u3000\U0002000B\"\\Path";
+        var created = CityAuthoringCommands.CreateDistrict(city, Empty(city),
+            DistrictId.FromGuid(Guid.Parse("00000000-0000-0000-0000-000000000001")), name, null, new[]
+            {
+                new InitialDistrictMembership(
+                    DistrictMembershipId.FromGuid(Guid.Parse("00000000-0000-0000-0000-000000000002")), "b-0-0")
+            });
+        Assert.That(created.Succeeded, Is.True, created.Error?.Message);
+
+        var encoded = CityAuthoringCodec.TryEncode(created.Snapshot);
+        Assert.That(encoded.Succeeded, Is.True, encoded.Error?.Message);
+        Assert.That(encoded.AuthoringSha256, Is.EqualTo(UnicodeProfileDigest));
+        var expected = UnicodeProfileWithoutDigest[..^1] + ",\"authoringSha256\":\"" + UnicodeProfileDigest + "\"}\n";
+        Assert.That(encoded.Bytes, Is.EqualTo(Encoding.UTF8.GetBytes(expected)));
+
+        var decoded = CityAuthoringCodec.TryDecode(encoded.Bytes!, city);
+        Assert.That(decoded.Succeeded, Is.True, decoded.Error?.Message);
+        Assert.That(decoded.Snapshot!.Districts.Single().Name, Is.EqualTo(name));
     }
 
     [Test]
@@ -147,6 +174,28 @@ public sealed class CityAuthoringCodecTests
             Is.EqualTo("city.authoring-base-mismatch"));
         var tooDeep = CityAuthoringCodec.TryDecode(Encoding.UTF8.GetBytes("[[[[[[[[[0]]]]]]]]]"), city);
         Assert.That(tooDeep.Error?.Code, Is.EqualTo("city.authoring-invalid-json"));
+    }
+
+    [Test]
+    public void Decoder_rejects_escaped_unpaired_surrogates_in_property_names_and_string_values()
+    {
+        var city = Generate();
+        var encoded = CityAuthoringCodec.TryEncode(Empty(city));
+        Assert.That(encoded.Succeeded, Is.True, encoded.Error?.Message);
+        var text = Encoding.UTF8.GetString(encoded.Bytes!);
+
+        var invalidPropertyName = text.Replace("\"format\"", "\"\\ud800\"", StringComparison.Ordinal);
+        var propertyResult = CityAuthoringCodec.TryDecode(Encoding.UTF8.GetBytes(invalidPropertyName), city);
+        Assert.That(propertyResult.Succeeded, Is.False);
+        Assert.That(propertyResult.Snapshot, Is.Null);
+        Assert.That(propertyResult.Error?.Code, Is.EqualTo("city.authoring-invalid-json"));
+
+        var invalidStringValue = text.Replace("\"format\":\"simulation.city.authoring\"",
+            "\"format\":\"\\udc00\"", StringComparison.Ordinal);
+        var valueResult = CityAuthoringCodec.TryDecode(Encoding.UTF8.GetBytes(invalidStringValue), city);
+        Assert.That(valueResult.Succeeded, Is.False);
+        Assert.That(valueResult.Snapshot, Is.Null);
+        Assert.That(valueResult.Error?.Code, Is.EqualTo("city.authoring-invalid-json"));
     }
 
     [Test]

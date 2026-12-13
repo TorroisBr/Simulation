@@ -184,6 +184,10 @@ public static class CityAuthoringCodec
         {
             return CityAuthoringCodecResult.Failure("city.authoring-invalid-json", "/", "The authored companion JSON is malformed or exceeds the nesting limit.");
         }
+        catch (InvalidOperationException)
+        {
+            return CityAuthoringCodecResult.Failure("city.authoring-invalid-json", "/", "The authored companion contains a string that cannot be materialized as valid Unicode.");
+        }
     }
 
     private static byte[] WriteRoot(AuthoringSnapshot snapshot, string? digest)
@@ -277,7 +281,103 @@ public static class CityAuthoringCodec
             if (digest is not null) writer.WriteString("authoringSha256", digest);
             writer.WriteEndObject();
         }
-        return stream.ToArray();
+        return EmitCanonicalStringScalars(stream.ToArray());
+    }
+
+    // Utf8JsonWriter's relaxed encoder still applies a Unicode block list. The
+    // schema instead requires valid non-ASCII scalars to be emitted as UTF-8.
+    // Normalize only JSON string escapes written by Utf8JsonWriter, preserving
+    // required quote, reverse-solidus, and control-character escapes.
+    private static byte[] EmitCanonicalStringScalars(byte[] json)
+    {
+        using var canonical = new MemoryStream(json.Length);
+        var inString = false;
+        for (var index = 0; index < json.Length; index++)
+        {
+            var current = json[index];
+            if (inString && current == (byte)'\\')
+            {
+                if (TryReadEscapedCodeUnit(json, index, out var codeUnit))
+                {
+                    var escapeStart = index;
+                    int scalar;
+                    if (char.IsHighSurrogate((char)codeUnit))
+                    {
+                        var lowEscapeStart = index + 6;
+                        if (!TryReadEscapedCodeUnit(json, lowEscapeStart, out var lowCodeUnit) ||
+                            !char.IsLowSurrogate((char)lowCodeUnit))
+                            throw new EncoderFallbackException("An encoded high surrogate has no low surrogate.");
+                        scalar = char.ConvertToUtf32((char)codeUnit, (char)lowCodeUnit);
+                        index = lowEscapeStart + 5;
+                    }
+                    else
+                    {
+                        if (char.IsLowSurrogate((char)codeUnit))
+                            throw new EncoderFallbackException("An encoded low surrogate has no high surrogate.");
+                        scalar = codeUnit;
+                        index += 5;
+                    }
+
+                    if (scalar < 0x20)
+                    {
+                        canonical.Write(json, escapeStart, index - escapeStart + 1);
+                    }
+                    else if (scalar == '"')
+                    {
+                        canonical.WriteByte((byte)'\\');
+                        canonical.WriteByte((byte)'"');
+                    }
+                    else if (scalar == '\\')
+                    {
+                        canonical.WriteByte((byte)'\\');
+                        canonical.WriteByte((byte)'\\');
+                    }
+                    else if (scalar <= 0x7f)
+                    {
+                        canonical.WriteByte((byte)scalar);
+                    }
+                    else
+                    {
+                        var encodedScalar = StrictUtf8.GetBytes(char.ConvertFromUtf32(scalar));
+                        canonical.Write(encodedScalar, 0, encodedScalar.Length);
+                    }
+                    continue;
+                }
+
+                canonical.WriteByte(current);
+                if (index + 1 < json.Length)
+                    canonical.WriteByte(json[++index]);
+                continue;
+            }
+
+            if (current == (byte)'"')
+                inString = !inString;
+            canonical.WriteByte(current);
+        }
+        return canonical.ToArray();
+    }
+
+    private static bool TryReadEscapedCodeUnit(byte[] json, int slashIndex, out int codeUnit)
+    {
+        codeUnit = 0;
+        if (slashIndex < 0 || slashIndex + 5 >= json.Length ||
+            json[slashIndex] != (byte)'\\' || json[slashIndex + 1] != (byte)'u')
+            return false;
+
+        for (var offset = 2; offset < 6; offset++)
+        {
+            var digit = json[slashIndex + offset];
+            var value = digit switch
+            {
+                >= (byte)'0' and <= (byte)'9' => digit - (byte)'0',
+                >= (byte)'a' and <= (byte)'f' => digit - (byte)'a' + 10,
+                >= (byte)'A' and <= (byte)'F' => digit - (byte)'A' + 10,
+                _ => -1
+            };
+            if (value < 0) return false;
+            codeUnit = (codeUnit << 4) | value;
+        }
+        return true;
     }
 
     private static bool TryReadDistricts(JsonElement authored, out List<AuthoredDistrict> values, out CityAuthoringCodecResult? error)
