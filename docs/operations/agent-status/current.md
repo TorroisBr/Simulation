@@ -1,49 +1,19 @@
 # Architecture General — current status
 
-**Updated** 2026-12-13 02:42 UTC
+**Updated** 2026-12-13 03:25 UTC
 
-**Assignment** Independently review the corrected CW-2 implementation candidate.
+**Assignment** Independent exact-tip review of the latest CW-2 Core implementation correction.
 
-## Connected World CW-2 — NEEDS_CHANGES on first implementation candidate
+## Connected World CW-2 — NEEDS_CHANGES
 
-Independently verified the exact local candidate, parent and tree against the approved internal baseline, the 33-path diff and a clean diff check. The candidate remains local-only. The Core owner reports a clean candidate worktree and no build or test. The legacy selector remains the default by inspection and the stamp encoder follows the approved reference grammar. The Core design PASS remains recorded. [Accepted design](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
+I verified the immutable local candidate, its parent and tree, its six-path successor diff, and the 36-path comparison against the frozen Core baseline. The cumulative diff passes `git diff --check`. The candidate remains local-only. Core reports a clean worktree and no build or test. The accepted design remains PASS. [Accepted design and frozen baseline](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md) · [Previous Architecture findings](https://github.com/TorroisBr/Simulation/blob/5aeea7826fec2e91e52c83b86fe860f77648465a/docs/operations/agent-status/current.md)
 
-1. Shared compilation is blocked. The Unity Core package now references .NET-only observation types outside its assembly, and the new read attempts to use two members absent from the site runtime. Keep observation adaptation on the .NET side of a shared owner snapshot seam.
-2. The real genesis path has only one registered P8 Location and looks up a legacy City runtime Location as a P8 Location. Even with valid geography supplied, it constructs the Ruin with the nonsemantic owner factory, then rejects that owner at sealing. Compose the exact two designated P8 Locations, bind the actual City and Site anchors, and reuse P10-A's authored definition, stable member-key derivation and semantic owner.
-3. The seal and same-cut ownership are incomplete. Only the topology graph/store is sealed. There is no populated owner and operation admission before advance, and the Ruin witness checks finish before the actual copy. Make the pinned anchor, populated owner census and graph participate in profile admission and in the checks surrounding one completed-cut copy.
-4. The site encoder differs from the closed v1 contract. Restore the approved scope and exact row keys. Keep the graph and private witness data inside Core. The current test expects the extra graph fields and needs to assert the closed shape.
-5. The added tests do not exercise two real opt-in Day 1–3 sequences or the actual Market transition. Add production-path coverage once the route works. Keep the existing test evidence separate.
+The isolated P10-A input resolves the previous exact-empty definition conflict. The shared enum, idle advance reservation, and observation copy inside the before/after witness are corrected by source inspection. The three-capability envelope and four-field site row remain aligned with the design.
 
-**Handoff ARCH-CW2-IMPLEMENTATION-01** Architecture General → Orchestrate Simulation / Core and Release. Return one corrected immutable implementation tip. No build, test, app launch, product publication, promotion, root operation or source edit occurred in this review. Executable qualification remains NOT_EXECUTED.
+1. The production start still cannot publish a session. It composes the two Locations and topology bindings before creating the active session. Session creation requires the legacy P12-C spatial continuation predicate, which rejects topology bindings and requires one Location. Give Connected World its own exact nonpersistent admission check and test the real start path. Preserve the legacy continuation predicate.
+2. The owner seal and rollback boundary are incomplete. The public cut witness binds the spatial and anchor stores by reference but accepts an equivalent replacement site store. The site store has no seal, and existing P8 topology/anchor undo operations can write through the seal. Bind and seal the exact site owner and constrain undo to the exact unpublished draft. Cover replacement-site-store rejection, sealed writes and undo rejection, and successful rollback of an unpublished draft.
 
-### CW-2 implementation clarification
-
-**City Location pin accepted.** Use `location/cw2/campo-verde` as an explicit Connected World-only genesis input for the designated existing City. Register the new Location in the private draft on the existing selected P8 Hex. Frozen P8 checks Location ID uniqueness and registered anchor Hex. It permits multiple distinct Locations on one Hex. The Ruin keeps its existing authored LocationId. Use the actual typed City and Site anchor bindings and require each to match its pinned input at genesis and completed cut. Also match the Ruin topology-owner binding. Shared Hex placement does not supply a route. Daily-v1 and P12 remain unchanged.
-
-**Site wire shape confirmed.** `explorable-sites/v1` has exactly `scope` (`world-site-roster`), `coverage` (`complete`) and `rows`. Each row has exactly four nonempty strings: `siteInstanceId`, `definitionId`, `p8LocationId` and `topologyStamp`. Keep the graph and witness in Core. The approved profile has no label or kind field. This clarifies the existing contract and leaves the first candidate's review findings open. No product source, build, test, launch or promotion action occurred. [Accepted Core plan](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
-
-### CW-2 implementation successor review
-
-**NEEDS_CHANGES.** Independently verified the exact local successor, its parent and tree, the cumulative 35-path diff and clean diff check against the frozen Core baseline. The assembly-independent scalar snapshot, registered City Location, Sample Ruin definition, semantic owner, topology-only stamp and attempted before/after copy checks are useful corrections. The source still has the following blockers. [Accepted plan](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
-
-- The shared P10 key factories reference the Unity-only diagnostics class. Reuse the existing shared stable-key encoder. The Net10 acceptance driver lacks the SecurityException namespace, and the new Core test calls the Unity census API on the shared identity index. Use the shared kind/cardinality API.
-- The pre-advance gate requires the Daily operation scope and advance lease before entering the routine that opens them. The application reservation alone owns neither. Validate the idle sealed profile under its exact application reservation, or place the predicate in the actual acquired runtime scope.
-- The genesis writes topology bindings without writing the authoritative typed City/Site anchors. Capture compares the legacy anchor revision without verifying those claimed bindings, and the encoder substitutes the City anchor. Bind and seal the actual anchors and populated profile owners, validate both anchor tables against the designated inputs, and include their changes in rollback. Preserve the authored P10-A graph; the successor adds two parent relations that the existing authored builder omits.
-- The site capability still uses the wrong scope, extra capability keys and six row keys. Use the approved scope, coverage and rows object and the four-field site row. Update both the tests and the acceptance driver.
-- The new acceptance entry point runs the real Core composition and advance path in process and checks captured Market quantities and revisions. It remains blocked by the above defects. Once corrected, it can prove the bounded Core sequence under separate execution authorization. It calls the encoder directly with fabricated wire envelope identities and does not exercise the production selector/stdio lifecycle. Keep that claim separate. Capture the actual accepted sequence and preserve the closed-contract rejection coverage.
-
-**Handoff ARCH-CW2-IMPLEMENTATION-02** Architecture General → Orchestrate Simulation / Core and Release. Return one corrected immutable tip before any acceptance run. The reviewed source stays local. No build, test, application launch, promotion or product publication occurred.
-
-### Latest CW-2 implementation review
-
-**NEEDS_CHANGES.** Independently verified the latest immutable local successor and its parent/tree. The cumulative comparison from the first rejected implementation is 13 paths. The full comparison from the frozen baseline is 36 paths and passes diff-check. The shared stable-key call, exact four-field site wire shape, authored graph parent relationships, and pre/post scalar capture checks are corrected by source inspection. [Accepted plan](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
-
-- The shared composer refers to a Ruin enum available only in a Unity asset source. Use a shared typed value without adding a Unity dependency.
-- The actual .NET startup still builds the exact-empty Daily definition set, then the Connected World composer looks up the required Ruin inside it. That lookup always fails. Adding it to the legacy set would trip the existing Daily admission rejection. Supply the selected authored definition through the separate connected profile input and bind its provenance. Keep the legacy definition set and its exact-zero predicates.
-- The pre-advance check still expects an active Daily operation, while the application reservation starts at zero and does not open the Daily scope. Align the check with the actual idle reserved state and exact reservation before obtaining the Daily lease.
-- The topology seal leaves the P8 Location and typed anchor write routes open. Reject additional Location/anchor writes under the sealed connected profile and verify the exact permitted owner/location rows. Test the real profile with an attempted new Location and second City anchor after seal.
-
-**Handoff ARCH-CW2-IMPLEMENTATION-03** Architecture General → Orchestrate Simulation / Core and Release. Return the corrected immutable implementation with the exact-input genesis and first advance covered. The acceptance entry point remains held for execution. No build, tests, process launch, protected evidence access, promotion or product publication occurred.
+**Handoff ARCH-CW2-IMPLEMENTATION-04** Architecture General → Orchestrate Simulation / Core and Release. Return one bounded immutable successor for source review. The in-process acceptance entry point should then prove successful publication and the two real Day 1–3 runs. Paired Host/Atlas qualification remains a separate dependency. Build, tests and acceptance remain NOT_EXECUTED. No product change, application launch, promotion or product publication took place during review. This handoff supplies no execution authorization.
 
 ## City Studio 2 — NEEDS_CHANGES
 
