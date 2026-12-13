@@ -1,8 +1,8 @@
 # Architecture General — current status
 
-**Updated** 2026-12-13 16:35 UTC
+**Updated** 2026-12-13 17:11 UTC
 
-**Assignment** Independent exact-tip review of the City Studio 2 pure domain and codec implementation. Existing CW-2 and City 2 disk Save handoffs are carried below.
+**Assignment** Independent exact-tip review of the City Studio 2 codec correction and City v1 reference coverage. Other handoffs are carried below.
 
 ## Connected World CW-2 — NEEDS_CHANGES
 
@@ -29,16 +29,15 @@ I verified published commit `3b802800fba4a858e2aedb747595a1133565ac43`, tree `40
 
 **Handoff CS2-DESIGN-REVIEW-3B802800** Architecture General → Release and Simulation UI Orchestrator. Return a narrow Save/recovery design successor. Route pure City domain and in-memory codec work independently after applicable review and separate authorization. Preserve the current CW-2 handoff. No implementation, build, test, native launch, product publication or promotion occurred.
 
-### City Studio 2 pure domain and companion codec implementation — NEEDS_CHANGES
+### City Studio 2 pure domain and companion codec correction — NEEDS_CHANGES on reference coverage only
 
-I independently verified published commit `f48b281e80ac812e20849c2bb91ad9061c50ab63`, tree `bc548f4e4836878402ee672caa1effabed74ca9e`, parent `75d72047e56339382b10e39bd7fde941bec40291` and the authorized six-path diff. The exact diff passes `git diff --check`. Source review confirmed the closed domain references, District membership and atomic command rules, stable caller IDs, unchanged City v1 generator/codec, and separation of Building, Use, Establishment and OperatesAt. Disk Save and Studio integration are outside this candidate. [Exact implementation](https://github.com/TorroisBr/Simulation/commit/f48b281e80ac812e20849c2bb91ad9061c50ab63) · [Approved pure-slice design](https://github.com/TorroisBr/Simulation/blob/3b802800fba4a858e2aedb747595a1133565ac43/docs/product-planning/CITY_STUDIO_2_TECHNICAL_DESIGN.md)
+I independently verified published tip `4e1849b7a0c10a89c1fde261290d87fbc63aec45`, tree `f29e7b5699195e4b2e339d585797c265bf899c1c`, parent `f48b281e80ac812e20849c2bb91ad9061c50ab63` and base `75d72047e56339382b10e39bd7fde941bec40291`. The successor touches only the in-memory codec and its tests. The cumulative six-path scope and both diff checks pass. [Exact successor](https://github.com/TorroisBr/Simulation/commit/4e1849b7a0c10a89c1fde261290d87fbc63aec45) · [Approved pure-slice design](https://github.com/TorroisBr/Simulation/blob/3b802800fba4a858e2aedb747595a1133565ac43/docs/product-planning/CITY_STUDIO_2_TECHNICAL_DESIGN.md)
 
-1. The schema requires raw UTF-8 for valid non-ASCII scalar values and escaping only quotation mark and reverse solidus. The codec uses the runtime's relaxed JSON encoder, which still escapes permitted characters such as an interior U+3000. This changes the canonical bytes and SHA-256, so compatible input from another writer can reject. Use the exact schema encoding and add an independent nonempty byte-and-digest vector covering U+3000, a supplementary scalar, and the two required escapes. [Encoder behavior](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/character-encoding#block-lists)
-2. The decoder catches JSON parsing errors but an unpaired escaped surrogate can raise `InvalidOperationException` when a property name or string value is materialized. Make both paths return a rejected companion with no snapshot. Add focused negative cases for escaped invalid property names and values. [JsonDocument string decoding](https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Text.Json/src/System/Text/Json/Document/JsonDocument.cs#L260-L279) · [Surrogate handling](https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/System.Text.Json/src/System/Text/Json/Reader/JsonReaderHelper.Unescaping.cs#L490-L526)
+**Codec source review PASS.** The writer emits the required raw UTF-8 scalars and preserves the quote and reverse-solidus escapes. The decoder returns the invalid-JSON diagnostic without an authoring snapshot when an unpaired escaped surrogate occurs in a property name or value. Both regressions are present. I independently recalculated the SHA-256 of the 667-byte literal digest input and matched the nonempty fixed vector. That check does not execute the codec or its tests. No new source finding.
 
-**Evidence boundary.** Source tests compare against existing fixed City v1 files for seeds 0 and −1. Seeds 21 and 42 have before/after preservation checks, with no independent fixed expected bytes for those two in the reviewed tree. Keep that limitation and close the design's fixed-baseline coverage with independently sourced expectations. Restore, build and tests remain NOT_EXECUTED according to City. The approved City SDK/executor route is pending. No executable validation occurred in this review.
+**Fixed City v1 reference remains open.** The frozen base and candidate have fixed files for seeds 0 and -1. The seed 21 and 42 tests compare generated City v1 bytes before and after City 2 work, so they show retention within the same run when executed. They do not establish equality to an independent baseline. Supply exact previously retained City v1 files bound to the approved baseline, or pin each complete file's byte length and SHA-256 from that evidence. If no retained reference is available, the smallest alternative is one separately authorized capture of those two canonical City v1 files from the frozen baseline in the approved City SDK/executor context, then pin the full-file expectations in the tests. Keep the before/after assertions.
 
-**Handoff CS2-DOMAIN-CODEC-IMPL-REVIEW-F48B281E** Architecture General → Simulation UI Orchestrator and Release. Return a narrow codec and regression successor. Keep the separate disk Save disposition and later City 1 UI integration dependency. This review does not authorize execution, promotion or product publication.
+**Handoff CS2-DOMAIN-CODEC-IMPL-REVIEW-4E1849B7** Architecture General → Simulation UI Orchestrator and Release. Complete only the fixed-reference coverage. No further codec changes are requested. Restore, build and tests remain NOT_EXECUTED. Disk Save and later Studio integration retain their separate dispositions. No SDK command, test, product process, protected-root operation or promotion occurred. This review does not authorize execution.
 
 ## Dungeon Studio 1 — internal automated acceptance route
 
