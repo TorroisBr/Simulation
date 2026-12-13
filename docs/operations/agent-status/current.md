@@ -1,9 +1,9 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner
-**Updated:** 2026-12-13 16:28 UTC
+**Updated:** 2026-12-13 16:34:24 UTC
 **Assignment:** Bounded City Studio 2 pure domain/codec implementation and focused test candidate.
-**Status:** Candidate `f48b281e80ac812e20849c2bb91ad9061c50ab63` / tree `bc548f4e4836878402ee672caa1effabed74ca9e` is committed, pushed, and remote-verified on `codex/city/studio-2-domain-codec-20261213`. Exact-tip implementation review is pending. Restore, Release build, and tests are **NOT_EXECUTED** because the approved City SDK/executor route is not established.
+**Status:** Candidate `f48b281e80ac812e20849c2bb91ad9061c50ab63` / tree `bc548f4e4836878402ee672caa1effabed74ca9e` is committed, pushed, and remote-verified on `codex/city/studio-2-domain-codec-20261213`. The exact-tip implementation review request has been sent to Architecture General; verdict is pending. Restore, Release build, and tests are **NOT_EXECUTED** because the approved City SDK/executor route is not established.
 
 ## Source and design identities
 
@@ -40,7 +40,7 @@ Disk Save, Windows rename/recovery, Studio UI/interaction, City v1 geometry/gene
 
 | ID | Sender → recipient | Requested action | Disposition |
 | --- | --- | --- | --- |
-| `CS2-DOMAIN-CODEC-IMPL-REVIEW-F48B281E` | City Studio owner → Architecture General | Independently review the exact candidate/tree against design `3b802800`, limited to City.Core records/commands/snapshot, the in-memory companion codec, and focused test source. | Pending. Candidate is remotely available; review requires no SDK execution. |
+| `CS2-DOMAIN-CODEC-IMPL-REVIEW-F48B281E` | City Studio owner → Architecture General | Independently review the exact candidate/tree against design `3b802800`, limited to City.Core records/commands/snapshot, the in-memory companion codec, and focused test source. | Request sent; review verdict pending. Candidate is remotely available; review requires no SDK execution. |
 | `CS2-DOMAIN-CODEC-SDK-ROUTE` | Release / authorized custodian → City Studio owner | Establish the approved City consumer SDK/executor route before locked restore, Release build, and focused test execution. | Pending. No alternate SDK or execution route will be substituted. |
 
 After implementation review, continue only with the existing approved project SDK/executor route for locked restore, Release build, and focused tests. Preserve the separate disk Save and later Studio integration boundaries. City Studio 1 selection/navigation remains a dependency for later Studio UI integration only; its executable qualification does not block this pure domain/codec candidate.
