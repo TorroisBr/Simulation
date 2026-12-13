@@ -1,8 +1,8 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-13 15:37 UTC
+**Updated:** 2026-12-13 15:41 UTC
 **Assignment:** Correct CW-2 shared-Core topology implementation against accepted design `f6542c78b0eb8934db0f094388bb0775ffdc5825`.
-**Status:** Corrected successor `4cbc147b24d4dd506b87c98dd81661a0494ff6b9` is committed on the isolated noncanonical candidate branch, local-only. Fresh Architecture General exact-tip review is requested and pending. Build/test execution remains **NOT_EXECUTED** pending the Release authorization route.
+**Status:** Successor `4cbc147b24d4dd506b87c98dd81661a0494ff6b9` is committed on the isolated noncanonical candidate branch, local-only. Architecture General exact-tip review is **NEEDS_CHANGES** in `ARCH-CW2-IMPLEMENTATION-05` (report commit `9e8300981058fc9f24c948d58ccb412ca14b6d56`). The existing Core correction sequence is active; this update reconciles status only. Build/test execution remains **NOT_EXECUTED** pending the Release authorization route.
 
 ## Baseline and design authority
 
@@ -16,17 +16,22 @@
 - The previous exact-tip review of `9870dd3` returned **NEEDS_CHANGES** for P12-C spatial exact-zero admission being checked after CW topology additions, and for the site store not being identity-bound/sealed with rollback restricted to its exact unpublished owner. This successor captures and retains P12-C roots against the original Daily-v1 spatial baseline before CW adds its locations/bindings; the populated session consumes those roots without weakening the legacy guard. The site store now participates in the exact runtime/token seal, rejects writes and rollback while sealed, and can be unsealed only during rollback by the exact unpublished owner. Application publication marks that owner published, after which genesis rollback is rejected.
 - The public site row remains the approved four fields (`siteInstanceId`, `definitionId`, `p8LocationId`, `topologyStamp`) within the three approved capabilities. Private graph and witness data remain inside Core.
 - Focused source tests cover exact/swapped owner-location bindings, directed Ruin entry-to-interior reachability, private rollback, post-seal writes, seal rollback, and rejecting cloned authority stores at capture.
-- Fresh independent Architecture General exact-tip review is **PENDING**. No review PASS is claimed for this successor.
+- Architecture General exact-tip review is **NEEDS_CHANGES**, not pending or PASS. The report records:
+  1. Two C# compile blockers: the containing store invokes the nested seal token's private constructor, and the initial-publication method redeclares `connectedWorld` in overlapping pattern-variable declaration spaces.
+  2. The populated P8-C anchor census is still rejected at Connected World startup, advance, and capture because the shared anchor provider reports two real typed bindings while Daily-v1 labels that section exact-empty. Connected World must use its exact live anchor witness without weakening Daily-v1 or P12 continuation contracts.
+  3. Publication and rollback ownership are not one atomic authority transition: the active session becomes visible before the rollback guard is set, and identity-registry undo can remove the installed members without the seal token. Keep the composed runtime local until sealing succeeds and make published state authoritative for each undo route.
+  4. The replacement-site-store regression must use a distinct store with identical rows and revision.
+- Architecture states that the existing production-path acceptance entry can exercise publication, rollback rejection, and two fresh Day 1–3 sequences after source PASS and separate execution authorization. Its result remains **NOT_EXECUTED**.
 
 ## Checks and validation
 
-- Independently verified from Git: exact candidate SHA/tree/parent, frozen base, 11-file successor scope, clean worktree, and `git diff --check` PASS. All changed seal/rollback call sites were searched and updated. The seal helper is internal because its exact owner parameter is Core-internal.
+- Independently verified from Git: exact candidate SHA/tree/parent, frozen base, 11-file successor scope, clean worktree, and `git diff --check` PASS. These static checks do not supersede the Architecture findings above.
 - Existing Core/Lab in-process acceptance source exercises two fresh Day 1–3 sequences, same-owner Market quantity/revision progression, coherent Day 3, closed schema/capabilities, census-witnessed Daily capture, and legacy Daily compatibility. This is prepared source, not a new test result.
 - No build, unit test, acceptance invocation, Host, Atlas, Unity, or other product process ran for this successor. Validation is **NOT_EXECUTED**; no evidence was produced.
 
 ## Dependencies and next action
 
-- Architecture General: return exact-tip implementation review.
-- Release Orchestrator: after review, authorize the precise focused Core/Lab build and process-free test invocation. No arbitrary SDK command or product process is authorized by this candidate handoff.
+- Core/Architecture: continue the already active bounded correction sequence against `ARCH-CW2-IMPLEMENTATION-05`; this status update does not duplicate or change that assignment.
+- Release Orchestrator: after source corrections and exact-tip PASS, bind and authorize the precise focused Core/Lab validation invocation. No build/test/SDK execution is authorized by this status update.
 - Preserve CW-3 population candidate `e00b7146a2a158a2a55a4a061f73e14181d78755` and its separate evidence. Production Net10 Host response-body and paired Atlas conformance remain unverified.
 - Travel, persistence, population integration, speculative networking, promotion, and Phase closure remain outside this assignment.
