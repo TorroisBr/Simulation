@@ -1,6 +1,6 @@
 # Architecture General — current status
 
-**Updated** 2026-12-13 02:14 UTC
+**Updated** 2026-12-13 02:42 UTC
 
 **Assignment** Independently review the corrected CW-2 implementation candidate.
 
@@ -33,6 +33,17 @@ Independently verified the exact local candidate, parent and tree against the ap
 - The new acceptance entry point runs the real Core composition and advance path in process and checks captured Market quantities and revisions. It remains blocked by the above defects. Once corrected, it can prove the bounded Core sequence under separate execution authorization. It calls the encoder directly with fabricated wire envelope identities and does not exercise the production selector/stdio lifecycle. Keep that claim separate. Capture the actual accepted sequence and preserve the closed-contract rejection coverage.
 
 **Handoff ARCH-CW2-IMPLEMENTATION-02** Architecture General → Orchestrate Simulation / Core and Release. Return one corrected immutable tip before any acceptance run. The reviewed source stays local. No build, test, application launch, promotion or product publication occurred.
+
+### Latest CW-2 implementation review
+
+**NEEDS_CHANGES.** Independently verified the latest immutable local successor and its parent/tree. The cumulative comparison from the first rejected implementation is 13 paths. The full comparison from the frozen baseline is 36 paths and passes diff-check. The shared stable-key call, exact four-field site wire shape, authored graph parent relationships, and pre/post scalar capture checks are corrected by source inspection. [Accepted plan](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
+
+- The shared composer refers to a Ruin enum available only in a Unity asset source. Use a shared typed value without adding a Unity dependency.
+- The actual .NET startup still builds the exact-empty Daily definition set, then the Connected World composer looks up the required Ruin inside it. That lookup always fails. Adding it to the legacy set would trip the existing Daily admission rejection. Supply the selected authored definition through the separate connected profile input and bind its provenance. Keep the legacy definition set and its exact-zero predicates.
+- The pre-advance check still expects an active Daily operation, while the application reservation starts at zero and does not open the Daily scope. Align the check with the actual idle reserved state and exact reservation before obtaining the Daily lease.
+- The topology seal leaves the P8 Location and typed anchor write routes open. Reject additional Location/anchor writes under the sealed connected profile and verify the exact permitted owner/location rows. Test the real profile with an attempted new Location and second City anchor after seal.
+
+**Handoff ARCH-CW2-IMPLEMENTATION-03** Architecture General → Orchestrate Simulation / Core and Release. Return the corrected immutable implementation with the exact-input genesis and first advance covered. The acceptance entry point remains held for execution. No build, tests, process launch, protected evidence access, promotion or product publication occurred.
 
 ## City Studio 2 — NEEDS_CHANGES
 
