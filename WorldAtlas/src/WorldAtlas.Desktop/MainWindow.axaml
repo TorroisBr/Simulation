@@ -1,0 +1,449 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:WorldAtlas.Desktop.Controls"
+        x:Class="WorldAtlas.Desktop.MainWindow"
+        Title="World Atlas"
+        Width="1460" Height="960" MinWidth="1024" MinHeight="600"
+        Background="#111722"
+        FontFamily="Segoe UI">
+  <Window.Styles>
+    <Style Selector="Button.atlas-action">
+      <Setter Property="Background" Value="#263444" />
+      <Setter Property="Foreground" Value="#E7EDF5" />
+      <Setter Property="BorderBrush" Value="#3A4A5D" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="FontSize" Value="{DynamicResource AtlasFontBody}" />
+    </Style>
+    <Style Selector="Button.atlas-action.atlas-toolbar-action">
+      <Setter Property="Padding" Value="4,6" />
+    </Style>
+    <Style Selector="Button.atlas-action:pointerover">
+      <Setter Property="Background" Value="#34465A" />
+    </Style>
+    <Style Selector="Button.comparison-entry">
+      <Setter Property="Background" Value="#202B39" />
+      <Setter Property="Foreground" Value="#E7EDF5" />
+      <Setter Property="BorderBrush" Value="#3A4A5D" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,9" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="FontSize" Value="{DynamicResource AtlasFontBody}" />
+    </Style>
+    <Style Selector="Button.comparison-entry:pointerover">
+      <Setter Property="Background" Value="#2A3949" />
+    </Style>
+    <Style Selector="ToggleButton.nav-item">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#AAB7C8" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="Padding" Value="12,10" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="FontSize" Value="{DynamicResource AtlasFontBody}" />
+    </Style>
+    <Style Selector="ToggleButton.nav-item:checked">
+      <Setter Property="Background" Value="#273645" />
+      <Setter Property="Foreground" Value="#E5F6EF" />
+    </Style>
+    <Style Selector="ListBox.atlas-list">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="ListBox.atlas-list ListBoxItem">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#E7EDF5" />
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="CornerRadius" Value="7" />
+    </Style>
+    <Style Selector="ListBox.atlas-list ListBoxItem:selected">
+      <Setter Property="Background" Value="#2C3D4E" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="#98A7BA" />
+    </Style>
+    <Style Selector="TextBlock.section-label">
+      <Setter Property="Foreground" Value="#91A3B7" />
+      <Setter Property="FontSize" Value="{DynamicResource AtlasFontSmall}" />
+      <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="ComboBox.atlas-combo">
+      <Setter Property="FontSize" Value="{DynamicResource AtlasFontBody}" />
+      <Setter Property="MinHeight" Value="38" />
+    </Style>
+  </Window.Styles>
+
+  <Grid>
+  <Grid x:Name="WorldContent">
+  <Grid x:Name="RootLayoutGrid" RowDefinitions="128,*,8,236" ColumnDefinitions="250,*">
+    <Border x:Name="HeaderPanel" Grid.Row="0" Grid.ColumnSpan="2" Background="#151D28" BorderBrush="#2C3745" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="250,*" RowDefinitions="Auto,Auto,Auto" Margin="18,4">
+        <StackPanel Grid.RowSpan="3" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <Border Width="40" Height="40" CornerRadius="11" Background="#254438" BorderBrush="#426F5C" BorderThickness="1">
+            <TextBlock Text="A" Foreground="#B4F0D5" FontSize="{DynamicResource AtlasFontMedium}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel Spacing="2" VerticalAlignment="Center">
+            <TextBlock Text="WORLD ATLAS" FontSize="{DynamicResource AtlasFontMedium}" FontWeight="Bold" />
+            <TextBlock Text="Read-only world explorer" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" />
+          </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Column="1" Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="12,0,0,0">
+          <StackPanel VerticalAlignment="Center" Spacing="1">
+            <TextBlock x:Name="DemoWorldTitle" Text="{Binding WorldHeaderTitle}" FontSize="{DynamicResource AtlasFontLarge}" FontWeight="SemiBold" />
+            <TextBlock x:Name="WorldIdentityLine" Text="{Binding WorldIdentityLine}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" />
+          </StackPanel>
+          <Border x:Name="DemoDataBadge" Grid.Column="1" Background="#463B25" BorderBrush="#887143" BorderThickness="1" CornerRadius="8" Padding="11,6" VerticalAlignment="Center" Margin="8,0">
+            <StackPanel Orientation="Horizontal" Spacing="7">
+              <Ellipse Width="8" Height="8" Fill="#F0C96E" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding SourceBadgeLabel}" Foreground="#F1D99D" FontSize="{DynamicResource AtlasFontBody}" FontWeight="Bold" />
+            </StackPanel>
+          </Border>
+          <Button x:Name="AboutButton" Grid.Column="2" Classes="atlas-action" Content="About" Click="OnAboutClick" VerticalAlignment="Center" Margin="8,0,0,0" />
+        </Grid>
+
+        <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="12,0,0,0">
+          <TextBlock Text="COMPARE OBSERVATIONS" Classes="section-label" VerticalAlignment="Center" Margin="0,0,3,0" />
+          <ComboBox x:Name="BeforeCombo" Classes="atlas-combo" Width="146" ItemsSource="{Binding ObservationChoices}" SelectedItem="{Binding BeforeChoice, Mode=TwoWay}">
+            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+          </ComboBox>
+          <TextBlock Text="→" Classes="muted" FontSize="{DynamicResource AtlasFontLarge}" VerticalAlignment="Center" />
+          <ComboBox x:Name="AfterCombo" Classes="atlas-combo" Width="146" ItemsSource="{Binding ObservationChoices}" SelectedItem="{Binding AfterChoice, Mode=TwoWay}">
+            <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+          </ComboBox>
+          <Button Classes="atlas-action" Content="Compare" Click="OnCompareClick" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Grid.Row="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="12,0,0,0">
+          <Button x:Name="OpenCityButton" Classes="atlas-action atlas-toolbar-action" Content="City…" ToolTip.Tip="Open a standalone City document" AutomationProperties.Name="Open standalone City document" Click="OnOpenCityClick" VerticalAlignment="Center" />
+          <Button x:Name="OpenDungeonButton" Classes="atlas-action atlas-toolbar-action" Content="Dungeon…" ToolTip.Tip="Open a standalone Dungeon project" AutomationProperties.Name="Open standalone Dungeon project" Click="OnOpenDungeonClick" VerticalAlignment="Center" />
+          <Button x:Name="OpenObservationButton" Classes="atlas-action atlas-toolbar-action" Content="Open file…" ToolTip.Tip="Open an observation file directly" AutomationProperties.Name="Open observation file directly" Click="OnOpenClick" VerticalAlignment="Center" />
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="3,0,0,0">
+            <TextBlock Text="Scale" Classes="muted" VerticalAlignment="Center" />
+            <ComboBox x:Name="UiScaleCombo" Classes="atlas-combo" Width="88" ItemsSource="{Binding UiScaleOptions}" SelectedItem="{Binding UiScaleChoice, Mode=TwoWay}">
+              <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Grid.RowSpan="3" Grid.Column="0" Background="#151D28" BorderBrush="#2C3745" BorderThickness="0,0,1,0" Padding="14,18">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto">
+        <TextBlock Grid.Row="0" Text="WORKSPACE" Classes="section-label" Margin="8,0,0,10" />
+        <ToggleButton x:Name="WorldNav" Grid.Row="1" Classes="nav-item" Content="◉   World overview" Click="OnWorldClick" />
+        <ToggleButton x:Name="HexNav" Grid.Row="2" Classes="nav-item" Content="⬡   Hexes" IsChecked="True" Click="OnHexesClick" />
+        <ToggleButton x:Name="LocationNav" Grid.Row="3" Classes="nav-item" Content="⌖   Locations" Click="OnLocationsClick" />
+        <ToggleButton x:Name="CityNav" Grid.Row="4" Classes="nav-item" Content="▦   Cities" Click="OnCitiesClick" />
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="8" Margin="8,24,0,8">
+          <TextBlock Text="ENTITIES" Classes="section-label" VerticalAlignment="Center" />
+          <Border Width="{DynamicResource AtlasCountBadgeWidth}" Height="{DynamicResource AtlasCountBadgeHeight}" Background="#253243" CornerRadius="6" VerticalAlignment="Center">
+            <TextBlock Text="{Binding EntityCount}" FontSize="{DynamicResource AtlasFontBody}" Foreground="#B7C6D8" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </StackPanel>
+        <ListBox x:Name="EntityList" Grid.Row="6" Classes="atlas-list" ItemsSource="{Binding EntityItems}" SelectedItem="{Binding SelectedNavigationItem}" SelectionChanged="OnEntitySelectionChanged">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Spacing="3">
+                <TextBlock Text="{Binding Label}" FontSize="{DynamicResource AtlasFontBody}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <Border Grid.Row="7" Background="#1D2835" BorderBrush="#334153" BorderThickness="1" CornerRadius="9" Padding="9" Margin="0,12,0,0">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="6">
+            <TextBlock Grid.Row="0" Text="LIVE LAB · SINGLE RUN" Foreground="#B3C6D8" FontSize="{DynamicResource AtlasFontBody}" FontWeight="Bold" />
+            <TextBlock Grid.Row="1" Text="{Binding Live.StateLabel}" FontSize="{DynamicResource AtlasFontSmall}" TextWrapping="Wrap" AutomationProperties.Name="Live Lab state" />
+            <ComboBox x:Name="LiveObservationProfileCombo" Grid.Row="2" Classes="atlas-combo"
+                      ItemsSource="{Binding LiveObservationProfileOptions}"
+                      SelectedItem="{Binding LiveObservationProfileChoice, Mode=TwoWay}"
+                      IsEnabled="{Binding Live.CanSelectProfile}"
+                      AutomationProperties.Name="Live Lab observation profile">
+              <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+            <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="6" RowDefinitions="Auto,Auto" RowSpacing="5">
+              <Button x:Name="LiveStartButton" Grid.Row="0" Grid.Column="0" Classes="atlas-action" Content="Start" Click="OnLiveStartClick" IsEnabled="{Binding Live.CanStart}" AutomationProperties.Name="Start live Lab run" />
+              <Button x:Name="LiveStepButton" Grid.Row="0" Grid.Column="1" Classes="atlas-action" Content="Step" Click="OnLiveStepClick" IsEnabled="{Binding CanStepLiveSession}" AutomationProperties.Name="Advance one Lab day" />
+              <Button x:Name="LivePauseButton" Grid.Row="1" Grid.Column="0" Classes="atlas-action" Content="Pause" Click="OnLivePauseClick" IsEnabled="{Binding Live.CanPause}" AutomationProperties.Name="Pause live Lab run" />
+              <Button x:Name="LiveResumeButton" Grid.Row="1" Grid.Column="1" Classes="atlas-action" Content="Resume" Click="OnLiveResumeClick" IsEnabled="{Binding CanResumeLiveSession}" AutomationProperties.Name="Resume live Lab run" />
+            </Grid>
+            <Grid Grid.Row="4" ColumnDefinitions="Auto,*" ColumnSpacing="6">
+              <Button x:Name="LiveStopButton" Grid.Column="0" Classes="atlas-action" Content="Stop…" Click="OnLiveStopClick" IsEnabled="{Binding Live.CanStop}" AutomationProperties.Name="Stop live Lab run" />
+              <ComboBox x:Name="LivePaceCombo" Grid.Column="1" Classes="atlas-combo" ItemsSource="{Binding Live.PaceOptions}" SelectedItem="{Binding Live.SelectedPace, Mode=TwoWay}" AutomationProperties.Name="Live Lab pace">
+                <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </Grid>
+            <StackPanel Grid.Row="5" Spacing="2">
+              <TextBlock Text="{Binding Live.BoundaryLabel}" Classes="muted" FontSize="{DynamicResource AtlasFontTiny}" />
+              <TextBlock Text="{Binding Live.FailureDetail}" Foreground="#F0B38C" FontSize="{DynamicResource AtlasFontTiny}" TextWrapping="Wrap" IsVisible="{Binding Live.HasFailure}" />
+              <TextBlock Text="Last valid cut is stale" Foreground="#F0B38C" FontSize="{DynamicResource AtlasFontTiny}" IsVisible="{Binding Live.IsStale}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,360" Margin="16,14,16,10">
+      <Border Grid.Column="0" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+        <Grid RowDefinitions="68,*,50">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" Margin="20,0">
+            <StackPanel VerticalAlignment="Center" Spacing="3">
+              <TextBlock Text="{Binding ViewTitle}" FontSize="{DynamicResource AtlasFontLarge}" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding ViewSubtitle}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+            <Button Grid.Column="1" Classes="atlas-action" Content="−" Width="42" Height="42" Padding="4" Click="OnZoomOutClick" VerticalAlignment="Center" Margin="5,0" />
+            <Button Grid.Column="2" Classes="atlas-action" Content="+" Width="42" Height="42" Padding="4" Click="OnZoomInClick" VerticalAlignment="Center" Margin="5,0" />
+            <Button Grid.Column="3" Classes="atlas-action" Content="Fit map" Click="OnFitClick" VerticalAlignment="Center" Margin="8,0,0,0" />
+          </Grid>
+          <Border Grid.Row="1" Background="#121A24" Margin="12,0,12,0" CornerRadius="9" ClipToBounds="True">
+            <controls:HexMapView x:Name="MapView" LabelFontSize="{DynamicResource AtlasMapFontSize}" Hexes="{Binding MapHexes}" Markers="{Binding MapMarkers}" SelectedHexId="{Binding SelectedHexId}" />
+          </Border>
+          <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="18,0">
+            <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="7"><Ellipse Width="9" Height="9" Fill="#7EA985" /><TextBlock Text="Plain" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" /></StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="7"><Ellipse Width="9" Height="9" Fill="#9F8D72" /><TextBlock Text="Hill" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" /></StackPanel>
+              <TextBlock Text="L location · C City anchor · marker shows Hex anchor" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="{Binding MapFooter}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" VerticalAlignment="Center" />
+          </Grid>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="1" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" Margin="14,0,0,0" Padding="18">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+          <TextBlock Grid.Row="0" Text="INSPECTOR" Classes="section-label" />
+          <StackPanel Grid.Row="1" Spacing="5" Margin="0,12,0,16">
+            <TextBlock Text="{Binding SelectedEntityTitle}" FontSize="{DynamicResource AtlasFontTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding SelectedEntityKindLabel}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" />
+          </StackPanel>
+          <Border Grid.Row="2" Background="#202B39" BorderBrush="#354457" BorderThickness="1" CornerRadius="7" Padding="9,8" Margin="0,0,0,9">
+            <TextBlock Text="{Binding SelectedEntityIdentity}" Foreground="#C3D4E7" FontSize="{DynamicResource AtlasFontBody}" TextTrimming="CharacterEllipsis" />
+          </Border>
+          <StackPanel Grid.Row="3" Spacing="6" Margin="0,0,0,9" IsVisible="{Binding HasSelectedLiveCity}">
+            <TextBlock Text="LIVE CITY DOCUMENT" Classes="section-label" />
+            <TextBlock Text="{Binding CityBindingStatus}" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" TextWrapping="Wrap" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="5">
+              <Button x:Name="LinkSelectedCityButton" Grid.Row="0" Grid.Column="0" Classes="atlas-action" Content="Link document…" Click="OnLinkSelectedCityDocumentClick" IsEnabled="{Binding CanLinkSelectedCityDocument}" IsVisible="{Binding CanLinkSelectedCityDocument}" AutomationProperties.Name="Link a City document to the selected live City" />
+              <Button x:Name="OpenLinkedCityButton" Grid.Row="0" Grid.Column="1" Classes="atlas-action" Content="Open linked" Click="OnOpenLinkedCityDocumentClick" IsEnabled="{Binding CanOpenLinkedCityDocument}" IsVisible="{Binding CanOpenLinkedCityDocument}" AutomationProperties.Name="Open the linked City document" />
+              <Button x:Name="RelinkSelectedCityButton" Grid.Row="1" Grid.ColumnSpan="2" Classes="atlas-action" Content="Relink document…" Click="OnRelinkSelectedCityDocumentClick" IsEnabled="{Binding CanRelinkSelectedCityDocument}" IsVisible="{Binding CanRelinkSelectedCityDocument}" AutomationProperties.Name="Explicitly relink the selected live City document" />
+            </Grid>
+          </StackPanel>
+          <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding InspectorFacts}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="#2E3A49" BorderThickness="0,0,0,1" Padding="0,10">
+                    <Grid ColumnDefinitions="118,*" RowDefinitions="Auto,Auto">
+                      <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Name}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+                      <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DisplayValue}" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+                      <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding AvailabilityLabel}" Foreground="#83D2B3" FontSize="{DynamicResource AtlasFontTiny}" Margin="0,4,0,0" />
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+          <TextBlock Grid.Row="5" Text="Facts reflect the selected observation boundary." Classes="muted" FontSize="{DynamicResource AtlasFontBody}" Margin="0,10,0,0" TextWrapping="Wrap" />
+        </Grid>
+      </Border>
+    </Grid>
+
+    <GridSplitter x:Name="ComparisonSplitter" Grid.Row="2" Grid.Column="1" Height="8" HorizontalAlignment="Stretch" Background="#2C3745" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" />
+
+    <Border x:Name="ComparisonPanel" Grid.Row="3" Grid.Column="1" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" Margin="16,0,16,14" Padding="18,14">
+      <Grid RowDefinitions="Auto,Auto,*">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="18">
+          <TextBlock Grid.Column="0" Text="OBSERVATION COMPARISON" Classes="section-label" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="{Binding ComparisonHeadline}" FontSize="{DynamicResource AtlasFontMedium}" FontWeight="SemiBold" VerticalAlignment="Center" />
+          <Border Grid.Column="2" Background="#253243" CornerRadius="7" Padding="9,5" VerticalAlignment="Center">
+            <TextBlock Text="{Binding ComparisonPeriod}" Foreground="#D8E4EF" FontSize="{DynamicResource AtlasFontBody}" FontWeight="SemiBold" />
+          </Border>
+          <TextBlock Grid.Column="3" Text="{Binding ComparisonScope}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" VerticalAlignment="Center" />
+        </Grid>
+        <TextBlock Grid.Row="1" Text="{Binding ComparisonSummary}" Foreground="#C3D0DE" FontSize="{DynamicResource AtlasFontBody}" Margin="0,8,0,9" TextWrapping="Wrap" />
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemsSource="{Binding ComparisonRows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button x:Name="ComparisonEntryButton" Classes="comparison-entry" Click="OnComparisonEntryClick" Margin="0,2,0,4">
+                  <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="4">
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Label}" FontSize="{DynamicResource AtlasFontMedium}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding BeforeText}" Foreground="#D8B48A" FontSize="{DynamicResource AtlasFontMedium}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="→" Classes="muted" FontSize="{DynamicResource AtlasFontMedium}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="3" Text="{Binding AfterText}" Foreground="#9AD9BC" FontSize="{DynamicResource AtlasFontMedium}" FontWeight="Bold" VerticalAlignment="Center" />
+                    <Border Grid.Column="4" Grid.RowSpan="2" Background="#254438" BorderBrush="#426F5C" BorderThickness="1" CornerRadius="7" Padding="10,6" VerticalAlignment="Center">
+                      <StackPanel Spacing="1">
+                        <TextBlock Text="{Binding DeltaText}" Foreground="#B4F0D5" FontSize="{DynamicResource AtlasFontMedium}" FontWeight="Bold" HorizontalAlignment="Center" />
+                        <TextBlock Text="{Binding DeltaLabel}" Foreground="#A6CDBD" FontSize="{DynamicResource AtlasFontTiny}" FontWeight="Bold" HorizontalAlignment="Center" />
+                      </StackPanel>
+                    </Border>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" Text="{Binding AvailabilityText}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </Border>
+  </Grid>
+  </Grid>
+
+  <Border x:Name="DungeonPane" IsVisible="False" Background="#111722" Padding="18">
+    <Grid RowDefinitions="Auto,*" RowSpacing="14">
+      <Border Grid.Row="0" Background="#151D28" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" Padding="16,12">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+          <StackPanel Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="{Binding ProjectTitle}" FontSize="{DynamicResource AtlasFontTitle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding ProjectId}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding SchemaProfile}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <Button x:Name="OpenAnotherDungeonButton" Grid.Column="1" Classes="atlas-action" Content="Open another…" Click="OnOpenDungeonClick" VerticalAlignment="Center" />
+          <Button x:Name="OpenCityFromDungeonButton" Grid.Column="2" Classes="atlas-action" Content="Open City…" Click="OnOpenCityClick" VerticalAlignment="Center" />
+          <Button x:Name="ReturnToWorldButton" Grid.Column="3" Classes="atlas-action" Content="Return to world" Click="OnReturnToWorldClick" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="1" ColumnDefinitions="270,*,330" ColumnSpacing="14">
+        <Border Grid.Column="0" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" Padding="14">
+          <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="8">
+            <TextBlock Grid.Row="0" Text="ROOMS AND PASSAGES" Classes="section-label" />
+            <TextBlock Grid.Row="1" Text="Use the keyboard or select an item to sync with the drawing and inspector." Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+            <ListBox x:Name="DungeonSelectionList" Grid.Row="2" Classes="atlas-list" ItemsSource="{Binding SelectionItems}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}" SelectionChanged="OnDungeonListSelectionChanged" AutomationProperties.Name="Dungeon rooms and passages">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Spacing="3">
+                    <TextBlock Text="{Binding Label}" FontSize="{DynamicResource AtlasFontBody}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Grid.Row="3" Spacing="4" Margin="2,8,2,0">
+              <TextBlock Text="{Binding FloorSummary}" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding OriginSummary}" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Border Grid.Column="1" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+          <Grid RowDefinitions="56,*,40">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" Margin="14,0">
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <TextBlock Text="Standalone Dungeon document" FontSize="{DynamicResource AtlasFontMedium}" FontWeight="SemiBold" />
+                <TextBlock Text="Read-only structural viewport" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" />
+              </StackPanel>
+              <Button Grid.Column="1" Classes="atlas-action" Content="−" Width="40" Height="38" Padding="4" Click="OnDungeonZoomOutClick" VerticalAlignment="Center" Margin="4,0" AutomationProperties.Name="Zoom out" />
+              <Button Grid.Column="2" Classes="atlas-action" Content="+" Width="40" Height="38" Padding="4" Click="OnDungeonZoomInClick" VerticalAlignment="Center" Margin="4,0" AutomationProperties.Name="Zoom in" />
+              <Button Grid.Column="3" Classes="atlas-action" Content="Fit" Click="OnDungeonFitClick" VerticalAlignment="Center" Margin="6,0,0,0" />
+            </Grid>
+            <Border Grid.Row="1" Background="#121A24" Margin="10,0" CornerRadius="8" ClipToBounds="True">
+              <controls:DungeonSceneView x:Name="DungeonCanvas" />
+            </Border>
+            <TextBlock Grid.Row="2" Text="Middle-drag to pan · wheel to zoom · room selection takes precedence over passage selection" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" VerticalAlignment="Center" Margin="14,0" TextTrimming="CharacterEllipsis" />
+          </Grid>
+        </Border>
+
+        <Border Grid.Column="2" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" Padding="16">
+          <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
+            <TextBlock Grid.Row="0" Text="DUNGEON INSPECTOR" Classes="section-label" />
+            <TextBlock Grid.Row="1" Text="{Binding DocumentState}" Foreground="#83D2B3" FontSize="{DynamicResource AtlasFontSmall}" />
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+              <ItemsControl ItemsSource="{Binding InspectorFacts}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border BorderBrush="#2E3A49" BorderThickness="0,0,0,1" Padding="0,10">
+                      <Grid ColumnDefinitions="112,*" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" Text="{Binding Name}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="1" Text="{Binding DisplayValue}" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+  <Border x:Name="CityPane" IsVisible="False" Background="#111722" Padding="18">
+    <Grid RowDefinitions="Auto,*" RowSpacing="14">
+      <Border Grid.Row="0" Background="#151D28" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" Padding="16,12">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+          <StackPanel Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="{Binding DocumentTitle}" FontSize="{DynamicResource AtlasFontTitle}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding BindingSummary}" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding DocumentSummary}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding SeedSummary}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <Button x:Name="OpenAnotherCityButton" Grid.Column="1" Classes="atlas-action" Content="Open City…" Click="OnOpenCityClick" VerticalAlignment="Center" />
+          <Button x:Name="OpenDungeonFromCityButton" Grid.Column="2" Classes="atlas-action" Content="Open Dungeon…" Click="OnOpenDungeonClick" VerticalAlignment="Center" />
+          <Button x:Name="ReturnToWorldFromCityButton" Grid.Column="3" Classes="atlas-action" Content="Return to world" Click="OnReturnToWorldClick" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="1" ColumnDefinitions="270,*,330" ColumnSpacing="14">
+        <Border Grid.Column="0" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" Padding="14">
+          <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
+            <TextBlock Grid.Row="0" Text="CITY ELEMENTS" Classes="section-label" />
+            <TextBlock Grid.Row="1" Text="Choose a building, lot, block, street, or intersection." Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+            <ListBox x:Name="CitySelectionList" Grid.Row="2" Classes="atlas-list" ItemsSource="{Binding SelectionItems}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}" SelectionChanged="OnCityListSelectionChanged" AutomationProperties.Name="City elements">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Spacing="3">
+                    <TextBlock Text="{Binding Label}" FontSize="{DynamicResource AtlasFontBody}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </Border>
+
+        <Border Grid.Column="1" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" ClipToBounds="True">
+          <Grid RowDefinitions="56,*,40">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" Margin="14,0">
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <TextBlock Text="Read-only City viewport" FontSize="{DynamicResource AtlasFontMedium}" FontWeight="SemiBold" />
+                <TextBlock Text="Local integer centimeters · Y up" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" />
+              </StackPanel>
+              <Button Grid.Column="1" Classes="atlas-action" Content="−" Width="40" Height="38" Padding="4" Click="OnCityZoomOutClick" VerticalAlignment="Center" Margin="4,0" AutomationProperties.Name="Zoom out" />
+              <Button Grid.Column="2" Classes="atlas-action" Content="+" Width="40" Height="38" Padding="4" Click="OnCityZoomInClick" VerticalAlignment="Center" Margin="4,0" AutomationProperties.Name="Zoom in" />
+              <Button Grid.Column="3" Classes="atlas-action" Content="Fit" Click="OnCityFitClick" VerticalAlignment="Center" Margin="6,0,0,0" />
+            </Grid>
+            <Border Grid.Row="1" Background="#121A24" Margin="10,0" CornerRadius="8" ClipToBounds="True">
+              <controls:CitySceneView x:Name="CityCanvas" AutomationProperties.Name="Standalone City map" />
+            </Border>
+            <TextBlock Grid.Row="2" Text="Middle-drag to pan · wheel to zoom · select a surface to inspect recorded facts" Classes="muted" FontSize="{DynamicResource AtlasFontSmall}" VerticalAlignment="Center" Margin="14,0" TextTrimming="CharacterEllipsis" />
+          </Grid>
+        </Border>
+
+        <Border Grid.Column="2" Background="#18212D" BorderBrush="#303D4E" BorderThickness="1" CornerRadius="12" Padding="16">
+          <Grid RowDefinitions="Auto,Auto,*" RowSpacing="8">
+            <TextBlock Grid.Row="0" Text="CITY INSPECTOR" Classes="section-label" />
+            <TextBlock Grid.Row="1" Text="Recorded origin is not authenticated." Foreground="#C4D0DE" FontSize="{DynamicResource AtlasFontSmall}" TextWrapping="Wrap" />
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+              <ItemsControl ItemsSource="{Binding InspectorFacts}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border BorderBrush="#2E3A49" BorderThickness="0,0,0,1" Padding="0,10">
+                      <Grid ColumnDefinitions="112,*" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" Text="{Binding Name}" Classes="muted" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="{DynamicResource AtlasFontBody}" TextWrapping="Wrap" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+  </Grid>
+</Window>

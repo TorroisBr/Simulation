@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Dungeon.ProjectFiles</AssemblyName>
+    <RootNamespace>Dungeon.ProjectFiles</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dungeon.Core\Dungeon.Core.csproj" />
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
+</Project>

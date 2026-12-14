@@ -1,0 +1,710 @@
+{
+  "schema": "atlas-cw5-development-source-binding/v1",
+  "sourceCandidateCommit": "a19825e4a36e75ffd768a480afd8dde910453878",
+  "sourceCandidateTree": "358e4d8eb34a0754173e22ca39c9c15775a2ff05",
+  "publicBaseCommit": "002a55859544d1e26247c274e6d52590fa671a90",
+  "selectedInputCount": 140,
+  "relationship": "Input-complete public-base snapshot; preserves exact selected source Git blobs, not the original candidate commit, tree, or ancestry.",
+  "inputs": [
+    {
+      "path": ".editorconfig",
+      "gitBlobSha1": "fda4994a8559ce40e6c5796ef83dc8c25d091359",
+      "bytes": 315272
+    },
+    {
+      "path": ".gitattributes",
+      "gitBlobSha1": "5681399f2e6f7daabb19e98dd14f0d99434b61c8",
+      "bytes": 109
+    },
+    {
+      "path": "CityStudio/src/City.Core/AssemblyInfo.cs",
+      "gitBlobSha1": "248e251d4c1c3546a2a966a1fea052cba600ddaf",
+      "bytes": 85
+    },
+    {
+      "path": "CityStudio/src/City.Core/City.Core.csproj",
+      "gitBlobSha1": "f5ae8eaf81302c6a46aa6de5666d4c3b935fd742",
+      "bytes": 224
+    },
+    {
+      "path": "CityStudio/src/City.Core/CityGenerator.cs",
+      "gitBlobSha1": "3af19ead270e09398eebc656e12504f63fd0fe98",
+      "bytes": 8491
+    },
+    {
+      "path": "CityStudio/src/City.Core/CityTypes.cs",
+      "gitBlobSha1": "12e94e85b6a1dfedd80628660a0f3e3cf818a64e",
+      "bytes": 9465
+    },
+    {
+      "path": "CityStudio/src/City.Core/CityValidator.cs",
+      "gitBlobSha1": "92de43073426b97353f73f1c9487364a35ca83fe",
+      "bytes": 21745
+    },
+    {
+      "path": "CityStudio/src/City.Core/packages.lock.json",
+      "gitBlobSha1": "a2617b35b3a8ab695a61084707ed4f0bc4244ef7",
+      "bytes": 79
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/AssemblyInfo.cs",
+      "gitBlobSha1": "248e251d4c1c3546a2a966a1fea052cba600ddaf",
+      "bytes": 85
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/City.ProjectFiles.csproj",
+      "gitBlobSha1": "e75d8750728bf09fb48642225649aa79653405c3",
+      "bytes": 327
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/CityProjectCodec.cs",
+      "gitBlobSha1": "dd61b860fea679593f9ec8337ac6e110e90ecdaf",
+      "bytes": 31394
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/packages.lock.json",
+      "gitBlobSha1": "a431daedcf05a5e8040a9676c7102aa6088c4df7",
+      "bytes": 121
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/AuthoringDocumentValidator.cs",
+      "gitBlobSha1": "138f05deaaf51733323d6a7c9fbc5b15462f07eb",
+      "bytes": 26269
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/CorridorRouteGeometry.cs",
+      "gitBlobSha1": "4f692d24a3685d7026eaab0720d6350e8993f2f7",
+      "bytes": 9881
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DeterministicGeneration.cs",
+      "gitBlobSha1": "86672c1a78fb929c0640be0ac1715b804855553f",
+      "bytes": 18919
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DirectPassageRouter.cs",
+      "gitBlobSha1": "77cff7928f782ecbde38197815bfc51de58ac4fb",
+      "bytes": 8157
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/Dungeon.Core.csproj",
+      "gitBlobSha1": "f21fcdc83dc9a0995ae49fed234e971db16f5a66",
+      "bytes": 317
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DungeonGraphTopology.cs",
+      "gitBlobSha1": "800b4a7988c58f5c97a8f1a445698776d27bf93a",
+      "bytes": 1855
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DungeonValidator.cs",
+      "gitBlobSha1": "e2578e416fa8adb315e48830da5f9e8c826b0d90",
+      "bytes": 25408
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/EditorCommandApplier.cs",
+      "gitBlobSha1": "a216eed36f32344c68a9e03c2ad99cecab4b76e1",
+      "bytes": 69814
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/EditorSession.cs",
+      "gitBlobSha1": "71ca9067842d38c3469e8579141a97fa8867dbc5",
+      "bytes": 8973
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/GeometryCommands.cs",
+      "gitBlobSha1": "1eec71bde40e4002ff3c40192c6140966013f4ca",
+      "bytes": 9100
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/MapScene.cs",
+      "gitBlobSha1": "1d2d38c94cf222e114f93eab4fa0a82472a000e3",
+      "bytes": 22765
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/Model.cs",
+      "gitBlobSha1": "0b91077ed1c82c658c035681ecc94b31beba822b",
+      "bytes": 13894
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/NetworkDungeonGenerator.cs",
+      "gitBlobSha1": "ce7f9465b59e3f02c9d241e2621c13e0a73b7cc1",
+      "bytes": 23949
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/OrthogonalPassageRouter.cs",
+      "gitBlobSha1": "3d613128530aa6544a10ab5a15d109e2f53e3b6a",
+      "bytes": 30660
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/packages.lock.json",
+      "gitBlobSha1": "261ca670adfe2ece3ace875f6134b21632ad081c",
+      "bytes": 124
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/PolygonGeometry.cs",
+      "gitBlobSha1": "664e705d4fe230371cf048c3da1b9fad1b99f6dd",
+      "bytes": 10125
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/SpatialNetworkDungeonGenerator.cs",
+      "gitBlobSha1": "48bc0292e8e4ba8b9be7da159f7f5669c553c180",
+      "bytes": 30979
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/SplineRouteGeometry.cs",
+      "gitBlobSha1": "8eb03bbbbc07dd9aef7207972623d7c37081dcc2",
+      "bytes": 66593
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/AtomicProjectFileStore.cs",
+      "gitBlobSha1": "747a11af26eb349f33266b97d097095d9c833fe5",
+      "bytes": 6699
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/ContentPackLoader.cs",
+      "gitBlobSha1": "8e2d79adc4f8c6099dfd48ab74a5b0c4e0b2ef75",
+      "bytes": 10950
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/Dungeon.ProjectFiles.csproj",
+      "gitBlobSha1": "458585770244f4edbcaf495d235502af5d82cb15",
+      "bytes": 398
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json",
+      "gitBlobSha1": "f2f13c743efb03433eb4e42b2bed408297934576",
+      "bytes": 2675
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/ProjectJsonCodec.cs",
+      "gitBlobSha1": "2995336cb664db031c4a5efa42a58cbb07c8744f",
+      "bytes": 26073
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/Properties/AssemblyInfo.cs",
+      "gitBlobSha1": "76ecf6a487f97e4e44c3787ab227563e0b7722bb",
+      "bytes": 88
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/StudioProjectService.cs",
+      "gitBlobSha1": "bb9b9c4404a135d467284c4459d5f476fb42b82b",
+      "bytes": 8338
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/packages.lock.json",
+      "gitBlobSha1": "0f43b377473b7cba5cfb89d3387392ddc54237b4",
+      "bytes": 88
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/Simulation.Ui.Viewport.csproj",
+      "gitBlobSha1": "95a7b5807ebb14d00651611cf7237478910dfbec",
+      "bytes": 341
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/ViewportTransform.cs",
+      "gitBlobSha1": "18351fd23054a8e0df3a8890430647569045e647",
+      "bytes": 7251
+    },
+    {
+      "path": "WorldAtlas/.gitignore",
+      "gitBlobSha1": "c7407ee90f0731b4335d469e4f206846ba80a2c2",
+      "bytes": 81
+    },
+    {
+      "path": "WorldAtlas/Directory.Build.props",
+      "gitBlobSha1": "9f726667f66576397c4e4fa0a04b915d3d5e7b5d",
+      "bytes": 381
+    },
+    {
+      "path": "WorldAtlas/Directory.Build.rsp",
+      "gitBlobSha1": "e2b6d0949c145ac8ca42c7106129db0a9ad02b5f",
+      "bytes": 93
+    },
+    {
+      "path": "WorldAtlas/Directory.Packages.props",
+      "gitBlobSha1": "3ae30f350f55a7c86e69360e8aabfca2236f1009",
+      "bytes": 630
+    },
+    {
+      "path": "WorldAtlas/eng/AtlasDungeonRestore.props",
+      "gitBlobSha1": "ddd132bbabc781260cd75e7c8f02929179f1a12c",
+      "bytes": 852
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/.gitattributes",
+      "gitBlobSha1": "30005808d7cac050d41dcbfe99d15a6a92ae1abb",
+      "bytes": 12
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/broken-reference.dungeon.json",
+      "gitBlobSha1": "6c8954d63b2fc5af9fb0792c1d9200fb92815859",
+      "bytes": 3567
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/conforming-draft.dungeon.json",
+      "gitBlobSha1": "67f7c1fa9f41b9d67650856690c4cb1b63d46715",
+      "bytes": 16363
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/crossing-authorial-envelope.dungeon.json",
+      "gitBlobSha1": "77d0fbe0a5faf77bcdf6168fd08fb5a205816d3b",
+      "bytes": 7165
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/crossing-draft.dungeon.json",
+      "gitBlobSha1": "68fac22779853edaf942e6e18e271b3168611e80",
+      "bytes": 4675
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/crossing-validated.dungeon.json",
+      "gitBlobSha1": "a267e46b6fce03f955a4c448b730b3586adcc094",
+      "bytes": 4679
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/duplicate-field.dungeon.json",
+      "gitBlobSha1": "f6eb3202f362dde1bd13adf489607130871cd0fe",
+      "bytes": 37
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/golden-42.dungeon.json",
+      "gitBlobSha1": "8181fe1e42d9eda54c209b4a061c8a915f083ded",
+      "bytes": 15512
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/golden-network-branching-42.dungeon.json",
+      "gitBlobSha1": "58dd2c26a8c58dd3b663b2ff0cade14d3c2a8d18",
+      "bytes": 27907
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/golden-network-looped-42.dungeon.json",
+      "gitBlobSha1": "30216dfde82224e2d1341b5be73ce3100bfc29d7",
+      "bytes": 27380
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/inventory.json",
+      "gitBlobSha1": "95311aaf4db380a5159b6e2e016b06a062b4e45a",
+      "bytes": 44130
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/malformed-json.dungeon.json",
+      "gitBlobSha1": "3cf75adbdde23f70241bd076251255161257f6b4",
+      "bytes": 18
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/malformed-utf8.dungeon.json",
+      "gitBlobSha1": "a183ebee0e02f7d0aecbd9eb3d44c845ba6f118c",
+      "bytes": 7
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json",
+      "gitBlobSha1": "dff703bbe345ce40d22108c5147dd91369b8c79a",
+      "bytes": 3569
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/spatial-branching-42.dungeon.json",
+      "gitBlobSha1": "1492324fa77517cf6059653be9c8abac31002c86",
+      "bytes": 26205
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/spatial-looped-42.dungeon.json",
+      "gitBlobSha1": "ed6bdd4c7fe75dabf1dff0f0215ac25eec7fab89",
+      "bytes": 34102
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/spline-schema4.dungeon.json",
+      "gitBlobSha1": "eea7d53bf1a32332d7374d8fad8c3034dd14e24a",
+      "bytes": 16367
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/spline-schema5.dungeon.json",
+      "gitBlobSha1": "13c1ed14023b5e60d0fbcfe6b0bb97237732bdf3",
+      "bytes": 16367
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/unsupported-format.dungeon.json",
+      "gitBlobSha1": "943fa48e04e475b734689b203861e9134a61a2df",
+      "bytes": 3569
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/unsupported-origin.dungeon.json",
+      "gitBlobSha1": "e66b351e5bc41c460bbe3f1fd3e956160cbec8ce",
+      "bytes": 3571
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/unsupported-profile.dungeon.json",
+      "gitBlobSha1": "092bfeb5e8aa3e24abb0920a894919ff2e641acf",
+      "bytes": 3561
+    },
+    {
+      "path": "WorldAtlas/fixtures/atlas-c/unsupported-schema.dungeon.json",
+      "gitBlobSha1": "caaf4ac1844f4496b5f637ba2db2a1e435ac4b57",
+      "bytes": 3570
+    },
+    {
+      "path": "WorldAtlas/fixtures/city/seed-0.city.json",
+      "gitBlobSha1": "9e31b2e6960fec7244a7db124dd5dc433c598dcb",
+      "bytes": 4505
+    },
+    {
+      "path": "WorldAtlas/fixtures/city/seed-max.city.json",
+      "gitBlobSha1": "0a8f200555f9e9b1d8dfa33aea661e8521317c31",
+      "bytes": 4558
+    },
+    {
+      "path": "WorldAtlas/fixtures/city/seed-min.city.json",
+      "gitBlobSha1": "4751166e08b82b0025d27f6ddd57bd96b9541a14",
+      "bytes": 4559
+    },
+    {
+      "path": "WorldAtlas/fixtures/city/seed-minus-1.city.json",
+      "gitBlobSha1": "6f68581cd5c941573e9335c5f1728367bc5031cb",
+      "bytes": 4516
+    },
+    {
+      "path": "WorldAtlas/fixtures/demo/observation-day-1.json",
+      "gitBlobSha1": "8fd6c6de45677c0bd5dff514dde7b8d7c5ef1c26",
+      "bytes": 1243
+    },
+    {
+      "path": "WorldAtlas/fixtures/demo/observation-day-2.json",
+      "gitBlobSha1": "3b80e4d997c49bd3fb30f1013a76eb46dbe4907f",
+      "bytes": 1305
+    },
+    {
+      "path": "WorldAtlas/fixtures/demo/unplaced-hex-validation.json",
+      "gitBlobSha1": "96695f58599eba9919dc9335d4e7ec19fe8d8975",
+      "bytes": 1329
+    },
+    {
+      "path": "WorldAtlas/global.json",
+      "gitBlobSha1": "a0be81244f403d0baca77ea5ff0b52bc92f93af5",
+      "bytes": 111
+    },
+    {
+      "path": "WorldAtlas/NuGet.Config",
+      "gitBlobSha1": "4d736c19ec5ff475609182bf1152633c566d1458",
+      "bytes": 217
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/AboutDialogWindow.cs",
+      "gitBlobSha1": "ae5056527077b9a40a4c589d3162b2be0f8615a8",
+      "bytes": 1894
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/App.axaml",
+      "gitBlobSha1": "6c86c98ec0791b1be328db97ba78f9d4334ab4c9",
+      "bytes": 1191
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/App.axaml.cs",
+      "gitBlobSha1": "1d34191e77f3e8448e1c6e3e156f726c18551cb6",
+      "bytes": 526
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/app.manifest",
+      "gitBlobSha1": "284fa646560ddb7d6c80f07fdba172986320cddd",
+      "bytes": 741
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/City/CityDocumentReader.cs",
+      "gitBlobSha1": "d7dcfbbdec1a5fd3b9a27f95972794525d7cfc92",
+      "bytes": 5133
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/City/CityPaneViewModel.cs",
+      "gitBlobSha1": "b0296d72f955636568d132061d7f5cd926b92fb0",
+      "bytes": 3975
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/City/CitySessionBinding.cs",
+      "gitBlobSha1": "a692d3cbb80229493aee2ac5548e6dd90ec10d1b",
+      "bytes": 15182
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/City/CitySessionBindingService.cs",
+      "gitBlobSha1": "070abfa4b807ae516bdfedd69ef2b9c4ce35032a",
+      "bytes": 3777
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/City/CityViewerOpenException.cs",
+      "gitBlobSha1": "b9e9d5824374a173f949461afc42be618985aa23",
+      "bytes": 344
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/City/CityViewerSnapshot.cs",
+      "gitBlobSha1": "94ddc704b813e7cf60275dd96a01fa6d77e26bae",
+      "bytes": 16349
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Controls/CitySceneView.cs",
+      "gitBlobSha1": "cc580711e7fbee50571dc53dfa382dd9f279fe9b",
+      "bytes": 10811
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Controls/DungeonSceneView.cs",
+      "gitBlobSha1": "01d4fac293eeaa2bc330fcb108d0728431c9659c",
+      "bytes": 14096
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Controls/HexMapView.cs",
+      "gitBlobSha1": "19d5d9ce8061d118c8c1d8c7da4c54efc8ac347e",
+      "bytes": 14266
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Dungeon/DungeonDocumentReader.cs",
+      "gitBlobSha1": "843d0dc54dc073875f448c4212a27743f59ff157",
+      "bytes": 12344
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Dungeon/DungeonPaneViewModel.cs",
+      "gitBlobSha1": "906eff97f2ffeed0ab4963a71e9a9bea698e2788",
+      "bytes": 2936
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Dungeon/DungeonViewerSnapshot.cs",
+      "gitBlobSha1": "7ba88d1833dcaf01f2f553991122e2ad3adc85bf",
+      "bytes": 7162
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Live/LiveHostProcessSession.cs",
+      "gitBlobSha1": "146b25e36b6f61730748e71fc026b1d99f99e43a",
+      "bytes": 10600
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Live/LiveHostProtocol.cs",
+      "gitBlobSha1": "0eda0ccae452fde46404252a4b63f17c080fd463",
+      "bytes": 8761
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Live/LiveObservationProfile.cs",
+      "gitBlobSha1": "ef0b1a48e04316648b794906c7cd279497eda132",
+      "bytes": 1769
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Live/LiveSessionController.cs",
+      "gitBlobSha1": "3c628def20b345d09773818adf2f0d0fa9b9f5ec",
+      "bytes": 19471
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/MainWindow.axaml",
+      "gitBlobSha1": "1d820de6dbfa8485490d1a842920a22aeac5828e",
+      "bytes": 36408
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/MainWindow.axaml.cs",
+      "gitBlobSha1": "00566732b465fb10d151f60cab303c22add4e631",
+      "bytes": 33552
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/packages.lock.json",
+      "gitBlobSha1": "324a5c8cacae96ba0d936c0bf6f079664b835296",
+      "bytes": 9929
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Program.cs",
+      "gitBlobSha1": "d2558d39f717f24c06892301b234deec47190ccc",
+      "bytes": 324
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Settings/AtlasTypography.cs",
+      "gitBlobSha1": "29fc7043072d8c51f4261033a40bb9811e994a8a",
+      "bytes": 1327
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/Settings/UiScalePreferenceStore.cs",
+      "gitBlobSha1": "99bff7645e730d2d4fe169e7120bcd233ef435b8",
+      "bytes": 2262
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/ViewModels/MainWindowViewModel.cs",
+      "gitBlobSha1": "e7202a1fa388e1456330f03f522c8d83fdee126e",
+      "bytes": 44117
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/ViewModels/MapMarkerFactory.cs",
+      "gitBlobSha1": "0fc0c181e40631cf9c87a2929fb5014cd441ca2d",
+      "bytes": 1764
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Desktop/WorldAtlas.Desktop.csproj",
+      "gitBlobSha1": "325c453227a366e73532034ced340efa623099b2",
+      "bytes": 2279
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/Comparison/ObservationComparer.cs",
+      "gitBlobSha1": "efdcf4dc1a147e2a866d447f4851c8dedae9eb7c",
+      "bytes": 10947
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/Geometry/HexProjection.cs",
+      "gitBlobSha1": "fa1a9a5e140e8649c55ba52687d8603a762ad5b5",
+      "bytes": 8968
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/Geometry/MapMarker.cs",
+      "gitBlobSha1": "679bd0ce408cd1eca5256a38b7a5c9a79690efd9",
+      "bytes": 213
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/Models/ObservationDocument.cs",
+      "gitBlobSha1": "c59b1a396421f1f6cbb28f2ee33a372bfb6c4386",
+      "bytes": 4279
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/Navigation/WorldInspector.cs",
+      "gitBlobSha1": "9b32538345e637f13f88478e5752ebcbda44e4e8",
+      "bytes": 6995
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/Navigation/WorldNavigator.cs",
+      "gitBlobSha1": "fb9391e63b3be4440fb63a018749ceba61681c1f",
+      "bytes": 3662
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/packages.lock.json",
+      "gitBlobSha1": "5d85d6121c041c21bf97fb5725eabb34dbd45cd7",
+      "bytes": 161
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/Parsing/ObservationFileReader.cs",
+      "gitBlobSha1": "b75c7be7b0d0dfdea9a4135283f92e4090bffff0",
+      "bytes": 41319
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/Parsing/ObservationValidationException.cs",
+      "gitBlobSha1": "67efdf8f9da1c8fd4828ac614f208d2a5f30086c",
+      "bytes": 407
+    },
+    {
+      "path": "WorldAtlas/src/WorldAtlas.Observations/WorldAtlas.Observations.csproj",
+      "gitBlobSha1": "36cf3dd7cd6e347f4348f4c9bfe791b65bc6ec57",
+      "bytes": 397
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/CityDocumentReaderTests.cs",
+      "gitBlobSha1": "c1149b74e8e791e5640fed15873d5f148a34245e",
+      "bytes": 10341
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/CitySessionBindingTests.cs",
+      "gitBlobSha1": "350596a0cc03e188b1ccf04ddf2014e3ed58af69",
+      "bytes": 9992
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/CityViewerInteractionTests.cs",
+      "gitBlobSha1": "21be3cfcad3b9ee5af6447cdd1ab64f51bd87d44",
+      "bytes": 7620
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/ControlledChildProcess.cs",
+      "gitBlobSha1": "527f142e2bcda9b917abbb6c31659b18263b8726",
+      "bytes": 1538
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/CoreObservationFixture.cs",
+      "gitBlobSha1": "18972bf6bd7b30f91e4bf6c12082dc692f45b3e4",
+      "bytes": 6718
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/CoreObservationPresentationTests.cs",
+      "gitBlobSha1": "68385d751376b4da9adb26d50647d2ceb60367dc",
+      "bytes": 14341
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/CoreObservationTests.cs",
+      "gitBlobSha1": "5d9f06e402d638db1bf49e5100835a50f96dbfd2",
+      "bytes": 11513
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/DungeonDocumentReaderTests.cs",
+      "gitBlobSha1": "fcee1b5512ab1378e2f5681dc7b754479d09d79d",
+      "bytes": 9061
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/DungeonViewerInteractionTests.cs",
+      "gitBlobSha1": "c9a2993df452eb6358c40396702179ab28c5d286",
+      "bytes": 8301
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/GlobalUsings.cs",
+      "gitBlobSha1": "324456763afb873e116da92178ad9018cb9e7e50",
+      "bytes": 30
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/HeadlessInteractionTests.cs",
+      "gitBlobSha1": "8fbd84f8c8bdd928be10ee82e11a9e38a25cdb81",
+      "bytes": 4555
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/HexProjectionTests.cs",
+      "gitBlobSha1": "9352554affa64d196caf1400aa4fc53f8f10c6b0",
+      "bytes": 6992
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/LiveHostProcessShutdownTests.cs",
+      "gitBlobSha1": "021d660f253d16ea567fb87f130796c688d12a71",
+      "bytes": 3094
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/LiveHostProtocolTests.cs",
+      "gitBlobSha1": "cc42612d80e1b13142af51ef9e3d5244753ebd94",
+      "bytes": 4293
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/LiveSessionControllerTests.cs",
+      "gitBlobSha1": "62c05229d33e6009a3ab18d7dee6132279343ee8",
+      "bytes": 80086
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/MapMarkerFactoryTests.cs",
+      "gitBlobSha1": "85a8109799e4285a04abf2ebcf41b9d5a19dcb52",
+      "bytes": 957
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/NavigationAndBoundaryTests.cs",
+      "gitBlobSha1": "f0a569ee452af35f0cba001ec9cf442695889715",
+      "bytes": 6260
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/ObservationComparisonTests.cs",
+      "gitBlobSha1": "0c2f01a33ffafbeed9c2347694030d0a9e1fc17e",
+      "bytes": 8123
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/ObservationFileReaderTests.cs",
+      "gitBlobSha1": "6ef19937028253471f6dd65e6b51fb8e74f4c046",
+      "bytes": 10147
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/ObservationFixture.cs",
+      "gitBlobSha1": "71fee773ffc120bd7b5fdebf9370abbe9c367f20",
+      "bytes": 469
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/packages.lock.json",
+      "gitBlobSha1": "f9ab54cbb52f56c883624b6f8e3dc8d18eb2ae6f",
+      "bytes": 13927
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/PresentationAndScaleTests.cs",
+      "gitBlobSha1": "e05a7ad862e1b173774b47d29698e21ce916187d",
+      "bytes": 14339
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/TestAppBuilder.cs",
+      "gitBlobSha1": "f11cbac3562332f99b046275d6cfd0cafaa109ba",
+      "bytes": 384
+    },
+    {
+      "path": "WorldAtlas/tests/WorldAtlas.Tests/WorldAtlas.Tests.csproj",
+      "gitBlobSha1": "ebd14951d1257fdaefcbd75081ea9491e6975892",
+      "bytes": 2556
+    },
+    {
+      "path": "WorldAtlas/WorldAtlas.sln",
+      "gitBlobSha1": "08216756e5dba9b3d7171255f70c61bab1e6a397",
+      "bytes": 4518
+    }
+  ]
+}
