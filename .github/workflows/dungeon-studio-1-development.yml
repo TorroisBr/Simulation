@@ -32,6 +32,7 @@ jobs:
         env:
           EXPECTED_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
           EXPECTED_SOURCE_TREE: d1cc24673692033d08afc6544d894a8d5ebc23f3
+          EXPECTED_WORKFLOW_PARENT: dff50dad9dee13e64cde8aa36260db52bb9d8587
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
@@ -68,7 +69,7 @@ jobs:
 
           $workflowCommit = $env:GITHUB_SHA
           $parent = (git rev-parse "$workflowCommit^1").Trim()
-          if ($LASTEXITCODE -ne 0 -or $parent -ne $env:EXPECTED_SOURCE_COMMIT) { throw 'The workflow commit is not directly based on the reviewed source snapshot.' }
+          if ($LASTEXITCODE -ne 0 -or $parent -ne $env:EXPECTED_WORKFLOW_PARENT) { throw 'The workflow commit does not have the expected reviewed parent.' }
           $sourceTree = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT)^{tree}").Trim()
           if ($LASTEXITCODE -ne 0 -or $sourceTree -ne $env:EXPECTED_SOURCE_TREE) { throw 'The source snapshot tree does not match the reviewed identity.' }
 
@@ -160,7 +161,7 @@ jobs:
         id: restore
         run: |
           $ErrorActionPreference = 'Stop'
-          dotnet restore .\DungeonStudio.sln --locked-mode 2>&1 | Tee-Object -FilePath (Join-Path $env:D1_EVIDENCE_ROOT 'restore.log')
+          dotnet restore .\DungeonStudio.sln --locked-mode --runtime win-x64 2>&1 | Tee-Object -FilePath (Join-Path $env:D1_EVIDENCE_ROOT 'restore.log')
           $exitCode = $LASTEXITCODE
           "native_exit=$exitCode" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
           Write-Host "Restore native exit: $exitCode"
@@ -279,7 +280,7 @@ jobs:
             runner = [ordered]@{ image = 'windows-2022'; imageVersion = $env:ImageVersion; os = $env:RUNNER_OS; architecture = $env:RUNNER_ARCH }
             sdk = [ordered]@{ requested = '10.0.404'; selected = $env:SDK_VERSION; nativeExit = $env:SDK_EXIT }
             commands = [ordered]@{
-              restore = [ordered]@{ argv = @('dotnet','restore','.\DungeonStudio.sln','--locked-mode'); nativeExit = if ($env:RESTORE_EXIT) { $env:RESTORE_EXIT } else { 'NOT_STARTED' } }
+              restore = [ordered]@{ argv = @('dotnet','restore','.\DungeonStudio.sln','--locked-mode','--runtime','win-x64'); nativeExit = if ($env:RESTORE_EXIT) { $env:RESTORE_EXIT } else { 'NOT_STARTED' } }
               build = [ordered]@{ argv = @('dotnet','build','.\DungeonStudio.sln','--configuration','Release','--no-restore','--verbosity','minimal','-m:1','-nr:false'); nativeExit = if ($env:BUILD_EXIT) { $env:BUILD_EXIT } else { 'NOT_STARTED' } }
               headless = [ordered]@{ argv = @('dotnet','test','.\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj','--configuration','Release','--no-build','--no-restore','--verbosity','minimal','-m:1','-nr:false','--logger','trx;LogFileName=Dungeon.Studio.Tests.trx','--results-directory','<RUNNER_TEMP run-specific results path>'); nativeExit = if ($env:TEST_EXIT) { $env:TEST_EXIT } else { 'NOT_STARTED' }; trx = $testSummary }
             }
