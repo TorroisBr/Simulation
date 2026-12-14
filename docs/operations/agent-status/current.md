@@ -30,7 +30,7 @@
 - The frozen City baseline for reference capture is `75d72047e56339382b10e39bd7fde941bec40291` / tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`. Existing fixed City golden fixtures cover seeds 0, -1, `long.MaxValue`, and `long.MinValue`; the frozen baseline has no committed fixed references for seeds 21/42. No expected output lengths or SHA-256 identities exist for those seeds.
 - The City-specific approved executor/SDK handoff and protected result-retention route remain unestablished. Reference capture is **NOT_EXECUTED**.
 - The workflow candidate is published and its single authorized run failed as above. The source fix is a separate published branch; it has not been validated by a new build/test run.
-- The current mandate does not authorize reference capture, workflow/SDK execution, disk Save implementation, City Studio UI integration, promotion, or distribution.
+- This source correction did not authorize or include a retry of the workflow; the new build/test remains pending. Reference capture, disk Save implementation, City Studio UI integration, promotion, and distribution remain outside this correction.
 
 ## Attribution
 
