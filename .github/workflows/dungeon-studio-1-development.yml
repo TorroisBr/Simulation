@@ -33,7 +33,7 @@ jobs:
           EXPECTED_SOURCE_COMMIT: cec1711a04c8532dbdb252d79d91517be38d5d56
           EXPECTED_SOURCE_TREE: 86d2ef5228f1c75c4c055bd151089880111105fc
           EXPECTED_SOURCE_PARENT: c3eb8daae70c5d41f0f5a2723481af34e5eff987
-          EXPECTED_WORKFLOW_PARENT: b4e220698fc31e794aaee2241cbf326c1fe65991
+          EXPECTED_WORKFLOW_PARENT: 5a5b95dbd26a18f8ff003a759e5544cf59725ae9
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
@@ -143,21 +143,21 @@ jobs:
           $updatedInputs = @($manifest.packageCorrection.updatedInputs | Sort-Object)
           if ([string]::Join('|', $updatedInputs) -cne [string]::Join('|', @($approvedUpdatedInputs | Sort-Object))) { throw 'The package correction manifest does not identify exactly the reviewed input paths.' }
           $changedInputs = @()
-          foreach ($input in $manifest.inputs) {
-            $objectSpec = $env:EXPECTED_SOURCE_COMMIT + ':' + $input.path
+          foreach ($manifestEntry in $manifest.inputs) {
+            $objectSpec = $env:EXPECTED_SOURCE_COMMIT + ':' + $manifestEntry.path
             $actualBlob = (git rev-parse $objectSpec).Trim()
-            if ($LASTEXITCODE -ne 0 -or $actualBlob -cne $input.gitBlobSha1) { throw "Git blob identity mismatch for $($input.path)." }
+            if ($LASTEXITCODE -ne 0 -or $actualBlob -cne $manifestEntry.gitBlobSha1) { throw "Git blob identity mismatch for $($manifestEntry.path)." }
             $actualBytes = [int64](git cat-file -s $objectSpec)
-            if ($LASTEXITCODE -ne 0 -or $actualBytes -ne [int64]$input.bytes) { throw "Git blob byte-length mismatch for $($input.path)." }
+            if ($LASTEXITCODE -ne 0 -or $actualBytes -ne [int64]$manifestEntry.bytes) { throw "Git blob byte-length mismatch for $($manifestEntry.path)." }
             $actualSha256 = Get-GitBlobSha256 $objectSpec
-            if ($actualSha256 -cne $input.sha256) { throw "Git blob SHA-256 mismatch for $($input.path)." }
-            $originalInput = @($originalManifest.inputs | Where-Object { $_.path -ceq $input.path })
-            if ($originalInput.Count -ne 1) { throw "Original Git input is missing or duplicated for $($input.path)." }
-            if ($input.path -in $approvedUpdatedInputs) {
-              if ($actualBlob -ceq $originalInput[0].gitBlobSha1) { throw "Approved package input was not updated: $($input.path)." }
-              $changedInputs += $input.path
+            if ($actualSha256 -cne $manifestEntry.sha256) { throw "Git blob SHA-256 mismatch for $($manifestEntry.path)." }
+            $originalInput = @($originalManifest.inputs | Where-Object { $_.path -ceq $manifestEntry.path })
+            if ($originalInput.Count -ne 1) { throw "Original Git input is missing or duplicated for $($manifestEntry.path)." }
+            if ($manifestEntry.path -in $approvedUpdatedInputs) {
+              if ($actualBlob -ceq $originalInput[0].gitBlobSha1) { throw "Approved package input was not updated: $($manifestEntry.path)." }
+              $changedInputs += $manifestEntry.path
             }
-            elseif ($actualBlob -cne $originalInput[0].gitBlobSha1) { throw "An unapproved source input changed: $($input.path)." }
+            elseif ($actualBlob -cne $originalInput[0].gitBlobSha1) { throw "An unapproved source input changed: $($manifestEntry.path)." }
           }
           if ($changedInputs.Count -ne 2) { throw 'The correction must change exactly the two approved package inputs.' }
 
