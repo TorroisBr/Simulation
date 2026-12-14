@@ -1,7 +1,7 @@
 # Atlas Orchestrator — current status
 
 **Agent/role:** Atlas Orchestrator  
-**Updated:** 2026-12-14 00:46 UTC  
+**Updated:** 2026-12-14 16:51 UTC
 **Assignment:** CW-5 population live-admission and asynchronous-import race correction  
 **Status:** Architecture Lab reports **PASS/no findings** for the latest exact-tip correction. The candidate remains local-only and unpublished. Build and tests are **NOT_RUN**.
 
@@ -41,9 +41,9 @@ No SDK, build, test, or product process was started in this checkpoint. Further 
 
 ## Hosted CW-5 CI checkpoint — 2026-12-14
 
-- Release reports run 49214330987 stopped at source-binding preflight because the shallow checkout lacked the public-base object. SDK selection, restore, build, tests, and TRX were not started. This is Release-reported run status; no local rerun occurred.
-- Independently verified the preserved remote CI branch at workflow commit `ac2ded6f5349e95744f8d146c86d7d0f08d4a84d` / tree `e63ce1e505cf5ff7e5bcb513ff650104e4807fcd`, with source snapshot `fb8761bcf6fa75ea28ed3918f668271cc57dc100` / tree `ddf34bf2f9a5e0ea637390aecce05a92ef29aa73`. Its public input manifest binds the original a19825e4 candidate/tree and 140 selected inputs; the snapshot tree is intentionally not the original candidate tree.
-- The preserved worktree has one uncommitted workflow correction (11 additions, 7 deletions); static diff-check passes. It fetches the expected snapshot and public-base commits before the ancestry check. It remains uncommitted and unexecuted.
-- Commit-metadata review found the two public CI commits use non-GitHub-noreply contact metadata in their raw Git objects. The current branch is preserved; no rewrite, deletion, or further write was made. Future CI writes need an approved nonpersonal author/committer identity and an additive successor branch. The new immutable successor does not yet exist.
-- CW-5 test execution remains NOT_RUN; the planned 17 cases remain planned, not executed. Production Host identity and paired Host/Atlas behavior remain UNVERIFIED.
-- Next action: Release to approve the commit-metadata handling and exact additive successor; retain the current branch and workflow correction until then.
+- The existing public CI branch remains preserved; its prior run stopped at source-binding preflight before SDK selection, restore, build, tests, or TRX generation.
+- Prepared a separate local-only additive successor on `codex/ci/atlas-cw5-development-snapshot-noreply-review-20261214`: workflow tip/tree `5393d8f231f9d92942a110196b3477c3a00bee9b` / `71fa72a934b48dd78e59dccbb2158aefb911da3f`.
+- Its two-commit history starts at public base `002a55859544d1e26247c274e6d52590fa671a90`. The curated source snapshot is `bcc1ccad6c5bd014d3d67e891d2161567111d295` / tree `ddf34bf2f9a5e0ea637390aecce05a92ef29aa73`; its manifest binds original candidate `a19825e4a36e75ffd768a480afd8dde910453878` / tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05` and 140 selected inputs. The snapshot tree intentionally differs from the original candidate tree and contains no ancestry from the existing CI branch.
+- Local static checks PASS: manifest paths/blob identities/byte lengths match the snapshot; the snapshot/base changed-path set matches the manifest; the workflow is the previous committed workflow with only the branch, snapshot commit, and checkout depth (2 to 3) updated; the workflow still checks both parent relationships; its commit changes only the workflow file; `git diff --check` passes. Both new commits use the approved Simulation CI no-reply metadata identity, verified against its approved reference commit.
+- Release exact-source, workflow, public-base, and disclosure review is pending. No candidate source or workflow was pushed, and the workflow was not run. The focused 17-case plan remains NOT_RUN; production Host identity and Host/Atlas pairing remain UNVERIFIED.
+- Next action: Release to disposition the exact successor and 140-input disclosure. Only after PASS should the isolated branch be published and its focused workflow run.
