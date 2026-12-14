@@ -17,8 +17,8 @@ A bounded local correction now creates the workflow-owned temporary child with a
 
 This source/workflow candidate remains local-only. Its exact identifiers are withheld from GitHub until independent review and the applicable source-disclosure check are complete. Static PowerShell parsing passed for all five multiline workflow blocks, and diff-check passed. No build, test, CI attempt, or Host process was run for this correction.
 
-**Independent review:** Architecture exact-tip review requested; pending.  
-**Next action:** Complete that review and reconcile the execution boundary with Release before any hosted retry.
+**Independent review:** Architecture exact-tip review returned **NEEDS_CHANGES**. Three bounded corrections are in progress: align the snapshot manifest with exact Git path casing, restrict delete-sharing to the leased scratch-parent leaf, and compare the Lab-resolved parent identity with the creation-bound identity before Genesis.  
+**Next action:** Complete those corrections and request a fresh exact-tip review. No build, test, CI retry, or Host launch is authorized in this checkpoint.
 
 ## Hosted development feedback
 
