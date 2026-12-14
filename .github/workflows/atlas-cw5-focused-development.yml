@@ -1,0 +1,356 @@
+name: World Atlas CW-5 focused development
+
+on:
+  push:
+    branches:
+      - codex/ci/atlas-cw5-development-snapshot-20261214
+
+permissions:
+  contents: read
+
+jobs:
+  cw5-focused:
+    name: CW-5 focused population consumer (.NET 10.0.404)
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: WorldAtlas
+    steps:
+      - name: Checkout isolated input snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Bind workflow and candidate inputs
+        id: source
+        working-directory: .
+        env:
+          EXPECTED_SNAPSHOT_COMMIT: fb8761bcf6fa75ea28ed3918f668271cc57dc100
+          EXPECTED_SNAPSHOT_TREE: ddf34bf2f9a5e0ea637390aecce05a92ef29aa73
+          EXPECTED_SNAPSHOT_PARENT: 002a55859544d1e26247c274e6d52590fa671a90
+          EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
+          EXPECTED_ORIGINAL_CANDIDATE: a19825e4a36e75ffd768a480afd8dde910453878
+          EXPECTED_ORIGINAL_TREE: 358e4d8eb34a0754173e22ca39c9c15775a2ff05
+          EXPECTED_MANIFEST_BLOB: 77779b45d4f2bdca83cbeb74c1fbbe10f912f088
+          EXPECTED_INPUT_COUNT: '140'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF -cne 'refs/heads/codex/ci/atlas-cw5-development-snapshot-20261214') { throw 'Unexpected CI branch.' }
+          $workflowCommit = $env:GITHUB_SHA
+          $workflowParent = (git rev-parse "$workflowCommit^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $workflowParent -cne $env:EXPECTED_SNAPSHOT_COMMIT) { throw 'Workflow commit parent is not the bound input snapshot.' }
+          $snapshotParent = (git rev-parse "$($env:EXPECTED_SNAPSHOT_COMMIT)^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $snapshotParent -cne $env:EXPECTED_SNAPSHOT_PARENT) { throw 'Snapshot is not directly based on the public base.' }
+          $snapshotTree = (git rev-parse "$($env:EXPECTED_SNAPSHOT_COMMIT)^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0 -or $snapshotTree -cne $env:EXPECTED_SNAPSHOT_TREE) { throw 'Snapshot tree identity mismatch.' }
+          git fetch --no-tags --depth=1 origin $env:EXPECTED_PUBLIC_BASE
+          if ($LASTEXITCODE -ne 0) { throw 'The public base could not be fetched.' }
+          $fetchedBase = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedBase -cne $env:EXPECTED_PUBLIC_BASE) { throw 'Fetched base identity mismatch.' }
+
+          $workflowChanges = @(git diff --no-renames --name-status $env:EXPECTED_SNAPSHOT_COMMIT $workflowCommit)
+          if ($LASTEXITCODE -ne 0 -or $workflowChanges.Count -ne 1 -or $workflowChanges[0] -cne "A$([char]9).github/workflows/atlas-cw5-focused-development.yml") { throw 'Workflow commit must add only its workflow file.' }
+
+          $manifestPath = '.ci/source-bindings/atlas-cw5-a198-inputs.json'
+          $manifestSpec = "$($env:EXPECTED_SNAPSHOT_COMMIT):$manifestPath"
+          $manifestBlob = (git rev-parse $manifestSpec).Trim()
+          if ($LASTEXITCODE -ne 0 -or $manifestBlob -cne $env:EXPECTED_MANIFEST_BLOB) { throw 'Source manifest Git blob mismatch.' }
+          $manifestBytes = [int64](git cat-file -s $manifestSpec)
+          if ($LASTEXITCODE -ne 0) { throw 'Source manifest size could not be read.' }
+          $manifest = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $manifestPath) -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'atlas-cw5-development-source-binding/v1' -or $manifest.sourceCandidateCommit -cne $env:EXPECTED_ORIGINAL_CANDIDATE -or $manifest.sourceCandidateTree -cne $env:EXPECTED_ORIGINAL_TREE -or $manifest.publicBaseCommit -cne $env:EXPECTED_PUBLIC_BASE -or [int]$manifest.selectedInputCount -ne [int]$env:EXPECTED_INPUT_COUNT -or $manifest.inputs.Count -ne [int]$env:EXPECTED_INPUT_COUNT) { throw 'Source manifest identity/count mismatch.' }
+
+          $manifestInputs = @($manifest.inputs)
+          $inputPaths = @($manifestInputs | ForEach-Object { [string]$_.path })
+          if (@($inputPaths | Sort-Object -Unique).Count -ne $inputPaths.Count) { throw 'Source manifest contains duplicate paths.' }
+          $expectedDiff = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          $null = $expectedDiff.Add($manifestPath)
+          foreach ($input in $manifestInputs) {
+            $path = [string]$input.path
+            if ($path.StartsWith('/') -or $path.Contains('..') -or $path.Contains('\')) { throw "Unsafe manifest path: $path" }
+            $sourceSpec = "$($env:EXPECTED_SNAPSHOT_COMMIT):$path"
+            $sourceBlob = (git rev-parse $sourceSpec).Trim()
+            if ($LASTEXITCODE -ne 0 -or $sourceBlob -cne [string]$input.gitBlobSha1) { throw "Source blob mismatch: $path" }
+            $sourceBytes = [int64](git cat-file -s $sourceSpec)
+            if ($LASTEXITCODE -ne 0 -or $sourceBytes -ne [int64]$input.bytes) { throw "Source byte-length mismatch: $path" }
+            $baseSpec = "$($env:EXPECTED_PUBLIC_BASE):$path"
+            git cat-file -e $baseSpec 2>$null
+            $baseExists = $LASTEXITCODE -eq 0
+            if ($baseExists) {
+              $baseBlob = (git rev-parse $baseSpec).Trim()
+              if ($LASTEXITCODE -ne 0) { throw "Base blob lookup failed: $path" }
+              if ($baseBlob -cne $sourceBlob) { $null = $expectedDiff.Add($path) }
+            } else { $null = $expectedDiff.Add($path) }
+          }
+          $actualSnapshotChanges = @(git diff --no-renames --name-status $env:EXPECTED_PUBLIC_BASE $env:EXPECTED_SNAPSHOT_COMMIT)
+          if ($LASTEXITCODE -ne 0) { throw 'Snapshot/base diff failed.' }
+          $actualPaths = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($change in $actualSnapshotChanges) {
+            $parts = $change -split [char]9, 2
+            if ($parts.Count -ne 2 -or $parts[0] -notin @('A','M')) { throw "Snapshot contains a delete, rename, or unsupported change: $change" }
+            $null = $actualPaths.Add($parts[1])
+          }
+          if ($actualPaths.Count -ne $expectedDiff.Count) { throw 'Snapshot path count differs from the input manifest.' }
+          foreach ($path in $expectedDiff) { if (-not $actualPaths.Contains($path)) { throw "Snapshot has a missing or unexpected input path: $path" } }
+
+          "CW5_SNAPSHOT_COMMIT=$($env:EXPECTED_SNAPSHOT_COMMIT)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "CW5_SNAPSHOT_TREE=$snapshotTree" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "CW5_MANIFEST_BLOB=$manifestBlob" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "CW5_INPUT_COUNT=$($manifestInputs.Count)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Original Atlas candidate/tree: $($env:EXPECTED_ORIGINAL_CANDIDATE) / $($env:EXPECTED_ORIGINAL_TREE)"
+          Write-Host "Public input snapshot/tree: $($env:EXPECTED_SNAPSHOT_COMMIT) / $snapshotTree"
+          Write-Host "Workflow commit: $workflowCommit; parent: $workflowParent"
+          Write-Host "Input manifest Git blob: $manifestBlob; bytes: $manifestBytes; inputs: $($manifestInputs.Count)"
+          Write-Host "Snapshot changed paths: $($actualPaths.Count); all manifest inputs match exact source Git blobs and lengths."
+          Write-Host "Run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          Write-Host "Runner: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image: $env:ImageVersion"
+
+      - name: Select pinned WorldAtlas SDK
+        id: setup_sdk
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: WorldAtlas/global.json
+          architecture: x64
+
+      - name: Prepare isolated runner scratch and result directories
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $runRoot = Join-Path $env:GITHUB_WORKSPACE '.ci/run-data'
+          if (Test-Path -LiteralPath $runRoot) { throw 'Run-specific evidence directory already exists.' }
+          $null = New-Item -ItemType Directory -Path $runRoot
+          $tempRoot = Join-Path $env:RUNNER_TEMP "atlas-cw5-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT-temp"
+          $nunitRoot = Join-Path $env:RUNNER_TEMP "atlas-cw5-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT-nunit"
+          $nugetRoot = Join-Path $env:RUNNER_TEMP "atlas-cw5-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT-nuget"
+          $cliRoot = Join-Path $env:RUNNER_TEMP "atlas-cw5-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT-dotnet"
+          foreach ($path in @($tempRoot,$nunitRoot,$nugetRoot,$cliRoot)) { if (Test-Path -LiteralPath $path) { throw 'Run-specific scratch path already exists.' }; $null = New-Item -ItemType Directory -Path $path }
+          $resultsRoot = Join-Path $runRoot 'results'
+          $null = New-Item -ItemType Directory -Path $resultsRoot
+          $runsettingsPath = Join-Path $runRoot 'atlas-cw5-focused.runsettings'
+          $escapedWork = [System.Security.SecurityElement]::Escape($nunitRoot)
+          $runsettings = "<RunSettings><RunConfiguration><TreatNoTestsAsError>true</TreatNoTestsAsError></RunConfiguration><NUnit><WorkDirectory>$escapedWork</WorkDirectory></NUnit></RunSettings>" + [Environment]::NewLine
+          [System.IO.File]::WriteAllText($runsettingsPath,$runsettings,[System.Text.UTF8Encoding]::new($false))
+          $settingsHash = (Get-FileHash -LiteralPath $runsettingsPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          @("CW5_RUN_ROOT=$runRoot","CW5_TEMP_ROOT=$tempRoot","CW5_RESULTS_ROOT=$resultsRoot","CW5_RUNSETTINGS=$runsettingsPath","CW5_NUNIT_WORK=$nunitRoot","NUGET_PACKAGES=$nugetRoot","DOTNET_CLI_HOME=$cliRoot","TEMP=$tempRoot","TMP=$tempRoot","CW5_RUNSETTINGS_SHA256=$settingsHash") | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host 'Created unique runner scratch and evidence directories; process TEMP/TMP and NUnit WorkDirectory are separate.'
+          Write-Host "Runsettings SHA-256: $settingsHash"
+
+      - name: Verify selected SDK
+        id: sdk_check
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $selected = (& dotnet --version).Trim()
+          $nativeExit = $LASTEXITCODE
+          $runtimeLines = & dotnet --list-runtimes
+          $runtimeExit = $LASTEXITCODE
+          [System.IO.File]::WriteAllLines((Join-Path $env:CW5_RUN_ROOT 'dotnet-runtimes.log'),@($runtimeLines),[System.Text.UTF8Encoding]::new($false))
+          "CW5_SDK_EXIT=$nativeExit" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "CW5_SDK_VERSION=$selected" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Selected SDK: $selected; native exit: $nativeExit; runtime probe exit: $runtimeExit"
+          if ($nativeExit -ne 0) { exit $nativeExit }
+          if ($runtimeExit -ne 0) { exit $runtimeExit }
+          if ($selected -ne '10.0.404') { throw "Expected .NET SDK 10.0.404, selected $selected." }
+
+      - name: Restore locked solution
+        id: solution_restore
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stdout = Join-Path $env:CW5_RUN_ROOT 'solution-restore.stdout.log'
+          $stderr = Join-Path $env:CW5_RUN_ROOT 'solution-restore.stderr.log'
+          & dotnet restore .\WorldAtlas.sln --locked-mode 1> $stdout 2> $stderr
+          $nativeExit = $LASTEXITCODE
+          "CW5_RESTORE_EXIT=$nativeExit" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Get-Content -LiteralPath $stdout
+          Get-Content -LiteralPath $stderr
+          Write-Host "Solution locked restore native exit: $nativeExit"
+          if ($nativeExit -ne 0) { exit $nativeExit }
+
+      - name: Run audited locked Desktop restore
+        id: desktop_audit
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stdoutPath = Join-Path $env:CW5_RUN_ROOT 'desktop-restore-audit.stdout.json'
+          $stderrPath = Join-Path $env:CW5_RUN_ROOT 'desktop-restore-audit.stderr.log'
+          & dotnet msbuild .\src\WorldAtlas.Desktop\WorldAtlas.Desktop.csproj -target:Restore -property:RestoreLockedMode=true -property:RestoreForce=true -property:RestoreForceEvaluate=false -property:NuGetInteractive=false -property:NuGetAudit=true -property:NuGetAuditMode=all -property:NuGetAuditLevel=low -maxcpucount:1 -nodeReuse:false -verbosity:diagnostic -getProperty:RestoreProjectCount,RestoreProjectsAuditedCount,RestoreSkippedCount 1> $stdoutPath 2> $stderrPath
+          $nativeExit = $LASTEXITCODE
+          "CW5_AUDIT_EXIT=$nativeExit" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Get-Content -LiteralPath $stderrPath
+          Write-Host "Audited Desktop restore native exit: $nativeExit"
+          if ($nativeExit -ne 0) { exit $nativeExit }
+          $stdoutText = Get-Content -LiteralPath $stdoutPath -Raw
+          $audit = ConvertFrom-Json -InputObject $stdoutText -AsHashtable
+          if ($audit -isnot [System.Collections.IDictionary] -or -not $audit.Contains('Properties')) { throw 'Audit output is not one JSON object with a Properties envelope.' }
+          $properties = $audit['Properties']
+          $required = @('RestoreProjectCount','RestoreProjectsAuditedCount','RestoreSkippedCount')
+          $actualNames = [string]::Join(',',@($properties.Keys | Sort-Object))
+          $expectedNames = [string]::Join(',',@($required | Sort-Object))
+          if ($properties -isnot [System.Collections.IDictionary] -or $actualNames -cne $expectedNames) { throw 'Audit Properties is not the exact closed counter set.' }
+          $expected = @{ RestoreProjectCount='7'; RestoreProjectsAuditedCount='7'; RestoreSkippedCount='0' }
+          foreach ($name in $required) { $value=[string]$properties[$name]; if ($value -cnotmatch '^(0|[1-9][0-9]*)$' -or $value -cne $expected[$name]) { throw "Unexpected audited restore counter $name=$value" } }
+          "CW5_AUDIT_PROJECTS=$($properties.RestoreProjectCount)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "CW5_AUDIT_COUNT=$($properties.RestoreProjectsAuditedCount)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "CW5_AUDIT_SKIPPED=$($properties.RestoreSkippedCount)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host 'Audited restore counters: 7 projects, 7 audited, 0 skipped.'
+
+      - name: Capture restored project assets
+        id: assets
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $relativePaths = @(
+            'src/WorldAtlas.Observations/obj/project.assets.json',
+            'src/WorldAtlas.Desktop/obj/project.assets.json',
+            'tests/WorldAtlas.Tests/obj/project.assets.json',
+            '..\SharedDesktopUi\src\Simulation.Ui.Viewport\obj\project.assets.json',
+            '..\DungeonStudio\src\Dungeon.Core\obj\project.assets.json',
+            '..\DungeonStudio\src\Dungeon.ProjectFiles\obj\project.assets.json',
+            '..\CityStudio\src\City.Core\obj\project.assets.json',
+            '..\CityStudio\src\City.ProjectFiles\obj\project.assets.json'
+          )
+          $rows = @()
+          foreach ($relative in $relativePaths) {
+            $full = [System.IO.Path]::GetFullPath((Join-Path (Get-Location) $relative))
+            if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { throw "Restore asset is missing: $relative" }
+            $item = Get-Item -LiteralPath $full
+            $rows += [ordered]@{ path=$relative.Replace('\','/'); bytes=[int64]$item.Length; sha256=(Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash.ToLowerInvariant() }
+          }
+          if ($rows.Count -ne 8) { throw 'Expected exactly eight solution-graph assets.' }
+          $assetManifest = [ordered]@{ schema='atlas-cw5-restore-assets/v1'; count=$rows.Count; files=$rows }
+          [System.IO.File]::WriteAllText((Join-Path $env:CW5_RUN_ROOT 'restore-assets.json'),($assetManifest | ConvertTo-Json -Depth 5) + [Environment]::NewLine,[System.Text.UTF8Encoding]::new($false))
+          Write-Host 'Captured SHA-256 and byte length for all eight project.assets.json files.'
+
+      - name: Build Release without restore
+        id: build
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stdout = Join-Path $env:CW5_RUN_ROOT 'release-build.stdout.log'
+          $stderr = Join-Path $env:CW5_RUN_ROOT 'release-build.stderr.log'
+          & dotnet build .\WorldAtlas.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false 1> $stdout 2> $stderr
+          $nativeExit = $LASTEXITCODE
+          "CW5_BUILD_EXIT=$nativeExit" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Get-Content -LiteralPath $stdout
+          Get-Content -LiteralPath $stderr
+          Write-Host "Release build native exit: $nativeExit"
+          if ($nativeExit -ne 0) { exit $nativeExit }
+
+      - name: Bind built outputs and verify restore assets
+        id: outputs
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $assetsManifest = Get-Content -LiteralPath (Join-Path $env:CW5_RUN_ROOT 'restore-assets.json') -Raw | ConvertFrom-Json
+          foreach ($row in $assetsManifest.files) {
+            $full = [System.IO.Path]::GetFullPath((Join-Path (Get-Location) ([string]$row.path)))
+            if (-not (Test-Path -LiteralPath $full -PathType Leaf) -or (Get-Item -LiteralPath $full).Length -ne [int64]$row.bytes -or (Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash.ToLowerInvariant() -cne [string]$row.sha256) { throw "Build changed a restored asset: $($row.path)" }
+          }
+          $outputRoot = Join-Path (Get-Location) 'tests\WorldAtlas.Tests\bin\Release\net10.0'
+          if (-not (Test-Path -LiteralPath $outputRoot -PathType Container)) { throw 'Release test output directory is missing.' }
+          $files = @(Get-ChildItem -LiteralPath $outputRoot -File -Force -Recurse | Sort-Object FullName)
+          $rows = @()
+          foreach ($file in $files) { $rows += [ordered]@{ path=$file.FullName.Substring($outputRoot.Length+1).Replace('\','/'); bytes=[int64]$file.Length; sha256=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() } }
+          if (-not ($rows | Where-Object { $_.path -ceq 'WorldAtlas.Tests.dll' }) -or -not ($rows | Where-Object { $_.path -ceq 'WorldAtlas.Tests.pdb' })) { throw 'Test DLL/PDB is missing from the Release output inventory.' }
+          $inventory = [ordered]@{ schema='atlas-cw5-test-output-inventory/v1'; root='WorldAtlas/tests/WorldAtlas.Tests/bin/Release/net10.0'; count=$rows.Count; files=$rows }
+          [System.IO.File]::WriteAllText((Join-Path $env:CW5_RUN_ROOT 'test-output-before.json'),($inventory | ConvertTo-Json -Depth 6) + [Environment]::NewLine,[System.Text.UTF8Encoding]::new($false))
+          Write-Host "Bound the test DLL/PDB and $($rows.Count) output files before the no-build test invocation."
+
+      - name: Run focused CW-5 tests without build or restore
+        id: tests
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $filter = 'FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.PopulationSelectionIsPassedExactlyAndPinnedAcrossTheRun|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.PopulationSelectionRejectsLegacyInitialAndSuccessorWithoutFallback|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.SelectedCityInspectorDistinguishesOptInZeroFromLegacyUnobserved|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.LinkedNullP8CityReturnsToTheSamePausedLiveContextAndSelection|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.LegacyLinkedCityRoundTripKeepsPopulationUnavailable|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.RejectedPopulationSuccessorMarksLastValidInspectorValueStale|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.ImportedPopulationSuccessorConflictIsRejectedBeforeLiveAdmission|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.ImportedPopulationDayOneConflictRejectsLiveStartWithoutAcceptingACut|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.PopulationEvidenceLedgerSwitchesWhenAnEndedLiveLifecycleImportsAnotherContext|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.ImportCompletingAfterLiveStartCannotReplacePresentationOrBreakNextAdvance|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.RejectsConflictingPopulationCutAfterLivePresentationReset|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.RejectsConflictingPopulationCutAfterLiveHistoryEviction|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.WellFormedWrongPredecessorDigestRejectsPopulationSuccessor|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.InvalidPopulationRowSuccessorIsRejectedWithoutReplacingLastValidCut|FullyQualifiedName~WorldAtlas.Tests.LiveSessionControllerTests.LaterValidPopulationObservationReplacesStaleDisplayWithoutResumingFaultedSession|FullyQualifiedName~WorldAtlas.Tests.CoreObservationPresentationTests.RejectsConflictingPopulationForSameCompletedCutWithoutChangingActiveView'
+          "CW5_TEST_FILTER=$filter" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          $stdout = Join-Path $env:CW5_RUN_ROOT 'focused-tests.stdout.log'
+          $stderr = Join-Path $env:CW5_RUN_ROOT 'focused-tests.stderr.log'
+          & dotnet test .\tests\WorldAtlas.Tests\WorldAtlas.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false --filter $filter --settings $env:CW5_RUNSETTINGS --logger 'trx;LogFileName=WorldAtlas-CW5-Focused.trx' --results-directory $env:CW5_RESULTS_ROOT 1> $stdout 2> $stderr
+          $nativeExit = $LASTEXITCODE
+          "CW5_TEST_EXIT=$nativeExit" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Get-Content -LiteralPath $stdout
+          Get-Content -LiteralPath $stderr
+          Write-Host "Focused test native exit: $nativeExit"
+          if ($nativeExit -ne 0) { exit $nativeExit }
+
+      - name: Reconcile TRX and verify inputs/outputs
+        if: always() && steps.tests.outcome != 'skipped'
+        id: trx
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $trxPath = Join-Path $env:CW5_RESULTS_ROOT 'WorldAtlas-CW5-Focused.trx'
+          if (-not (Test-Path -LiteralPath $trxPath -PathType Leaf)) { throw 'Focused test invocation produced no TRX.' }
+          $trx = [System.Xml.XmlDocument]::new()
+          $trx.Load($trxPath)
+          $summaries = $trx.SelectNodes("//*[local-name()='ResultSummary']")
+          $counterNodes = $trx.SelectNodes("//*[local-name()='Counters']")
+          $rows = @($trx.SelectNodes("//*[local-name()='UnitTestResult']"))
+          if ($summaries.Count -ne 1 -or $counterNodes.Count -ne 1) { throw 'TRX summary structure is missing or ambiguous.' }
+          $counterNode = $counterNodes[0]
+          $names = @('total','executed','passed','failed','error','timeout','aborted','inconclusive','passedButRunAborted','notRunnable','notExecuted','disconnected','warning')
+          $counters = [ordered]@{}
+          foreach ($name in $names) { $raw=$counterNode.GetAttribute($name); if ($raw -notmatch '^\d+$') { throw "TRX counter missing/invalid: $name" }; $counters[$name]=[int]$raw }
+          $outcomes = [ordered]@{}
+          foreach ($row in $rows) { $outcome=$row.GetAttribute('outcome'); if ([string]::IsNullOrWhiteSpace($outcome)) { throw 'TRX row has no outcome.' }; if (-not $outcomes.Contains($outcome)) { $outcomes[$outcome]=0 }; $outcomes[$outcome]++ }
+          if ($rows.Count -ne $counters.total) { throw 'TRX result-row count differs from total.' }
+          $passedRows = if ($outcomes.Contains('Passed')) { [int]$outcomes['Passed'] } else { 0 }
+          $failedRows = if ($outcomes.Contains('Failed')) { [int]$outcomes['Failed'] } else { 0 }
+          $notExecutedRows = if ($outcomes.Contains('NotExecuted')) { [int]$outcomes['NotExecuted'] } else { 0 }
+          if ($passedRows -ne $counters.passed -or $failedRows -ne $counters.failed -or $notExecutedRows -ne $counters.notExecuted) { throw 'TRX result rows do not reconcile with passed/failed/notExecuted counters.' }
+          if ($counters.total -le 0) { throw 'Focused test filter discovered zero cases.' }
+          $summary = [ordered]@{ schema='atlas-cw5-focused-trx/v1'; file='WorldAtlas-CW5-Focused.trx'; bytes=[int64](Get-Item -LiteralPath $trxPath).Length; sha256=(Get-FileHash -LiteralPath $trxPath -Algorithm SHA256).Hash.ToLowerInvariant(); summaryOutcome=$summaries[0].GetAttribute('outcome'); counters=$counters; resultRows=$rows.Count; resultRowsByOutcome=$outcomes; nativeExit=$env:CW5_TEST_EXIT }
+          [System.IO.File]::WriteAllText((Join-Path $env:CW5_RUN_ROOT 'trx-summary.json'),($summary | ConvertTo-Json -Depth 8) + [Environment]::NewLine,[System.Text.UTF8Encoding]::new($false))
+
+          $before = Get-Content -LiteralPath (Join-Path $env:CW5_RUN_ROOT 'test-output-before.json') -Raw | ConvertFrom-Json
+          $outputRoot = Join-Path (Get-Location) 'tests\WorldAtlas.Tests\bin\Release\net10.0'
+          $afterRows = @()
+          foreach ($file in @(Get-ChildItem -LiteralPath $outputRoot -File -Force -Recurse | Sort-Object FullName)) { $afterRows += [ordered]@{ path=$file.FullName.Substring($outputRoot.Length+1).Replace('\','/'); bytes=[int64]$file.Length; sha256=(Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() } }
+          $beforeText = [string]::Join([Environment]::NewLine,@($before.files | Sort-Object path | ForEach-Object { "$($_.path)|$($_.bytes)|$($_.sha256)" }))
+          $afterText = [string]::Join([Environment]::NewLine,@($afterRows | Sort-Object path | ForEach-Object { "$($_.path)|$($_.bytes)|$($_.sha256)" }))
+          if ($beforeText -cne $afterText) { throw 'No-build test invocation changed the test-output inventory.' }
+          $assetsManifest = Get-Content -LiteralPath (Join-Path $env:CW5_RUN_ROOT 'restore-assets.json') -Raw | ConvertFrom-Json
+          foreach ($asset in $assetsManifest.files) { $full=[System.IO.Path]::GetFullPath((Join-Path (Get-Location) ([string]$asset.path))); if ((Get-Item -LiteralPath $full).Length -ne [int64]$asset.bytes -or (Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash.ToLowerInvariant() -cne [string]$asset.sha256) { throw "Test invocation changed a restored asset: $($asset.path)" } }
+          Write-Host "TRX: $($summary.summaryOutcome); total=$($counters.total); passed=$($counters.passed); failed=$($counters.failed); notExecuted=$($counters.notExecuted); rows=$($rows.Count); nativeExit=$($summary.nativeExit)"
+          Write-Host "TRX SHA-256: $($summary.sha256); bytes=$($summary.bytes)"
+
+      - name: Write execution summary
+        if: always()
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:GITHUB_WORKSPACE '.ci/run-data'
+          if (-not (Test-Path -LiteralPath $root -PathType Container)) { New-Item -ItemType Directory -Path $root | Out-Null }
+          $trxPath = Join-Path $root 'trx-summary.json'
+          $trx = if (Test-Path -LiteralPath $trxPath) { Get-Content -LiteralPath $trxPath -Raw | ConvertFrom-Json } else { $null }
+          $record = [ordered]@{
+            schema='atlas-cw5-development-run/v1'
+            repository=$env:GITHUB_REPOSITORY
+            run=[ordered]@{ id=$env:GITHUB_RUN_ID; attempt=$env:GITHUB_RUN_ATTEMPT; url="$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"; workflowCommit=$env:GITHUB_SHA; branch=$env:GITHUB_REF_NAME }
+            source=[ordered]@{ originalCandidate='a19825e4a36e75ffd768a480afd8dde910453878'; originalTree='358e4d8eb34a0754173e22ca39c9c15775a2ff05'; snapshotCommit=$env:CW5_SNAPSHOT_COMMIT; snapshotTree=$env:CW5_SNAPSHOT_TREE; inputManifestGitBlob=$env:CW5_MANIFEST_BLOB; inputCount=$env:CW5_INPUT_COUNT; relation='Input-complete public-base snapshot; not the original commit/tree/ancestry.' }
+            runner=[ordered]@{ image='windows-2022'; imageVersion=$env:ImageVersion; os=$env:RUNNER_OS; architecture=$env:RUNNER_ARCH }
+            sdk=[ordered]@{ requested='10.0.404'; selected=$env:CW5_SDK_VERSION; nativeExit=if ($env:CW5_SDK_EXIT) { $env:CW5_SDK_EXIT } else { 'NOT_STARTED' } }
+            auditedRestoreCounters=[ordered]@{ projects=$env:CW5_AUDIT_PROJECTS; audited=$env:CW5_AUDIT_COUNT; skipped=$env:CW5_AUDIT_SKIPPED }
+            workingDirectory=(Join-Path $env:GITHUB_WORKSPACE 'WorldAtlas')
+            commands=[ordered]@{
+              sdkProbe=[ordered]@{ argv=@('dotnet','--version'); nativeExit=if ($env:CW5_SDK_EXIT) { $env:CW5_SDK_EXIT } else { 'NOT_STARTED' } }
+              solutionRestore=[ordered]@{ argv=@('dotnet','restore','.\WorldAtlas.sln','--locked-mode'); nativeExit=if ($env:CW5_RESTORE_EXIT) { $env:CW5_RESTORE_EXIT } else { 'NOT_STARTED' } }
+              desktopAuditedRestore=[ordered]@{ argv=@('dotnet','msbuild','.\src\WorldAtlas.Desktop\WorldAtlas.Desktop.csproj','-target:Restore','-property:RestoreLockedMode=true','-property:RestoreForce=true','-property:RestoreForceEvaluate=false','-property:NuGetInteractive=false','-property:NuGetAudit=true','-property:NuGetAuditMode=all','-property:NuGetAuditLevel=low','-maxcpucount:1','-nodeReuse:false','-verbosity:diagnostic','-getProperty:RestoreProjectCount,RestoreProjectsAuditedCount,RestoreSkippedCount'); nativeExit=if ($env:CW5_AUDIT_EXIT) { $env:CW5_AUDIT_EXIT } else { 'NOT_STARTED' } }
+              build=[ordered]@{ argv=@('dotnet','build','.\WorldAtlas.sln','--configuration','Release','--no-restore','--verbosity','minimal','-m:1','-nr:false'); nativeExit=if ($env:CW5_BUILD_EXIT) { $env:CW5_BUILD_EXIT } else { 'NOT_STARTED' } }
+              focusedTest=[ordered]@{ argv=@('dotnet','test','.\tests\WorldAtlas.Tests\WorldAtlas.Tests.csproj','--configuration','Release','--no-build','--no-restore','--verbosity','minimal','-m:1','-nr:false','--filter',$env:CW5_TEST_FILTER,'--settings',$env:CW5_RUNSETTINGS,'--logger','trx;LogFileName=WorldAtlas-CW5-Focused.trx','--results-directory',$env:CW5_RESULTS_ROOT); nativeExit=if ($env:CW5_TEST_EXIT) { $env:CW5_TEST_EXIT } else { 'NOT_STARTED' } }
+            }
+            commandResults=[ordered]@{ solutionRestore=if ($env:CW5_RESTORE_EXIT) { $env:CW5_RESTORE_EXIT } else { 'NOT_STARTED' }; desktopAuditedRestore=if ($env:CW5_AUDIT_EXIT) { $env:CW5_AUDIT_EXIT } else { 'NOT_STARTED' }; build=if ($env:CW5_BUILD_EXIT) { $env:CW5_BUILD_EXIT } else { 'NOT_STARTED' }; focusedTest=if ($env:CW5_TEST_EXIT) { $env:CW5_TEST_EXIT } else { 'NOT_STARTED' } }
+            filter=$env:CW5_TEST_FILTER
+            runsettingsSha256=$env:CW5_RUNSETTINGS_SHA256
+            restoreAssets=if (Test-Path -LiteralPath (Join-Path $root 'restore-assets.json')) { Get-Content -LiteralPath (Join-Path $root 'restore-assets.json') -Raw | ConvertFrom-Json } else { $null }
+            testOutputInventory=if (Test-Path -LiteralPath (Join-Path $root 'test-output-before.json')) { Get-Content -LiteralPath (Join-Path $root 'test-output-before.json') -Raw | ConvertFrom-Json } else { $null }
+            trx=$trx
+          }
+          [System.IO.File]::WriteAllText((Join-Path $root 'execution-summary.json'),($record | ConvertTo-Json -Depth 14) + [Environment]::NewLine,[System.Text.UTF8Encoding]::new($false))
+
+      - name: Upload original TRX and run evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: atlas-cw5-focused-development
+          path: .ci/run-data/
+          if-no-files-found: warn
+          retention-days: 90
