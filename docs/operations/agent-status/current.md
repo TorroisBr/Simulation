@@ -1,6 +1,6 @@
 # Simulation Release Orchestrator — current status
 
-**Updated:** 2026-12-14 14:45 UTC
+**Updated:** 2026-12-14 15:08 UTC
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
 **Status:** Hosted CI is producing useful feedback. City tests remain failing, CW-2 has now reached locked restore and exposed a compiler error, Dungeon restore is blocked by package audit errors, and Atlas stopped before SDK setup. These results are development feedback, not promotion or formal acceptance.
 
@@ -23,7 +23,7 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 ### Dungeon Studio
 
 - Full Headless development run [49211025327](https://github.com/TorroisBr/Simulation/actions/runs/49211025327): source binding and pinned SDK selection passed. Locked restore failed with NU1903-as-error for locked System.Text.Json 10.0.15, citing two high-severity advisories. Release build, Headless suite, and TRX reconciliation were skipped.
-- Infrastructure confirmed that System.Text.Json 10.0.16 is patched for both advisories and compatible with Dungeon net10.0 and netstandard2.1; no SDK or TFM change is needed. Dungeon owns the central pin and approved lock generation. After owner regeneration and full lock/graph diff review with Infrastructure, a corrected isolated CI snapshot is authorized for one full locked-restore, Release-build, unfiltered-Headless run under the standing CI policy. Preserve f46 and prior failed runs. Keep audit enabled and do not hand-edit lockfiles. ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), [GHSA-mr7c-36pq-2g89](https://github.com/advisories/GHSA-mr7c-36pq-2g89)). The earlier d69 result remains separate historical evidence: 99 passed, 2 failed, 0 skipped. Dungeon Studio 2 design is specialized-review PASS; implementation still depends on D1 navigation and editing qualification.
+- Infrastructure confirmed that System.Text.Json 10.0.16 is patched for both advisories and compatible with Dungeon net10.0 and netstandard2.1; no SDK or TFM change is needed. Dungeon owns the central pin and approved lock generation. The first lock-resolution workflow proposal received Infrastructure NEEDS_CHANGES: the resolver script was not manifest-bound, generated .tools paths were not narrowly allowlisted, and artifact upload was optional. Dungeon is preparing a successor; no package-resolution run has occurred. After exact-tip review passes, one hosted package-resolution run may produce the full props/lock diff for Infrastructure inspection. Only after that diff and disclosure preflight pass is the corrected D1 snapshot authorized for one full locked-restore, Release-build, unfiltered-Headless run. Preserve f46 and prior failed runs; keep audit enabled; do not hand-edit lockfiles. ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), [GHSA-mr7c-36pq-2g89](https://github.com/advisories/GHSA-mr7c-36pq-2g89)). The earlier d69 result remains separate historical evidence: 99 passed, 2 failed, 0 skipped. Dungeon Studio 2 design is specialized-review PASS; implementation still depends on D1 navigation and editing qualification.
 
 ### Atlas CW-5
 
@@ -42,7 +42,7 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 
 1. Core: correct the observed compiler error, preserve the failed run, and update the bounded public CI snapshot for the new exact source before another hosted build.
 2. City: triage the five test failures and have the independent reviewer assess the frozen-baseline references before adopting them into golden tests.
-3. Dungeon: generate and review the lock-compatible 10.0.16 successor with Infrastructure, pass source/disclosure preflight, then run the single authorized full D1 CI workflow.
+3. Dungeon: fix the lock-resolution workflow review findings; after exact-tip review, generate and review the complete lock diff, then run the single authorized full D1 CI workflow after disclosure preflight.
 4. Atlas: resolve source checkout binding and commit-metadata handling before any further CI branch write; keep production pairing separate.
 5. Release: refresh this report after meaningful runs and reviews. No additional product-owner decision or execution authorization is requested here.
 
