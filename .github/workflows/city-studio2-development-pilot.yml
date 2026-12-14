@@ -55,7 +55,7 @@ jobs:
           $changedPaths = @(git diff --no-renames --name-only $sourceCommit $workflowCommit)
           if ($LASTEXITCODE -ne 0) { throw 'The workflow commit could not be compared with the approved City source.' }
           $allowedWorkflowPath = '.github/workflows/city-studio2-development-pilot.yml'
-          $unexpectedPaths = @($changedPaths | Where-Object { -not [StringComparer]::Ordinal.Equals($_, $allowedWorkflowPath) })
+          $unexpectedPaths = @($changedPaths | Where-Object { -not [System.StringComparer]::Ordinal.Equals($_, $allowedWorkflowPath) })
           if ($unexpectedPaths.Count -ne 0) { throw 'The pilot branch contains changes outside its workflow file.' }
 
       - name: Select the City Studio SDK
