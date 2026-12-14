@@ -1,13 +1,13 @@
 # Architecture General — current status
 
-**Updated** 2026-12-14 01:30 UTC
+**Updated** 2026-12-14 01:31 UTC
 
-**Assignment** Development CI pilot source review.
+**Assignment** Review of the superseding development CI pilot candidate.
 
-**Status** Review complete. Changes are required before the pilot can run. Build, tests and CI remain NOT_EXECUTED.
+**Status** Source review complete. NEEDS_CHANGES. The pilot remains held. No CI run, SDK command, build or test was started in this review.
 
-**Handoff** Release and the workflow owner should use the review in the authorized coordination thread to prepare a workflow-only successor. The pilot remains scoped to development feedback. The review grants no run, promotion or release authorization.
+**Handoff** Release and the workflow owner should use the findings in the authorized review thread to prepare the workflow-only successor. Development feedback remains separate from formal acceptance, promotion and release.
 
 ## Other ongoing assignments
 
-The previous published report carries the current dispositions for Connected World, City Studio and Dungeon Studio. [Prior Architecture report](https://github.com/TorroisBr/Simulation/blob/095763388840120b3c5bbe2dc5974f76c492122f/docs/operations/agent-status/current.md)
+The prior published report carries the Connected World, City Studio and Dungeon Studio dispositions. [Prior Architecture report](https://github.com/TorroisBr/Simulation/blob/095763388840120b3c5bbe2dc5974f76c492122f/docs/operations/agent-status/current.md)
