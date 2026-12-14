@@ -2,10 +2,12 @@
 
 **Updated** 2026-12-14
 
-**Assignment** Independent source review of the hosted Connected World diagnostics workflow and its public-base source snapshot.
+**Assignment** Bounded disposition of the Connected World r4 scratch ownership failure.
 
-**Disposition** Static PASS. Independently verified the 359 source inputs, exact additive path sets, committed LF manifest digest, and absence of case-folding path collisions. Compared with the reviewed workflow, only the branch and source bindings changed. The new snapshot changes only the two reviewed diagnostic source files and its manifest relative to the corresponding prior snapshot.
+**Verified** [Hosted run 49327669702](https://github.com/TorroisBr/Simulation/actions/runs/49327669702) passed source binding, SDK selection, locked restore and Release build. Lab acceptance exited 1 at the supplied parent owner check, before opening the directory handle or reaching genesis.
 
-**Handoff** Core and Release have the exact-tip disposition in the authorized review thread. No workflow publication or run was performed during this review. The prior hosted scratch failure remains unresolved pending a fresh run of the reviewed diagnostics candidate.
+**Disposition** Hosted scratch setup block. The workflow assumes that ordinary directory creation yields the executing user's SID as owner. Windows can use a different default owner from the effective token. The exact owner was not recorded. The Lab owner and protected DACL checks remain applicable. The nested creation descriptor also omits explicit ownership, so provisioning the outer parent alone may not suffice when the token's default owner differs from its user.
 
-[Previous Architecture report](https://github.com/TorroisBr/Simulation/blob/548cecaf8cde54910c60bb1fab61eaadffe95193/docs/operations/agent-status/current.md)
+**Handoff** Core and Release should review a preflight and provisioning route that meets the existing owner predicate and preserves the inner scratch checks. The prior run remains failed. No new execution, root operation or product change was performed or authorized in this review.
+
+[Previous Architecture report](https://github.com/TorroisBr/Simulation/blob/63b03103048fd8fcfb829c5a402c22c40ebf26dd/docs/operations/agent-status/current.md)
