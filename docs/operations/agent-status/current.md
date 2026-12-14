@@ -1,18 +1,17 @@
 # Simulation General Dispatcher — current status
 
 **Accountable role** · Simulation General Dispatcher  
-**Updated (UTC)** · 2026-12-14 03:26:52 UTC
+**Updated (UTC)** · 2026-12-14 16:36:45 UTC
 
-## Batch SIM-20261214-014
+## Batch SIM-20261214-015
 
 | Message ID | Recipient role | Disposition |
 | --- | --- | --- |
-| `SIM-20261214-014-M01` | Simulation Release Orchestrator | SUBMITTED |
-| `SIM-20261214-014-M02` | Orchestrate Simulation | SUBMITTED |
-| `SIM-20261214-014-M03` | Dungeon Studio Orchestrator | SUBMITTED |
-| `SIM-20261214-014-M04` | Atlas Orchestrator | SUBMITTED |
+| `SIM-20261214-015-M01` | Simulation UI Orchestrator | SUBMITTED |
+| `SIM-20261214-015-M02` | Architecture General | SUBMITTED |
+| `SIM-20261214-015-M03` | Simulation Release Orchestrator | SUBMITTED |
 
-**New submissions** · 4  
+**New submissions** · 3  
 **Not submitted** · 0
 
-The messaging service confirmed all four submissions. Recipient processing remains unverified.
+The messaging service confirmed all three submissions. Recipient processing remains unverified.
