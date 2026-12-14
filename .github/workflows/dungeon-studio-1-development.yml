@@ -32,7 +32,7 @@ jobs:
         env:
           EXPECTED_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
           EXPECTED_SOURCE_TREE: d1cc24673692033d08afc6544d894a8d5ebc23f3
-          EXPECTED_WORKFLOW_PARENT: faa14bec06f425380e4d8f84b906542cc7deb93a
+          EXPECTED_WORKFLOW_PARENT: 4e6085b7aabca451ef6d21c32368d551e364d190
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
@@ -70,6 +70,10 @@ jobs:
           $workflowCommit = $env:GITHUB_SHA
           $parent = (git rev-parse "$workflowCommit^1").Trim()
           if ($LASTEXITCODE -ne 0 -or $parent -ne $env:EXPECTED_WORKFLOW_PARENT) { throw 'The workflow commit does not have the expected reviewed parent.' }
+          git fetch --no-tags --depth=1 origin $env:EXPECTED_SOURCE_COMMIT
+          if ($LASTEXITCODE -ne 0) { throw 'The public source snapshot commit could not be fetched for full input comparison.' }
+          $fetchedSource = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedSource -ne $env:EXPECTED_SOURCE_COMMIT) { throw 'The fetched source snapshot does not match the reviewed commit.' }
           $sourceTree = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT)^{tree}").Trim()
           if ($LASTEXITCODE -ne 0 -or $sourceTree -ne $env:EXPECTED_SOURCE_TREE) { throw 'The source snapshot tree does not match the reviewed identity.' }
 
