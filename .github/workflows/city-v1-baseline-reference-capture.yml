@@ -203,7 +203,8 @@ jobs:
               if ($origin.requestSha256 -cne $expectedRequestSha256) { throw "Reference file $fileName has an unexpected request digest." }
               [ordered]@{
                 seed = $seed
-                path = "CityStudio/TestResults/City-V1ReferenceCapture/$fileName"
+                artifactPath = "City-V1ReferenceCapture/$fileName"
+                runnerPath = $path
                 generatorId = $origin.generatorId
                 generatorVersion = [int]$origin.generatorVersion
                 rulesId = $origin.rulesId
@@ -227,13 +228,15 @@ jobs:
             run = [ordered]@{ id = $env:GITHUB_RUN_ID; attempt = $env:GITHUB_RUN_ATTEMPT; url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"; runnerImage = 'windows-2022'; runnerImageVersion = $env:ImageVersion; runnerName = $env:RUNNER_NAME; os = $env:RUNNER_OS; architecture = $env:RUNNER_ARCH }
             sdk = [ordered]@{ version = $env:SDK_VERSION; dotnetExecutable = $dotnetExecutable; workingDirectory = $cityWorkingDirectory; nativeExitCode = [int]$env:SDK_NATIVE_EXIT }
             generatorContract = [ordered]@{ format = 'simulation.city.project'; schemaVersion = 1; generatorId = 'city.orthogonal-grid'; generatorVersion = 1; rulesId = 'city.orthogonal-grid/rules-v1'; rulesSha256 = 'a9d265ce34be09f2de8322d0048b919ab01a22c9209b0adfb3e6f08830c25963'; drawCountPerSeed = 76 }
+            artifactRoot = 'CityStudio/TestResults'
+            manifestArtifactPath = 'city-v1-reference-capture-manifest.json'
             invocations = @(
               [ordered]@{ executable = $dotnetExecutable; workingDirectory = $cityWorkingDirectory; argv = @('dotnet','restore','.\CityStudio.sln','--locked-mode','-m:1','-p:BuildInParallel=false'); nativeExitCode = [int]$env:RESTORE_NATIVE_EXIT },
               [ordered]@{ executable = $dotnetExecutable; workingDirectory = $cityWorkingDirectory; argv = @('dotnet','build','.\CityStudio.sln','--configuration','Release','--no-restore','--verbosity','minimal','-p:UseSharedCompilation=false','-p:BuildInParallel=false','-m:1'); nativeExitCode = [int]$env:BUILD_NATIVE_EXIT },
               [ordered]@{ executable = $dotnetExecutable; workingDirectory = $cityWorkingDirectory; argv = @('dotnet','test','.\tests\City.Tests\City.Tests.csproj','--configuration','Release','--no-build','--no-restore','--verbosity','minimal','-p:BuildInParallel=false','-m:1','--filter','FullyQualifiedName~City.Tests.CityV1ReferenceCaptureTests.Capture_baseline_city_v1_reference_bytes','--logger','trx;LogFileName=City-V1-Reference-Capture.trx','--results-directory',$resultsDirectory); nativeExitCode = [int]$env:CAPTURE_NATIVE_EXIT }
             )
             references = $references
-            trx = [ordered]@{ path = 'CityStudio/TestResults/City-V1-Reference-Capture.trx'; byteLength = $trxItem.Length; sha256 = $trxHash; summaryOutcome = $summaryOutcome; total = $total; executed = $executed; passed = $passed; failed = $failed; notExecuted = $notExecuted; resultRows = $rows.Count }
+            trx = [ordered]@{ artifactPath = 'City-V1-Reference-Capture.trx'; runnerPath = $trxPath; byteLength = $trxItem.Length; sha256 = $trxHash; summaryOutcome = $summaryOutcome; total = $total; executed = $executed; passed = $passed; failed = $failed; notExecuted = $notExecuted; resultRows = $rows.Count }
           }
           $manifestPath = Join-Path $resultsDirectory 'city-v1-reference-capture-manifest.json'
           $manifestJson = $manifest | ConvertTo-Json -Depth 10
@@ -245,7 +248,7 @@ jobs:
           Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value "- Reference manifest SHA-256: $manifestHash" -Encoding utf8
 
       - name: Upload baseline reference result package
-        if: always()
+        if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: city-v1-baseline-reference-capture-${{ github.run_id }}
@@ -254,5 +257,5 @@ jobs:
             CityStudio/TestResults/City-V1ReferenceCapture/seed-21.city.json
             CityStudio/TestResults/City-V1ReferenceCapture/seed-42.city.json
             CityStudio/TestResults/city-v1-reference-capture-manifest.json
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 90
