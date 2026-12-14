@@ -1,7 +1,7 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-14 16:04 UTC  
+**Updated:** 2026-12-14 16:10 UTC  
 **Assignment:** Correct the Dungeon Studio 1 hosted validation dependency lock and prepare one reviewed full hosted validation run.  
 **Status:** Corrected source and workflow candidates are prepared locally. Exact-tip Infrastructure review and disclosure screening are pending. They have not been pushed, and the full D1 workflow has not run.
 
@@ -11,7 +11,7 @@
 - Hosted run [49211025327](https://github.com/TorroisBr/Simulation/actions/runs/49211025327) passed source binding and pinned SDK selection, then locked restore failed with NU1903-as-error for System.Text.Json 10.0.15. Build, Headless tests, and TRX reconciliation were not started.
 - The approved package-resolution workflow ran once in [49323160759](https://github.com/TorroisBr/Simulation/actions/runs/49323160759). It selected SDK 10.0.404, completed locked package resolution with audit enabled, and produced the central package pin plus ProjectFiles lock correction to System.Text.Json 10.0.16. The workflow concluded **FAIL** because its evidence inventory did not allow six restore-generated obj directories. Its Build, Headless, and TRX stages were not part of that proposal and did not run. Infrastructure reviewed the complete generated lock diff and confirmed it is suitable input for the corrected D1 snapshot; no repeat is needed.
 - The corrected source manifest keeps 101 selected inputs: 99 remain byte-identical to f46 and only the central package props and ProjectFiles lock are updated. It binds the generated artifact and review. The workflow successor binds the source/workflow relationship, all input Git blobs and SHA-256 values, the package correction, locked restore, Release build, unfiltered Headless suite, and full TRX reconciliation.
-- Static checks on the local candidate passed: YAML parse, seven PowerShell run-block parses, exact input manifest/blob/SHA verification, the 99/2 source comparison, lock closure check, and Git diff check. These do not qualify a product build or test run.
+- Static checks on the current local candidate passed: YAML parse, seven PowerShell run-block parses, exact input manifest/blob/SHA verification, the 99/2 source comparison, lock closure check, and Git diff check. Final tip verification caught a manifest digest taken from the CRLF working copy rather than the committed Git blob; the workflow constant was corrected and now matches the actual source-manifest Git blob. These are static checks, not product build/test qualification.
 - Local SDK, restore, build, product test, publish, and native application execution were **NOT_EXECUTED** for the correction.
 
 ## Historical evidence and acceptance
