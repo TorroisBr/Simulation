@@ -11,6 +11,15 @@
 - Candidate `829e34f0cc30738939f580e92a31477fbb5b5f20` moved the unchanged Unity-independent `LocalTopologyPath` type into shared Core compilation. Candidate `ac2738177912db40265706d92ca84ce8c01b0479` fixed the CS1026 parenthesis reported by CI.
 - Candidate `926fcf183e3c77c40bfaa6f215936e280150f93a` restores the approved opaque topology stamp from the validated pre-copy owner-cut witness, emits the approved four-field site row, requires stamp stability across Days 1–3 and both deterministic runs, and binds rollback to a pending session-exchange token consumed on successful session CAS. Daily-v1 behavior remains unchanged; seven product paths differ from 6a4. Architecture exact-tip static review is **PASS**. Candidate 926 has not been built or tested locally.
 
+## Current scratch-ownership correction — local review pending
+
+A bounded local correction now creates the workflow-owned temporary child with an explicit effective-user owner, then retains the existing Lab owner, protected-isolation, identity, and non-reparse checks for both nested scratch directories. The acceptance command remains behind all three directory checks; name collisions are rejected, and cleanup uses the creation-bound handle without recursive deletion. Cleanup failure prevents the success summary.
+
+This source/workflow candidate remains local-only. Its exact identifiers are withheld from GitHub until independent review and the applicable source-disclosure check are complete. Static PowerShell parsing passed for all five multiline workflow blocks, and diff-check passed. No build, test, CI attempt, or Host process was run for this correction.
+
+**Independent review:** Architecture exact-tip review requested; pending.  
+**Next action:** Complete that review and reconcile the execution boundary with Release before any hosted retry.
+
 ## Hosted development feedback
 
 - Earlier workflow run **49307925193** failed its manifest checkout-byte preflight. Workflow correction `7a8856241e515e4e6581f1dea94537406cc6ac54` was independently reviewed.
