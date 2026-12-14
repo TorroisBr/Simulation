@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-13 22:37 BRT (America/Sao_Paulo)
+**Updated:** 2026-12-13 22:39 BRT (America/Sao_Paulo)
 
 ## Current assignment
 
@@ -11,9 +11,9 @@ Publish a read-only per-consumer matrix for approved SDK access, execution autho
 
 ## City Studio 2 development workflow review — 2026-12-13
 
-A local-only one-file workflow successor received Infrastructure/Security exact-tip **PASS/no findings**. The unpublished source identity remains in the private review handoff and is omitted here. No workflow was pushed or run.
+The latest local-only one-file workflow successor received Infrastructure/Security exact-tip **PASS/no findings**. Its unpublished source identity remains in the private review handoff and is omitted here. No workflow was pushed or run.
 
-- **Earlier finding resolved:** the predecessor compared only `CityStudio`; the successor fetches and verifies the approved exact public source ref first, then rejects every repository-tree difference from that source except the pilot workflow file. This binds the solution's `SharedDesktopUi/src/Simulation.Ui.Viewport` project reference and other repository inputs as well as CityStudio. The successor also requires one TRX summary with `Completed` outcome, nonzero total, consistent totals, and every result row Passed.
+- **Earlier finding resolved:** the predecessor compared only `CityStudio`; the successor fetches and verifies the approved exact public source ref first, then rejects every repository-tree difference from that source except the pilot workflow file. This binds the solution's `SharedDesktopUi/src/Simulation.Ui.Viewport` project reference and other repository inputs as well as CityStudio. The latest tip uses `git diff --no-renames` and an ordinal case-sensitive allowlist, runs this guard before `setup-dotnet`, and adds an explicit development-only job summary. It also requires one TRX summary with `Completed` outcome, nonzero total, consistent totals, and every result row Passed.
 - **Reviewed controls:** full-SHA action pins match official tags for [checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1), [setup-dotnet v6.1.0](https://github.com/actions/setup-dotnet/releases/tag/v6.1.0), and [upload-artifact v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2). The runner is explicitly `windows-2022`; trigger is push-only on the dedicated pilot branch; `GITHUB_TOKEN` permissions are `contents: read`; checkout credentials are not persisted; no secrets are referenced; SDK setup uses `CityStudio/global.json` and verifies 10.0.404; restore is locked; build/test use `--no-restore`; only the focused TRX is uploaded with seven-day retention.
 - **Public-data boundary:** the workflow uses the public repository and hosted runner, references no secrets, and uploads only the focused TRX artifact. No broader artifact retention or access is introduced.
 - **Validation boundary:** exact commit/tree and one-file cumulative scope were checked; `git diff --check` passes. This is a source review only; the workflow remains unrun, and no CI result is claimed.
