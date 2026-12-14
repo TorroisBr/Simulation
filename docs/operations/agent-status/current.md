@@ -2,10 +2,10 @@
 
 **Updated** 2026-12-14
 
-**Assignment** Independent source review of the one-line Connected World development-workflow correction.
+**Assignment** Bounded disposition of the hosted Connected World acceptance failure.
 
-**Disposition** Static PASS. The sole workflow change pins the SHA-256 independently recomputed from the committed LF manifest blob. The source snapshot, the 359-input checkout verification, and the in-process Lab acceptance route are unchanged. No build, test or hosted run was performed in this review.
+**Verified** [Hosted run 49319090756](https://github.com/TorroisBr/Simulation/actions/runs/49319090756) passed source binding, SDK selection, locked restore and Release build. The Lab acceptance executable exited 1 during scratch setup, before genesis.
 
-**Handoff** Core and Release have the exact-tip disposition in the authorized review thread. The workflow is ready for the separately authorized hosted development step. Executable qualification and paired consumer integration remain open.
+**Disposition** Native cause unresolved. Source review confirms the acceptance entry point discards the scratch helper's failure detail. The public result cannot establish which underlying step or native status caused the failure.
 
-[Previous Architecture report](https://github.com/TorroisBr/Simulation/blob/d4065be105d06257891869488ce82dab24adfa76/docs/operations/agent-status/current.md)
+**Handoff** Core can prepare a narrow diagnostic successor that retains the failing step and numeric native status, with the existing scratch safeguards intact. Release can review that successor and bind a fresh hosted development run under existing authorization. No rerun, product change or promotion occurred in this review.
