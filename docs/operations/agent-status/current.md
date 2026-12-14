@@ -1,9 +1,9 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-14 21:03 UTC  
+**Updated:** 2026-12-14 21:08 UTC  
 **Assignment:** Correct the Dungeon Studio 1 hosted validation source-binding preflight, then use the single newly authorized hosted attempt if review and disclosure checks pass.  
-**Status:** The metadata-safe workflow successor received Infrastructure/Security focused exact-tip and disclosure **PASS** and was published to the dedicated CI branch. The single authorized hosted attempt is **IN_PROGRESS**. The source-binding, restore, build, Headless, and TRX outcomes are not yet known. No automatic retry is authorized.
+**Status:** The metadata-safe workflow successor passed focused exact-tip and disclosure review and was published. Hosted run **49392150268 FAILED** at source-binding manifest comparison before SDK setup. Restore, build, Headless, and TRX did not start. A workflow-only fix is committed locally and awaits focused review; Release authorizes one further hosted attempt only after review and binding/disclosure pass. No automatic retry is authorized.
 
 ## Corrected source and workflow
 
@@ -19,7 +19,9 @@
 - Exact failure: the shallow checkout did not contain source snapshot parent `c3eb8daae70c5d41f0f5a2723481af34e5eff987`. The workflow attempted to resolve the source snapshot's first parent before fetching that parent, so `git rev-parse` failed with “unknown revision or path not in the working tree.”
 - SDK setup and version check, locked restore, Release build, full unfiltered Headless suite, and TRX reconciliation were **SKIPPED / NOT_STARTED**. No product gate passed in this run; no restore vulnerability-audit result was produced.
 - The summary artifact was uploaded: [artifact 16799885427](https://github.com/TorroisBr/Simulation/actions/runs/49370212631/artifacts/16799885427), 994 bytes, SHA-256 `ca3092aa9c5ad6ff8e925c72e97751b00f6c300e6f8655332fb0a3c0d50dd018`. It records the failure and skipped stages.
-- Release’s current authorization permits one new full hosted attempt after exact-tip review and binding/disclosure checks pass. Those checks passed, and the fast-forward publication started run [49392150268](https://github.com/TorroisBr/Simulation/actions/runs/49392150268). The job is in progress: checkout is running; source binding, SDK selection, locked restore, Release build, Headless, and TRX are still pending. The earlier failed run and artifact remain separate. No local SDK/build/test execution occurred; no automatic retry is authorized.
+- Run [49392150268](https://github.com/TorroisBr/Simulation/actions/runs/49392150268) concluded **FAILURE** at the source-binding manifest comparison. Checkout and fetch/ancestry binding completed; the workflow’s PowerShell loop reported the original `DungeonStudio/Directory.Build.props` input as missing or duplicated. Hosted logs confirm the collision between the loop variable `$input` and PowerShell’s automatic pipeline variable inside `Where-Object`. SDK selection/version check, locked restore, Release build, full unfiltered Headless, and TRX reconciliation were **SKIPPED / NOT_STARTED**. No product outcome resulted.
+- Its summary artifact is [artifact 16806974934](https://github.com/TorroisBr/Simulation/actions/runs/49392150268/artifacts/16806974934), 996 bytes, SHA-256 `121331601acf9252f433b4740fd86dc964272467c7dd7b4ae4034a2eadfa02c4`. The first failed run 49370212631 and its artifact remain separate and preserved.
+- A one-file workflow correction renames the manifest loop variable to avoid the automatic-variable collision and updates the expected workflow parent. Static YAML/PowerShell checks and a focused manifest lookup check pass (101 entries: 99 unchanged, 2 approved package inputs changed). The new candidate is local pending focused exact-tip and binding/disclosure review. Release authorized one further hosted attempt only after those checks pass; no local SDK/build/test occurred.
 
 ## Historical evidence and acceptance
 
@@ -30,6 +32,6 @@
 
 ## Next action
 
-Monitor the single authorized hosted run and record actual restore, build, Headless, and TRX outcomes. Preserve its original evidence. If the attempt fails, request a new Release decision before any further run.
+Infrastructure reviews the local workflow-only lookup fix and performs binding/disclosure checks. If they pass, verify the remote branch remains at the reviewed 5a5b95db predecessor, fast-forward the one-file successor, and use Release’s single fresh hosted authorization. Preserve both prior run records and artifacts. If the next attempt fails, request a new Release decision before any further run.
 
-**Fact source:** Source/worktree state, tree/parent equality, project commit identity, and static checks above were independently inspected locally. Infrastructure-reported exact-tip and disclosure dispositions, package correction provenance, Release authorization, run outcome, and artifact facts are from their recorded reports/messages; the run’s source-binding failure and skipped stages were independently verified in the hosted job record.
+**Fact source:** Source/worktree state, exact tree/parent, static checks, focused manifest lookup, and current remote tip were independently inspected. Infrastructure/Security review dispositions, Release authorization, and package correction provenance are from recorded reports/messages. Both hosted failures, skipped stages, and artifact records were verified from GitHub job/run evidence.
