@@ -3,7 +3,7 @@ name: Dungeon Studio 1 development validation
 on:
   push:
     branches:
-      - codex/ci/dungeon-d1-development-snapshot-20261214
+      - codex/ci/dungeon-d1-corrected-snapshot-20261214
 
 permissions:
   contents: read
@@ -30,16 +30,23 @@ jobs:
         id: source
         working-directory: .
         env:
-          EXPECTED_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
-          EXPECTED_SOURCE_TREE: d1cc24673692033d08afc6544d894a8d5ebc23f3
-          EXPECTED_WORKFLOW_PARENT: 4e6085b7aabca451ef6d21c32368d551e364d190
+          EXPECTED_SOURCE_COMMIT: cec1711a04c8532dbdb252d79d91517be38d5d56
+          EXPECTED_SOURCE_TREE: 86d2ef5228f1c75c4c055bd151089880111105fc
+          EXPECTED_SOURCE_PARENT: c3eb8daae70c5d41f0f5a2723481af34e5eff987
+          EXPECTED_WORKFLOW_PARENT: cec1711a04c8532dbdb252d79d91517be38d5d56
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
-          EXPECTED_MANIFEST_SHA256: d54d969d8812c414aedfad33c758732979cb45315d486e4c50ef4be98f1e2fca
+          EXPECTED_ORIGINAL_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
+          EXPECTED_ORIGINAL_MANIFEST_SHA256: d54d969d8812c414aedfad33c758732979cb45315d486e4c50ef4be98f1e2fca
+          EXPECTED_MANIFEST_SHA256: 0ce595f28df244318a4785a315f6436e01069a9b269f10a28dfb0946e9b4a26f
+          EXPECTED_PACKAGE_RESOLUTION_RUN: '49323160759'
+          EXPECTED_PACKAGE_RESOLUTION_ARTIFACT_ID: '16771847514'
+          EXPECTED_PACKAGE_PATCH_SHA256: 9d6e695522e943a6a92e7d4c33a76c89d1ba60292d8fdc51304b6054d844a98c
+          EXPECTED_PACKAGE_REVIEW_COMMIT: 71accdef8eaf21ea015d6f91f7771e09fe71e96c
         run: |
           $ErrorActionPreference = 'Stop'
-          if ($env:GITHUB_REF -cne 'refs/heads/codex/ci/dungeon-d1-development-snapshot-20261214') { throw 'The workflow is running from an unexpected CI branch.' }
+          if ($env:GITHUB_REF -cne 'refs/heads/codex/ci/dungeon-d1-corrected-snapshot-20261214') { throw 'The workflow is running from an unexpected CI branch.' }
 
           function Get-GitBlobSha256([string]$ObjectSpec) {
             $startInfo = [System.Diagnostics.ProcessStartInfo]::new()
@@ -68,54 +75,116 @@ jobs:
           }
 
           $workflowCommit = $env:GITHUB_SHA
-          $parent = (git rev-parse "$workflowCommit^1").Trim()
-          if ($LASTEXITCODE -ne 0 -or $parent -ne $env:EXPECTED_WORKFLOW_PARENT) { throw 'The workflow commit does not have the expected reviewed parent.' }
+          $currentCommit = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $currentCommit -cne $workflowCommit) { throw 'The checkout does not match the workflow event commit.' }
+          $workflowParent = (git rev-parse "$workflowCommit^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $workflowParent -cne $env:EXPECTED_WORKFLOW_PARENT) { throw 'The workflow commit does not have the expected reviewed source parent.' }
+
+          $sourceParent = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT)^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $sourceParent -cne $env:EXPECTED_SOURCE_PARENT) { throw 'The corrected input snapshot does not have the expected prior snapshot parent.' }
           git fetch --no-tags --depth=1 origin $env:EXPECTED_SOURCE_COMMIT
-          if ($LASTEXITCODE -ne 0) { throw 'The public source snapshot commit could not be fetched for full input comparison.' }
+          if ($LASTEXITCODE -ne 0) { throw 'The corrected public input snapshot commit could not be fetched.' }
           $fetchedSource = (git rev-parse FETCH_HEAD).Trim()
-          if ($LASTEXITCODE -ne 0 -or $fetchedSource -ne $env:EXPECTED_SOURCE_COMMIT) { throw 'The fetched source snapshot does not match the reviewed commit.' }
+          if ($LASTEXITCODE -ne 0 -or $fetchedSource -cne $env:EXPECTED_SOURCE_COMMIT) { throw 'The fetched input snapshot does not match the reviewed commit.' }
           $sourceTree = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT)^{tree}").Trim()
-          if ($LASTEXITCODE -ne 0 -or $sourceTree -ne $env:EXPECTED_SOURCE_TREE) { throw 'The source snapshot tree does not match the reviewed identity.' }
+          if ($LASTEXITCODE -ne 0 -or $sourceTree -cne $env:EXPECTED_SOURCE_TREE) { throw 'The corrected source snapshot tree does not match the reviewed identity.' }
 
           $workflowChanges = @(git diff --no-renames --name-status $env:EXPECTED_SOURCE_COMMIT $workflowCommit)
-          if ($LASTEXITCODE -ne 0 -or $workflowChanges.Count -ne 1 -or $workflowChanges[0] -cne "A`t.github/workflows/dungeon-studio-1-development.yml") { throw 'The workflow commit must add only this workflow file.' }
+          $expectedWorkflowChange = 'M' + [char]9 + '.github/workflows/dungeon-studio-1-development.yml'
+          if ($LASTEXITCODE -ne 0 -or $workflowChanges.Count -ne 1 -or $workflowChanges[0] -cne $expectedWorkflowChange) { throw 'The workflow commit must modify only this validation workflow.' }
+
+          $snapshotChanges = @(git diff --no-renames --name-status $env:EXPECTED_SOURCE_PARENT $env:EXPECTED_SOURCE_COMMIT)
+          $expectedSnapshotChanges = @(
+            ('M' + [char]9 + '.ci/source-bindings/dungeon-d1-f46-inputs.json'),
+            ('M' + [char]9 + 'DungeonStudio/Directory.Packages.props'),
+            ('M' + [char]9 + 'DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json')
+          ) | Sort-Object
+          $snapshotChanges = @($snapshotChanges | Sort-Object)
+          if ($LASTEXITCODE -ne 0 -or $snapshotChanges.Count -ne $expectedSnapshotChanges.Count -or [string]::Join('|', $snapshotChanges) -cne [string]::Join('|', $expectedSnapshotChanges)) { throw 'The corrected source snapshot must contain only the manifest and two reviewed package inputs.' }
+
+          $worktreeStatus = @(git status --porcelain --untracked-files=all)
+          if ($LASTEXITCODE -ne 0 -or $worktreeStatus.Count -ne 0) { throw 'The workflow checkout contains unbound working-tree changes.' }
 
           $manifestPath = '.ci/source-bindings/dungeon-d1-f46-inputs.json'
-          $manifestBlob = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT):$manifestPath").Trim()
-          if ($LASTEXITCODE -ne 0) { throw 'The source binding manifest is missing.' }
-          $manifestLength = [int64](git cat-file -s "$($env:EXPECTED_SOURCE_COMMIT):$manifestPath")
-          if ($LASTEXITCODE -ne 0) { throw 'The source binding manifest cannot be read.' }
-          $manifestHash = Get-GitBlobSha256 "$($env:EXPECTED_SOURCE_COMMIT):$manifestPath"
-          if ($manifestHash -cne $env:EXPECTED_MANIFEST_SHA256) { throw 'The Git source binding manifest SHA-256 does not match the reviewed value.' }
-          $manifestPathOnDisk = Join-Path $env:GITHUB_WORKSPACE $manifestPath
-          $manifest = Get-Content -LiteralPath $manifestPathOnDisk -Raw | ConvertFrom-Json
-          if ($manifest.schema -cne 'simulation-ci-source-snapshot/v1' -or $manifest.sourceCandidateCommit -cne $env:EXPECTED_ORIGINAL_CANDIDATE -or $manifest.sourceCandidateTree -cne $env:EXPECTED_ORIGINAL_TREE -or $manifest.publicBaseCommit -cne $env:EXPECTED_PUBLIC_BASE -or $manifest.selectedInputCount -ne 101 -or $manifest.inputs.Count -ne 101) { throw 'The source binding manifest fields do not match the reviewed snapshot.' }
+          $manifestSpec = $env:EXPECTED_SOURCE_COMMIT + ':' + $manifestPath
+          $manifestBlob = (git rev-parse $manifestSpec).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'The corrected source binding manifest is missing.' }
+          $manifestLength = [int64](git cat-file -s $manifestSpec)
+          if ($LASTEXITCODE -ne 0) { throw 'The corrected source binding manifest cannot be read.' }
+          $manifestHash = Get-GitBlobSha256 $manifestSpec
+          if ($manifestHash -cne $env:EXPECTED_MANIFEST_SHA256) { throw 'The corrected manifest SHA-256 does not match the reviewed value.' }
+          $manifest = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $manifestPath) -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'simulation-ci-source-snapshot/v1' -or $manifest.sourceCandidateCommit -cne $env:EXPECTED_ORIGINAL_CANDIDATE -or $manifest.sourceCandidateTree -cne $env:EXPECTED_ORIGINAL_TREE -or $manifest.publicBaseCommit -cne $env:EXPECTED_PUBLIC_BASE -or $manifest.selectedInputCount -ne 101 -or $manifest.inputs.Count -ne 101) { throw 'The corrected source manifest does not bind the approved original candidate and 101 inputs.' }
+          if ($manifest.packageCorrection.schema -cne 'dungeon-locked-package-correction/v1' -or $manifest.packageCorrection.package -cne 'System.Text.Json' -or $manifest.packageCorrection.resolvedVersion -cne '10.0.16' -or $manifest.packageCorrection.priorSourceSnapshot -cne $env:EXPECTED_ORIGINAL_SOURCE_COMMIT -or $manifest.packageCorrection.packageResolutionRun -cne $env:EXPECTED_PACKAGE_RESOLUTION_RUN -or $manifest.packageCorrection.proposalArtifactId -cne $env:EXPECTED_PACKAGE_RESOLUTION_ARTIFACT_ID -or $manifest.packageCorrection.proposalPatchSha256 -cne $env:EXPECTED_PACKAGE_PATCH_SHA256 -or $manifest.packageCorrection.infrastructureReviewCommit -cne $env:EXPECTED_PACKAGE_REVIEW_COMMIT) { throw 'The package correction provenance does not match the reviewed artifact.' }
 
-          $expectedPaths = @($manifest.inputs | ForEach-Object { $_.path }) + $manifestPath
-          $expectedPaths = @($expectedPaths | Sort-Object -Unique)
-          git fetch --no-tags --depth=1 origin $env:EXPECTED_PUBLIC_BASE
-          if ($LASTEXITCODE -ne 0) { throw 'The public base commit could not be fetched for full path comparison.' }
-          $fetchedBase = (git rev-parse FETCH_HEAD).Trim()
-          if ($LASTEXITCODE -ne 0 -or $fetchedBase -ne $env:EXPECTED_PUBLIC_BASE) { throw 'The fetched public base does not match the approved snapshot base.' }
-          $actualChanges = @(git diff --no-renames --name-status $env:EXPECTED_PUBLIC_BASE $env:EXPECTED_SOURCE_COMMIT)
-          if ($LASTEXITCODE -ne 0 -or $actualChanges.Count -ne $expectedPaths.Count) { throw 'The source snapshot path count differs from the manifest.' }
-          $actualPaths = @()
-          foreach ($change in $actualChanges) {
-            $parts = $change -split "`t", 2
-            if ($parts.Count -ne 2 -or $parts[0] -cne 'A') { throw "The sanitized snapshot contains a non-additive change: $change" }
-            $actualPaths += $parts[1]
-          }
-          $actualPaths = @($actualPaths | Sort-Object -Unique)
-          if ([string]::Join("`n", $actualPaths) -cne [string]::Join("`n", $expectedPaths)) { throw 'The source snapshot paths differ from the manifest.' }
+          git fetch --no-tags --depth=1 origin $env:EXPECTED_ORIGINAL_SOURCE_COMMIT
+          if ($LASTEXITCODE -ne 0) { throw 'The original sanitized source snapshot could not be fetched for input comparison.' }
+          $fetchedOriginal = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedOriginal -cne $env:EXPECTED_ORIGINAL_SOURCE_COMMIT) { throw 'The fetched original sanitized source identity does not match.' }
+          $originalManifestSpec = $env:EXPECTED_ORIGINAL_SOURCE_COMMIT + ':' + $manifestPath
+          $originalManifestHash = Get-GitBlobSha256 $originalManifestSpec
+          if ($originalManifestHash -cne $env:EXPECTED_ORIGINAL_MANIFEST_SHA256) { throw 'The original source manifest differs from the reviewed historical manifest.' }
+          $originalManifestText = (git show $originalManifestSpec | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'The original source manifest cannot be read.' }
+          $originalManifest = $originalManifestText | ConvertFrom-Json
+          if ($originalManifest.inputs.Count -ne 101 -or $originalManifest.sourceCandidateCommit -cne $env:EXPECTED_ORIGINAL_CANDIDATE -or $originalManifest.sourceCandidateTree -cne $env:EXPECTED_ORIGINAL_TREE) { throw 'The original manifest does not match the approved f46 candidate.' }
 
+          $manifestPaths = @($manifest.inputs | ForEach-Object { $_.path })
+          $originalPaths = @($originalManifest.inputs | ForEach-Object { $_.path })
+          if (@($manifestPaths | Sort-Object -Unique).Count -ne 101 -or @($originalPaths | Sort-Object -Unique).Count -ne 101) { throw 'The selected input set contains duplicate paths.' }
+          if ([string]::Join('|', @($manifestPaths | Sort-Object)) -cne [string]::Join('|', @($originalPaths | Sort-Object))) { throw 'The selected input set differs from the original 101-path manifest.' }
+
+          $approvedUpdatedInputs = @('DungeonStudio/Directory.Packages.props','DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json')
+          $updatedInputs = @($manifest.packageCorrection.updatedInputs | Sort-Object)
+          if ([string]::Join('|', $updatedInputs) -cne [string]::Join('|', @($approvedUpdatedInputs | Sort-Object))) { throw 'The package correction manifest does not identify exactly the reviewed input paths.' }
+          $changedInputs = @()
           foreach ($input in $manifest.inputs) {
-            $objectSpec = "$($env:EXPECTED_SOURCE_COMMIT):$($input.path)"
+            $objectSpec = $env:EXPECTED_SOURCE_COMMIT + ':' + $input.path
             $actualBlob = (git rev-parse $objectSpec).Trim()
             if ($LASTEXITCODE -ne 0 -or $actualBlob -cne $input.gitBlobSha1) { throw "Git blob identity mismatch for $($input.path)." }
             $actualBytes = [int64](git cat-file -s $objectSpec)
             if ($LASTEXITCODE -ne 0 -or $actualBytes -ne [int64]$input.bytes) { throw "Git blob byte-length mismatch for $($input.path)." }
+            $actualSha256 = Get-GitBlobSha256 $objectSpec
+            if ($actualSha256 -cne $input.sha256) { throw "Git blob SHA-256 mismatch for $($input.path)." }
+            $originalInput = @($originalManifest.inputs | Where-Object { $_.path -ceq $input.path })
+            if ($originalInput.Count -ne 1) { throw "Original Git input is missing or duplicated for $($input.path)." }
+            if ($input.path -in $approvedUpdatedInputs) {
+              if ($actualBlob -ceq $originalInput[0].gitBlobSha1) { throw "Approved package input was not updated: $($input.path)." }
+              $changedInputs += $input.path
+            }
+            elseif ($actualBlob -cne $originalInput[0].gitBlobSha1) { throw "An unapproved source input changed: $($input.path)." }
           }
+          if ($changedInputs.Count -ne 2) { throw 'The correction must change exactly the two approved package inputs.' }
 
+          $packageProps = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'DungeonStudio/Directory.Packages.props') -Raw
+          if ($packageProps -notmatch 'System\.Text\.Json" Version="10\.0\.16"') { throw 'The central System.Text.Json package pin is not 10.0.16.' }
+          $packageLock = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json') -Raw | ConvertFrom-Json
+          $lockedFramework = $packageLock.dependencies.'.NETStandard,Version=v2.1'
+          if ($lockedFramework.'System.Text.Json'.resolved -cne '10.0.16' -or $lockedFramework.'Microsoft.Bcl.AsyncInterfaces'.resolved -cne '10.0.16' -or $lockedFramework.'System.IO.Pipelines'.resolved -cne '10.0.16' -or $lockedFramework.'System.Text.Encodings.Web'.resolved -cne '10.0.16') { throw 'The lockfile dependency closure does not match System.Text.Json 10.0.16.' }
+
+          Write-Host "Original product candidate: $($env:EXPECTED_ORIGINAL_CANDIDATE) / $($env:EXPECTED_ORIGINAL_TREE)"
+          Write-Host "Original sanitized input snapshot: $($env:EXPECTED_ORIGINAL_SOURCE_COMMIT)"
+          Write-Host "Corrected source snapshot: $($env:EXPECTED_SOURCE_COMMIT) / $sourceTree"
+          Write-Host "Workflow commit: $workflowCommit"
+          Write-Host "Source manifest: Git blob $manifestBlob; $manifestLength bytes; SHA-256 $manifestHash"
+          Write-Host "Selected candidate inputs: 101; unchanged: 99; reviewed package inputs updated: $($changedInputs.Count)"
+          Write-Host "Package resolution: run $($env:EXPECTED_PACKAGE_RESOLUTION_RUN); artifact $($env:EXPECTED_PACKAGE_RESOLUTION_ARTIFACT_ID); patch SHA-256 $($env:EXPECTED_PACKAGE_PATCH_SHA256)"
+          Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
+          @"
+          ## Dungeon Studio 1 development validation
+
+          This job validates a corrected sanitized input snapshot of f46eb51ef75b2ce21c835e93e7defbe19913ec64. Ninety-nine selected inputs match the original candidate exactly. The central System.Text.Json pin and its ProjectFiles lock were regenerated by the approved owner workflow to 10.0.16 after locked restore identified the prior version through NU1903. The original candidate history and unrelated full-tree changes are omitted; this is not the original candidate commit or full tree.
+
+          - Original candidate/tree: $($env:EXPECTED_ORIGINAL_CANDIDATE) / $($env:EXPECTED_ORIGINAL_TREE)
+          - Original sanitized snapshot: $($env:EXPECTED_ORIGINAL_SOURCE_COMMIT)
+          - Corrected snapshot/tree: $($env:EXPECTED_SOURCE_COMMIT) / $sourceTree
+          - Workflow commit: $workflowCommit
+          - Input manifest SHA-256: $manifestHash
+          - Selected inputs: 101 (99 unchanged; 2 approved package inputs updated)
+          - Package resolution evidence: run $($env:EXPECTED_PACKAGE_RESOLUTION_RUN), artifact $($env:EXPECTED_PACKAGE_RESOLUTION_ARTIFACT_ID)
+          - Runner: windows-2022 / $env:RUNNER_ARCH / image $env:ImageVersion
+          "@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
           $runDirectoryName = "dungeon-d1-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           $evidenceRoot = Join-Path $env:RUNNER_TEMP $runDirectoryName
           if (Test-Path -LiteralPath $evidenceRoot) { throw 'The run-specific evidence directory already exists.' }
@@ -125,25 +194,7 @@ jobs:
           "source_tree=$sourceTree" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
           "manifest_git_blob=$manifestBlob" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
           "manifest_bytes=$manifestLength" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
-          Write-Host "Original product candidate: $($env:EXPECTED_ORIGINAL_CANDIDATE) / $($env:EXPECTED_ORIGINAL_TREE)"
-          Write-Host "Public input snapshot: $($env:EXPECTED_SOURCE_COMMIT) / $sourceTree"
-          Write-Host "Workflow commit: $workflowCommit"
-          Write-Host "Source manifest: Git blob $manifestBlob; $manifestLength bytes; SHA-256 $manifestHash"
-          Write-Host "Selected candidate inputs: $($manifest.inputs.Count); full source path closure: $($actualPaths.Count)"
-          Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
-          Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
-          @"
-          ## Dungeon Studio 1 development validation
 
-          This job validates a public-base input snapshot of f46eb51ef75b2ce21c835e93e7defbe19913ec64. The snapshot contains the exact Git blobs for the manifest-listed DungeonStudio and SharedDesktopUi inputs and omits the original candidate history and unrelated repository changes. It is not the original full candidate commit/tree.
-
-          - Original candidate/tree: $($env:EXPECTED_ORIGINAL_CANDIDATE) / $($env:EXPECTED_ORIGINAL_TREE)
-          - Snapshot source/tree: $($env:EXPECTED_SOURCE_COMMIT) / $sourceTree
-          - Workflow commit: $workflowCommit
-          - Input manifest SHA-256: $manifestHash
-          - Selected source inputs: $($manifest.inputs.Count)
-          - Runner: windows-2022 / $env:RUNNER_ARCH / image $env:ImageVersion
-          "@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
 
       - name: Select the pinned Dungeon SDK
         id: sdk
