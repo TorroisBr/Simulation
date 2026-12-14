@@ -33,7 +33,7 @@ jobs:
           EXPECTED_SOURCE_COMMIT: cec1711a04c8532dbdb252d79d91517be38d5d56
           EXPECTED_SOURCE_TREE: 86d2ef5228f1c75c4c055bd151089880111105fc
           EXPECTED_SOURCE_PARENT: c3eb8daae70c5d41f0f5a2723481af34e5eff987
-          EXPECTED_WORKFLOW_PARENT: e133b1828c33f9781d09ae83022591314e034e70
+          EXPECTED_WORKFLOW_PARENT: b4e220698fc31e794aaee2241cbf326c1fe65991
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
@@ -77,15 +77,20 @@ jobs:
           $workflowCommit = $env:GITHUB_SHA
           $currentCommit = (git rev-parse HEAD).Trim()
           if ($LASTEXITCODE -ne 0 -or $currentCommit -cne $workflowCommit) { throw 'The checkout does not match the workflow event commit.' }
-          $workflowParent = (git rev-parse "$workflowCommit^1").Trim()
-          if ($LASTEXITCODE -ne 0 -or $workflowParent -cne $env:EXPECTED_WORKFLOW_PARENT) { throw 'The workflow commit does not have the expected reviewed source parent.' }
-
-          $sourceParent = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT)^1").Trim()
-          if ($LASTEXITCODE -ne 0 -or $sourceParent -cne $env:EXPECTED_SOURCE_PARENT) { throw 'The corrected input snapshot does not have the expected prior snapshot parent.' }
-          git fetch --no-tags --depth=1 origin $env:EXPECTED_SOURCE_COMMIT
+          git fetch --no-tags --depth=2 origin $env:EXPECTED_SOURCE_COMMIT
           if ($LASTEXITCODE -ne 0) { throw 'The corrected public input snapshot commit could not be fetched.' }
           $fetchedSource = (git rev-parse FETCH_HEAD).Trim()
           if ($LASTEXITCODE -ne 0 -or $fetchedSource -cne $env:EXPECTED_SOURCE_COMMIT) { throw 'The fetched input snapshot does not match the reviewed commit.' }
+
+          git fetch --no-tags --depth=1 origin $env:EXPECTED_SOURCE_PARENT
+          if ($LASTEXITCODE -ne 0) { throw 'The corrected source snapshot parent could not be fetched.' }
+          $fetchedSourceParent = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedSourceParent -cne $env:EXPECTED_SOURCE_PARENT) { throw 'The fetched source snapshot parent does not match the reviewed commit.' }
+
+          $workflowParent = (git rev-parse "$workflowCommit^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $workflowParent -cne $env:EXPECTED_WORKFLOW_PARENT) { throw 'The workflow commit does not have the expected reviewed source parent.' }
+          $sourceParent = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT)^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $sourceParent -cne $env:EXPECTED_SOURCE_PARENT) { throw 'The corrected input snapshot does not have the expected prior snapshot parent.' }
           $sourceTree = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT)^{tree}").Trim()
           if ($LASTEXITCODE -ne 0 -or $sourceTree -cne $env:EXPECTED_SOURCE_TREE) { throw 'The corrected source snapshot tree does not match the reviewed identity.' }
 
