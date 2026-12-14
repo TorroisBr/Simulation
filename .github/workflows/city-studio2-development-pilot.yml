@@ -26,13 +26,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Select the City Studio SDK
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          global-json-file: CityStudio/global.json
-          architecture: x64
-
-      - name: Bind workflow and product source commits
+      - name: Bind source and publish development scope
         working-directory: .
         env:
           CITY_SOURCE_COMMIT: 4e1849b7a0c10a89c1fde261290d87fbc63aec45
@@ -52,11 +46,23 @@ jobs:
           Write-Host "City product source tree: $sourceTree"
           Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
           Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
+          @'
+          ## City Studio development feedback
 
-          $changedPaths = @(git diff --name-only $sourceCommit $workflowCommit)
+          This workflow is intended to provide development feedback through a hosted Release build and focused authoring/codec tests for the exact City source commit above. It does not establish formal or native acceptance, independent City v1 fixed references for seeds 21 and 42, promotion, or release.
+          '@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+          $changedPaths = @(git diff --no-renames --name-only $sourceCommit $workflowCommit)
           if ($LASTEXITCODE -ne 0) { throw 'The workflow commit could not be compared with the approved City source.' }
-          $unexpectedPaths = @($changedPaths | Where-Object { $_ -ne '.github/workflows/city-studio2-development-pilot.yml' })
+          $allowedWorkflowPath = '.github/workflows/city-studio2-development-pilot.yml'
+          $unexpectedPaths = @($changedPaths | Where-Object { -not [StringComparer]::Ordinal.Equals($_, $allowedWorkflowPath) })
           if ($unexpectedPaths.Count -ne 0) { throw 'The pilot branch contains changes outside its workflow file.' }
+
+      - name: Select the City Studio SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: CityStudio/global.json
+          architecture: x64
 
       - name: Verify selected SDK
         run: |
