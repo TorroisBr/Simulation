@@ -2,11 +2,11 @@
 
 **Updated:** 2026-12-13  
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.  
-**Status:** Independent work continues. No SDK command, build, test, product process, root/ACL operation, publication, or promotion occurred in this reporting checkpoint.
+**Status:** One public GitHub-hosted City Studio development workflow ran on the dedicated pilot branch. Locked restore passed; Release build failed on a source nullable-analysis error; focused tests did not execute. This run is development feedback only and does not establish acceptance or promotion.
 
 ## Execution policy and SDK handoff
 
-The approved x64 .NET SDK 10.0.404 identity is retained in protected custodian records. Its availability is not yet an executor handoff. Each consumer must select it from its own `global.json` scope using the approved host; do not install, substitute, or change machine settings. Keep `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false` process-scoped before the first SDK command. No named executor plus consumer-specific private handoff is established for the currently unrun City, Atlas, Core, or Dungeon validations.
+The approved x64 .NET SDK 10.0.404 identity is retained in protected custodian records. Its availability is not yet an executor handoff. Each consumer must select it from its own `global.json` scope using the approved host; do not install, substitute, or change machine settings. Keep `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false` process-scoped before the first SDK command. The City Studio development pilot below now uses GitHub-hosted Windows CI and selects SDK 10.0.404 from `CityStudio/global.json`; this does not establish the local SDK handoff. Other consumer-specific local handoffs remain separate.
 
 Ordinary internal build/test evidence remains separate from receipt-bound Host/Atlas publication. Publication receipts and commercial checks do not gate unrelated Studio or Core development.
 
@@ -47,3 +47,11 @@ Ordinary internal build/test evidence remains separate from receipt-bound Host/A
 4. Release: reconcile the published owner/reviewer reports at the next meaningful checkpoint. No product-owner action is requested today because the remaining execution packages are incomplete.
 
 No promotion, formal closure or commercial distribution is authorized by this status.
+
+## GitHub Actions City Studio development pilot — 2026-12-13
+
+- **Workflow branch:** `codex/ci/city-studio2-development-pilot-20261213`; workflow commit `2caa3d7111c140994b22fb7b591141f5e23b8da9`, tree `16ba4cc1726c2c1406517ac1ce700bdf872b92e5`. The cumulative branch changes one workflow file above exact City source `4e1849b7a0c10a89c1fde261290d87fbc63aec45` / tree `f29e7b5699195e4b2e339d585797c265bf899c1c`. Architecture, Infrastructure, and City owner exact-tip reviews passed; the workflow uses a standard `windows-2022` runner and full-SHA official action pins.
+- **Run:** [GitHub Actions run 49193951595](https://github.com/TorroisBr/Simulation/actions/runs/49193951595), push event, completed with **failure**. Source guard and exact SDK 10.0.404 selection passed. Locked solution restore exited 0.
+- **Build:** Release solution build exited 1 with source diagnostic `CS8604` at `CityStudio/tests/City.Tests/CityAuthoringTests.cs:122:75`: nullable `created.Snapshot` is passed to the non-null `current` parameter of `DeleteDistrict`. The build used warnings-as-errors and reported zero warnings plus one error.
+- **Tests/result artifact:** focused City authoring/codec test stage was skipped because build failed. No test case ran, no TRX was produced, and no artifact was uploaded. Do not report a test count or PASS. No retry or product-source edit was made.
+- **Disposition:** this is a genuine test-source nullability compile finding, not a workflow-configuration failure. Simulation UI has been notified to reconcile it in the City product work. The independent City v1 fixed references for seeds 21 and 42 remain open; formal/native acceptance, promotion, and release remain separate.
