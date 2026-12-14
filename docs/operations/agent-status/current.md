@@ -1,6 +1,6 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-13 15:41 UTC
+**Updated:** 2026-12-14 00:52 UTC
 **Assignment:** Correct CW-2 shared-Core topology implementation against accepted design `f6542c78b0eb8934db0f094388bb0775ffdc5825`.
 **Status:** Successor `4cbc147b24d4dd506b87c98dd81661a0494ff6b9` is committed on the isolated noncanonical candidate branch, local-only. Architecture General exact-tip review is **NEEDS_CHANGES** in `ARCH-CW2-IMPLEMENTATION-05` (report commit `9e8300981058fc9f24c948d58ccb412ca14b6d56`). The existing Core correction sequence is active; this update reconciles status only. Build/test execution remains **NOT_EXECUTED** pending the Release authorization route.
 
@@ -32,6 +32,8 @@
 ## Dependencies and next action
 
 - Core/Architecture: continue the already active bounded correction sequence against `ARCH-CW2-IMPLEMENTATION-05`; this status update does not duplicate or change that assignment.
-- Release Orchestrator: after source corrections and exact-tip PASS, bind and authorize the precise focused Core/Lab validation invocation. No build/test/SDK execution is authorized by this status update.
+- The checked isolated implementation worktree remains at `4cbc147b24d4dd506b87c98dd81661a0494ff6b9`; no corrected successor is present there. The four Architecture findings remain open, so a post-correction validation package is not ready.
+- Release Orchestrator's current report says CoreValidation's SDK 9.0.315 profile is not an established CW-2 route; the focused executor, command/CWD, and result-retention route are unresolved, and the other profile's evidence-root route has no established applicability here. Do not substitute SDK 10.0.404 into that CoreValidation profile or infer authorization from SDK availability.
+- After source correction and exact-tip PASS, bind the focused Core test and Lab acceptance projects to their exact SDK pins, commands/CWD, locked inputs and generated assets, authorized executor, and result-retention mechanism. Release must separately authorize execution. No build/test/SDK execution is authorized by this status update.
 - Preserve CW-3 population candidate `e00b7146a2a158a2a55a4a061f73e14181d78755` and its separate evidence. Production Net10 Host response-body and paired Atlas conformance remain unverified.
 - Travel, persistence, population integration, speculative networking, promotion, and Phase closure remain outside this assignment.
