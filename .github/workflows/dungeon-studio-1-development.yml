@@ -22,6 +22,10 @@ jobs:
     steps:
       - name: Checkout isolated source snapshot
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
         with:
           fetch-depth: 3
           persist-credentials: false
@@ -33,7 +37,7 @@ jobs:
           EXPECTED_SOURCE_COMMIT: cec1711a04c8532dbdb252d79d91517be38d5d56
           EXPECTED_SOURCE_TREE: 86d2ef5228f1c75c4c055bd151089880111105fc
           EXPECTED_SOURCE_PARENT: c3eb8daae70c5d41f0f5a2723481af34e5eff987
-          EXPECTED_WORKFLOW_PARENT: 5a5b95dbd26a18f8ff003a759e5544cf59725ae9
+          EXPECTED_WORKFLOW_PARENT: 44baf77cb70377efe70522be138799eeccacddb7
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
@@ -151,6 +155,12 @@ jobs:
             if ($LASTEXITCODE -ne 0 -or $actualBytes -ne [int64]$manifestEntry.bytes) { throw "Git blob byte-length mismatch for $($manifestEntry.path)." }
             $actualSha256 = Get-GitBlobSha256 $objectSpec
             if ($actualSha256 -cne $manifestEntry.sha256) { throw "Git blob SHA-256 mismatch for $($manifestEntry.path)." }
+            $worktreeInputPath = Join-Path $env:GITHUB_WORKSPACE ($manifestEntry.path.Replace('/', [System.IO.Path]::DirectorySeparatorChar))
+            if (-not (Test-Path -LiteralPath $worktreeInputPath -PathType Leaf)) { throw "Materialized source input is missing: $($manifestEntry.path)." }
+            $worktreeInput = Get-Item -LiteralPath $worktreeInputPath
+            if ([int64]$worktreeInput.Length -ne [int64]$manifestEntry.bytes) { throw "Materialized source input byte-length mismatch for $($manifestEntry.path)." }
+            $worktreeSha256 = (Get-FileHash -LiteralPath $worktreeInputPath -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($worktreeSha256 -cne $manifestEntry.sha256) { throw "Materialized source input SHA-256 mismatch for $($manifestEntry.path)." }
             $originalInput = @($originalManifest.inputs | Where-Object { $_.path -ceq $manifestEntry.path })
             if ($originalInput.Count -ne 1) { throw "Original Git input is missing or duplicated for $($manifestEntry.path)." }
             if ($manifestEntry.path -in $approvedUpdatedInputs) {
