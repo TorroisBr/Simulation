@@ -1,50 +1,35 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner  
-**Updated:** 2026-12-14 00:00 BRT  
-**Assignment:** City Studio 2 hosted validation triage and review of the frozen City v1 seed 21/42 capture candidate.  
-**Status:** Workflow scope review remains **PASS**. Hosted run `49199975258` built the source candidate and executed 25 focused tests: 20 passed and 5 failed; the failure causes below are Release-reported, while run/job/artifact metadata was independently confirmed. The source fix `6bbcf2f…` remains the last product candidate; no correction or rerun has been made. The baseline-only reference capture candidate `d3ce621fc086fc0fc8ef3441e3d8b77f215d5676` received static owner review **PASS**; it has not been executed. City v1 seed 21/42 references remain open until captured outputs are independently reviewed.
+**Updated:** 2026-12-14 (BRT)  
+**Assignment:** City Studio 2 focused authoring/codec test-reference correction; separate documentation-only Save/recovery design successor.  
+**Status:** The baseline-only seed 21/42 references have independent Architecture acceptance. A narrow test-only correction is published for exact-tip review and hosted CI. A Save design successor is published for Architecture General review. No CI run has yet tested the correction candidate.
 
 ## Exact identities
 
-- **Approved City 2 roadmap:** `9aa6086a175177f24bed52a149ec7cc4573b3155`.
-- **Save/recovery design:** base `3b802800fba4a858e2aedb747595a1133565ac43` / tree `40817c2cb5051e9e745929b5680f4c854a30580d`; candidate `a5b71584168e984408a856e056420193da411bd9` / tree `b3467bc266a43cf90d87194e14581c44cbe3c62f`, branch `codex/city/studio-2-design-20261212`. One documentation file changed; Architecture exact-tip review is pending.
-- **City CI pilot product source:** `4e1849b7a0c10a89c1fde261290d87fbc63aec45` / tree `f29e7b5699195e4b2e339d585797c265bf899c1c`. The remote source branch `codex/city/studio-2-domain-codec-20261213` independently resolves to this exact commit.
-- **CI pilot workflow:** `2caa3d7111c140994b22fb7b591141f5e23b8da9` / tree `16ba4cc1726c2c1406517ac1ce700bdf872b92e5`, branch `codex/ci/city-studio2-development-pilot-20261213`; exact product scope review PASS.
-- **Earlier CI run:** [run 49193951595](https://github.com/TorroisBr/Simulation/actions/runs/49193951595) on workflow tip `2caa3d7111c140994b22fb7b591141f5e23b8da9` and source `4e1849b7a0c10a89c1fde261290d87fbc63aec45`; Release reported locked restore PASS, Release build failure at the nullable test call, and no tests/TRX.
-- **Latest hosted CI run:** [run 49199975258](https://github.com/TorroisBr/Simulation/actions/runs/49199975258) on workflow `b7f28d933c28ac21d1b7d17cd13ca6429a7f72cc` and source `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b`. Actions API confirms Release build PASS, test step FAIL, TRX validation FAIL, artifact upload PASS (artifact `16712430632`). Release reports 25 tests: 20 passed, 5 failed, 0 skipped.
-- **Test nullability fix:** `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b` / tree `16de7ad4fa8bd921288d1589f52bd2565f1185dd`, parent `4e1849b7a0c10a89c1fde261290d87fbc63aec45`, branch `codex/city/studio-2-nullability-fix-20261214`. The branch and commit are remotely verified; only `CityStudio/tests/City.Tests/CityAuthoringTests.cs` changed.
-- **Baseline-only golden-capture candidate:** `d3ce621fc086fc0fc8ef3441e3d8b77f215d5676` / tree `b276565f0d62520fc310339b7243863e1d8dff01`, parent frozen baseline `75d72047e56339382b10e39bd7fde941bec40291` / tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`. Exactly two additions: capture workflow and auxiliary capture test.
-- **Success-gated capture workflow successor:** `0abf137efeccfc68cc1a0a5486876a4f2f858c7d` / tree `b5be3047634840c4b3ff620ad14034817b314ed3`, parent `d3ce621fc086fc0fc8ef3441e3d8b77f215d5676`; only the workflow file changes.
+- **Approved City 2 product baseline:** `9aa6086a175177f24bed52a149ec7cc4573b3155`.
+- **City v1/source baseline for the test correction:** `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b`.
+- **Published correction candidate:** `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91` / tree `9bf6970ab3acb56cf9ae710f07eea43dfa8ae8c0`, parent `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b`, branch `codex/city/studio-2-reference-fix-20261214`. The branch is remotely available; it changes only test references, byte-preservation fixtures/policy, and focused regression code.
+- **Published Save design successor:** `9a05158d3d5302bb8348c438712df8f9ffbd165a` / tree `2dc60a8016748da6ca0c85305846afca9a927045`, parent `a5b71584168e984408a856e056420193da411bd9`, branch `codex/city/studio-2-save-design-correction-20261214`. One documentation file changes.
+- **Reference acceptance:** Architecture status commit `f6149be47cff3862cee51e36473637adb56e8dec` independently accepts the complete frozen-baseline seed 21/42 references. They are included byte-for-byte in the correction candidate.
 
-## Completed work and review
+## Work and validation
 
-- **Exact-tip scope disposition: PASS.** The source-to-successor diff changes only the workflow's explicit type qualification. The full source-to-candidate diff, with renames disabled, contains one added path: `.github/workflows/city-studio2-development-pilot.yml`. The CityStudio product tree is unchanged. `git diff --check` passed.
-- The workflow fetches the pinned City source branch and verifies `FETCH_HEAD` equals the approved source commit before resolving the source tree. It compares the full source-to-workflow path set using `git diff --no-renames`; the allowed path check uses fully qualified `[System.StringComparer]::Ordinal`, and runs before `actions/setup-dotnet`.
-- The workflow Release-builds `CityStudio.sln` and filters tests to `City.Tests.CityAuthoringTests` and `City.Tests.CityAuthoringCodecTests`. This matches the authorized focused domain/codec scope. Its TRX guard requires one completed summary, a nonempty total, matching result-row count, all cases executed and passed, zero failures or unexecuted cases, and every row marked Passed.
-- The workflow describes its output as development feedback and excludes formal/native acceptance, promotion/release, and independent seed 21/42 references. No product-command or test-filter mismatch was found.
-- The source correction binds `created.Snapshot!` once to `createdSnapshot` after the existing successful-create assertion and reuses that nonnullable reference through the rejection/success DeleteDistrict cases. This is a test-only nullability correction; it changes no City command behavior or expected result.
-- **Release-reported failures on run 49199975258:** `Digest_binds_authored_records_and_base_identity_and_digest` got null instead of `city.authoring-base-mismatch`; both fixed digest-vector tests reported expected/actual SHA differences; `Authoring_operations_leave_the_city_v1_document_and_encoded_bytes_unchanged` failed for seeds 0 and -1 due to CRLF/LF difference only at the final newline. No source correction has been made yet. Triage: the base-digest tamper uses hardcoded `10f2…`; derive the mutation from the snapshot's actual base digest and assert it changed the JSON. Verify fixed digest constants by independently hashing the literal canonical payload bytes before changing the codec. The v1 golden files need checkout line-ending preservation (current worktree reports no matching Git attribute and `core.autocrlf=true`); keep exact byte equality and use a narrow `.gitattributes` rule for City golden `.city.json` files.
-- The authorized hosted run completed with failure. **Release-reported outcome:** locked restore succeeded; Release build exited 1 with CS8604 at `CityAuthoringTests.cs:122:75`, where nullable `created.Snapshot` was passed to `DeleteDistrict`; the focused tests were skipped/not executed and no TRX artifact exists. **Independently verified:** GitHub Actions metadata identifies run 49193951595, workflow head `2caa3d7…`, and conclusion `failure`. Compiler details are carried from the Release handoff, not re-derived from private logs.
-- The codec's existing seed 21/42 paired-byte cases are same-run retention checks, not independent fixed references. The seed 21/42 gate remains open.
-- Product Architect previously passed the City 2 semantic scope. Architecture General passed the pure domain/codec design; the Save/recovery successor remains pending its exact-tip review. Architecture's codec source review accepted the Unicode corrections but left the independent seed 21/42 reference gate open.
+- Corrected the fixed seed-0 base digest in independent empty and Unicode vectors, and set expected digests to `257dab4d27990c2373a040c6b6d9f7f5a3ee6f30f111332e87d52dae6f1aa06e` (empty) and `a760b7110bffea58a560104a1fa1732128d9e56f6a06b8a9e5f7fc7bc5005149` (Unicode). Independently recalculated both canonical payload hashes without invoking the product codec.
+- The base-digest tamper regression now mutates the snapshot's actual base digest and asserts the payload changed.
+- Added the exact seed 21/42 full-file bytes to the existing 0/-1 baseline byte-comparison case. A narrow Git attribute disables text conversion for City golden JSON.
+- **Latest completed hosted product run (before this correction):** Release build passed; focused suite executed 25 tests, 20 passed and 5 failed. Those failures motivated the reference corrections; no codec behavior was changed.
+- **Current correction candidate:** build/test **NOT_EXECUTED**. No new workflow run has started. Static `git diff --check` passed locally.
+- **Save design:** documented compatible verification sharing (`FILE_SHARE_READ | FILE_SHARE_DELETE`) and separated stable document-session identity, active snapshot identity, captured revision A, and last-persisted revision. Acceptance now explicitly permits Save A to finish while B remains active and unsaved, while stale commands still reject. No implementation or executable validation.
 
-## Baseline capture review
+## Review and handoffs
 
-- Static review PASS: the two-file candidate is rooted at the exact frozen source/tree and adds only `CityV1ReferenceCaptureTests.cs` plus its workflow. The test runs only `CityGenerator.TryGenerate` and `CityProjectCodec.TryEncode` for seeds 21/42, checks success and 76 draws, then writes full returned bytes with `CreateNew`, exclusive sharing, `WriteThrough`, and `Flush(true)`.
-- The workflow verifies the frozen commit/tree, two-path allowlist, pinned baseline SDK, locked restore and Release build, and focused two-case filter. It retains the original TRX, validates exactly two Passed rows and exactly two named output files, verifies schema/generator/rules/request identities, and binds lengths/SHA-256 plus run/source/workflow/SDK/invocation/TRX in a manifest.
-- Exact workflow-only successor review is **PASS**: success-gated artifact upload follows the validation step, missing files are errors, and the ZIP-relative paths identify only seed-21 JSON, seed-42 JSON, manifest and TRX. Failed/skipped capture or failed validation prevents artifact upload. No City-specific change is requested. This is static review only, not execution or golden-reference acceptance.
+- Independent exact-tip review of the correction candidate: **PENDING**.
+- Architecture General review of the Save design successor: **PENDING**; Product Architect semantic re-review is not requested.
+- Release action requested: prepare the workflow-only successor pinned to correction candidate `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91`, then coordinate the authorized hosted correction run. No run is authorized by this report alone.
 
-## Dependencies, blockers, and authorization
+## Authorization boundaries and next action
 
-- The frozen City baseline for reference capture is `75d72047e56339382b10e39bd7fde941bec40291` / tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`. Existing fixed City golden fixtures cover seeds 0, -1, `long.MaxValue`, and `long.MinValue`; the frozen baseline has no committed fixed references for seeds 21/42. No expected output lengths or SHA-256 identities exist for those seeds.
-- The City-specific approved executor/SDK handoff and protected result-retention route remain unestablished. Reference capture is **NOT_EXECUTED**.
-- The workflow candidate is published and its single authorized run failed as above. The source fix is a separate published branch; it has not been validated by a new build/test run.
-- This source correction did not authorize or include a retry of the workflow; the new build/test remains pending. Reference capture, disk Save implementation, City Studio UI integration, promotion, and distribution remain outside this correction.
+The active authorization covers the narrow authoring/codec test correction and existing hosted correction loop, plus the documentation-only Save design successor. Disk Save implementation, native filesystem operations, Studio integration, schema/generator changes, promotion, and distribution are excluded. Preserve the separate Save/recovery design lineage.
 
-## Attribution
-
-- **Independently verified:** CI workflow source scope and command/filter match; exact CI run head and failed conclusion via Actions API; source-fix commit/tree/parent/branch via GitHub API; one-file source fix; clean candidate status; and `git diff --check` PASS.
-- **Review outcome:** workflow product/test-scope review is PASS. The new source correction has not received independent implementation review. The Actions failure is not CI workflow misconfiguration.
-- **Previously reported reviewer findings:** Product Architect and Architecture General dispositions are carried from their published reports; no new exact-tip Architecture review is claimed.
-- **Execution outcome:** the hosted run metadata and capture-candidate source diff were read-only verified. Compiler/test diagnostics are Release-reported. No capture workflow, generator, SDK, build, test, or retry was run by this owner in this checkpoint.
+**Next:** Release coordinates the workflow-only pin and hosted run; Architecture General reviews the exact Save design tip; an independent reviewer assesses the correction candidate.
