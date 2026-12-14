@@ -9,11 +9,11 @@ namespace City.Tests;
 public sealed class CityAuthoringCodecTests
 {
     private static readonly AuthoringDocumentId EmptyProfileId = AuthoringDocumentId.FromGuid(Guid.Parse("11111111-1111-1111-1111-111111111111"));
-    private const string EmptyProfileDigest = "08c474f7bc1e5666e237c29c86eb170a72eee57848dcc6cfa5f9bef0f201bd89";
-    private const string EmptyProfileWithoutDigest = "{\"format\":\"simulation.city.authoring\",\"schemaVersion\":1,\"baseFormat\":\"simulation.city.project\",\"baseSchemaVersion\":1,\"baseDocumentId\":\"city.orthogonal-grid/v1/0\",\"baseResultSha256\":\"10f2b37432177806fc9b44b7bb27d0ef5e0b888a49b5ecf8486f4f98b61ce62\",\"authoringDocumentId\":\"11111111-1111-1111-1111-111111111111\",\"authored\":{\"districts\":[],\"districtMemberships\":[],\"buildingDetails\":[],\"uses\":[],\"establishments\":[],\"operatesAt\":[]}}";
+    private const string EmptyProfileDigest = "257dab4d27990c2373a040c6b6d9f7f5a3ee6f30f111332e87d52dae6f1aa06e";
+    private const string EmptyProfileWithoutDigest = "{\"format\":\"simulation.city.authoring\",\"schemaVersion\":1,\"baseFormat\":\"simulation.city.project\",\"baseSchemaVersion\":1,\"baseDocumentId\":\"city.orthogonal-grid/v1/0\",\"baseResultSha256\":\"10f2b37432177806fc9b44b7bb27d0ef5e0b888a49b5ecf8486f64f98b61ce62\",\"authoringDocumentId\":\"11111111-1111-1111-1111-111111111111\",\"authored\":{\"districts\":[],\"districtMemberships\":[],\"buildingDetails\":[],\"uses\":[],\"establishments\":[],\"operatesAt\":[]}}";
     // Independent schema vector: the fixed digest is over these UTF-8 bytes, without a trailing newline.
-    private const string UnicodeProfileDigest = "ae3b388d08b401c18a7b86619e5d051531ad2bed118adb6b90770f4949a6f7b0";
-    private const string UnicodeProfileWithoutDigest = "{\"format\":\"simulation.city.authoring\",\"schemaVersion\":1,\"baseFormat\":\"simulation.city.project\",\"baseSchemaVersion\":1,\"baseDocumentId\":\"city.orthogonal-grid/v1/0\",\"baseResultSha256\":\"10f2b37432177806fc9b44b7bb27d0ef5e0b888a49b5ecf8486f4f98b61ce62\",\"authoringDocumentId\":\"11111111-1111-1111-1111-111111111111\",\"authored\":{\"districts\":[{\"id\":\"district/00000000-0000-0000-0000-000000000001\",\"name\":\"Ward\u3000\U0002000B\\\"\\\\Path\",\"classifications\":[]}],\"districtMemberships\":[{\"id\":\"membership/00000000-0000-0000-0000-000000000002\",\"districtId\":\"district/00000000-0000-0000-0000-000000000001\",\"blockId\":\"b-0-0\"}],\"buildingDetails\":[],\"uses\":[],\"establishments\":[],\"operatesAt\":[]}}";
+    private const string UnicodeProfileDigest = "a760b7110bffea58a560104a1fa1732128d9e56f6a06b8a9e5f7fc7bc5005149";
+    private const string UnicodeProfileWithoutDigest = "{\"format\":\"simulation.city.authoring\",\"schemaVersion\":1,\"baseFormat\":\"simulation.city.project\",\"baseSchemaVersion\":1,\"baseDocumentId\":\"city.orthogonal-grid/v1/0\",\"baseResultSha256\":\"10f2b37432177806fc9b44b7bb27d0ef5e0b888a49b5ecf8486f64f98b61ce62\",\"authoringDocumentId\":\"11111111-1111-1111-1111-111111111111\",\"authored\":{\"districts\":[{\"id\":\"district/00000000-0000-0000-0000-000000000001\",\"name\":\"Ward\u3000\U0002000B\\\"\\\\Path\",\"classifications\":[]}],\"districtMemberships\":[{\"id\":\"membership/00000000-0000-0000-0000-000000000002\",\"districtId\":\"district/00000000-0000-0000-0000-000000000001\",\"blockId\":\"b-0-0\"}],\"buildingDetails\":[],\"uses\":[],\"establishments\":[],\"operatesAt\":[]}}";
 
     private static CityDocument Generate(long seed = 0) => CityGenerator.TryGenerate(seed).Document!;
 
@@ -218,7 +218,10 @@ public sealed class CityAuthoringCodecTests
         var changedBaseId = text.Replace("city.orthogonal-grid/v1/0", "city.orthogonal-grid/v1/1", StringComparison.Ordinal);
         Assert.That(CityAuthoringCodec.TryDecode(Encoding.UTF8.GetBytes(changedBaseId), city).Error?.Code,
             Is.EqualTo("city.authoring-base-mismatch"));
-        var changedBaseDigest = text.Replace("10f2b37432177806fc9b44b7bb27d0ef5e0b888a49b5ecf8486f4f98b61ce62", new string('0', 64), StringComparison.Ordinal);
+        var baseDigest = created.Snapshot!.BaseResultSha256;
+        var replacementBaseDigest = baseDigest == new string('0', 64) ? new string('1', 64) : new string('0', 64);
+        var changedBaseDigest = text.Replace(baseDigest, replacementBaseDigest, StringComparison.Ordinal);
+        Assert.That(changedBaseDigest, Is.Not.EqualTo(text), "The tamper fixture must change the encoded base digest.");
         Assert.That(CityAuthoringCodec.TryDecode(Encoding.UTF8.GetBytes(changedBaseDigest), city).Error?.Code,
             Is.EqualTo("city.authoring-base-mismatch"));
     }

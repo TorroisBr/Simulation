@@ -331,13 +331,17 @@ public sealed class CityAuthoringTests
         var city = Generate(seed);
         var before = CityProjectCodec.TryEncode(city);
         Assert.That(before.Succeeded, Is.True, before.Error?.Message);
-        if (seed is 0 or -1)
+        var fileName = seed switch
         {
-            var fileName = seed == 0 ? "seed-0.city.json" : "seed-minus-1.city.json";
-            var path = Path.Combine(TestContext.CurrentContext.TestDirectory, "Golden", fileName);
-            Assert.That(File.Exists(path), Is.True);
-            Assert.That(before.Bytes, Is.EqualTo(File.ReadAllBytes(path)));
-        }
+            0 => "seed-0.city.json",
+            -1 => "seed-minus-1.city.json",
+            21 => "seed-21.city.json",
+            42 => "seed-42.city.json",
+            _ => throw new ArgumentOutOfRangeException(nameof(seed))
+        };
+        var path = Path.Combine(TestContext.CurrentContext.TestDirectory, "Golden", fileName);
+        Assert.That(File.Exists(path), Is.True);
+        Assert.That(before.Bytes, Is.EqualTo(File.ReadAllBytes(path)));
         var snapshot = Empty(city);
         var edited = CityAuthoringCommands.CreateDistrict(city, snapshot, District(50), "Preservation", null, new[]
         {
