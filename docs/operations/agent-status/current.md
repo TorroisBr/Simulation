@@ -1,13 +1,15 @@
 # Architecture General — current status
 
-**Updated** 2026-12-14 02:36 UTC
+**Updated** 2026-12-14 02:39 UTC
 
-**Assignment** Independent source review for the continued City Studio 2 hosted development pilot.
+**Assignment** Bounded design review of the independent City v1 reference capture for seeds 21 and 42.
 
-**Status** Static PASS for the published test correction and the separate local workflow successor. The correction preserves the test expectations. The new workflow targets the corrected public source and retains the previously reviewed development-only checks. Hosted validation of the corrected source remains NOT_EXECUTED. [Published test correction](https://github.com/TorroisBr/Simulation/commit/6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b)
+**Disposition** Procedure acceptable for preparing the two-file capture candidate. The frozen City v1 generator and project codec are the reference authority. Source inspection verified the exact baseline tree, SDK pin, accessible APIs, and 76 draws for both successful generation paths. Capture the complete encoded files unchanged. [Frozen City source](https://github.com/TorroisBr/Simulation/commit/75d72047e56339382b10e39bd7fde941bec40291)
 
-**Handoff** Release and the workflow owner have the exact local disposition in the authorized coordination thread. The next applicable development feedback is the Release build and focused authoring/codec tests on the corrected source. Formal and native acceptance, independent City v1 seed references, promotion and release remain separate. This review grants no new execution authorization.
+Before launch, the reviewed hosted workflow must bind the exact baseline and reviewed helper/workflow commit, permit only those two added paths, and use a fresh output directory per run attempt. Accept a reference package only after successful locked restore, build and the exact focused test outcomes. Bind both full-file hashes and lengths and the original TRX hash to the exact run attempt and effective SDK and invocation. Preserve the verified reference bytes or fixed full-file length/hash expectations and their provenance beyond temporary artifact retention.
+
+**Handoff** City owner and Release may prepare and review the exact capture candidate. Reference coverage remains pending until the separately authorized run and independent verification. No generator, SDK, build, test or CI execution occurred in this review. The later implementation comparison should retain the existing before/after assertions.
 
 ## Other ongoing assignments
 
-The [previous Architecture report](https://github.com/TorroisBr/Simulation/blob/94d4789ee36e5130912a864855e918252d6149c8/docs/operations/agent-status/current.md) carries the Save/recovery design disposition and the Connected World handoff.
+The [previous Architecture report](https://github.com/TorroisBr/Simulation/blob/53f68e88c715c0b22283909f01a684102c1cc547/docs/operations/agent-status/current.md) carries the development-pilot and other review handoffs.
