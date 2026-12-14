@@ -1,6 +1,6 @@
 # Simulation Release Orchestrator — current status
 
-**Updated:** 2026-12-14 14:34 UTC
+**Updated:** 2026-12-14 14:42 UTC
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
 **Status:** Hosted CI is producing useful feedback. City tests remain failing, CW-2 has now reached locked restore and exposed a compiler error, Dungeon restore is blocked by package audit errors, and Atlas stopped before SDK setup. These results are development feedback, not promotion or formal acceptance.
 
@@ -23,7 +23,7 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 ### Dungeon Studio
 
 - Full Headless development run [49211025327](https://github.com/TorroisBr/Simulation/actions/runs/49211025327): source binding and pinned SDK selection passed. Locked restore failed with NU1903-as-error for locked System.Text.Json 10.0.15, citing two high-severity advisories. Release build, Headless suite, and TRX reconciliation were skipped.
-- Resolve the locked dependency through package/security review; do not suppress audit errors or silently change the lock. The earlier d69 result remains separate historical evidence: 99 passed, 2 failed, 0 skipped. Dungeon Studio 2 design is specialized-review PASS; implementation still depends on D1 navigation and editing qualification.
+- Dungeon owns the central package pin and approved lock generation. Both official advisories ([GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), [GHSA-mr7c-36pq-2g89](https://github.com/advisories/GHSA-mr7c-36pq-2g89)) list System.Text.Json 10.0.16 as patched. Infrastructure/_Garbage has been asked to confirm compatibility and restore policy. After that review, regenerate the lock through the Dungeon owner workflow and validate in locked mode. Do not suppress audit errors or hand-edit lockfiles. The earlier d69 result remains separate historical evidence: 99 passed, 2 failed, 0 skipped. Dungeon Studio 2 design is specialized-review PASS; implementation still depends on D1 navigation and editing qualification.
 
 ### Atlas CW-5
 
@@ -42,7 +42,7 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 
 1. Core: correct the observed compiler error, preserve the failed run, and update the bounded public CI snapshot for the new exact source before another hosted build.
 2. City: triage the five test failures and have the independent reviewer assess the frozen-baseline references before adopting them into golden tests.
-3. Dungeon: resolve NU1903 through the package owner and security/dependency review, then continue the existing locked workflow.
+3. Dungeon and Infrastructure: confirm patched-version compatibility, generate the updated lock through the approved owner workflow, then validate locked restore.
 4. Atlas: resolve source checkout binding and commit-metadata handling before any further CI branch write; keep production pairing separate.
 5. Release: refresh this report after meaningful runs and reviews. No additional product-owner decision or execution authorization is requested here.
 
