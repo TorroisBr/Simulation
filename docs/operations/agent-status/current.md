@@ -1,9 +1,9 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-14 21:08 UTC  
+**Updated:** 2026-12-14 22:16 UTC  
 **Assignment:** Correct the Dungeon Studio 1 hosted validation source-binding preflight, then use the single newly authorized hosted attempt if review and disclosure checks pass.  
-**Status:** The metadata-safe workflow successor passed focused exact-tip and disclosure review and was published. Hosted run **49392150268 FAILED** at source-binding manifest comparison before SDK setup. Restore, build, Headless, and TRX did not start. A workflow-only fix is committed locally and awaits focused review; Release authorizes one further hosted attempt only after review and binding/disclosure pass. No automatic retry is authorized.
+**Status:** The workflow-only manifest lookup fix passed focused Infrastructure/Security exact-tip and disclosure review and was published. The single fresh Release-authorized hosted run **49406566001 is IN_PROGRESS**. Checkout completed; source binding is running. SDK selection, restore, build, Headless, and TRX are pending. No further attempt is authorized without a new Release decision.
 
 ## Corrected source and workflow
 
@@ -20,8 +20,9 @@
 - SDK setup and version check, locked restore, Release build, full unfiltered Headless suite, and TRX reconciliation were **SKIPPED / NOT_STARTED**. No product gate passed in this run; no restore vulnerability-audit result was produced.
 - The summary artifact was uploaded: [artifact 16799885427](https://github.com/TorroisBr/Simulation/actions/runs/49370212631/artifacts/16799885427), 994 bytes, SHA-256 `ca3092aa9c5ad6ff8e925c72e97751b00f6c300e6f8655332fb0a3c0d50dd018`. It records the failure and skipped stages.
 - Run [49392150268](https://github.com/TorroisBr/Simulation/actions/runs/49392150268) concluded **FAILURE** at the source-binding manifest comparison. Checkout and fetch/ancestry binding completed; the workflow’s PowerShell loop reported the original `DungeonStudio/Directory.Build.props` input as missing or duplicated. Hosted logs confirm the collision between the loop variable `$input` and PowerShell’s automatic pipeline variable inside `Where-Object`. SDK selection/version check, locked restore, Release build, full unfiltered Headless, and TRX reconciliation were **SKIPPED / NOT_STARTED**. No product outcome resulted.
+- Run [49406566001](https://github.com/TorroisBr/Simulation/actions/runs/49406566001) is the one fresh attempt authorized after the reviewed fix. Checkout completed; source binding is **IN_PROGRESS**. SDK selection/version check, locked restore, Release build, full unfiltered Headless, and TRX remain **PENDING**. No outcome is claimed yet.
 - Its summary artifact is [artifact 16806974934](https://github.com/TorroisBr/Simulation/actions/runs/49392150268/artifacts/16806974934), 996 bytes, SHA-256 `121331601acf9252f433b4740fd86dc964272467c7dd7b4ae4034a2eadfa02c4`. The first failed run 49370212631 and its artifact remain separate and preserved.
-- A one-file workflow correction renames the manifest loop variable to avoid the automatic-variable collision and updates the expected workflow parent. Static YAML/PowerShell checks and a focused manifest lookup check pass (101 entries: 99 unchanged, 2 approved package inputs changed). The new candidate is local pending focused exact-tip and binding/disclosure review. Release authorized one further hosted attempt only after those checks pass; no local SDK/build/test occurred.
+- The correction is published as `44baf77cb70377efe70522be138799eeccacddb7`, tree `e74594b2b250ecbd64087cfbcae0f2fface1443d), parent `5a5b95dbd26a18f8ff003a759e5544cf59725ae9`. It changes only the existing workflow: the manifest loop now uses `$manifestEntry` rather than PowerShell’s automatic `$input`, and the expected workflow parent binds to 5a5b95db. Infrastructure/Security exact-tip, binding, and disclosure review: **PASS**. YAML and 7/7 embedded PowerShell blocks parse; the focused binding loop matched all 101 entries (99 unchanged, 2 approved package inputs changed); diff-check passes. Source snapshot, manifest, and package inputs are unchanged. Release authorized one further hosted attempt after these checks; no local SDK/build/test occurred.
 
 ## Historical evidence and acceptance
 
@@ -32,6 +33,6 @@
 
 ## Next action
 
-Infrastructure reviews the local workflow-only lookup fix and performs binding/disclosure checks. If they pass, verify the remote branch remains at the reviewed 5a5b95db predecessor, fast-forward the one-file successor, and use Release’s single fresh hosted authorization. Preserve both prior run records and artifacts. If the next attempt fails, request a new Release decision before any further run.
+Monitor run 49406566001 and preserve its actual step results, TRX, and artifact. If another concrete workflow failure occurs, diagnose and prepare the smallest workflow-only correction, preserve this run, and obtain fresh Release authorization before any further hosted attempt. Do not retry automatically.
 
-**Fact source:** Source/worktree state, exact tree/parent, static checks, focused manifest lookup, and current remote tip were independently inspected. Infrastructure/Security review dispositions, Release authorization, and package correction provenance are from recorded reports/messages. Both hosted failures, skipped stages, and artifact records were verified from GitHub job/run evidence.
+**Fact source:** Source/worktree state, exact tree/parent, static checks, focused manifest lookup, and current remote tip were independently inspected. Infrastructure/Security review dispositions, Release authorization, and package correction provenance are from recorded reports/messages. Hosted run states, skipped/pending stages, and artifact records were verified from GitHub job/run evidence.
