@@ -1,10 +1,10 @@
 {
   "schema": "simulation-ci-source-snapshot/v1",
-  "track": "Dungeon Studio 1 hosted development validation",
+  "track": "Dungeon Studio 1 hosted development validation \u2014 audited package correction",
   "sourceCandidateCommit": "f46eb51ef75b2ce21c835e93e7defbe19913ec64",
   "sourceCandidateTree": "8cd8bda93220553d6cfdb0c921eda038e0586e99",
   "publicBaseCommit": "002a55859544d1e26247c274e6d52590fa671a90",
-  "sourceRelationship": "Public-base-plus-input-snapshot: every listed input is copied as the exact Git blob from the original candidate; the original candidate history and unrelated full-tree changes are omitted. This snapshot is not the original candidate commit or full original tree.",
+  "sourceRelationship": "Sanitized public-base source snapshot for the f46eb51ef75b2ce21c835e93e7defbe19913ec64 input set. Ninety-nine selected inputs remain byte-identical to the original candidate; the central System.Text.Json package pin and its ProjectFiles lock were regenerated through the approved owner package-resolution workflow to version 10.0.16 after hosted locked restore reported NU1903. Original candidate history and unrelated full-tree changes remain omitted. The package correction is traceable to hosted run 49323160759 and its reviewed proposal artifact.",
   "selectedInputCount": 101,
   "inputs": [
     {
@@ -16,8 +16,8 @@
     {
       "path": "DungeonStudio/Directory.Packages.props",
       "bytes": 698,
-      "sha256": "e6ad2547cd5fa657dc27842691073c0a891de981728bb2f611e76efc9dbecf51",
-      "gitBlobSha1": "1f151cce3b330c3af55134fc2e39947464edda5e"
+      "sha256": "583b73bc104bf401f5e03b05c33dab06f1219d49dd53d2ac1fda6bc96546ffca",
+      "gitBlobSha1": "b44d8667e4009e451710b192b688284033b9b85e"
     },
     {
       "path": "DungeonStudio/DungeonStudio.sln",
@@ -202,8 +202,8 @@
     {
       "path": "DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json",
       "bytes": 2675,
-      "sha256": "f3f374a8b794b76dca92bc4da4c500a15a7d8cb248f47e4b5a025a98e3c202b0",
-      "gitBlobSha1": "f2f13c743efb03433eb4e42b2bed408297934576"
+      "sha256": "52b69972ad5c3e6eacfaa16e3f8ba454363cb858f1cb0aa7a61e5aad95912f17",
+      "gitBlobSha1": "30fee69cc1124ace15b08e36d91176c6331c3b39"
     },
     {
       "path": "DungeonStudio/src/Dungeon.Studio/App.cs",
@@ -613,5 +613,19 @@
       "sha256": "8d84b21d9bedd16f93b526ec5aa5d9b49b034646d5463195d58ba4617420bc1f",
       "gitBlobSha1": "0f43b377473b7cba5cfb89d3387392ddc54237b4"
     }
-  ]
+  ],
+  "packageCorrection": {
+    "schema": "dungeon-locked-package-correction/v1",
+    "package": "System.Text.Json",
+    "resolvedVersion": "10.0.16",
+    "priorSourceSnapshot": "36143217f65935db2caba3f20e6219777c00804f",
+    "packageResolutionRun": "49323160759",
+    "proposalArtifactId": "16771847514",
+    "proposalPatchSha256": "9d6e695522e943a6a92e7d4c33a76c89d1ba60292d8fdc51304b6054d844a98c",
+    "infrastructureReviewCommit": "71accdef8eaf21ea015d6f91f7771e09fe71e96c",
+    "updatedInputs": [
+      "DungeonStudio/Directory.Packages.props",
+      "DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json"
+    ]
+  }
 }
