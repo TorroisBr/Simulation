@@ -1,8 +1,8 @@
 # Simulation Release Orchestrator — current status
 
-**Updated:** 2026-12-13  
+**Updated:** 2026-12-14  
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.  
-**Status:** One public GitHub-hosted City Studio development workflow ran on the dedicated pilot branch. Locked restore passed; Release build failed on a source nullable-analysis error; focused tests did not execute. This run is development feedback only and does not establish acceptance or promotion.
+**Status:** A second hosted City Studio run passed locked restore and Release build, then exposed five real focused-test failures (20 passed, 5 failed). A separately reviewed frozen-baseline reference-capture workflow is ready locally but has not been published because Windows denied Git Credential Manager before any remote write. This is development feedback only; acceptance and promotion remain separate.
 
 ## Execution policy and SDK handoff
 
@@ -55,3 +55,26 @@ No promotion, formal closure or commercial distribution is authorized by this st
 - **Build:** Release solution build exited 1 with source diagnostic `CS8604` at `CityStudio/tests/City.Tests/CityAuthoringTests.cs:122:75`: nullable `created.Snapshot` is passed to the non-null `current` parameter of `DeleteDistrict`. The build used warnings-as-errors and reported zero warnings plus one error.
 - **Tests/result artifact:** focused City authoring/codec test stage was skipped because build failed. No test case ran, no TRX was produced, and no artifact was uploaded. Do not report a test count or PASS. No retry or product-source edit was made.
 - **Disposition:** this is a genuine test-source nullability compile finding, not a workflow-configuration failure. Simulation UI has been notified to reconcile it in the City product work. The independent City v1 fixed references for seeds 21 and 42 remain open; formal/native acceptance, promotion, and release remain separate.
+
+
+## Current checkpoint — 2026-12-14
+
+### City Studio hosted development run
+
+- **Run:** [GitHub Actions run 49199975258](https://github.com/TorroisBr/Simulation/actions/runs/49199975258), workflow commit `b7f28d933c28ac21d1b7d17cd13ca6429a7f72cc`, exact product source `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b` (one test-only nullability correction over the earlier source).
+- Source binding, SDK 10.0.404 selection, locked restore, and Release build passed; build reported 0 warnings and 0 errors.
+- Focused tests failed with native exit 1. Original TRX summary: **25 total, 20 passed, 5 failed, 0 not executed**; all 25 result rows reconcile. The failures are two City v1 compatibility issues (missing authoring-base mismatch validation and final-newline byte differences for seeds 0/-1) and two canonical codec digest mismatches (empty-profile and nonempty-Unicode vectors; the latter failure row is one test). No tests were skipped. The City owner is triaging these observed failures; no rerun is claimed.
+- Artifact `city-studio2-authoring-codec-trx-49199975258` (artifact 16712430632), 5,466 bytes, SHA-256 `ced0bc40ac3066073e145f3b7ed3e76672b5772200360facd9cfe8183c0c42c4`, retained for 7 days. The run is development feedback, not product acceptance.
+
+### Frozen City v1 baseline-reference capture
+
+- The frozen baseline contains no committed fixed files for seeds 21 or 42. The independent capture workflow is prepared on isolated branch `codex/ci/city-v1-baseline-reference-capture-20261214`, candidate commit `0abf137efeccfc68cc1a0a5486876a4f2f858c7d`, based on the exact approved baseline source.
+- The workflow and baseline-only test procedure passed exact-tip review from Architecture General, Infrastructure, and the City owner. The workflow gates artifact upload on successful generation and validation, requires both expected files, and records full-file lengths/SHA-256 plus source, workflow, SDK, command, TRX and run identities. Static diff and workflow-script parse checks passed. No baseline generator, SDK, build, test, or Actions run has occurred.
+- Publication did not start: the documented noninteractive Git Credential Manager preflight failed when Windows denied the helper process. No remote branch was created and no alternate publication route was used. The reviewed candidate is preserved. The already approved hosted capture can proceed once normal documented Git Credential Manager process launch is available; no new execution authorization is requested.
+
+### Hosted CI expansion and source-publication boundary
+
+- Public Actions cannot currently resolve the exact local-only Dungeon D1, Atlas CW-5, or Core CW-2 commits (GitHub returned “No commit found for SHA” for each exact source; the frozen Core baseline is likewise absent). No workflows were created for these tracks, and no source or protected evidence was published.
+- The product owners’ existing local candidate restrictions remain in force. To use public Actions for any of these tracks, the owner must explicitly authorize publishing that track’s exact candidate **and the cumulative source history it requires** to the public repository. Without that decision, retain the source as local-only and use the consumer’s authorized local route when its environment prerequisites are ready. Native acceptance and production Host/Atlas pairing remain separate.
+
+No main/canonical promotion, commercial publication, product acceptance, or additional track authorization is implied by this checkpoint.
