@@ -1,8 +1,8 @@
 # Simulation Release Orchestrator — current status
 
-**Updated:** 2026-12-14 15:08 UTC
+**Updated:** 2026-12-14 15:25 UTC
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
-**Status:** Hosted CI is producing useful feedback. City tests remain failing, CW-2 has now reached locked restore and exposed a compiler error, Dungeon restore is blocked by package audit errors, and Atlas stopped before SDK setup. These results are development feedback, not promotion or formal acceptance.
+**Status:** Hosted CI is producing useful feedback. City tests remain failing, CW-2 build passes but in-process Lab acceptance stops before genesis at scratch acquisition, Dungeon restore is blocked by package audit errors, and Atlas stopped before SDK setup. These results are development feedback, not promotion or formal acceptance.
 
 ## Development CI
 
@@ -17,8 +17,8 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 ### Connected World CW-2
 
 - Initial hosted attempt [49307925193](https://github.com/TorroisBr/Simulation/actions/runs/49307925193) failed the manifest checkout-byte preflight; SDK, restore, build, and Lab acceptance were skipped.
-- The one-line workflow correction was published as [7a885624](https://github.com/TorroisBr/Simulation/commit/7a8856241e515e4e6581f1dea94537406cc6ac54). Release verified that its hash matches the exact committed LF manifest bytes. The corrected run [49309334768](https://github.com/TorroisBr/Simulation/actions/runs/49309334768) passed source binding, SDK 10.0.404 selection, and locked win-x64 restore.
-- Release build then failed with CS1026, “) expected,” at ConnectedWorldProfileAcceptance.cs:410:94. The in-process Lab acceptance was skipped; no acceptance test ran. Core has been asked to correct the source from this compiler finding. Core.Tests, Host, Atlas, and Unity were not run.
+- The one-line workflow correction was published as [7a885624](https://github.com/TorroisBr/Simulation/commit/7a8856241e515e4e6581f1dea94537406cc6ac54). Release verified its hash against the exact committed LF manifest bytes. The next run [49309334768](https://github.com/TorroisBr/Simulation/actions/runs/49309334768) passed source binding, SDK 10.0.404 selection, and locked win-x64 restore, then exposed CS1026 at ConnectedWorldProfileAcceptance.cs:410:94.
+- Core corrected the source and run [49319090756](https://github.com/TorroisBr/Simulation/actions/runs/49319090756) passed source binding, SDK selection, locked restore, and Release build. In-process Lab acceptance exited 1 with connected-sequence-1-scratch-create before genesis or any simulated boundary. This is a pre-genesis scratch-acquisition/lease failure; exact inner helper stage and Windows error remain unknown because the acceptance caller discards the helper failure detail. Core has been asked for a diagnostic-only successor that reports a fixed failure stage and numeric native error without paths or ACL data. No topology/genesis defect is established. Core.Tests, Host/Atlas, Unity, and product UI were not run.
 
 ### Dungeon Studio
 
@@ -32,7 +32,7 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 
 ## Product and architecture checkpoints
 
-- **CW-2:** Core continues the accepted topology implementation correction. Hosted restore is now proven on its exact bounded source snapshot; the latest Release build exposed the compiler error above. Source review and in-process Lab acceptance remain separate and incomplete.
+- **CW-2:** Core continues the accepted topology implementation correction. The bounded hosted restore and Release build now pass; in-process Lab acceptance is blocked before genesis by scratch acquisition. The exact helper failure stage/native error remains unknown, so topology/genesis behavior is not implicated. Core is preparing path-free diagnostic propagation before another bounded run.
 - **CW-3/CW-5 population:** Core producer source review and Atlas consumer Architecture Lab exact-tip review are PASS. Consumer builds/tests remain NOT_RUN; production Host response and paired Atlas consumption remain UNVERIFIED.
 - **City Studio 2:** pure domain/codec work remains separate from the five observed hosted failures. Save/recovery design and disk persistence are separate scope.
 - **Host V4 / Atlas V3:** exact-tip static Architecture review is PASS; executable tooling qualification remains UNVERIFIED.
@@ -40,7 +40,7 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 
 ## Next actions
 
-1. Core: correct the observed compiler error, preserve the failed run, and update the bounded public CI snapshot for the new exact source before another hosted build.
+1. Core: add path-free inner scratch failure-stage/native-error reporting, preserve the failed run, then use one bounded hosted diagnostic iteration after exact source-binding review.
 2. City: triage the five test failures and have the independent reviewer assess the frozen-baseline references before adopting them into golden tests.
 3. Dungeon: fix the lock-resolution workflow review findings; after exact-tip review, generate and review the complete lock diff, then run the single authorized full D1 CI workflow after disclosure preflight.
 4. Atlas: resolve source checkout binding and commit-metadata handling before any further CI branch write; keep production pairing separate.
