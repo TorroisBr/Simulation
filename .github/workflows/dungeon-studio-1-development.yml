@@ -1,0 +1,298 @@
+name: Dungeon Studio 1 development validation
+
+on:
+  push:
+    branches:
+      - codex/ci/dungeon-d1-development-snapshot-20261214
+
+permissions:
+  contents: read
+
+jobs:
+  dungeon-studio-1:
+    name: Dungeon Studio 1 (.NET 10.0.404)
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: DungeonStudio
+    steps:
+      - name: Checkout isolated source snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+
+      - name: Bind workflow and source snapshot
+        id: source
+        working-directory: .
+        env:
+          EXPECTED_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
+          EXPECTED_SOURCE_TREE: d1cc24673692033d08afc6544d894a8d5ebc23f3
+          EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
+          EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
+          EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
+          EXPECTED_MANIFEST_SHA256: d54d969d8812c414aedfad33c758732979cb45315d486e4c50ef4be98f1e2fca
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF -cne 'refs/heads/codex/ci/dungeon-d1-development-snapshot-20261214') { throw 'The workflow is running from an unexpected CI branch.' }
+
+          function Get-GitBlobSha256([string]$ObjectSpec) {
+            $startInfo = [System.Diagnostics.ProcessStartInfo]::new()
+            $startInfo.FileName = 'git'
+            $startInfo.WorkingDirectory = $env:GITHUB_WORKSPACE
+            $startInfo.UseShellExecute = $false
+            $startInfo.RedirectStandardOutput = $true
+            $startInfo.RedirectStandardError = $true
+            $null = $startInfo.ArgumentList.Add('cat-file')
+            $null = $startInfo.ArgumentList.Add('blob')
+            $null = $startInfo.ArgumentList.Add($ObjectSpec)
+            $process = [System.Diagnostics.Process]::new()
+            $process.StartInfo = $startInfo
+            try {
+              if (-not $process.Start()) { throw 'git cat-file did not start.' }
+              $stderrTask = $process.StandardError.ReadToEndAsync()
+              $sha = [System.Security.Cryptography.SHA256]::Create()
+              try { $digest = $sha.ComputeHash($process.StandardOutput.BaseStream) }
+              finally { $sha.Dispose() }
+              $process.WaitForExit()
+              $stderr = $stderrTask.GetAwaiter().GetResult()
+              if ($process.ExitCode -ne 0) { throw "git cat-file failed: $stderr" }
+              return [System.BitConverter]::ToString($digest).Replace('-', '').ToLowerInvariant()
+            }
+            finally { $process.Dispose() }
+          }
+
+          $workflowCommit = $env:GITHUB_SHA
+          $parent = (git rev-parse "$workflowCommit^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $parent -ne $env:EXPECTED_SOURCE_COMMIT) { throw 'The workflow commit is not directly based on the reviewed source snapshot.' }
+          $sourceTree = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT)^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0 -or $sourceTree -ne $env:EXPECTED_SOURCE_TREE) { throw 'The source snapshot tree does not match the reviewed identity.' }
+
+          $workflowChanges = @(git diff --no-renames --name-status $env:EXPECTED_SOURCE_COMMIT $workflowCommit)
+          if ($LASTEXITCODE -ne 0 -or $workflowChanges.Count -ne 1 -or $workflowChanges[0] -cne "A`t.github/workflows/dungeon-studio-1-development.yml") { throw 'The workflow commit must add only this workflow file.' }
+
+          $manifestPath = '.ci/source-bindings/dungeon-d1-f46-inputs.json'
+          $manifestBlob = (git rev-parse "$($env:EXPECTED_SOURCE_COMMIT):$manifestPath").Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'The source binding manifest is missing.' }
+          $manifestLength = [int64](git cat-file -s "$($env:EXPECTED_SOURCE_COMMIT):$manifestPath")
+          if ($LASTEXITCODE -ne 0) { throw 'The source binding manifest cannot be read.' }
+          $manifestHash = Get-GitBlobSha256 "$($env:EXPECTED_SOURCE_COMMIT):$manifestPath"
+          if ($manifestHash -cne $env:EXPECTED_MANIFEST_SHA256) { throw 'The Git source binding manifest SHA-256 does not match the reviewed value.' }
+          $manifestPathOnDisk = Join-Path $env:GITHUB_WORKSPACE $manifestPath
+          $manifest = Get-Content -LiteralPath $manifestPathOnDisk -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'simulation-ci-source-snapshot/v1' -or $manifest.sourceCandidateCommit -cne $env:EXPECTED_ORIGINAL_CANDIDATE -or $manifest.sourceCandidateTree -cne $env:EXPECTED_ORIGINAL_TREE -or $manifest.publicBaseCommit -cne $env:EXPECTED_PUBLIC_BASE -or $manifest.selectedInputCount -ne 101 -or $manifest.inputs.Count -ne 101) { throw 'The source binding manifest fields do not match the reviewed snapshot.' }
+
+          $expectedPaths = @($manifest.inputs | ForEach-Object { $_.path }) + $manifestPath
+          $expectedPaths = @($expectedPaths | Sort-Object -Unique)
+          $actualChanges = @(git diff --no-renames --name-status $env:EXPECTED_PUBLIC_BASE $env:EXPECTED_SOURCE_COMMIT)
+          if ($LASTEXITCODE -ne 0 -or $actualChanges.Count -ne $expectedPaths.Count) { throw 'The source snapshot path count differs from the manifest.' }
+          $actualPaths = @()
+          foreach ($change in $actualChanges) {
+            $parts = $change -split "`t", 2
+            if ($parts.Count -ne 2 -or $parts[0] -cne 'A') { throw "The sanitized snapshot contains a non-additive change: $change" }
+            $actualPaths += $parts[1]
+          }
+          $actualPaths = @($actualPaths | Sort-Object -Unique)
+          if ([string]::Join("`n", $actualPaths) -cne [string]::Join("`n", $expectedPaths)) { throw 'The source snapshot paths differ from the manifest.' }
+
+          foreach ($input in $manifest.inputs) {
+            $objectSpec = "$($env:EXPECTED_SOURCE_COMMIT):$($input.path)"
+            $actualBlob = (git rev-parse $objectSpec).Trim()
+            if ($LASTEXITCODE -ne 0 -or $actualBlob -cne $input.gitBlobSha1) { throw "Git blob identity mismatch for $($input.path)." }
+            $actualBytes = [int64](git cat-file -s $objectSpec)
+            if ($LASTEXITCODE -ne 0 -or $actualBytes -ne [int64]$input.bytes) { throw "Git blob byte-length mismatch for $($input.path)." }
+          }
+
+          $runDirectoryName = "dungeon-d1-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $evidenceRoot = Join-Path $env:RUNNER_TEMP $runDirectoryName
+          if (Test-Path -LiteralPath $evidenceRoot) { throw 'The run-specific evidence directory already exists.' }
+          New-Item -ItemType Directory -Path $evidenceRoot | Out-Null
+          "D1_EVIDENCE_ROOT=$evidenceRoot" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "source_commit=$($env:EXPECTED_SOURCE_COMMIT)" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "source_tree=$sourceTree" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "manifest_git_blob=$manifestBlob" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "manifest_bytes=$manifestLength" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Original product candidate: $($env:EXPECTED_ORIGINAL_CANDIDATE) / $($env:EXPECTED_ORIGINAL_TREE)"
+          Write-Host "Public input snapshot: $($env:EXPECTED_SOURCE_COMMIT) / $sourceTree"
+          Write-Host "Workflow commit: $workflowCommit"
+          Write-Host "Source manifest: Git blob $manifestBlob; $manifestLength bytes; SHA-256 $manifestHash"
+          Write-Host "Selected candidate inputs: $($manifest.inputs.Count); full source path closure: $($actualPaths.Count)"
+          Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
+          @"
+          ## Dungeon Studio 1 development validation
+
+          This job validates a public-base input snapshot of f46eb51ef75b2ce21c835e93e7defbe19913ec64. The snapshot contains the exact Git blobs for the manifest-listed DungeonStudio and SharedDesktopUi inputs and omits the original candidate history and unrelated repository changes. It is not the original full candidate commit/tree.
+
+          - Original candidate/tree: $($env:EXPECTED_ORIGINAL_CANDIDATE) / $($env:EXPECTED_ORIGINAL_TREE)
+          - Snapshot source/tree: $($env:EXPECTED_SOURCE_COMMIT) / $sourceTree
+          - Workflow commit: $workflowCommit
+          - Input manifest SHA-256: $manifestHash
+          - Selected source inputs: $($manifest.inputs.Count)
+          - Runner: windows-2022 / $env:RUNNER_ARCH / image $env:ImageVersion
+          "@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+      - name: Select the pinned Dungeon SDK
+        id: sdk
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: DungeonStudio/global.json
+          architecture: x64
+
+      - name: Verify selected SDK
+        id: sdk-check
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $versionOutput = (& dotnet --version 2>&1 | Tee-Object -FilePath (Join-Path $env:D1_EVIDENCE_ROOT 'sdk-version.log'))
+          $exitCode = $LASTEXITCODE
+          $selectedSdk = ($versionOutput | Out-String).Trim()
+          "native_exit=$exitCode" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "version=$selectedSdk" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Selected .NET SDK: $selectedSdk; native exit: $exitCode"
+          if ($exitCode -ne 0) { exit $exitCode }
+          if ($selectedSdk -ne '10.0.404') { throw "Expected SDK 10.0.404, selected $selectedSdk." }
+
+      - name: Restore locked solution
+        id: restore
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet restore .\DungeonStudio.sln --locked-mode 2>&1 | Tee-Object -FilePath (Join-Path $env:D1_EVIDENCE_ROOT 'restore.log')
+          $exitCode = $LASTEXITCODE
+          "native_exit=$exitCode" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Restore native exit: $exitCode"
+          if ($exitCode -ne 0) { exit $exitCode }
+
+      - name: Build Release without restore
+        id: build
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet build .\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false 2>&1 | Tee-Object -FilePath (Join-Path $env:D1_EVIDENCE_ROOT 'build.log')
+          $exitCode = $LASTEXITCODE
+          "native_exit=$exitCode" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Build native exit: $exitCode"
+          if ($exitCode -ne 0) { exit $exitCode }
+
+      - name: Run the full Headless suite without build or restore
+        id: test
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $resultsDirectory = Join-Path $env:D1_EVIDENCE_ROOT 'results'
+          if (Test-Path -LiteralPath $resultsDirectory) { throw 'The run-specific TRX directory already exists.' }
+          New-Item -ItemType Directory -Path $resultsDirectory | Out-Null
+          dotnet test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false --logger 'trx;LogFileName=Dungeon.Studio.Tests.trx' --results-directory $resultsDirectory 2>&1 | Tee-Object -FilePath (Join-Path $env:D1_EVIDENCE_ROOT 'headless.log')
+          $exitCode = $LASTEXITCODE
+          "native_exit=$exitCode" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "results_directory=$resultsDirectory" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Headless native exit: $exitCode"
+          if ($exitCode -ne 0) { exit $exitCode }
+
+      - name: Reconcile complete TRX outcomes
+        if: always() && steps.test.outcome != 'skipped'
+        id: trx
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $trxPath = Join-Path $env:D1_EVIDENCE_ROOT 'results\Dungeon.Studio.Tests.trx'
+          if (-not (Test-Path -LiteralPath $trxPath -PathType Leaf)) { throw 'The Headless process did not produce its original TRX.' }
+          $trx = [System.Xml.XmlDocument]::new()
+          $trx.Load($trxPath)
+          $summaries = $trx.SelectNodes("//*[local-name()='ResultSummary']")
+          $counterNodes = $trx.SelectNodes("//*[local-name()='Counters']")
+          $rows = @($trx.SelectNodes("//*[local-name()='UnitTestResult']"))
+          if ($summaries.Count -ne 1 -or $counterNodes.Count -ne 1) { throw 'The TRX summary structure is missing or ambiguous.' }
+          $counterNode = $counterNodes[0]
+          $counterNames = @('total','executed','passed','failed','error','timeout','aborted','inconclusive','passedButRunAborted','notRunnable','notExecuted','disconnected','warning')
+          $counters = [ordered]@{}
+          foreach ($name in $counterNames) {
+            $raw = $counterNode.GetAttribute($name)
+            if ([string]::IsNullOrWhiteSpace($raw) -or $raw -notmatch '^\d+$') { throw "The TRX counter '$name' is missing or invalid." }
+            $counters[$name] = [int]$raw
+          }
+          $outcomes = [ordered]@{}
+          foreach ($row in $rows) {
+            $outcome = $row.GetAttribute('outcome')
+            if ([string]::IsNullOrWhiteSpace($outcome)) { throw 'A TRX UnitTestResult has no outcome.' }
+            if (-not $outcomes.Contains($outcome)) { $outcomes[$outcome] = 0 }
+            $outcomes[$outcome]++
+          }
+          $passedRows = if ($outcomes.Contains('Passed')) { [int]$outcomes['Passed'] } else { 0 }
+          $failedRows = if ($outcomes.Contains('Failed')) { [int]$outcomes['Failed'] } else { 0 }
+          $notExecutedRows = if ($outcomes.Contains('NotExecuted')) { [int]$outcomes['NotExecuted'] } else { 0 }
+          if ($rows.Count -ne $counters.total -or $passedRows -ne $counters.passed -or $failedRows -ne $counters.failed -or $notExecutedRows -ne $counters.notExecuted) { throw 'TRX result rows do not reconcile with total, passed, failed, and notExecuted counters.' }
+          if ($counters.total -le 0) { throw 'The Headless run discovered no tests.' }
+
+          $summary = [ordered]@{
+            schema = 'dungeon-studio-headless-trx-summary/v1'
+            trxFile = 'Dungeon.Studio.Tests.trx'
+            trxBytes = (Get-Item -LiteralPath $trxPath).Length
+            trxSha256 = (Get-FileHash -LiteralPath $trxPath -Algorithm SHA256).Hash.ToLowerInvariant()
+            summaryOutcome = $summaries[0].GetAttribute('outcome')
+            counters = $counters
+            resultRows = $rows.Count
+            resultRowsByOutcome = $outcomes
+            nativeExit = '${{ steps.test.outputs.native_exit }}'
+          }
+          $summaryPath = Join-Path $env:D1_EVIDENCE_ROOT 'headless-trx-summary.json'
+          [System.IO.File]::WriteAllText($summaryPath, ($summary | ConvertTo-Json -Depth 8) + "`n", [System.Text.UTF8Encoding]::new($false))
+          Write-Host "TRX summary outcome: $($summary.summaryOutcome)"
+          Write-Host "TRX counters: $($summary.counters | ConvertTo-Json -Compress)"
+          Write-Host "TRX result rows by outcome: $($summary.resultRowsByOutcome | ConvertTo-Json -Compress)"
+          Write-Host "TRX SHA-256: $($summary.trxSha256); bytes: $($summary.trxBytes)"
+          @"
+          ### Headless test results
+
+          - Native exit: $($summary.nativeExit)
+          - TRX summary outcome: $($summary.summaryOutcome)
+          - Counters: $($summary.counters | ConvertTo-Json -Compress)
+          - Result rows by outcome: $($summary.resultRowsByOutcome | ConvertTo-Json -Compress)
+          - TRX SHA-256: $($summary.trxSha256)
+          "@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+      - name: Write execution summary
+        if: always()
+        working-directory: .
+        env:
+          SOURCE_COMMIT: ${{ steps.source.outputs.source_commit }}
+          SOURCE_TREE: ${{ steps.source.outputs.source_tree }}
+          MANIFEST_GIT_BLOB: ${{ steps.source.outputs.manifest_git_blob }}
+          MANIFEST_BYTES: ${{ steps.source.outputs.manifest_bytes }}
+          SDK_VERSION: ${{ steps.sdk-check.outputs.version }}
+          SDK_EXIT: ${{ steps.sdk-check.outputs.native_exit }}
+          RESTORE_EXIT: ${{ steps.restore.outputs.native_exit }}
+          BUILD_EXIT: ${{ steps.build.outputs.native_exit }}
+          TEST_EXIT: ${{ steps.test.outputs.native_exit }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $evidenceRoot = Join-Path $env:RUNNER_TEMP "dungeon-d1-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (-not (Test-Path -LiteralPath $evidenceRoot -PathType Container)) { New-Item -ItemType Directory -Path $evidenceRoot | Out-Null }
+          $workflowCommit = $env:GITHUB_SHA
+          $testSummaryPath = Join-Path $evidenceRoot 'headless-trx-summary.json'
+          $testSummary = if (Test-Path -LiteralPath $testSummaryPath) { Get-Content -Raw -LiteralPath $testSummaryPath | ConvertFrom-Json } else { $null }
+          $report = [ordered]@{
+            schema = 'dungeon-studio-development-run/v1'
+            repository = $env:GITHUB_REPOSITORY
+            workflow = [ordered]@{ name = 'Dungeon Studio 1 development validation'; commit = $workflowCommit; runId = $env:GITHUB_RUN_ID; runAttempt = $env:GITHUB_RUN_ATTEMPT; runUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" }
+            source = [ordered]@{ snapshotCommit = $env:SOURCE_COMMIT; snapshotTree = $env:SOURCE_TREE; inputManifestGitBlob = $env:MANIFEST_GIT_BLOB; inputManifestBytes = $env:MANIFEST_BYTES; originalProductCandidate = 'f46eb51ef75b2ce21c835e93e7defbe19913ec64'; originalProductTree = '8cd8bda93220553d6cfdb0c921eda038e0586e99'; relationship = 'Public-base input snapshot; not the original candidate commit or full tree.' }
+            runner = [ordered]@{ image = 'windows-2022'; imageVersion = $env:ImageVersion; os = $env:RUNNER_OS; architecture = $env:RUNNER_ARCH }
+            sdk = [ordered]@{ requested = '10.0.404'; selected = $env:SDK_VERSION; nativeExit = $env:SDK_EXIT }
+            commands = [ordered]@{
+              restore = [ordered]@{ argv = @('dotnet','restore','.\DungeonStudio.sln','--locked-mode'); nativeExit = if ($env:RESTORE_EXIT) { $env:RESTORE_EXIT } else { 'NOT_STARTED' } }
+              build = [ordered]@{ argv = @('dotnet','build','.\DungeonStudio.sln','--configuration','Release','--no-restore','--verbosity','minimal','-m:1','-nr:false'); nativeExit = if ($env:BUILD_EXIT) { $env:BUILD_EXIT } else { 'NOT_STARTED' } }
+              headless = [ordered]@{ argv = @('dotnet','test','.\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj','--configuration','Release','--no-build','--no-restore','--verbosity','minimal','-m:1','-nr:false','--logger','trx;LogFileName=Dungeon.Studio.Tests.trx','--results-directory','<RUNNER_TEMP run-specific results path>'); nativeExit = if ($env:TEST_EXIT) { $env:TEST_EXIT } else { 'NOT_STARTED' }; trx = $testSummary }
+            }
+            stageOutcomes = [ordered]@{ sdk = '${{ steps.sdk-check.outcome }}'; restore = '${{ steps.restore.outcome }}'; build = '${{ steps.build.outcome }}'; headless = '${{ steps.test.outcome }}'; trxReconciliation = '${{ steps.trx.outcome }}' }
+          }
+          $summaryPath = Join-Path $evidenceRoot 'execution-summary.json'
+          [System.IO.File]::WriteAllText($summaryPath, ($report | ConvertTo-Json -Depth 12) + "`n", [System.Text.UTF8Encoding]::new($false))
+
+      - name: Upload non-sensitive development results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dungeon-studio-1-development-${{ github.run_id }}
+          path: ${{ runner.temp }}\dungeon-d1-${{ github.run_id }}-${{ github.run_attempt }}\
+          if-no-files-found: warn
+          retention-days: 90
