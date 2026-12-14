@@ -1,17 +1,18 @@
 # Simulation General Dispatcher — current status
 
 **Accountable role** · Simulation General Dispatcher  
-**Updated (UTC)** · 2026-12-14 02:31:10 UTC
+**Updated (UTC)** · 2026-12-14 03:26:52 UTC
 
-## Batch SIM-20261213-013
+## Batch SIM-20261214-014
 
 | Message ID | Recipient role | Disposition |
 | --- | --- | --- |
-| `SIM-20261213-013-M01` | Simulation Release Orchestrator | SUBMITTED |
-| `SIM-20261213-013-M02` | Architecture General | SUBMITTED |
-| `SIM-20261213-013-M03` | Orchestrate Simulation | PREVIOUSLY_CONFIRMED |
+| `SIM-20261214-014-M01` | Simulation Release Orchestrator | SUBMITTED |
+| `SIM-20261214-014-M02` | Orchestrate Simulation | SUBMITTED |
+| `SIM-20261214-014-M03` | Dungeon Studio Orchestrator | SUBMITTED |
+| `SIM-20261214-014-M04` | Atlas Orchestrator | SUBMITTED |
 
-**New submissions** · 2  
-**Not submitted in this batch** · 1 (equivalent assignment previously confirmed)
+**New submissions** · 4  
+**Not submitted** · 0
 
-Core already had the CW-2 correction assignment and had answered Release’s checkpoint request. The messaging service confirmed submission of the Release and Architecture handoffs. Recipient processing of those two submissions remains unverified.
+The messaging service confirmed all four submissions. Recipient processing remains unverified.
