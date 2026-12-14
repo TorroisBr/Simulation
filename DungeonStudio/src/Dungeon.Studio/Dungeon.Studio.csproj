@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>DungeonStudio</AssemblyName>
+    <RootNamespace>Dungeon.Studio</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Dungeon.Core\Dungeon.Core.csproj" />
+    <ProjectReference Include="..\Dungeon.ProjectFiles\Dungeon.ProjectFiles.csproj" />
+    <ProjectReference Include="..\..\..\SharedDesktopUi\src\Simulation.Ui.Viewport\Simulation.Ui.Viewport.csproj" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <Content Include="..\..\content\core\**\*">
+      <Link>content\core\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

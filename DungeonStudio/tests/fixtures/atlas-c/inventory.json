@@ -1,0 +1,1269 @@
+{
+  "format": "dungeon.studio.atlas-c-fixture-inventory",
+  "version": 1,
+  "approvedArchitecture": {
+    "commit": "1399777fb04cdead3264ee350e1cdb2a83998baf",
+    "handoffBlob": "ed6efafe05023d38ea87f6a5358d5fa7311d1140",
+    "reviewBlob": "225db583aec31d99e1dd52c8b65b8d991fe99a78"
+  },
+  "pinnedDungeonCommit": "440a85b1b032a9e11be8a487cbd3aad1ba994050",
+  "import": {
+    "mechanism": "exact-source-project-reference",
+    "sdk": "10.0.404",
+    "validationRid": "win-x64",
+    "trees": [
+      {
+        "path": "DungeonStudio/src/Dungeon.Core",
+        "tree": "4cf5413e51626672c12ecbae234012a2c300746a",
+        "action": "import-exact-source",
+        "framework": "netstandard2.1",
+        "assembly": "Dungeon.Core",
+        "assemblyVersion": "1.0.0.0",
+        "files": [
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/AuthoringDocumentValidator.cs",
+            "gitMode": "100644",
+            "blob": "138f05deaaf51733323d6a7c9fbc5b15462f07eb"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/CorridorRouteGeometry.cs",
+            "gitMode": "100644",
+            "blob": "4f692d24a3685d7026eaab0720d6350e8993f2f7"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/DeterministicGeneration.cs",
+            "gitMode": "100644",
+            "blob": "86672c1a78fb929c0640be0ac1715b804855553f"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/DirectPassageRouter.cs",
+            "gitMode": "100644",
+            "blob": "77cff7928f782ecbde38197815bfc51de58ac4fb"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/Dungeon.Core.csproj",
+            "gitMode": "100644",
+            "blob": "f21fcdc83dc9a0995ae49fed234e971db16f5a66"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/DungeonGraphTopology.cs",
+            "gitMode": "100644",
+            "blob": "800b4a7988c58f5c97a8f1a445698776d27bf93a"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/DungeonValidator.cs",
+            "gitMode": "100644",
+            "blob": "e2578e416fa8adb315e48830da5f9e8c826b0d90"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/EditorCommandApplier.cs",
+            "gitMode": "100644",
+            "blob": "a216eed36f32344c68a9e03c2ad99cecab4b76e1"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/EditorSession.cs",
+            "gitMode": "100644",
+            "blob": "71ca9067842d38c3469e8579141a97fa8867dbc5"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/GeometryCommands.cs",
+            "gitMode": "100644",
+            "blob": "1eec71bde40e4002ff3c40192c6140966013f4ca"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/MapScene.cs",
+            "gitMode": "100644",
+            "blob": "1d2d38c94cf222e114f93eab4fa0a82472a000e3"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/Model.cs",
+            "gitMode": "100644",
+            "blob": "0b91077ed1c82c658c035681ecc94b31beba822b"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/NetworkDungeonGenerator.cs",
+            "gitMode": "100644",
+            "blob": "ce7f9465b59e3f02c9d241e2621c13e0a73b7cc1"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/OrthogonalPassageRouter.cs",
+            "gitMode": "100644",
+            "blob": "3d613128530aa6544a10ab5a15d109e2f53e3b6a"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/PolygonGeometry.cs",
+            "gitMode": "100644",
+            "blob": "664e705d4fe230371cf048c3da1b9fad1b99f6dd"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/SpatialNetworkDungeonGenerator.cs",
+            "gitMode": "100644",
+            "blob": "48bc0292e8e4ba8b9be7da159f7f5669c553c180"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/SplineRouteGeometry.cs",
+            "gitMode": "100644",
+            "blob": "8eb03bbbbc07dd9aef7207972623d7c37081dcc2"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.Core/packages.lock.json",
+            "gitMode": "100644",
+            "blob": "261ca670adfe2ece3ace875f6134b21632ad081c"
+          }
+        ]
+      },
+      {
+        "path": "DungeonStudio/src/Dungeon.ProjectFiles",
+        "tree": "a9899b74617b4e89d45bd9041f036bb46b20e0aa",
+        "action": "import-exact-source",
+        "framework": "netstandard2.1",
+        "assembly": "Dungeon.ProjectFiles",
+        "assemblyVersion": "1.0.0.0",
+        "files": [
+          {
+            "path": "DungeonStudio/src/Dungeon.ProjectFiles/AtomicProjectFileStore.cs",
+            "gitMode": "100644",
+            "blob": "747a11af26eb349f33266b97d097095d9c833fe5"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.ProjectFiles/ContentPackLoader.cs",
+            "gitMode": "100644",
+            "blob": "8e2d79adc4f8c6099dfd48ab74a5b0c4e0b2ef75"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.ProjectFiles/Dungeon.ProjectFiles.csproj",
+            "gitMode": "100644",
+            "blob": "458585770244f4edbcaf495d235502af5d82cb15"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.ProjectFiles/ProjectJsonCodec.cs",
+            "gitMode": "100644",
+            "blob": "2995336cb664db031c4a5efa42a58cbb07c8744f"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.ProjectFiles/Properties/AssemblyInfo.cs",
+            "gitMode": "100644",
+            "blob": "76ecf6a487f97e4e44c3787ab227563e0b7722bb"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.ProjectFiles/StudioProjectService.cs",
+            "gitMode": "100644",
+            "blob": "bb9b9c4404a135d467284c4459d5f476fb42b82b"
+          },
+          {
+            "path": "DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json",
+            "gitMode": "100644",
+            "blob": "f2f13c743efb03433eb4e42b2bed408297934576"
+          }
+        ]
+      },
+      {
+        "path": "SharedDesktopUi",
+        "tree": "8f7b204878c1235b1e0c049762daff537407c92b",
+        "action": "reuse-promoted-atlas-tree",
+        "framework": "net10.0",
+        "assembly": "Simulation.Ui.Viewport",
+        "assemblyVersion": "1.0.0.0"
+      }
+    ],
+    "copyExactBuildInputs": [
+      {
+        "path": "DungeonStudio/.gitattributes",
+        "blob": "d8a7ef3586d96d5846d99e5f5c699aafe53dd59d",
+        "sha256": "0a3d16c2ee69d7a62f329a2392600a762ec42da78d3207f9bab509e9a193e6b8",
+        "bytes": 114
+      },
+      {
+        "path": "DungeonStudio/Directory.Build.props",
+        "blob": "43b194b86a7beba75c4c315202234d57c8f0269a",
+        "sha256": "2017bbca8524f043fcd976fbe496e3ad33c84271278dc84b8c923ddb44cc32d9",
+        "bytes": 402
+      },
+      {
+        "path": "DungeonStudio/Directory.Packages.props",
+        "blob": "1f151cce3b330c3af55134fc2e39947464edda5e",
+        "sha256": "e6ad2547cd5fa657dc27842691073c0a891de981728bb2f611e76efc9dbecf51",
+        "bytes": 698
+      },
+      {
+        "path": "DungeonStudio/global.json",
+        "blob": "1f4a1376689ff600b99a16acaeba110dcd8daf0b",
+        "sha256": "1611fd8a78391a91ae11893b73f5eb4ab1ba64787a6d492d025a2ca5767de380",
+        "bytes": 105
+      },
+      {
+        "path": "DungeonStudio/NuGet.Config",
+        "blob": "4d736c19ec5ff475609182bf1152633c566d1458",
+        "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948",
+        "bytes": 217
+      }
+    ],
+    "projectMarkers": [
+      {
+        "path": "DungeonStudio/src/Dungeon.Core/Dungeon.Core.csproj",
+        "blob": "f21fcdc83dc9a0995ae49fed234e971db16f5a66",
+        "sha256": "933ea3b9d859c5da528eaa481f14ad2bf7bfc55937808bbbcdd07709480dd605",
+        "bytes": 317
+      },
+      {
+        "path": "DungeonStudio/src/Dungeon.ProjectFiles/Dungeon.ProjectFiles.csproj",
+        "blob": "458585770244f4edbcaf495d235502af5d82cb15",
+        "sha256": "6507ffefad4540d1c098a897477db13e58104bef8d73c6253caf13519a230969",
+        "bytes": 398
+      },
+      {
+        "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/Simulation.Ui.Viewport.csproj",
+        "blob": "95a7b5807ebb14d00651611cf7237478910dfbec",
+        "sha256": "d7d41e016a139c319804e782832906d5406d9ed435ec00d5f9cfd097889a69ff",
+        "bytes": 341
+      }
+    ],
+    "lockfiles": [
+      {
+        "path": "DungeonStudio/src/Dungeon.Core/packages.lock.json",
+        "blob": "261ca670adfe2ece3ace875f6134b21632ad081c",
+        "sha256": "f30114f448dbad40277d38de6cf0862f9d07fe4ce1cf87bc59edae1f5628b3e9",
+        "bytes": 124
+      },
+      {
+        "path": "DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json",
+        "blob": "f2f13c743efb03433eb4e42b2bed408297934576",
+        "sha256": "f3f374a8b794b76dca92bc4da4c500a15a7d8cb248f47e4b5a025a98e3c202b0",
+        "bytes": 2675
+      },
+      {
+        "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/packages.lock.json",
+        "blob": "0f43b377473b7cba5cfb89d3387392ddc54237b4",
+        "sha256": "8d84b21d9bedd16f93b526ec5aa5d9b49b034646d5463195d58ba4617420bc1f",
+        "bytes": 88
+      }
+    ],
+    "desktopReferences": [
+      "DungeonStudio/src/Dungeon.Core/Dungeon.Core.csproj",
+      "DungeonStudio/src/Dungeon.ProjectFiles/Dungeon.ProjectFiles.csproj"
+    ],
+    "projectFilesDirectPackage": {
+      "id": "System.Text.Json",
+      "version": "10.0.15"
+    },
+    "verifyPromotedViewportBuildInputs": [
+      {
+        "path": "SharedDesktopUi/Directory.Build.props",
+        "blob": "ce1e686c5a5f71c9b17384915ac1940a9bf79dc7"
+      },
+      {
+        "path": "SharedDesktopUi/Directory.Packages.props",
+        "blob": "6f0fce96058bb9251002ca327d81d7d84cf79c6a"
+      },
+      {
+        "path": "SharedDesktopUi/global.json",
+        "blob": "1f4a1376689ff600b99a16acaeba110dcd8daf0b"
+      },
+      {
+        "path": "SharedDesktopUi/NuGet.Config",
+        "blob": "4d736c19ec5ff475609182bf1152633c566d1458"
+      }
+    ]
+  },
+  "validation": {
+    "strictParser": "Dungeon.ProjectFiles.ProjectJsonCodec.ReadAndValidate",
+    "successAdditionalGates": [
+      "document-state-validated",
+      "supported-native-schema-profile",
+      "one-zero-elevation-floor",
+      "admitted-reported-origin",
+      "complete-visible-scene"
+    ],
+    "sceneAuthority": [
+      "Dungeon.Core.DungeonSceneBuilder.Build",
+      "Dungeon.Core.SceneHitTest.RoomAt",
+      "Dungeon.Core.SceneHitTest.PassageCandidatesAt"
+    ],
+    "observedFiles": 20,
+    "freshProcessRuns": 2,
+    "generatorCorpusRequired": false,
+    "atlasExecutableTested": false
+  },
+  "atlasOwnedTests": {
+    "hostVectors": [
+      "oversize-and-growing-stream",
+      "cancel-or-stale-open",
+      "missing-or-unreliable-scene-coverage",
+      "authorial-envelope-original-extension"
+    ],
+    "nativeAcceptance": [
+      "world-camera-selection-comparison-and-focus-preserved",
+      "fit-pan-pointer-zoom-resize",
+      "ui-scale-and-dpi",
+      "keyboard-selection-and-focus",
+      "orthogonal-spline-and-parallel-picking",
+      "rejected-or-cancelled-open-preserves-state",
+      "return-to-world",
+      "source-bytes-unchanged",
+      "offline-win-x64-no-studio-installed-packs-or-sibling-checkout"
+    ]
+  },
+  "fixtures": [
+    {
+      "fixtureId": "broken-reference",
+      "schema": 3,
+      "disposition": "reject",
+      "rejectAt": "strict-codec",
+      "strictCodec": "reject",
+      "sha256": "2eb01287cc77ca36909e5a27256352eba109e89fce8f9c60b3bb10b93b013fdd",
+      "bytes": 3567,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "route.invalid",
+          "Path": "corridors[parallel-upper-footprint].route"
+        },
+        {
+          "Code": "reference.room",
+          "Path": "doors[parallel-lower-door-b].roomId"
+        },
+        {
+          "Code": "reference.room",
+          "Path": "doors[parallel-upper-door-b].roomId"
+        },
+        {
+          "Code": "physical.edge-mismatch",
+          "Path": "corridors[parallel-lower-footprint]"
+        },
+        {
+          "Code": "geometry.false-contact",
+          "Path": "corridors[parallel-lower-footprint]"
+        },
+        {
+          "Code": "physical.edge-mismatch",
+          "Path": "corridors[parallel-upper-footprint]"
+        },
+        {
+          "Code": "geometry.false-contact",
+          "Path": "corridors[parallel-upper-footprint]"
+        },
+        {
+          "Code": "physical.graph-mismatch",
+          "Path": "corridors"
+        },
+        {
+          "Code": "physical.disconnected",
+          "Path": "rooms"
+        },
+        {
+          "Code": "physical.exit-unreachable",
+          "Path": "exitRoomId"
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/broken-reference.dungeon.json",
+      "gitBlob": "6c8954d63b2fc5af9fb0792c1d9200fb92815859",
+      "format": "dungeon.studio.project",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "dangling-room-references"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "conforming-draft",
+      "schema": 5,
+      "disposition": "reject",
+      "rejectAt": "draft-state",
+      "strictCodec": "accept",
+      "sha256": "1f5ef74b001d1f5813e6a435ff1967a681c1e49e7f4d04d923583d5129c1bdf7",
+      "bytes": 16363,
+      "authoringCodec": "accept",
+      "diagnostics": [],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/conforming-draft.dungeon.json",
+      "gitBlob": "67f7c1fa9f41b9d67650856690c4cb1b63d46715",
+      "format": "dungeon.studio.project",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "physically-conforming-spline",
+        "draft"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": [
+        "reject-from-world-and-valid-dungeon"
+      ]
+    },
+    {
+      "fixtureId": "crossing-authorial-envelope",
+      "schema": null,
+      "disposition": "reject",
+      "rejectAt": "native-format",
+      "strictCodec": "reject",
+      "sha256": "669cea9088b4e0aed16cb8a93674e4b38158300f3eb0420cfe997035288919d1",
+      "bytes": 7165,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "project.invalid",
+          "Path": ""
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/crossing-authorial-envelope.dungeon.json",
+      "gitBlob": "77d0fbe0a5faf77bcdf6168fd08fb5a205816d3b",
+      "format": "dungeon.studio.accepted-authoring",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "authorial-envelope",
+        "embedded-crossing-draft",
+        "synthetic-rejection-vector"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "crossing-draft",
+      "schema": 5,
+      "disposition": "reject",
+      "rejectAt": "strict-codec",
+      "strictCodec": "reject",
+      "sha256": "72fd0ca8bbdff4fdc6174d43b526c086f652849f9b8883ded171398847f676d5",
+      "bytes": 4675,
+      "authoringCodec": "accept",
+      "diagnostics": [
+        {
+          "Code": "geometry.corridors-touch",
+          "Path": "corridors"
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/crossing-draft.dungeon.json",
+      "gitBlob": "68fac22779853edaf942e6e18e271b3168611e80",
+      "format": "dungeon.studio.project",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "fixed-corridor-interior-crossing",
+        "draft"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "crossing-validated",
+      "schema": 5,
+      "disposition": "reject",
+      "rejectAt": "strict-codec",
+      "strictCodec": "reject",
+      "sha256": "7aab9e3acc84c9f33bb08bfb17cc3885c67ba94ee628f07027b5148bc51e71c9",
+      "bytes": 4679,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "geometry.corridors-touch",
+          "Path": "corridors"
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/crossing-validated.dungeon.json",
+      "gitBlob": "a267e46b6fce03f955a4c448b730b3586adcc094",
+      "format": "dungeon.studio.project",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "fixed-corridor-interior-crossing",
+        "invalid-validated-claim"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "duplicate-field",
+      "schema": 1,
+      "disposition": "reject",
+      "rejectAt": "strict-codec",
+      "strictCodec": "reject",
+      "sha256": "950d251e6335eef09862c2347a88367fcc4a55e0651cd7865ea7d5a2760efa4c",
+      "bytes": 37,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "project.invalid",
+          "Path": ""
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/duplicate-field.dungeon.json",
+      "gitBlob": "f6eb3202f362dde1bd13adf489607130871cd0fe",
+      "format": null,
+      "geometryProfile": null,
+      "geometryFeatures": [
+        "duplicate-json-property"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "golden-42",
+      "schema": 1,
+      "format": "dungeon.studio.project",
+      "disposition": "accept",
+      "strictCodec": "accept",
+      "sha256": "abbb58fa5f4a0c7ed3eb4acc7051fa1fb296f40261b529bf7a255c8524cd6306",
+      "bytes": 15512,
+      "document": {
+        "ProjectId": "project-v1-4868963db073e0bd9a3cca8f63a3dfaf2b022fc2e9b366cfd553bfc1ac0ea92b",
+        "generatorId": "studio.comb",
+        "generatorVersion": 1,
+        "generationSeed": "42",
+        "EntryRoomId": "room-v1-5c23f0405f04b482fb2a8c88b2a84dfd90a73af5ae62c70ddacd854555153066",
+        "ExitRoomId": "room-v1-758600562d2fc74a0368f0a381c2175ea9bf2a54f0a852f4535e40b8d7e902e9",
+        "floorId": "floor-v1-44d1ba710d8e124d387d47af1c30f1a1528698aa923cd8f2219da7095247c5de",
+        "documentState": "Validated"
+      },
+      "scene": {
+        "rooms": 8,
+        "passages": 7,
+        "doors": 14,
+        "splines": 0,
+        "walls": 60,
+        "labels": 8,
+        "bounds": {
+          "minX": -500,
+          "minY": -2200,
+          "maxX": 8500,
+          "maxY": 2300
+        },
+        "selections": [
+          {
+            "xCm": 0,
+            "yCm": 0,
+            "kind": "room",
+            "id": "room-v1-5c23f0405f04b482fb2a8c88b2a84dfd90a73af5ae62c70ddacd854555153066"
+          }
+        ],
+        "selectedPassages": []
+      },
+      "extra": {
+        "designBlob": "8181fe1e42d9eda54c209b4a061c8a915f083ded"
+      },
+      "sourcePath": "DungeonStudio/tests/Dungeon.Tests/Golden/42.dungeon.json",
+      "gitBlob": "8181fe1e42d9eda54c209b4a061c8a915f083ded",
+      "sourceCommit": "440a85b1b032a9e11be8a487cbd3aad1ba994050",
+      "geometryProfile": "rectangular-single-floor/v1",
+      "geometryFeatures": [
+        "rectangular-rooms",
+        "orthogonal-passages"
+      ],
+      "canonicalSha256": "abbb58fa5f4a0c7ed3eb4acc7051fa1fb296f40261b529bf7a255c8524cd6306",
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": [
+        "open-legacy-from-world"
+      ]
+    },
+    {
+      "fixtureId": "golden-network-branching-42",
+      "schema": 1,
+      "format": "dungeon.studio.project",
+      "disposition": "accept",
+      "strictCodec": "accept",
+      "sha256": "cbc656c13c9d4a8c22bdf0d0d5c411e6c6012a3853a0099ec14bd7431a7549bc",
+      "bytes": 27907,
+      "document": {
+        "ProjectId": "project-v1-09aec9cc51dcb2e30d52d5619216ebe06bb7b2dfaf74297824a23c90ed4f39c4",
+        "generatorId": "studio.network.branching",
+        "generatorVersion": 1,
+        "generationSeed": "42",
+        "EntryRoomId": "room-v1-0398d35a6c962da3c647db18547948a075c5f63621f1e4212c6e9e208d894823",
+        "ExitRoomId": "room-v1-9734888d994cad45a9a9f3e171d867f3e50891303a807bbcfd0d1bec97bb51f8",
+        "floorId": "floor-v1-ab068032b1c878a777c8516f292c1daadc9653b463532d90f0cd32595d9cacfd",
+        "documentState": "Validated"
+      },
+      "scene": {
+        "rooms": 14,
+        "passages": 13,
+        "doors": 26,
+        "splines": 0,
+        "walls": 108,
+        "labels": 14,
+        "bounds": {
+          "minX": -3150,
+          "minY": -3350,
+          "maxX": 3400,
+          "maxY": 3250
+        },
+        "selections": [
+          {
+            "xCm": 1100,
+            "yCm": 800,
+            "kind": "room",
+            "id": "room-v1-0398d35a6c962da3c647db18547948a075c5f63621f1e4212c6e9e208d894823"
+          }
+        ],
+        "selectedPassages": []
+      },
+      "extra": {
+        "designBlob": "58dd2c26a8c58dd3b663b2ff0cade14d3c2a8d18"
+      },
+      "sourcePath": "DungeonStudio/tests/Dungeon.Tests/Golden/Network/Branching-42.dungeon.json",
+      "gitBlob": "58dd2c26a8c58dd3b663b2ff0cade14d3c2a8d18",
+      "sourceCommit": "440a85b1b032a9e11be8a487cbd3aad1ba994050",
+      "geometryProfile": "rectangular-single-floor/v1",
+      "geometryFeatures": [
+        "rectangular-rooms",
+        "orthogonal-passages"
+      ],
+      "canonicalSha256": "cbc656c13c9d4a8c22bdf0d0d5c411e6c6012a3853a0099ec14bd7431a7549bc",
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "golden-network-looped-42",
+      "schema": 1,
+      "format": "dungeon.studio.project",
+      "disposition": "accept",
+      "strictCodec": "accept",
+      "sha256": "fb1eb72b80d03b2b48f0f6e13ae7d02918107323d90abe7cb0187503e41a1488",
+      "bytes": 27380,
+      "document": {
+        "ProjectId": "project-v1-24304114f6fd228b649271530464d060fcbaeb30702952e3447f3f6dd2fb7999",
+        "generatorId": "studio.network.looped",
+        "generatorVersion": 1,
+        "generationSeed": "42",
+        "EntryRoomId": "room-v1-f55dedfe721c17308dbed34b0f98cab4a130897af112f39450e03516ae16a762",
+        "ExitRoomId": "room-v1-bd60570775916e15aaa489d69a712bc546ee809e4533916fb7e3f42ffa6040b8",
+        "floorId": "floor-v1-4baf8d7fe0587773500ac20ac010c9d38cef8efafbf87dcf3022dcefe2a6ebf1",
+        "documentState": "Validated"
+      },
+      "scene": {
+        "rooms": 13,
+        "passages": 13,
+        "doors": 26,
+        "splines": 0,
+        "walls": 104,
+        "labels": 13,
+        "bounds": {
+          "minX": -3150,
+          "minY": -3300,
+          "maxX": 3100,
+          "maxY": 3100
+        },
+        "selections": [
+          {
+            "xCm": 850,
+            "yCm": -1050,
+            "kind": "room",
+            "id": "room-v1-f55dedfe721c17308dbed34b0f98cab4a130897af112f39450e03516ae16a762"
+          }
+        ],
+        "selectedPassages": []
+      },
+      "extra": {
+        "designBlob": "30216dfde82224e2d1341b5be73ce3100bfc29d7"
+      },
+      "sourcePath": "DungeonStudio/tests/Dungeon.Tests/Golden/Network/Looped-42.dungeon.json",
+      "gitBlob": "30216dfde82224e2d1341b5be73ce3100bfc29d7",
+      "sourceCommit": "440a85b1b032a9e11be8a487cbd3aad1ba994050",
+      "geometryProfile": "rectangular-single-floor/v1",
+      "geometryFeatures": [
+        "rectangular-rooms",
+        "orthogonal-passages"
+      ],
+      "canonicalSha256": "fb1eb72b80d03b2b48f0f6e13ae7d02918107323d90abe7cb0187503e41a1488",
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "malformed-json",
+      "schema": null,
+      "disposition": "reject",
+      "rejectAt": "strict-codec",
+      "strictCodec": "reject",
+      "sha256": "956caa87867b12c4ac92ceeb0f812fc3a2a33bf57061cfbae8f3432a91f9375f",
+      "bytes": 18,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "project.invalid",
+          "Path": ""
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/malformed-json.dungeon.json",
+      "gitBlob": "3cf75adbdde23f70241bd076251255161257f6b4",
+      "format": null,
+      "geometryProfile": null,
+      "geometryFeatures": [
+        "truncated-json"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": [
+        "reject-from-world-and-valid-dungeon"
+      ]
+    },
+    {
+      "fixtureId": "malformed-utf8",
+      "schema": null,
+      "disposition": "reject",
+      "rejectAt": "strict-codec",
+      "strictCodec": "reject",
+      "sha256": "0d28ebe34589123af17c66c002f650165ae493dcc2e43e232b122730431da15b",
+      "bytes": 7,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "project.invalid",
+          "Path": ""
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/malformed-utf8.dungeon.json",
+      "gitBlob": "a183ebee0e02f7d0aecbd9eb3d44c845ba6f118c",
+      "format": null,
+      "geometryProfile": null,
+      "geometryFeatures": [
+        "invalid-utf8"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "orthogonal-parallel-wide",
+      "schema": 3,
+      "format": "dungeon.studio.project",
+      "disposition": "accept",
+      "strictCodec": "accept",
+      "sha256": "a36b2ddcdaf3eb39aea39a4b779c825ccdbc6a95b46554b0da7799208778e632",
+      "bytes": 3569,
+      "document": {
+        "ProjectId": "project-v1-4868963db073e0bd9a3cca8f63a3dfaf2b022fc2e9b366cfd553bfc1ac0ea92b",
+        "generatorId": "studio.comb",
+        "generatorVersion": 1,
+        "generationSeed": "42",
+        "EntryRoomId": "parallel-west",
+        "ExitRoomId": "parallel-east",
+        "floorId": "fixture-floor",
+        "documentState": "Validated"
+      },
+      "scene": {
+        "rooms": 2,
+        "passages": 2,
+        "doors": 4,
+        "splines": 0,
+        "walls": 24,
+        "labels": 2,
+        "bounds": {
+          "minX": -998000,
+          "minY": 0,
+          "maxX": 998000,
+          "maxY": 4000
+        },
+        "selections": [
+          {
+            "xCm": -997600,
+            "yCm": 1600,
+            "kind": "room",
+            "id": "parallel-west"
+          },
+          {
+            "xCm": 997600,
+            "yCm": 1600,
+            "kind": "room",
+            "id": "parallel-east"
+          },
+          {
+            "xCm": 0,
+            "yCm": 500,
+            "kind": "passage",
+            "id": "parallel-lower"
+          },
+          {
+            "xCm": 0,
+            "yCm": 2900,
+            "kind": "passage",
+            "id": "parallel-upper"
+          }
+        ],
+        "selectedPassages": [
+          {
+            "connectionId": "parallel-lower",
+            "FromRoomId": "parallel-east",
+            "ToRoomId": "parallel-west",
+            "corridorId": "parallel-lower-footprint",
+            "routeMode": "Fixed",
+            "doors": [
+              {
+                "id": "parallel-lower-door-a",
+                "roomId": "parallel-west",
+                "a": {
+                  "X": -997000,
+                  "Y": 400
+                },
+                "b": {
+                  "X": -997000,
+                  "Y": 600
+                }
+              },
+              {
+                "id": "parallel-lower-door-b",
+                "roomId": "parallel-east",
+                "a": {
+                  "X": 997000,
+                  "Y": 400
+                },
+                "b": {
+                  "X": 997000,
+                  "Y": 600
+                }
+              }
+            ]
+          },
+          {
+            "connectionId": "parallel-upper",
+            "FromRoomId": "parallel-east",
+            "ToRoomId": "parallel-west",
+            "corridorId": "parallel-upper-footprint",
+            "routeMode": "Manual",
+            "doors": [
+              {
+                "id": "parallel-upper-door-a",
+                "roomId": "parallel-west",
+                "a": {
+                  "X": -997000,
+                  "Y": 2300
+                },
+                "b": {
+                  "X": -997000,
+                  "Y": 2500
+                }
+              },
+              {
+                "id": "parallel-upper-door-b",
+                "roomId": "parallel-east",
+                "a": {
+                  "X": 997000,
+                  "Y": 2800
+                },
+                "b": {
+                  "X": 997000,
+                  "Y": 3000
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "extra": {
+        "minimumVisibleWidthCm": 1996000,
+        "sameEndpoints": [
+          "parallel-lower",
+          "parallel-upper"
+        ]
+      },
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json",
+      "gitBlob": "dff703bbe345ce40d22108c5147dd91369b8c79a",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "manual-orthogonal-two-bends",
+        "parallel-connections",
+        "wide-visible-extent"
+      ],
+      "canonicalSha256": "a36b2ddcdaf3eb39aea39a4b779c825ccdbc6a95b46554b0da7799208778e632",
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": [
+        "fit-wide-footprint",
+        "inspect-orthogonal",
+        "select-parallel-passages-by-id"
+      ]
+    },
+    {
+      "fixtureId": "spatial-branching-42",
+      "schema": 2,
+      "format": "dungeon.studio.project",
+      "disposition": "accept",
+      "strictCodec": "accept",
+      "sha256": "692682955f16dcf31040920c5abb9665cb4f239174f5fac34da62156bdb60d40",
+      "bytes": 26205,
+      "document": {
+        "ProjectId": "project-v1-ce0e2e0226d64cc710d965d823590d6d0d9cc6b2b86288fc7921e1611bea6db1",
+        "generatorId": "studio.network.branching",
+        "generatorVersion": 2,
+        "generationSeed": "42",
+        "EntryRoomId": "room-v1-1a12c0e1e31b9f8b18f10d8413610c8cd848b88cd6bffd94688bb487f84a4b33",
+        "ExitRoomId": "room-v1-9c2e00fb7bb106eecc909763bbcc92390044ae4c20cfd6c801d25c31fb4728c9",
+        "floorId": "floor-v1-8484142ed3055c70450df7db436ba7d9272bf70141f799b7f19d9c7b3113f139",
+        "documentState": "Validated"
+      },
+      "scene": {
+        "rooms": 13,
+        "passages": 12,
+        "doors": 24,
+        "splines": 0,
+        "walls": 112,
+        "labels": 13,
+        "bounds": {
+          "minX": 3100,
+          "minY": 3950,
+          "maxX": 16925,
+          "maxY": 13750
+        },
+        "selections": [
+          {
+            "xCm": 7450,
+            "yCm": 8250,
+            "kind": "room",
+            "id": "room-v1-1a12c0e1e31b9f8b18f10d8413610c8cd848b88cd6bffd94688bb487f84a4b33"
+          }
+        ],
+        "selectedPassages": []
+      },
+      "extra": {
+        "polygonRooms": 4
+      },
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/spatial-branching-42.dungeon.json",
+      "gitBlob": "1492324fa77517cf6059653be9c8abac31002c86",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "simple-polygon-rooms",
+        "orthogonal-passages",
+        "spatial-v2-branching"
+      ],
+      "canonicalSha256": "692682955f16dcf31040920c5abb9665cb4f239174f5fac34da62156bdb60d40",
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "spatial-looped-42",
+      "schema": 2,
+      "format": "dungeon.studio.project",
+      "disposition": "accept",
+      "strictCodec": "accept",
+      "sha256": "ab02400e6cc6762b1fdd7031b41669ba8b199f3fd7567804f3aa5ddc2dcf7fd5",
+      "bytes": 34102,
+      "document": {
+        "ProjectId": "project-v1-7cdf41adcaefa84186cf6db7aacd7465a6805c09d704a0d9109de9f67125572e",
+        "generatorId": "studio.network.looped",
+        "generatorVersion": 2,
+        "generationSeed": "42",
+        "EntryRoomId": "room-v1-c6284f43d428e64d8e36ebd415544ac20a52a80446c495c4d5f2316871a8081b",
+        "ExitRoomId": "room-v1-d1de4575f38e56e8904fab4934b6a97a5d959626c6cf7ddda6753296ab5dd8f0",
+        "floorId": "floor-v1-4f8fa28a9bfd95ec77f3b2891eb5ac2458a7c0a00c797e117587127d493d178e",
+        "documentState": "Validated"
+      },
+      "scene": {
+        "rooms": 16,
+        "passages": 16,
+        "doors": 32,
+        "splines": 0,
+        "walls": 144,
+        "labels": 16,
+        "bounds": {
+          "minX": -23350,
+          "minY": -2550,
+          "maxX": -7500,
+          "maxY": 6550
+        },
+        "selections": [
+          {
+            "xCm": -18525,
+            "yCm": 5275,
+            "kind": "room",
+            "id": "room-v1-8a5a894cb86fb44583eac7e90bc41d0cd81d1c0d2857a81be4a8fc5cba06227d"
+          }
+        ],
+        "selectedPassages": []
+      },
+      "extra": {
+        "polygonRooms": 2
+      },
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/spatial-looped-42.dungeon.json",
+      "gitBlob": "ed6bdd4c7fe75dabf1dff0f0215ac25eec7fab89",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "simple-polygon-rooms",
+        "orthogonal-passages",
+        "spatial-v2-looped"
+      ],
+      "canonicalSha256": "ab02400e6cc6762b1fdd7031b41669ba8b199f3fd7567804f3aa5ddc2dcf7fd5",
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "spline-schema4",
+      "schema": 4,
+      "format": "dungeon.studio.project",
+      "disposition": "accept",
+      "strictCodec": "accept",
+      "sha256": "deced6c03e9c4d00f184329bdb9607f76f8035c869f1acecfc23535f5b4f92b5",
+      "bytes": 16367,
+      "document": {
+        "ProjectId": "project-v1-4868963db073e0bd9a3cca8f63a3dfaf2b022fc2e9b366cfd553bfc1ac0ea92b",
+        "generatorId": "studio.comb",
+        "generatorVersion": 1,
+        "generationSeed": "42",
+        "EntryRoomId": "room-v1-5c23f0405f04b482fb2a8c88b2a84dfd90a73af5ae62c70ddacd854555153066",
+        "ExitRoomId": "room-v1-758600562d2fc74a0368f0a381c2175ea9bf2a54f0a852f4535e40b8d7e902e9",
+        "floorId": "floor-v1-44d1ba710d8e124d387d47af1c30f1a1528698aa923cd8f2219da7095247c5de",
+        "documentState": "Validated"
+      },
+      "scene": {
+        "rooms": 8,
+        "passages": 7,
+        "doors": 14,
+        "splines": 1,
+        "walls": 86,
+        "labels": 8,
+        "bounds": {
+          "minX": -500,
+          "minY": -2200,
+          "maxX": 8500,
+          "maxY": 2300
+        },
+        "selections": [
+          {
+            "xCm": 1000,
+            "yCm": 150,
+            "kind": "passage",
+            "id": "connection-v1-5156d6f69b100e81f223beb010e86b029e61a46b70edfefa39fa7c2938c330f3"
+          }
+        ],
+        "selectedPassages": [
+          {
+            "connectionId": "connection-v1-5156d6f69b100e81f223beb010e86b029e61a46b70edfefa39fa7c2938c330f3",
+            "FromRoomId": "room-v1-5c23f0405f04b482fb2a8c88b2a84dfd90a73af5ae62c70ddacd854555153066",
+            "ToRoomId": "room-v1-dafc923126ccf1581ea7fac7c6f3a2f9f399c71295ee433316c85e0c8cf8f342",
+            "corridorId": "corridor-v1-da3394cbcbd550a179b6db37091e5af2f3244628ab0c01391fd4029b5535fac6",
+            "routeMode": "Spline",
+            "doors": [
+              {
+                "id": "door-v1-b6d3207ab25880dc89c6e4085bf564e817a447adb665296aadf4a4972e172d37",
+                "roomId": "room-v1-dafc923126ccf1581ea7fac7c6f3a2f9f399c71295ee433316c85e0c8cf8f342",
+                "a": {
+                  "X": 1500,
+                  "Y": -100
+                },
+                "b": {
+                  "X": 1500,
+                  "Y": 100
+                }
+              },
+              {
+                "id": "door-v1-e8fca38f212cf20b6cf09d25f707d1b635f328376b5f524cc685acb82eed06b9",
+                "roomId": "room-v1-5c23f0405f04b482fb2a8c88b2a84dfd90a73af5ae62c70ddacd854555153066",
+                "a": {
+                  "X": 500,
+                  "Y": -100
+                },
+                "b": {
+                  "X": 500,
+                  "Y": 100
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "extra": null,
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/spline-schema4.dungeon.json",
+      "gitBlob": "eea7d53bf1a32332d7374d8fad8c3034dd14e24a",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "validated-spline",
+        "two-cubic-spans",
+        "half-centimeter-controls"
+      ],
+      "canonicalSha256": "deced6c03e9c4d00f184329bdb9607f76f8035c869f1acecfc23535f5b4f92b5",
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "spline-schema5",
+      "schema": 5,
+      "format": "dungeon.studio.project",
+      "disposition": "accept",
+      "strictCodec": "accept",
+      "sha256": "20f4178661a4dbcfdba33c6e956e3223ece45b4104f3357dbe5127baf03ac45e",
+      "bytes": 16367,
+      "document": {
+        "ProjectId": "project-v1-4868963db073e0bd9a3cca8f63a3dfaf2b022fc2e9b366cfd553bfc1ac0ea92b",
+        "generatorId": "studio.comb",
+        "generatorVersion": 1,
+        "generationSeed": "42",
+        "EntryRoomId": "room-v1-5c23f0405f04b482fb2a8c88b2a84dfd90a73af5ae62c70ddacd854555153066",
+        "ExitRoomId": "room-v1-758600562d2fc74a0368f0a381c2175ea9bf2a54f0a852f4535e40b8d7e902e9",
+        "floorId": "floor-v1-44d1ba710d8e124d387d47af1c30f1a1528698aa923cd8f2219da7095247c5de",
+        "documentState": "Validated"
+      },
+      "scene": {
+        "rooms": 8,
+        "passages": 7,
+        "doors": 14,
+        "splines": 1,
+        "walls": 86,
+        "labels": 8,
+        "bounds": {
+          "minX": -500,
+          "minY": -2200,
+          "maxX": 8500,
+          "maxY": 2300
+        },
+        "selections": [
+          {
+            "xCm": 1000,
+            "yCm": 150,
+            "kind": "passage",
+            "id": "connection-v1-5156d6f69b100e81f223beb010e86b029e61a46b70edfefa39fa7c2938c330f3"
+          }
+        ],
+        "selectedPassages": [
+          {
+            "connectionId": "connection-v1-5156d6f69b100e81f223beb010e86b029e61a46b70edfefa39fa7c2938c330f3",
+            "FromRoomId": "room-v1-5c23f0405f04b482fb2a8c88b2a84dfd90a73af5ae62c70ddacd854555153066",
+            "ToRoomId": "room-v1-dafc923126ccf1581ea7fac7c6f3a2f9f399c71295ee433316c85e0c8cf8f342",
+            "corridorId": "corridor-v1-da3394cbcbd550a179b6db37091e5af2f3244628ab0c01391fd4029b5535fac6",
+            "routeMode": "Spline",
+            "doors": [
+              {
+                "id": "door-v1-b6d3207ab25880dc89c6e4085bf564e817a447adb665296aadf4a4972e172d37",
+                "roomId": "room-v1-dafc923126ccf1581ea7fac7c6f3a2f9f399c71295ee433316c85e0c8cf8f342",
+                "a": {
+                  "X": 1500,
+                  "Y": -100
+                },
+                "b": {
+                  "X": 1500,
+                  "Y": 100
+                }
+              },
+              {
+                "id": "door-v1-e8fca38f212cf20b6cf09d25f707d1b635f328376b5f524cc685acb82eed06b9",
+                "roomId": "room-v1-5c23f0405f04b482fb2a8c88b2a84dfd90a73af5ae62c70ddacd854555153066",
+                "a": {
+                  "X": 500,
+                  "Y": -100
+                },
+                "b": {
+                  "X": 500,
+                  "Y": 100
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "extra": null,
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/spline-schema5.dungeon.json",
+      "gitBlob": "13c1ed14023b5e60d0fbcfe6b0bb97237732bdf3",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "validated-spline",
+        "two-cubic-spans",
+        "half-centimeter-controls",
+        "schema5-explicit-promotion"
+      ],
+      "canonicalSha256": "20f4178661a4dbcfdba33c6e956e3223ece45b4104f3357dbe5127baf03ac45e",
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": [
+        "open-validated-spline",
+        "pan-zoom-fit-resize",
+        "keyboard-selection"
+      ]
+    },
+    {
+      "fixtureId": "unsupported-format",
+      "schema": 3,
+      "disposition": "reject",
+      "rejectAt": "native-format",
+      "strictCodec": "reject",
+      "sha256": "0ccdedb102e2d2272e54e3c01cd09bb0574be91606313634c1d02c85f6e01e85",
+      "bytes": 3569,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "format.unsupported",
+          "Path": "format"
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/unsupported-format.dungeon.json",
+      "gitBlob": "943fa48e04e475b734689b203861e9134a61a2df",
+      "format": "unknown.project.format",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "non-native-document-format"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "unsupported-origin",
+      "schema": 3,
+      "disposition": "reject",
+      "rejectAt": "origin-identity",
+      "strictCodec": "accept",
+      "sha256": "3298a38df3f3905d9f8ad14d14d3e5f242679339d135702d1d1ad61a39f77b9d",
+      "bytes": 3571,
+      "authoringCodec": null,
+      "diagnostics": [],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/unsupported-origin.dungeon.json",
+      "gitBlob": "e66b351e5bc41c460bbe3f1fd3e956160cbec8ce",
+      "format": "dungeon.studio.project",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "unsupported-generator-version"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "unsupported-profile",
+      "schema": 3,
+      "disposition": "reject",
+      "rejectAt": "strict-codec",
+      "strictCodec": "reject",
+      "sha256": "5953c681016b6f690dcb6e3ec39f57246e0cceda047ba9d1964179c54706ec34",
+      "bytes": 3561,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "geometry.unsupported",
+          "Path": "geometryProfile"
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/unsupported-profile.dungeon.json",
+      "gitBlob": "092bfeb5e8aa3e24abb0920a894919ff2e641acf",
+      "format": "dungeon.studio.project",
+      "geometryProfile": "unsupported-profile/v1",
+      "geometryFeatures": [
+        "unsupported-geometry-profile"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": []
+    },
+    {
+      "fixtureId": "unsupported-schema",
+      "schema": 99,
+      "disposition": "reject",
+      "rejectAt": "strict-codec",
+      "strictCodec": "reject",
+      "sha256": "ed136d49878f3183c5bf46e555c9d869798e92d84f5d9cc02cca2e45e2c87b1c",
+      "bytes": 3570,
+      "authoringCodec": null,
+      "diagnostics": [
+        {
+          "Code": "version.unsupported",
+          "Path": "schemaVersion"
+        },
+        {
+          "Code": "geometry.unsupported",
+          "Path": "geometryProfile"
+        },
+        {
+          "Code": "geometry.rectangle",
+          "Path": "corridors[parallel-upper-footprint].polygon"
+        },
+        {
+          "Code": "physical.graph-mismatch",
+          "Path": "corridors"
+        }
+      ],
+      "sourcePath": "DungeonStudio/tests/fixtures/atlas-c/unsupported-schema.dungeon.json",
+      "gitBlob": "caaf4ac1844f4496b5f637ba2db2a1e435ac4b57",
+      "format": "dungeon.studio.project",
+      "geometryProfile": "simple-polygon-single-floor/v1",
+      "geometryFeatures": [
+        "unsupported-schema-99"
+      ],
+      "validationAuthority": "pinned-native-codec-and-viewer-admission-policy",
+      "nativeCases": [
+        "reject-from-world-and-valid-dungeon"
+      ]
+    }
+  ]
+}

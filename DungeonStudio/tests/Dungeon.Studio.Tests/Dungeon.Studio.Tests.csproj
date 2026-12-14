@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <AssemblyName>Dungeon.Studio.Tests</AssemblyName>
+    <RootNamespace>Dungeon.Studio.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Dungeon.Core/Dungeon.Core.csproj" />
+    <ProjectReference Include="../../src/Dungeon.ProjectFiles/Dungeon.ProjectFiles.csproj" />
+    <ProjectReference Include="../../src/Dungeon.Studio/Dungeon.Studio.csproj" />
+    <PackageReference Include="Avalonia.Headless.NUnit" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <Content Include="../../content/core/**/*">
+      <Link>content/core/%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
