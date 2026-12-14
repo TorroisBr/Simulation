@@ -1,7 +1,7 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner  
-**Updated:** 2026-12-13 23:57 BRT  
+**Updated:** 2026-12-14 00:00 BRT  
 **Assignment:** City Studio 2 hosted validation triage and review of the frozen City v1 seed 21/42 capture candidate.  
 **Status:** Workflow scope review remains **PASS**. Hosted run `49199975258` built the source candidate and executed 25 focused tests: 20 passed and 5 failed; the failure causes below are Release-reported, while run/job/artifact metadata was independently confirmed. The source fix `6bbcf2f…` remains the last product candidate; no correction or rerun has been made. The baseline-only reference capture candidate `d3ce621fc086fc0fc8ef3441e3d8b77f215d5676` received static owner review **PASS**; it has not been executed. City v1 seed 21/42 references remain open until captured outputs are independently reviewed.
 
@@ -15,6 +15,7 @@
 - **Latest hosted CI run:** [run 49199975258](https://github.com/TorroisBr/Simulation/actions/runs/49199975258) on workflow `b7f28d933c28ac21d1b7d17cd13ca6429a7f72cc` and source `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b`. Actions API confirms Release build PASS, test step FAIL, TRX validation FAIL, artifact upload PASS (artifact `16712430632`). Release reports 25 tests: 20 passed, 5 failed, 0 skipped.
 - **Test nullability fix:** `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b` / tree `16de7ad4fa8bd921288d1589f52bd2565f1185dd`, parent `4e1849b7a0c10a89c1fde261290d87fbc63aec45`, branch `codex/city/studio-2-nullability-fix-20261214`. The branch and commit are remotely verified; only `CityStudio/tests/City.Tests/CityAuthoringTests.cs` changed.
 - **Baseline-only golden-capture candidate:** `d3ce621fc086fc0fc8ef3441e3d8b77f215d5676` / tree `b276565f0d62520fc310339b7243863e1d8dff01`, parent frozen baseline `75d72047e56339382b10e39bd7fde941bec40291` / tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`. Exactly two additions: capture workflow and auxiliary capture test.
+- **Success-gated capture workflow successor:** `0abf137efeccfc68cc1a0a5486876a4f2f858c7d` / tree `b5be3047634840c4b3ff620ad14034817b314ed3`, parent `d3ce621fc086fc0fc8ef3441e3d8b77f215d5676`; only the workflow file changes.
 
 ## Completed work and review
 
@@ -31,7 +32,8 @@
 ## Baseline capture review
 
 - Static review PASS: the two-file candidate is rooted at the exact frozen source/tree and adds only `CityV1ReferenceCaptureTests.cs` plus its workflow. The test runs only `CityGenerator.TryGenerate` and `CityProjectCodec.TryEncode` for seeds 21/42, checks success and 76 draws, then writes full returned bytes with `CreateNew`, exclusive sharing, `WriteThrough`, and `Flush(true)`.
-- The workflow verifies the frozen commit/tree, two-path allowlist, pinned baseline SDK, locked restore and Release build, and focused two-case filter. It retains the original TRX, validates exactly two Passed rows and exactly two named output files, verifies schema/generator/rules/request identities, and binds lengths/SHA-256 plus run/source/workflow/SDK/invocation/TRX in a manifest. No City-specific change is requested before publication. This PASS is static product-scope review, not execution or golden-reference acceptance.
+- The workflow verifies the frozen commit/tree, two-path allowlist, pinned baseline SDK, locked restore and Release build, and focused two-case filter. It retains the original TRX, validates exactly two Passed rows and exactly two named output files, verifies schema/generator/rules/request identities, and binds lengths/SHA-256 plus run/source/workflow/SDK/invocation/TRX in a manifest.
+- Exact workflow-only successor review is **PASS**: success-gated artifact upload follows the validation step, missing files are errors, and the ZIP-relative paths identify only seed-21 JSON, seed-42 JSON, manifest and TRX. Failed/skipped capture or failed validation prevents artifact upload. No City-specific change is requested. This is static review only, not execution or golden-reference acceptance.
 
 ## Dependencies, blockers, and authorization
 
