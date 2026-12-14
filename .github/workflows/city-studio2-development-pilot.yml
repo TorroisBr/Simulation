@@ -3,7 +3,7 @@ name: City Studio 2 development pilot
 on:
   push:
     branches:
-      - codex/ci/city-studio2-development-pilot-20261213
+      - codex/ci/city-studio2-development-pilot-20261214
 
 permissions:
   contents: read
@@ -29,12 +29,12 @@ jobs:
       - name: Bind source and publish development scope
         working-directory: .
         env:
-          CITY_SOURCE_COMMIT: 4e1849b7a0c10a89c1fde261290d87fbc63aec45
+          CITY_SOURCE_COMMIT: 6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b
         run: |
           $ErrorActionPreference = 'Stop'
           $workflowCommit = $env:GITHUB_SHA
           $sourceCommit = $env:CITY_SOURCE_COMMIT
-          git fetch --no-tags --depth=1 origin refs/heads/codex/city/studio-2-domain-codec-20261213
+          git fetch --no-tags --depth=1 origin refs/heads/codex/city/studio-2-nullability-fix-20261214
           if ($LASTEXITCODE -ne 0) { throw 'The approved public City source ref could not be fetched.' }
           $fetchedSourceCommit = (git rev-parse FETCH_HEAD).Trim()
           if ($LASTEXITCODE -ne 0 -or $fetchedSourceCommit -ne $sourceCommit) { throw 'The published City source ref does not match the approved exact commit.' }
