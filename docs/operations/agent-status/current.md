@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-14 12:06 BRT (America/Sao_Paulo)
+**Updated:** 2026-12-14 12:10 BRT (America/Sao_Paulo)
 
 ## Current assignment
 
@@ -34,6 +34,12 @@ This is a read-only route assessment. No SDK, build, test, application, root, or
 **Cross-consumer boundary:** The approved .NET 10 selection method is to invoke the exact approved host from the target project's `global.json` scope, use process-scoped `DOTNET_ROOT`, leave `MSBuildSDKsPath` unset, and verify selected SDK/MSBuild/runtime before the first SDK command. This procedure is not a consumer authorization or handoff. A shared SDK installation in protected custody does not establish access for any executor, and missing access does not prove machine-wide absence. Do not install, probe, substitute, change persistent environment, or bypass custody. The general validation-environment guide covers process-scoped environment checks, not consumer-specific root authorization.
 
 Host V4 / Atlas V3 receipts, complete publication inventory, protected custody and independent Create/Verify apply to receipt-bound publication/RunOnce only. Commercial rights/notices/source-publication remain later release gates. Neither set blocks unrelated Studio work.
+
+## Dungeon package-resolution proposal artifact review — 2026-12-14
+
+- The single package-resolution run completed the approved owner resolver with native exit 0; source binding, SDK selection, and tracked diff-check passed. It changed two tracked files: the central package version pin and `Dungeon.ProjectFiles/packages.lock.json`. The evidence step failed only because its generated-path allowlist omitted six restore-created `obj` roots; the proposal artifact was nevertheless uploaded successfully.
+- I reviewed the complete supplied diff: `System.Text.Json` moves from 10.0.15 to patched 10.0.16, and the ProjectFiles lock updates the matching package plus its three 10.0.16 transitive dependencies. No unrelated package/source change appears in that diff. This is suitable input for the separately required corrected D1 source-snapshot review; it does not turn the failed evidence step into a workflow PASS or claim product validation.
+- GitHub artifact metadata matches the run's ZIP digest, and job logs confirm the patch byte count/hash, two tracked paths, native resolution exit 0, and diff-check exit 0. No rerun is needed for this proposal. Keep audit enabled; build/test were not run.
 
 ## Dungeon package-resolution workflow exact-tip review — 2026-12-14
 
