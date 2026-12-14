@@ -1,0 +1,181 @@
+name: CW-2 Core and Lab focused development
+
+on:
+  push:
+    branches:
+      - codex/ci/cw2-lab-development-20261214
+
+permissions:
+  contents: read
+
+jobs:
+  core-lab:
+    name: Core plus Connected World Lab acceptance
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: Tools/Simulation.Lab.GenesisNet10
+    steps:
+      - name: Checkout isolated source snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify exact source and workflow binding
+        working-directory: .
+        env:
+          EXPECTED_SOURCE_COMMIT: 60bb9970b77f4c593aaa7621912d7a0ac8aaf889
+          EXPECTED_SOURCE_TREE: fcf7433fa3b1e0895f8ce9ea45de2285b8d4bdc8
+          EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
+          EXPECTED_MANIFEST_BLOB: c54d6a423c06219f7d1e2b84849d8a1cd0b50f57
+          EXPECTED_MANIFEST_SHA256: 34f5e529c3c1023120e07b4fd08266e2cc78ec99c8bff48a8b7a81d1371205b1
+          EXPECTED_INPUT_COUNT: '358'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF -cne 'refs/heads/codex/ci/cw2-lab-development-20261214') { throw 'Unexpected CI branch.' }
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) { throw 'Workflow checkout identity mismatch.' }
+          $source = $env:EXPECTED_SOURCE_COMMIT
+          if ((git rev-parse ($head + '^1')).Trim() -cne $source) { throw 'Workflow commit is not directly based on the approved source snapshot.' }
+          if ((git rev-parse ($source + '^1')).Trim() -cne $env:EXPECTED_PUBLIC_BASE) { throw 'Source snapshot public-base binding mismatch.' }
+          if ((git rev-parse ($source + '^{tree}')).Trim() -cne $env:EXPECTED_SOURCE_TREE) { throw 'Source snapshot tree mismatch.' }
+
+          $workflowDelta = @(git diff --no-renames --name-status $source $head)
+          if ($LASTEXITCODE -ne 0 -or $workflowDelta.Count -ne 2) { throw 'Workflow successor must add exactly the workflow and line-ending policy files.' }
+          $workflowPaths = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($entry in $workflowDelta) {
+            $parts = $entry.Split([char]9, 2)
+            if ($parts.Count -ne 2 -or $parts[0] -cne 'A') { throw 'Workflow successor contains an unexpected modification or deletion.' }
+            $null = $workflowPaths.Add($parts[1])
+          }
+          foreach ($required in @('.gitattributes','.github/workflows/core-cw2-lab-development.yml')) {
+            if (-not $workflowPaths.Contains($required)) { throw 'Workflow successor path set mismatch.' }
+          }
+
+          $manifestPath = '.ci/source-bindings/cw2-lab-2e9-inputs.json'
+          $manifestSpec = $source + ':' + $manifestPath
+          if ((git rev-parse $manifestSpec).Trim() -cne $env:EXPECTED_MANIFEST_BLOB) { throw 'Manifest Git blob mismatch.' }
+          $manifestHash = (Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($manifestHash -cne $env:EXPECTED_MANIFEST_SHA256) { throw 'Manifest checkout bytes mismatch.' }
+          $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'simulation-ci-source-snapshot/v1' -or
+              $manifest.sourceCandidateCommit -cne '2e9e30f2ac956e58b74567b2101f841697a277fe' -or
+              $manifest.sourceCandidateTree -cne '9cf6baaa7cfe2093f87328c73834db0b07d721e7' -or
+              $manifest.publicBaseCommit -cne $env:EXPECTED_PUBLIC_BASE -or
+              [int]$manifest.selectedInputCount -ne [int]$env:EXPECTED_INPUT_COUNT -or
+              $manifest.inputs.Count -ne [int]$env:EXPECTED_INPUT_COUNT) { throw 'Manifest source identity or count mismatch.' }
+
+          $sourceEntries = [System.Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+          $sourceTreeRows = @(git ls-tree -r -l --full-tree $source)
+          if ($LASTEXITCODE -ne 0) { throw 'Source tree inventory failed.' }
+          foreach ($row in $sourceTreeRows) {
+            $parts = $row.Split([char]9, 2)
+            if ($parts.Count -ne 2) { throw 'Malformed source tree entry.' }
+            $metadata = $parts[0] -split '\s+'
+            if ($metadata.Count -ne 4) { throw 'Malformed source-tree metadata.' }
+            if ($metadata[1] -cne 'blob') { continue }
+            $entry = @{ blob = [string]$metadata[2]; bytes = [int64]$metadata[3] }
+            if (-not $sourceEntries.TryAdd($parts[1], $entry)) { throw 'Duplicate source tree path.' }
+          }
+
+          $basePaths = @(git ls-tree -r --name-only --full-tree $env:EXPECTED_PUBLIC_BASE)
+          if ($LASTEXITCODE -ne 0) { throw 'Public-base tree inventory failed.' }
+          $baseSet = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($path in $basePaths) { $null = $baseSet.Add([string]$path) }
+
+          $expected = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          $null = $expected.Add($manifestPath)
+          $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($input in $manifest.inputs) {
+            $path = [string]$input.path
+            if ([string]::IsNullOrWhiteSpace($path) -or $path.StartsWith('/') -or $path.Contains('\') -or
+                $path.Contains([char]9) -or $path -match '(^|/)\.\.(/|$)' -or $path -match '^[A-Za-z]:') { throw 'Unsafe source-manifest path.' }
+            if (-not $seen.Add($path)) { throw 'Duplicate source-manifest path.' }
+            if (-not $sourceEntries.ContainsKey($path)) { throw 'Source tree is missing a manifest input.' }
+            $entry = $sourceEntries[$path]
+            if ($entry.blob -cne [string]$input.gitBlobSha1 -or $entry.bytes -ne [int64]$input.bytes) { throw 'Source blob identity or length mismatch.' }
+            if ($baseSet.Contains($path)) { throw 'Input is not additive to the approved public base.' }
+            $null = $expected.Add($path)
+          }
+
+          $snapshotDelta = @(git diff --no-renames --name-status $env:EXPECTED_PUBLIC_BASE $source)
+          if ($LASTEXITCODE -ne 0 -or $snapshotDelta.Count -ne 359 -or $expected.Count -ne 359) { throw 'Snapshot input closure count mismatch.' }
+          $actual = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($entry in $snapshotDelta) {
+            $parts = $entry.Split([char]9, 2)
+            if ($parts.Count -ne 2 -or $parts[0] -cne 'A' -or -not $actual.Add($parts[1])) { throw 'Snapshot contains a non-additive or duplicate path.' }
+          }
+          foreach ($path in $expected) {
+            if (-not $actual.Contains($path)) { throw 'Snapshot has a missing or unexpected source path.' }
+          }
+          Write-Host 'Source binding PASS: 358 project inputs; public-base snapshot and workflow delta are exact.'
+
+      - name: Install pinned SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.404
+
+      - name: Verify SDK selection
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH -cne 'false') { throw 'Global-tools PATH setting is not explicitly false.' }
+          if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -ne [System.Runtime.InteropServices.Architecture]::X64) { throw 'Runner process is not x64.' }
+          $sdk = (& dotnet --version)
+          $sdkExit = $LASTEXITCODE
+          if ($sdkExit -ne 0 -or $sdk.Trim() -cne '10.0.404') { throw 'Nested project SDK identity mismatch.' }
+          & dotnet --info
+          $infoExit = $LASTEXITCODE
+          if ($infoExit -ne 0) { throw 'dotnet --info failed.' }
+          Write-Host ('sdk-probe-native-exit=' + $sdkExit + '; info-native-exit=' + $infoExit)
+
+      - name: Locked win-x64 restore
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & dotnet restore Simulation.Lab.GenesisNet10.csproj --locked-mode --runtime win-x64 --verbosity minimal
+          $restoreExit = $LASTEXITCODE
+          Write-Host ('restore-native-exit=' + $restoreExit)
+          if ($restoreExit -ne 0) { exit $restoreExit }
+
+      - name: Release build
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & dotnet build Simulation.Lab.GenesisNet10.csproj --configuration Release --no-restore --runtime win-x64 --verbosity minimal -m:1 -nr:false
+          $buildExit = $LASTEXITCODE
+          Write-Host ('build-native-exit=' + $buildExit)
+          if ($buildExit -ne 0) { exit $buildExit }
+
+      - name: In-process Connected World acceptance
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path $PWD 'bin/Release/net10.0/win-x64/Simulation.Lab.GenesisNet10.exe'
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Built Lab acceptance executable is missing.' }
+          $scratchParent = Join-Path $env:RUNNER_TEMP ('cw2-' + [guid]::NewGuid().ToString('N'))
+          New-Item -ItemType Directory -Path $scratchParent | Out-Null
+          $expected = 'CW2_ACCEPTANCE PASS connectedRuns=2 boundariesPerRun=3 legacyDaily=1 childProcesses=0 evidenceFiles=0'
+          try {
+            $output = @(& $exe '--acceptance-connected-world-v1' $scratchParent 2>&1)
+            $acceptanceExit = $LASTEXITCODE
+            $output | ForEach-Object { Write-Host ([string]$_) }
+            Write-Host ('acceptance-native-exit=' + $acceptanceExit)
+            $matches = @($output | ForEach-Object { [string]$_ } | Where-Object { $_ -ceq $expected })
+            if ($acceptanceExit -ne 0 -or $matches.Count -ne 1) { throw 'In-process Connected World acceptance did not produce its exact passing contract.' }
+            Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value @(
+              '## CW-2 focused development result',
+              '',
+              '- Source: 2e9e30f2ac956e58b74567b2101f841697a277fe in a public-main-based, 358-input snapshot.',
+              '- Toolchain: SDK 10.0.404 selected by the nested project pin; win-x64 locked restore and Release build.',
+              '- Connected World acceptance: 2 fresh runs, 3 boundaries per run, 1 legacy Daily compatibility check.',
+              '- Child processes: 0. Evidence files: 0.',
+              '- Scope: compile and in-process Lab feedback only. Core.Tests, Host app, Atlas app, Unity, promotion and publication qualification are not claimed.'
+            )
+          }
+          finally {
+            if (Test-Path -LiteralPath $scratchParent) {
+              Remove-Item -LiteralPath $scratchParent -Recurse -Force
+            }
+          }
