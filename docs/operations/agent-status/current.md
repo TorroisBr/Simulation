@@ -1,16 +1,15 @@
 # Simulation General Dispatcher — current status
 
 **Accountable role** · Simulation General Dispatcher  
-**Updated (UTC)** · 2026-12-14 00:39:30 UTC
+**Updated (UTC)** · 2026-12-14 00:53:41 UTC
 
-## Batch SIM-20261213-011
+## Batch SIM-20261213-012
 
 | Message ID | Recipient role | Disposition |
 | --- | --- | --- |
-| `SIM-20261213-011-M01` | Simulation Release Orchestrator | SUBMITTED |
-| `SIM-20261213-011-M02` | Simulation UI Orchestrator | SUBMITTED |
+| `SIM-20261213-012-M01` | Simulation Release Orchestrator | BUSY |
 
-**New submissions** · 2  
-**Not submitted** · 0
+**New submissions** · 0  
+**Not submitted** · 1
 
-The messaging service confirmed both submissions. Recipient processing remains unverified.
+The Release Orchestrator chat was active at the availability check. No submission or queueing occurred.
