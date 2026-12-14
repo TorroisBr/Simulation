@@ -1,34 +1,37 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner  
-**Updated:** 2026-12-14 01:37:39 UTC  
-**Assignment:** City Studio 2 Save/recovery design successor, seed 21/42 reference package, and exact-tip product/test-scope review of the City Studio 2 development CI pilot.  
-**Status:** The CI pilot's exact product/test-scope review is **PASS**. The Save/recovery design remains pending Architecture review. Reference capture remains **NOT_EXECUTED**. No workflow or test execution occurred.
+**Updated:** 2026-12-13 22:41 BRT  
+**Assignment:** City Studio 2 Save/recovery design, independent City v1 seed 21/42 reference gate, and exact-tip product/test-scope review of the development CI pilot.  
+**Status:** Exact-tip workflow scope review is **PASS** for candidate `2748c83a189f9db7f6f83bb25e862f479408d4ad`. The CI candidate is verified locally but is not available from the GitHub remote. No workflow, SDK, restore, build, or test execution occurred. Save/recovery design review and independent fixed references for seeds 21/42 remain pending.
 
 ## Exact identities
 
 - **Approved City 2 roadmap:** `9aa6086a175177f24bed52a149ec7cc4573b3155`.
-- **Save/recovery design:** base `3b802800fba4a858e2aedb747595a1133565ac43` / tree `40817c2cb5051e9e745929b5680f4c854a30580d`; candidate `a5b71584168e984408a856e056420193da411bd9` / tree `b3467bc266a43cf90d87194e14581c44cbe3c62f`. Remote branch `codex/city/studio-2-design-20261212`; one documentation file changed.
-- **City CI pilot source:** `4e1849b7a0c10a89c1fde261290d87fbc63aec45` / tree `f29e7b5699195e4b2e339d585797c265bf899c1c`.
-- **CI pilot reviewed tip:** `79376640409d6ffbe805bade4acac823c8c6c7c8` / tree `4e8aa2a72b8473dd8f61498d87669f06e090b213`, parent `a37a252318423637b46385d0fa0b54275da97a0a`. Local branch `codex/ci/city-studio2-development-pilot-20261213`. Cumulative diff from the product source is one workflow file; CityStudio is unchanged. GitHub lookup did not find this workflow commit, so remote availability remains unverified. The pinned City source branch resolves remotely to the expected exact source commit.
+- **Save/recovery design:** base `3b802800fba4a858e2aedb747595a1133565ac43` / tree `40817c2cb5051e9e745929b5680f4c854a30580d`; candidate `a5b71584168e984408a856e056420193da411bd9` / tree `b3467bc266a43cf90d87194e14581c44cbe3c62f`, branch `codex/city/studio-2-design-20261212`. One documentation file changed; Architecture exact-tip review is pending.
+- **City CI pilot product source:** `4e1849b7a0c10a89c1fde261290d87fbc63aec45` / tree `f29e7b5699195e4b2e339d585797c265bf899c1c`. The remote source branch `codex/city/studio-2-domain-codec-20261213` independently resolves to this exact commit.
+- **Latest CI pilot scope candidate:** `2748c83a189f9db7f6f83bb25e862f479408d4ad` / tree `2cee36fc58a871daa7b98c42cd8bcbff7f7d5004`, parent `79376640409d6ffbe805bade4acac823c8c6c7c8`, local branch `codex/ci/city-studio2-development-pilot-20261213`. GitHub returned “commit not found” and “branch not found” for this candidate, so remote availability is not established. The prior local tip `79376640409d6ffbe805bade4acac823c8c6c7c8` is superseded for this review.
 
 ## Completed work and review
 
-- CI pilot scope matches the request: it builds the CityStudio solution and executes only the `City.Tests.CityAuthoringTests` and `City.Tests.CityAuthoringCodecTests` classes. The filter matches their source namespaces/class names. No product-command/filter mismatch was found.
-- The codec class includes same-execution pairing cases for seeds 21 and 42. Those compare before/after bytes and do not supply independent fixed-byte references; the separate seed 21/42 reference gate remains open.
-- The shallow-checkout ordering defect from prior tip `a37a252318423637b46385d0fa0b54275da97a0a` is corrected: the workflow fetches and verifies the exact City source ref before resolving its tree. The TRX guard requires one completed summary, nonempty total, matching result row count, all cases executed/passed, no failures or unexecuted cases, and every result row marked Passed.
-- Cumulative diff check: `git diff --check` PASS; product source comparison unchanged. This is a static scope review only. No workflow run, SDK command, restore, build, or test occurred.
-- Product Architect’s prior City 2 scope review remains PASS. Architecture General’s base design review is PASS for pure domain/codec and NEEDS_CHANGES for disk Save; the Save successor’s exact review is pending. Architecture General’s codec source review is PASS; independent seed 21/42 references remain open.
+- **Exact-tip scope disposition: PASS.** The complete source-to-candidate diff, with renames disabled, contains one added path: `.github/workflows/city-studio2-development-pilot.yml`. The CityStudio product tree is unchanged. `git diff --check` passed.
+- The workflow fetches the pinned City source branch and verifies `FETCH_HEAD` equals the approved source commit before resolving the source tree. It compares the full source-to-workflow path set using `git diff --no-renames`; the allowed path check uses `StringComparer.Ordinal`, and runs before `actions/setup-dotnet`.
+- The workflow Release-builds `CityStudio.sln` and filters tests to `City.Tests.CityAuthoringTests` and `City.Tests.CityAuthoringCodecTests`. This matches the authorized focused domain/codec scope. Its TRX guard requires one completed summary, a nonempty total, matching result-row count, all cases executed and passed, zero failures or unexecuted cases, and every row marked Passed.
+- The workflow explicitly describes its output as development feedback and excludes formal/native acceptance, promotion/release, and independent seed 21/42 references. No product-command or test-filter mismatch was found.
+- This is static source review only. No workflow run, SDK command, restore, build, or test occurred. The candidate's lack of remote availability also means no Actions outcome is claimed.
+- The codec's existing seed 21/42 paired-byte cases are same-run retention checks, not independent fixed references. The seed 21/42 gate remains open.
+- Product Architect previously passed the City 2 semantic scope. Architecture General passed the pure domain/codec design; the Save/recovery successor remains pending its exact-tip review. Architecture's codec source review accepted the Unicode corrections but left the independent seed 21/42 reference gate open.
 
 ## Dependencies, blockers, and authorization
 
-- Seed 21/42 capture package remains prepared against frozen source baseline `75d72047e56339382b10e39bd7fde941bec40291` / tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`. Existing fixed City goldens cover seeds 0, -1, long.MaxValue, and long.MinValue. No expected output lengths or SHA-256 identities exist for seeds 21/42.
-- The approved City-specific executor/SDK handoff and protected results/custody route remain unestablished. Capture is NOT_EXECUTED.
-- Direct detailed cross-thread handoff to Release was previously rejected by automatic review as exposing internal repository/execution metadata. No alternate message route was used; this sanitized report records the exact-tip disposition.
-- Current mandate does not authorize CI execution, capture, disk Save implementation, product edits, Studio integration, promotion, or distribution.
+- The frozen City baseline for reference capture is `75d72047e56339382b10e39bd7fde941bec40291` / tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`. Existing fixed City golden fixtures cover seeds 0, -1, `long.MaxValue`, and `long.MinValue`; the frozen baseline has no committed fixed references for seeds 21/42. No expected output lengths or SHA-256 identities exist for those seeds.
+- The City-specific approved executor/SDK handoff and protected result-retention route remain unestablished. Reference capture is **NOT_EXECUTED**.
+- The development workflow is a local-only candidate at this reporting checkpoint. Its source scope is reviewed, but it has not been published or executed.
+- The current mandate does not authorize reference capture, workflow/SDK execution, disk Save implementation, City Studio UI integration, promotion, or distribution.
 
 ## Attribution
 
-- **Independently verified:** candidate commit/tree/parent and local branch tip, remote source branch tip, cumulative one-file scope, unchanged CityStudio tree, filter/class name match, TRX guard predicates, and static diff-check exit.
-- **Reviewer-reported and cross-checked:** previous Architecture General and Product Architect dispositions from published reports.
-- **Owner-reported:** bounded exact-tip scope review and reference-package preparation. No CI/test outcome is claimed.
+- **Independently verified:** local CI candidate commit/tree/parent and branch, source-to-candidate one-path diff, unchanged CityStudio tree, ordinal allowlist logic and ordering before SDK setup, exact source pin, filter/test-class match, TRX predicates, and static diff-check result. The GitHub API confirms the exact pinned City source branch and does not find the CI candidate branch/commit.
+- **Review outcome:** exact-tip product/test-scope review recorded here as PASS. This is not Architecture implementation review or CI validation.
+- **Previously reported reviewer findings:** Product Architect and Architecture General dispositions are carried from their published reports; no new exact-tip Architecture review is claimed.
+- **Execution outcome:** no workflow, SDK, restore, build, test, capture, or native operation was run.
