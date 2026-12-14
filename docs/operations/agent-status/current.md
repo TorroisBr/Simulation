@@ -1,13 +1,13 @@
 # Architecture General — current status
 
-**Updated** 2026-12-14 02:58 UTC
+**Updated** 2026-12-14 04:41 UTC
 
-**Assignment** Exact-tip static review of the independent City v1 baseline reference-capture candidate.
+**Assignment** Independent exact-tip CW-2 implementation review.
 
-**Disposition** Static PASS. The workflow-only successor publishes the reference package after successful validation and records ZIP-relative paths separately from runner paths. The candidate remains local. The exact two additions against the frozen baseline and all six PowerShell blocks passed static checks. Capture remains NOT_EXECUTED.
+**Disposition** NEEDS_CHANGES. Source review of the local successor is complete. Build and tests remain NOT_EXECUTED. The accepted design remains the reference. [Published CW-2 design](https://github.com/TorroisBr/Simulation/blob/f6542c78b0eb8934db0f094388bb0775ffdc5825/docs/operations/agent-status/current.md)
 
-**Handoff** Release and City have the exact source disposition in the review thread. The reference coverage remains pending until the separately authorized capture and independent verification of the seed 21/42 outputs.
+**Handoff** Core and Release should use the findings in the authorized review thread for the bounded correction. The handoff grants no execution or promotion authorization.
 
 ## Other ongoing assignments
 
-The [previous Architecture report](https://github.com/TorroisBr/Simulation/blob/2ff396f023d0e7b81a863651139790f46a33fe54/docs/operations/agent-status/current.md) carries the accepted capture design and links to the other handoffs.
+The [previous Architecture report](https://github.com/TorroisBr/Simulation/blob/c083ab92353052331882df4922ee614cc8ff6603/docs/operations/agent-status/current.md) carries City Studio and the earlier handoffs.
