@@ -1,0 +1,326 @@
+name: Dungeon Studio 1 package lock resolution
+
+on:
+  push:
+    branches:
+      - codex/ci/dungeon-d1-lock-resolution-v2-20261214
+
+permissions:
+  contents: read
+
+jobs:
+  package-resolution:
+    name: Propose audited Dungeon dependency locks
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: DungeonStudio
+    steps:
+      - name: Checkout source snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 10
+          persist-credentials: false
+
+      - name: Verify immutable source inputs
+        id: source
+        working-directory: .
+        env:
+          EXPECTED_WORKFLOW_PARENT: 0b6c202a63bf052e1be81189949e6faa8e29982a
+          EXPECTED_PARENT_TREE: f6c56862fca315f96cb49a341763664c92ac8b14
+          EXPECTED_PACKAGE_SNAPSHOT: 0b6c202a63bf052e1be81189949e6faa8e29982a
+          EXPECTED_PACKAGE_TREE: f6c56862fca315f96cb49a341763664c92ac8b14
+          EXPECTED_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
+          EXPECTED_SOURCE_TREE: d1cc24673692033d08afc6544d894a8d5ebc23f3
+          EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
+          EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
+          EXPECTED_ORIGINAL_MANIFEST_BLOB: 9418250ee3979a39c10e644e41f15ffb52e2ca58
+          EXPECTED_PACKAGE_MANIFEST_BLOB: f236789756bab7cb5ac2a404374dce6447d12249
+          EXPECTED_RESOLVER_BLOB: 27db730e3dde3adabb96dd26aa71b856c09a1584
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF -cne 'refs/heads/codex/ci/dungeon-d1-lock-resolution-v2-20261214') { throw 'Unexpected lock-resolution branch.' }
+
+          $workflowCommit = $env:GITHUB_SHA
+          $parent = (git rev-parse "$workflowCommit^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $parent -cne $env:EXPECTED_WORKFLOW_PARENT) { throw 'The workflow commit parent does not match the reviewed source/workflow tip.' }
+          $parentTree = (git rev-parse "$parent^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0 -or $parentTree -cne $env:EXPECTED_PARENT_TREE) { throw 'The package-resolution parent tree changed.' }
+          $workflowChanges = @(git diff --no-renames --name-status $parent $workflowCommit)
+          if ($LASTEXITCODE -ne 0 -or $workflowChanges.Count -ne 1 -or $workflowChanges[0] -cne "A`t.github/workflows/dungeon-d1-package-resolution.yml") { throw 'The workflow commit must add only this package-resolution workflow.' }
+
+          $sourceCommit = $env:EXPECTED_SOURCE_COMMIT
+          git fetch --no-tags --depth=1 origin $sourceCommit
+          if ($LASTEXITCODE -ne 0 -or (git rev-parse FETCH_HEAD).Trim() -cne $sourceCommit) { throw 'The public source snapshot could not be verified.' }
+          $sourceTree = (git rev-parse "$sourceCommit^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0 -or $sourceTree -cne $env:EXPECTED_SOURCE_TREE) { throw 'The public source snapshot tree changed.' }
+          $packageSnapshot = $env:EXPECTED_PACKAGE_SNAPSHOT
+          $packageTree = (git rev-parse "$packageSnapshot^{tree}").Trim()
+          $packageParent = (git rev-parse "$packageSnapshot^1").Trim()
+          if ($packageTree -cne $env:EXPECTED_PACKAGE_TREE -or $packageParent -cne 'c3eb8daae70c5d41f0f5a2723481af34e5eff987') { throw 'The package-resolution source snapshot identity changed.' }
+          if ($parent -cne $packageSnapshot) { throw 'The workflow must run directly from the reviewed package-resolution source snapshot.' }
+
+          $sourceManifestPath = '.ci/source-bindings/dungeon-d1-f46-inputs.json'
+          $packageManifestPath = '.ci/source-bindings/dungeon-d1-package-resolution-inputs.json'
+          $resolverPath = 'DungeonStudio/scripts/resolve-packages.ps1'
+          $snapshotChanges = @(git diff --no-renames --name-status $sourceCommit $packageSnapshot | Sort-Object)
+          $expectedSnapshotChanges = @(
+            "A`t.ci/source-bindings/dungeon-d1-package-resolution-inputs.json",
+            "A`t.github/workflows/dungeon-studio-1-development.yml",
+            "A`tDungeonStudio/scripts/resolve-packages.ps1"
+          ) | Sort-Object
+          if ($LASTEXITCODE -ne 0 -or (Compare-Object -CaseSensitive $expectedSnapshotChanges $snapshotChanges).Count -ne 0) { throw 'The package snapshot differs from the original input snapshot by more than the reviewed workflow, package manifest, and owner resolver.' }
+
+          $originalManifestBlob = (git rev-parse "$sourceCommit`:$sourceManifestPath").Trim()
+          $originalManifestInSnapshot = (git rev-parse "$packageSnapshot`:$sourceManifestPath").Trim()
+          $packageManifestBlob = (git rev-parse "$packageSnapshot`:$packageManifestPath").Trim()
+          $resolverBlob = (git rev-parse "$packageSnapshot`:$resolverPath").Trim()
+          if ($originalManifestBlob -cne $env:EXPECTED_ORIGINAL_MANIFEST_BLOB -or $originalManifestInSnapshot -cne $originalManifestBlob -or $packageManifestBlob -cne $env:EXPECTED_PACKAGE_MANIFEST_BLOB -or $resolverBlob -cne $env:EXPECTED_RESOLVER_BLOB) { throw 'A source manifest or owner resolver Git blob changed.' }
+
+          $originalManifest = Get-Content -LiteralPath $sourceManifestPath -Raw | ConvertFrom-Json
+          $packageManifest = Get-Content -LiteralPath $packageManifestPath -Raw | ConvertFrom-Json
+          if ($originalManifest.schema -cne 'simulation-ci-source-snapshot/v1' -or $packageManifest.schema -cne 'simulation-ci-source-snapshot/v1' -or $originalManifest.sourceCandidateCommit -cne $env:EXPECTED_ORIGINAL_CANDIDATE -or $originalManifest.sourceCandidateTree -cne $env:EXPECTED_ORIGINAL_TREE -or $packageManifest.sourceCandidateCommit -cne $env:EXPECTED_ORIGINAL_CANDIDATE -or $packageManifest.sourceCandidateTree -cne $env:EXPECTED_ORIGINAL_TREE -or $originalManifest.publicBaseCommit -cne '002a55859544d1e26247c274e6d52590fa671a90' -or $packageManifest.publicBaseCommit -cne $originalManifest.publicBaseCommit) { throw 'The original-candidate source binding does not match its approved identity.' }
+          if ($originalManifest.selectedInputCount -ne 101 -or $originalManifest.inputs.Count -ne 101 -or $packageManifest.selectedInputCount -ne 102 -or $packageManifest.inputs.Count -ne 102 -or $packageManifest.track -cne 'Dungeon Studio 1 package resolution proposal') { throw 'The package-resolution manifest input count or track is incorrect.' }
+
+          for ($index = 0; $index -lt $originalManifest.inputs.Count; $index++) {
+            $before = $originalManifest.inputs[$index]
+            $after = $packageManifest.inputs[$index]
+            if ($before.path -cne $after.path -or $before.bytes -ne $after.bytes -or $before.sha256 -cne $after.sha256 -or $before.gitBlobSha1 -cne $after.gitBlobSha1) { throw "The package snapshot changed original input binding at index $index." }
+          }
+          $resolverInput = $packageManifest.inputs[-1]
+          if ($resolverInput.path -cne $resolverPath -or $resolverInput.gitBlobSha1 -cne $env:EXPECTED_RESOLVER_BLOB -or $resolverInput.bytes -ne 2900 -or $resolverInput.sha256 -cne '3e802cac0e42011b4fbc2e2080a401d03c57784df9afdf3d6036a71b9d717519') { throw 'The approved owner resolver is not bound by its exact byte and hash identity.' }
+          $duplicateInputs = @($packageManifest.inputs | Group-Object -Property path | Where-Object Count -ne 1)
+          if ($duplicateInputs.Count -gt 0) { throw 'The package-resolution input manifest contains duplicate paths.' }
+
+          foreach ($input in $originalManifest.inputs) {
+            if ([System.IO.Path]::IsPathRooted([string]$input.path) -or $input.path -match '(^|[\\/])\.\.([\\/]|$)') { throw 'An original source input path is not repository-relative.' }
+            $sourceSpec = "$sourceCommit`:$($input.path)"
+            $snapshotSpec = "$packageSnapshot`:$($input.path)"
+            $sourceBlob = (git rev-parse $sourceSpec).Trim()
+            $snapshotBlob = (git rev-parse $snapshotSpec).Trim()
+            $sourceBytes = [int64](git cat-file -s $sourceSpec)
+            $snapshotBytes = [int64](git cat-file -s $snapshotSpec)
+            if ($LASTEXITCODE -ne 0 -or $sourceBlob -cne $input.gitBlobSha1 -or $snapshotBlob -cne $input.gitBlobSha1 -or $sourceBytes -ne [int64]$input.bytes -or $snapshotBytes -ne [int64]$input.bytes) { throw "An original source input differs from its manifest binding: $($input.path)" }
+          }
+          $resolverSpec = "$packageSnapshot`:$resolverPath"
+          if ([int64](git cat-file -s $resolverSpec) -ne [int64]$resolverInput.bytes) { throw 'The owner resolver byte length changed.' }
+
+          "workflow_commit=$workflowCommit" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "workflow_parent=$parent" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "source_snapshot_commit=$sourceCommit" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "source_snapshot_tree=$sourceTree" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "package_snapshot_commit=$packageSnapshot" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "package_snapshot_tree=$packageTree" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Original candidate/tree: $($originalManifest.sourceCandidateCommit) / $($originalManifest.sourceCandidateTree)"
+          Write-Host "Selected-input snapshot/tree: $sourceCommit / $sourceTree; original 101 input blobs and lengths verified"
+          Write-Host 'Package-resolution source snapshot: one exact owner resolver is added and bound by Git blob, byte count, and SHA-256.'
+
+      - name: Select the pinned Dungeon SDK
+        id: sdk
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: DungeonStudio/global.json
+          architecture: x64
+
+      - name: Verify SDK and provide the owner script's local host path
+        id: sdk-check
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdkVersion = (& dotnet --version 2>&1 | Out-String).Trim()
+          $exitCode = $LASTEXITCODE
+          if ($exitCode -ne 0 -or $sdkVersion -ne '10.0.404') { throw "Expected SDK 10.0.404; selected '$sdkVersion' (exit $exitCode)." }
+
+          $info = @(& dotnet --info 2>&1)
+          if ($LASTEXITCODE -ne 0) { throw 'dotnet --info failed after SDK selection.' }
+          $baseLine = $info | Where-Object { $_ -match '^\s*Base Path:' } | Select-Object -First 1
+          if (-not $baseLine) { throw 'The selected SDK base path was not reported.' }
+          $sdkBase = ($baseLine -replace '^\s*Base Path:\s*', '').Trim().TrimEnd('\')
+          $installRoot = Split-Path -Parent (Split-Path -Parent $sdkBase)
+          $expectedVersionDir = Join-Path $installRoot 'sdk\10.0.404'
+          if (-not (Test-Path -LiteralPath $expectedVersionDir -PathType Container)) { throw 'The resolved SDK installation root is incomplete.' }
+
+          $toolsRoot = Join-Path $env:GITHUB_WORKSPACE 'DungeonStudio\.tools'
+          $dotnetLink = Join-Path $toolsRoot 'dotnet'
+          if (Test-Path -LiteralPath $toolsRoot) { throw 'Unexpected pre-existing DungeonStudio .tools directory.' }
+          New-Item -ItemType Directory -Path $toolsRoot | Out-Null
+          New-Item -ItemType Junction -Path $dotnetLink -Target $installRoot | Out-Null
+          if (-not (Test-Path -LiteralPath (Join-Path $dotnetLink 'dotnet.exe') -PathType Leaf)) { throw 'The owner-script dotnet host junction is incomplete.' }
+          $link = Get-Item -LiteralPath $dotnetLink
+          $linkTarget = [string]$link.Target
+          if ([string]::IsNullOrWhiteSpace($linkTarget)) { throw 'The owner-script SDK junction did not report its target.' }
+          $resolvedLinkTarget = [System.IO.Path]::GetFullPath($linkTarget).TrimEnd('\')
+          $resolvedInstallRoot = [System.IO.Path]::GetFullPath($installRoot).TrimEnd('\')
+          if ($link.LinkType -cne 'Junction' -or $resolvedLinkTarget -ine $resolvedInstallRoot) { throw 'The owner-script SDK junction does not resolve to the selected SDK installation.' }
+
+          "version=$sdkVersion" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "D1_DOTNET_INSTALL_ROOT=$resolvedInstallRoot" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Selected .NET SDK: $sdkVersion; the owner package-resolution script will use this hosted SDK through its expected worktree-local path."
+
+      - name: Apply audited patch input and regenerate package locks
+        id: resolve
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $propsPath = '.\Directory.Packages.props'
+          $props = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $propsPath))
+          $oldLine = '    <PackageVersion Include="System.Text.Json" Version="10.0.15" />'
+          $newLine = '    <PackageVersion Include="System.Text.Json" Version="10.0.16" />'
+          if ([regex]::Matches($props, [regex]::Escape($oldLine)).Count -ne 1) { throw 'Expected exactly one Dungeon System.Text.Json 10.0.15 central pin.' }
+          [System.IO.File]::WriteAllText((Resolve-Path -LiteralPath $propsPath), $props.Replace($oldLine, $newLine), [System.Text.UTF8Encoding]::new($false))
+
+          $runExit = 0
+          try {
+            & .\scripts\resolve-packages.ps1
+            if ($LASTEXITCODE -ne 0) { $runExit = [int]$LASTEXITCODE }
+          }
+          catch {
+            Write-Warning 'The owner package-resolution script raised an error; detailed runner-local diagnostics are omitted from the public workflow log.'
+            $runExit = 1
+          }
+          "native_exit=$runExit" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Owner package-resolution workflow native result: $runExit; NuGet auditing was not disabled."
+          if ($runExit -ne 0) { exit $runExit }
+
+      - name: Capture the complete proposed lock and graph diff
+        if: always()
+        id: evidence
+        working-directory: .
+        env:
+          ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
+          ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
+          SOURCE_SNAPSHOT: 36143217f65935db2caba3f20e6219777c00804f
+          SOURCE_TREE: d1cc24673692033d08afc6544d894a8d5ebc23f3
+          PACKAGE_SNAPSHOT: 0b6c202a63bf052e1be81189949e6faa8e29982a
+          PACKAGE_TREE: f6c56862fca315f96cb49a341763664c92ac8b14
+          WORKFLOW_COMMIT: ${{ github.sha }}
+          SDK_VERSION: ${{ steps.sdk-check.outputs.version }}
+          RESOLVE_EXIT: ${{ steps.resolve.outputs.native_exit }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP "dungeon-d1-package-resolution-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path -LiteralPath $root) { throw 'Run-specific package-resolution evidence folder already exists.' }
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $validationErrors = [System.Collections.Generic.List[string]]::new()
+
+          $expectedPaths = @(
+            'DungeonStudio/Directory.Packages.props',
+            'DungeonStudio/src/Dungeon.Core/packages.lock.json',
+            'DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json',
+            'DungeonStudio/src/Dungeon.Studio/packages.lock.json',
+            'DungeonStudio/tests/Dungeon.Tests/packages.lock.json',
+            'DungeonStudio/tests/Dungeon.Studio.Tests/packages.lock.json',
+            'SharedDesktopUi/src/Simulation.Ui.Viewport/packages.lock.json'
+          )
+          $toolsRoot = Join-Path $env:GITHUB_WORKSPACE 'DungeonStudio\.tools'
+          $toolsVerified = $false
+          try {
+            $toolChildren = @(Get-ChildItem -LiteralPath $toolsRoot -Force)
+            $allowedToolChildren = @('dotnet', 'dotnet-home', 'nuget-packages')
+            $unexpectedToolChildren = @($toolChildren | Where-Object { $allowedToolChildren -cnotcontains $_.Name })
+            if ($unexpectedToolChildren.Count -gt 0) { throw 'The generated .tools root contains an unapproved direct child.' }
+
+            $dotnetLink = Join-Path $toolsRoot 'dotnet'
+            $link = Get-Item -LiteralPath $dotnetLink -ErrorAction Stop
+            $linkTarget = [string]$link.Target
+            if ([string]::IsNullOrWhiteSpace($linkTarget)) { throw 'The generated SDK junction did not report its target.' }
+            $resolvedLinkTarget = [System.IO.Path]::GetFullPath($linkTarget).TrimEnd('\')
+            $resolvedInstallRoot = [System.IO.Path]::GetFullPath($env:D1_DOTNET_INSTALL_ROOT).TrimEnd('\')
+            if ($link.LinkType -cne 'Junction' -or $resolvedLinkTarget -ine $resolvedInstallRoot -or -not (Test-Path -LiteralPath (Join-Path $dotnetLink 'dotnet.exe') -PathType Leaf)) { throw 'The generated SDK junction failed its target identity check.' }
+            $toolsRootItem = Get-Item -LiteralPath $toolsRoot -Force
+            if (-not $toolsRootItem.PSIsContainer -or ($toolsRootItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) { throw 'The generated .tools root must be a normal directory.' }
+
+            foreach ($generatedDirectory in @('dotnet-home', 'nuget-packages')) {
+              $generatedPath = Join-Path $toolsRoot $generatedDirectory
+              if (Test-Path -LiteralPath $generatedPath) {
+                $item = Get-Item -LiteralPath $generatedPath -Force
+                if (-not $item.PSIsContainer -or ($item.Attributes -band [System.IO.FileAttributes]::ReparsePoint)) { throw "Generated .tools/$generatedDirectory must be a normal directory." }
+              }
+            }
+            $toolsVerified = $true
+          }
+          catch {
+            $validationErrors.Add('Generated .tools content or SDK link failed its bounded allowlist check.')
+          }
+
+          $status = @(git -c core.quotepath=false status --porcelain=v1 --untracked-files=normal --no-renames)
+          $statusExit = $LASTEXITCODE
+          if ($statusExit -ne 0) { throw "Could not inspect package-resolution worktree status (git exit $statusExit)." }
+          $changed = [System.Collections.Generic.List[string]]::new()
+          $untracked = [System.Collections.Generic.List[string]]::new()
+          $unexpected = [System.Collections.Generic.List[string]]::new()
+          foreach ($line in $status) {
+            if ($line.Length -lt 4) { $validationErrors.Add('A malformed Git status line was returned.'); continue }
+            $code = $line.Substring(0, 2)
+            $path = $line.Substring(3).Trim('"').Replace('\', '/')
+            if ($code -ceq '??') {
+              $untracked.Add($path.TrimEnd('/'))
+              if ($path.TrimEnd('/') -cne 'DungeonStudio/.tools') { $unexpected.Add($path) }
+              continue
+            }
+            if ($code -cne ' M' -or $expectedPaths -cnotcontains $path) { $unexpected.Add($path); continue }
+            $changed.Add($path)
+          }
+          $changed = @($changed | Sort-Object -Unique)
+          $untracked = @($untracked | Sort-Object -Unique)
+          $unexpected = @($unexpected | Sort-Object -Unique)
+          if ($unexpected.Count -gt 0) { $validationErrors.Add('Unexpected tracked changes or untracked paths were found.') }
+
+          $diffPath = Join-Path $root 'proposed-package-lock-diff.patch'
+          git diff --binary --no-ext-diff "--output=$diffPath" -- $expectedPaths
+          $diffExit = $LASTEXITCODE
+          if ($diffExit -ne 0) { throw "Could not capture proposed lock diff (git diff exit $diffExit)." }
+          $diffNames = @(& git diff --name-only --no-ext-diff -- $expectedPaths | Sort-Object -Unique)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not inventory the tracked package/lock diff.' }
+          if ((Compare-Object -CaseSensitive $changed $diffNames).Count -ne 0) { $validationErrors.Add('Git status and the captured tracked diff do not contain the same paths.') }
+
+          $diffCheckOutput = @(& git diff --check -- $expectedPaths 2>&1)
+          $diffCheckExit = $LASTEXITCODE
+          [System.IO.File]::WriteAllLines((Join-Path $root 'diff-check.txt'), [string[]]$diffCheckOutput, [System.Text.UTF8Encoding]::new($false))
+          if ($diffCheckExit -ne 0) { $validationErrors.Add('The package/lock diff failed git diff --check.') }
+
+          $patchInfo = Get-Item -LiteralPath $diffPath
+          $patchHash = (Get-FileHash -LiteralPath $diffPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($env:RESOLVE_EXIT -eq '0' -and ($changed -cnotcontains 'DungeonStudio/Directory.Packages.props' -or $patchInfo.Length -le 0)) { $validationErrors.Add('A successful package resolution did not produce the expected central props/lock proposal.') }
+          $report = [ordered]@{
+            schema = 'dungeon-d1-package-resolution-proposal/v1'
+            runId = $env:GITHUB_RUN_ID
+            runAttempt = $env:GITHUB_RUN_ATTEMPT
+            workflowCommit = $env:WORKFLOW_COMMIT
+            originalCandidateCommit = $env:ORIGINAL_CANDIDATE
+            originalCandidateTree = $env:ORIGINAL_TREE
+            sourceSnapshotCommit = $env:SOURCE_SNAPSHOT
+            sourceSnapshotTree = $env:SOURCE_TREE
+            packageSnapshotCommit = $env:PACKAGE_SNAPSHOT
+            packageSnapshotTree = $env:PACKAGE_TREE
+            sdkVersion = if ($env:SDK_VERSION) { $env:SDK_VERSION } else { 'NOT_SELECTED' }
+            package = [ordered]@{ id = 'System.Text.Json'; previousCentralVersion = '10.0.15'; proposedCentralVersion = '10.0.16'; audit = 'ENABLED' }
+            packageResolutionNativeExit = if ($env:RESOLVE_EXIT) { $env:RESOLVE_EXIT } else { 'NOT_RECORDED' }
+            changedTrackedFiles = $changed
+            untrackedGeneratedPaths = $untracked
+            unexpectedChangedFiles = $unexpected
+            generatedToolsRootVerified = $toolsVerified
+            patchFile = 'proposed-package-lock-diff.patch'
+            patchBytes = $patchInfo.Length
+            patchSha256 = $patchHash
+            diffCheckExit = $diffCheckExit
+            validationErrors = @($validationErrors)
+            Build = 'NOT_STARTED'
+            Headless = 'NOT_STARTED'
+            TRX = 'NOT_GENERATED'
+            disposition = 'Package resolution proposal only; this run is not product validation.'
+          }
+          [System.IO.File]::WriteAllText((Join-Path $root 'proposal-summary.json'), ($report | ConvertTo-Json -Depth 8) + "`n", [System.Text.UTF8Encoding]::new($false))
+          Write-Host "Package resolution exit: $($report.packageResolutionNativeExit); changed tracked paths: $($changed.Count); untracked generated roots: $($untracked.Count); unexpected paths: $($unexpected.Count); patch SHA-256: $patchHash; bytes: $($patchInfo.Length); diff-check exit: $diffCheckExit; generated tools verified: $toolsVerified"
+          if ($validationErrors.Count -gt 0) { throw 'The package-resolution evidence failed one or more bounded integrity checks; see proposal-summary.json.' }
+
+      - name: Upload package-resolution proposal
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dungeon-d1-package-resolution-${{ github.run_id }}
+          path: ${{ runner.temp }}\dungeon-d1-package-resolution-${{ github.run_id }}-${{ github.run_attempt }}\
+          if-no-files-found: error
+          retention-days: 30
