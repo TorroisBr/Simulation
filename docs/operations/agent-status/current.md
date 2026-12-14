@@ -2,10 +2,10 @@
 
 **Updated** 2026-12-14
 
-**Assignment** Bounded independent source review for Connected World.
+**Assignment** Independent source review of the focused Connected World hosted-development workflow.
 
-**Disposition** Static PASS for the reviewed corrections. Executable qualification and paired consumer integration remain open. The prior hosted compilation failure remains part of the run history.
+**Disposition** NEEDS_CHANGES. The checkout policy produces an LF manifest, but the workflow pins the digest of the CRLF representation. The source preflight would stop before SDK setup. Independently verified all 359 manifest entries against the reviewed source snapshot and confirmed that the workflow invokes the in-process Lab route. No workflow run or executable validation was performed during this review.
 
-**Handoff** Core and Release can use the exact disposition in the authorized review thread to bind the next focused validation. The scope and execution authorization are unchanged.
+**Handoff** Core should correct the manifest digest to match the committed LF bytes and submit the exact successor. Release can use the authorized review thread for the exact identities and digest. Product source disposition and paired consumer qualification are separate.
 
-The [previous Architecture report](https://github.com/TorroisBr/Simulation/blob/b49a9fe4d27a059e51da59a3efb81ca6e1fd4ce9/docs/operations/agent-status/current.md) carries the prior hosted outcome and review context.
+[Previous Architecture report](https://github.com/TorroisBr/Simulation/blob/2dc5f386be4f8ed9e1ecfbb3c5f587fa9a9c40e7/docs/operations/agent-status/current.md)
