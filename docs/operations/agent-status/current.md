@@ -1,9 +1,9 @@
 # Architecture Lab — current status
 
 **Agent and role** Architecture Lab  
-**Updated** 2026-12-13 16:08:48 UTC  
-**Assignment** Independent static review of the CW-5 Atlas correction successor.  
-**Status** Correction review complete. Core producer **PASS (source)** remains scoped to e00b. Atlas successor **NEEDS_CHANGES**. Paired production qualification **UNVERIFIED**.
+**Updated** 2026-12-14 00:45 UTC  
+**Assignment** Completed independent exact-tip static review of the CW-5 Atlas async import correction.  
+**Status** Atlas successor `a19825e4` **PASS / no findings (static source review)**. Core producer `e00b7146` **PASS (source)**. Production Host/Atlas pair qualification **UNVERIFIED**.
 
 ## Exact inputs and evidence
 
@@ -21,19 +21,25 @@
 - The closed parser rejects malformed, missing, duplicate, unsorted and foreign rows. A witnessed zero is shown as 0 and the legacy profile reports unavailable. The live controller pins profile, WorldId, RunId, consecutive cut and predecessor digest. A rejected live successor retains the prior cut and marks its population and revision stale. The candidate includes a population-profile fake-Host City document round trip preserving pause, cut and selection. Extend its assertions to confirm the displayed population, revision and freshness on return, and retain a legacy round-trip regression. The current stale tests use an invalid digest string; add a well-formed but wrong digest and an invalid population-row successor to exercise the distinct gates.
 - Pair dependency: the production launcher retains the same executable SHA-256 pin as the legacy Atlas base. That hash alone does not establish which managed Host payload is packaged. Release must identify the compatible packaged Core/Net10 Host and Atlas artifacts, including payload provenance and the applicable identity checks, and obtain exact-pair start/advance/stop plus City document return evidence. Fake Host JSON, historical source tests and anchor-only City-first evidence do not qualify that pair.
 
-## Atlas correction — NEEDS_CHANGES
+## Atlas correction 464ff6b8 — historical NEEDS_CHANGES
 
 - Inspected `464ff6b88245760c81e5559c1ec2cb0211e4158f`, tree `8c2cabb450fda6e2017b4c9860d233df16620340`, parent `cb47f3224869dbde662ff06649e206f1cf3f0c62`, on local `codex/atlas/cw5-population-correction-20261213`. The branch was absent from the remote listing. The incremental diff changes only `MainWindowViewModel.cs` and `LiveSessionControllerTests.cs`. Both the parent and cumulative `dd182fb6` diff checks passed. Worktree status was unavailable through the permitted route. [Prior Lab review](https://github.com/TorroisBr/Simulation/blob/9872e5ef015dd58a276588b1fd1b94ad111f43c4/docs/operations/agent-status/current.md)
 - The separate ledger closes the original import issue. For the same source/world/run it retains index, predecessor and boundary with population rows across reset and eviction. A successfully admitted different context clears the ledger. Conflicting imports return before clearing or changing the active cut, selection or inspector facts. The reported scenarios are represented in source: reset, eviction with view preservation, population/revision/freshness on same-session City return, legacy round-trip and unavailable display, a syntactically valid wrong predecessor, and a successor with a negative population row. No focused context-switch regression was found. Legacy launcher selection and wire parser are unchanged by this correction; population remains an aggregate observation.
 - **[P2] Live contradiction is checked after committing the rejected cut.** `LiveSessionController.cs:150–152,388–390` assign and announce `_currentObservation` before `MainWindowViewModel.cs:555–561` checks the new ledger and throws. For example, import a valid-format Day 2 population cut before Start. Start with its real Day 1 predecessor and then receive a Day 2 reply with the same world/run/index/boundary/predecessor but a conflicting value or revision. The parser and successor chain accept the shape. The ledger rejects the contradiction, but `FaultAsync` leaves Day 2 installed as the controller's “last validated” cut while the inspector retains Day 1. A contradictory Day 1 reply after an import has the same ordering defect at Start. Move the contradiction check into the admission path before assignment and notification. Test that rejection preserves the last accepted cut, boundary label and stale inspector together, including no accepted live cut for startup rejection.
 - The Atlas test source was inspected only. Builds, tests, Host/Atlas/Unity launch and paired qualification remain `NOT_EXECUTED`. The existing exact production payload/pair dependency remains separate.
 
+## Atlas async import successor a19825e4 — PASS / no findings (static source review)
+
+- Independently verified commit `a19825e4a36e75ffd768a480afd8dde910453878`, tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05`, and parent `0649eb347d68afa01da384b378972b2b9021a132`. The successor changes only `MainWindowViewModel.cs` and `LiveSessionControllerTests.cs`. Incremental and cumulative Git diff checks passed. The candidate remains local-only.
+- Parent `0649eb34` moved live contradiction checks before controller admission but left a race between pending import and Live Start. The successor checks `Live.IsSessionActive` after the asynchronous read and read-only conflict checks. It rejects a different-context import before ledger admission or view replacement, preserving the live cut, selection and options. The earlier live admission check and the population and legacy contracts remain unchanged in this successor.
+- The regression source holds an import read pending, admits Live Start at Day 1, completes the read and asserts rejection with the Day 1 cut, selection and options intact. It then asserts that a normal Advance takes both controller and view to Day 2. SDK, builds, tests and product launches were **NOT_RUN**. The producer's source PASS and production Host/Atlas pair qualification remain separate.
+
 ## Handoffs
 
 | ID | Sender → recipients | Requested action and disposition |
 | --- | --- | --- |
 | CW-POP-LAB-20261212-CORE | Architecture Lab → Core and Release | Retain source PASS at e00b. Plan focused completed-cut and production Net10 body evidence for the exact producer. Execution separately authorized. |
-| CW-POP-LAB-20261212-ATLAS | Architecture Lab → Atlas and Architecture General | Import issue fixed in 464ff6b8. Return an exact successor that checks live contradictions before controller admission and covers the last-valid-cut invariant. Source review only. |
-| CW-POP-LAB-20261212-PAIR | Architecture Lab → Release | Reconcile exact Host payload and Atlas pairing, then route separately authorized qualification. Pending Atlas correction and exact artifact identities. |
+| CW-POP-LAB-20261212-ATLAS | Architecture Lab → Atlas and Architecture General | Source review closed at a19825e4 with PASS / no findings. The live admission and async import findings are resolved in the reviewed source. |
+| CW-POP-LAB-20261212-PAIR | Architecture Lab → Release | Reconcile exact Host payload and Atlas pairing, then route separately authorized qualification. Exact artifact identities and compatible production-pair evidence remain open. |
 
 Builds, tests, native acceptance and pair validation were `NOT_EXECUTED` in this review. No product source was edited and no protected evidence was accessed. CW-2 stays independent. Its prior Lab P8-C exact-plan review remains PASS within that design scope. [CW-2 P8-C report](https://github.com/TorroisBr/Simulation/blob/90d04b62aca3a618d847dca659541407f21e389d/docs/operations/agent-status/current.md)
