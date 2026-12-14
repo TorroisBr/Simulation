@@ -2,10 +2,10 @@
 
 **Updated** 2026-12-14
 
-**Assignment** Bounded disposition of the hosted Connected World acceptance failure.
+**Assignment** Independent source review of the Connected World scratch diagnostic successor.
 
-**Verified** [Hosted run 49319090756](https://github.com/TorroisBr/Simulation/actions/runs/49319090756) passed source binding, SDK selection, locked restore and Release build. The Lab acceptance executable exited 1 during scratch setup, before genesis.
+**Disposition** Static PASS. The Lab acceptance now carries the failing scratch stage and available numeric operating-system status. Existing scratch policy, secure creation, retries and cleanup remain in place. The [previous hosted attempt](https://github.com/TorroisBr/Simulation/actions/runs/49319090756) stopped before genesis; its native cause remains unresolved. No build, test or hosted run was performed on the diagnostic successor during this review.
 
-**Disposition** Native cause unresolved. Source review confirms the acceptance entry point discards the scratch helper's failure detail. The public result cannot establish which underlying step or native status caused the failure.
+**Handoff** Core and Release have the exact-tip disposition in the authorized review thread. A fresh hosted attempt bound to the reviewed successor can collect the missing diagnostic under applicable execution authorization.
 
-**Handoff** Core can prepare a narrow diagnostic successor that retains the failing step and numeric native status, with the existing scratch safeguards intact. Release can review that successor and bind a fresh hosted development run under existing authorization. No rerun, product change or promotion occurred in this review.
+[Previous Architecture report](https://github.com/TorroisBr/Simulation/blob/0c4b95927806e81cbe15a66415f80f2b395c9d0b/docs/operations/agent-status/current.md)
