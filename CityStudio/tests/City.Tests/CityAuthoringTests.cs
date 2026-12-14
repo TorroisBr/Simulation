@@ -113,17 +113,18 @@ public sealed class CityAuthoringTests
             new InitialDistrictMembership(onlyMembership, "b-0-0")
         });
         Assert.That(created.Succeeded, Is.True, created.Error?.Message);
+        var createdSnapshot = created.Snapshot!;
 
-        var lastRemoval = CityAuthoringCommands.UnlinkBlockFromDistrict(city, created.Snapshot!, onlyMembership);
+        var lastRemoval = CityAuthoringCommands.UnlinkBlockFromDistrict(city, createdSnapshot, onlyMembership);
         Assert.That(lastRemoval.Succeeded, Is.False);
-        Assert.That(lastRemoval.Snapshot, Is.SameAs(created.Snapshot));
+        Assert.That(lastRemoval.Snapshot, Is.SameAs(createdSnapshot));
         Assert.That(lastRemoval.Snapshot!.DistrictMemberships, Has.Count.EqualTo(1));
 
-        var incompleteDelete = CityAuthoringCommands.DeleteDistrict(city, created.Snapshot, districtId, Array.Empty<DistrictMembershipId>());
+        var incompleteDelete = CityAuthoringCommands.DeleteDistrict(city, createdSnapshot, districtId, Array.Empty<DistrictMembershipId>());
         Assert.That(incompleteDelete.Succeeded, Is.False);
-        Assert.That(incompleteDelete.Snapshot, Is.SameAs(created.Snapshot));
+        Assert.That(incompleteDelete.Snapshot, Is.SameAs(createdSnapshot));
 
-        var deleted = CityAuthoringCommands.DeleteDistrict(city, created.Snapshot, districtId, new[] { onlyMembership });
+        var deleted = CityAuthoringCommands.DeleteDistrict(city, createdSnapshot, districtId, new[] { onlyMembership });
         Assert.That(deleted.Succeeded, Is.True, deleted.Error?.Message);
         Assert.That(deleted.Snapshot!.Districts, Is.Empty);
         Assert.That(deleted.Snapshot.DistrictMemberships, Is.Empty);
