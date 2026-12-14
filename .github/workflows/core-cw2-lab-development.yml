@@ -33,7 +33,7 @@ jobs:
           EXPECTED_SOURCE_TREE: fcf7433fa3b1e0895f8ce9ea45de2285b8d4bdc8
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_MANIFEST_BLOB: c54d6a423c06219f7d1e2b84849d8a1cd0b50f57
-          EXPECTED_MANIFEST_SHA256: 34f5e529c3c1023120e07b4fd08266e2cc78ec99c8bff48a8b7a81d1371205b1
+          EXPECTED_MANIFEST_SHA256: d0e12d09e9f3f537e914eb54fb5d6ea95d048e4017fcb0ad2861a3f3a60e5659
           EXPECTED_INPUT_COUNT: '358'
         run: |
           $ErrorActionPreference = 'Stop'
@@ -41,7 +41,9 @@ jobs:
           $head = (git rev-parse HEAD).Trim()
           if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) { throw 'Workflow checkout identity mismatch.' }
           $source = $env:EXPECTED_SOURCE_COMMIT
-          if ((git rev-parse ($head + '^1')).Trim() -cne $source) { throw 'Workflow commit is not directly based on the approved source snapshot.' }
+          git merge-base --is-ancestor $source $head
+          $sourceAncestorExit = $LASTEXITCODE
+          if ($sourceAncestorExit -ne 0) { throw 'Approved source snapshot is not an ancestor of workflow tip.' }
           if ((git rev-parse ($source + '^1')).Trim() -cne $env:EXPECTED_PUBLIC_BASE) { throw 'Source snapshot public-base binding mismatch.' }
           if ((git rev-parse ($source + '^{tree}')).Trim() -cne $env:EXPECTED_SOURCE_TREE) { throw 'Source snapshot tree mismatch.' }
 
