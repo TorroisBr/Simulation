@@ -23,7 +23,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
 
       - name: Select the City Studio SDK
@@ -48,8 +48,10 @@ jobs:
           Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
           Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
 
-          git merge-base --is-ancestor $sourceCommit $workflowCommit
-          if ($LASTEXITCODE -ne 0) { throw 'The approved City source commit is not an ancestor of this workflow run.' }
+          git fetch --no-tags --depth=1 origin refs/heads/codex/city/studio-2-domain-codec-20261213
+          if ($LASTEXITCODE -ne 0) { throw 'The approved public City source ref could not be fetched.' }
+          $fetchedSourceCommit = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedSourceCommit -ne $sourceCommit) { throw 'The published City source ref does not match the approved exact commit.' }
 
           git diff --quiet $sourceCommit $workflowCommit -- CityStudio
           if ($LASTEXITCODE -ne 0) { throw 'CityStudio product files differ from the approved source commit.' }
