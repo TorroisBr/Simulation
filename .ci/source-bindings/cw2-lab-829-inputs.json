@@ -1,0 +1,1810 @@
+{
+  "schema": "simulation-ci-source-snapshot/v1",
+  "purpose": "Core/Lab development feedback only",
+  "sourceCandidateCommit": "829e34f0cc30738939f580e92a31477fbb5b5f20",
+  "sourceCandidateTree": "ff61a1cb8dc2840642be176641008b613d064778",
+  "publicBaseCommit": "002a55859544d1e26247c274e6d52590fa671a90",
+  "snapshotScope": "Tools/Simulation.Lab.GenesisNet10 project-reference and compile closure plus nested SDK pin",
+  "selectedInputCount": 359,
+  "inputs": [
+    {
+      "path": "Packages/com.simulation.core/Runtime/ActionExecution.cs",
+      "gitBlobSha1": "83dc1aeebbfd1162a3fa4588a0edc3fdf7b3e502",
+      "bytes": 7798
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/ActorChoiceContracts.cs",
+      "gitBlobSha1": "22d845677758e3c49d971b4ab2ae689c5548ff74",
+      "bytes": 11750
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/ActorChoiceStore.cs",
+      "gitBlobSha1": "ded1e94130b0999f32fb9ed6b85f9ce60ef1eedb",
+      "bytes": 61701
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyCaptureEligibilityToken.cs",
+      "gitBlobSha1": "0fbdbfc77af360bec2be4597bbecb5cd2ca25af6",
+      "bytes": 4997
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1ActorTurnExecutionStage.cs",
+      "gitBlobSha1": "9665f76789f13f5e62ea729a3de956cb04afdf19",
+      "bytes": 210939
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1Application.cs",
+      "gitBlobSha1": "235d47154040d075483f5b54f51aff0f9e8fec0b",
+      "bytes": 320605
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1ApplicationHost.cs",
+      "gitBlobSha1": "56e57c325a0b22e34a7df59e6de705ad5783cd01",
+      "bytes": 22125
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1ApplicationSessionGate.cs",
+      "gitBlobSha1": "cc23feec19493c0f4cb24ecb098e869b2d5dd88c",
+      "bytes": 37152
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1CommercialKnowledgeSharingStage.cs",
+      "gitBlobSha1": "4eec9e1ed592fad5489be7d9022f289d8035d420",
+      "bytes": 9246
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1CorePersonStoreCensusComposition.cs",
+      "gitBlobSha1": "f24b874f9b57ad77f92f80d2256cf070e08d269a",
+      "bytes": 7945
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1CoreSelectedOwnerCensusProviderComposition.cs",
+      "gitBlobSha1": "61743d0e4a3192011b7b9f917ba2cff618d365a6",
+      "bytes": 73645
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1DecisionOccurrenceReceiptAuthority.cs",
+      "gitBlobSha1": "c514158aee62f24c31f7c5d00e1e3cc4e6778671",
+      "bytes": 6197
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1DomainEventAuthority.cs",
+      "gitBlobSha1": "4a4e21ea4741fc6a2b7c3a805b7dec523a14f538",
+      "bytes": 3935
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1ExecutionBoundaryState.cs",
+      "gitBlobSha1": "446811492e29e0609664daf97753c6a703d5cf08",
+      "bytes": 441523
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1GenesisComposer.cs",
+      "gitBlobSha1": "86cecdf827d52dbcc925f3a0a04510fb8baa07b4",
+      "bytes": 28587
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1MutationEpochState.cs",
+      "gitBlobSha1": "20a034d5d6cd4703201a5a12d745ffe4ffeb9a17",
+      "bytes": 2955
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1NoSaveGenesisRuntimeIdentity.cs",
+      "gitBlobSha1": "45eb3ff1d7f4d4a66b1bbfb7a8b2ea25cea0978e",
+      "bytes": 11055
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1P12CrimeJusticeMutationCoordinator.cs",
+      "gitBlobSha1": "726be4b20cf31a6471f5e50078dc273ddceb1892",
+      "bytes": 71813
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1P18ReceiptOwners.cs",
+      "gitBlobSha1": "76723e9562ce019082b1fe86b8b032f08e1f148c",
+      "bytes": 16234
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1RestoredExecutionBoundaryComposer.cs",
+      "gitBlobSha1": "4046cca9a2aded93577dc98843cae7e0f52a3ee1",
+      "bytes": 8956
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1RuntimeAdvanceStage.cs",
+      "gitBlobSha1": "8a112fb2c33bb71c0fa17c206e401c8aa57529fb",
+      "bytes": 334904
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedActionExecutionStage.cs",
+      "gitBlobSha1": "a0834ed1165aeae6c2b61fccf5d9a2c4b45f80ce",
+      "bytes": 142158
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedActorActionExecutionStage.cs",
+      "gitBlobSha1": "0da880bdb9f60c4eb6aa115b5f3dda47f8d957fb",
+      "bytes": 70503
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedCrimeActionExecutionStage.cs",
+      "gitBlobSha1": "471bfae076e340a8ab0ffedfc814347b0b91a4da",
+      "bytes": 74299
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedCrimeJusticeDailyStage.cs",
+      "gitBlobSha1": "87f06faf38fd728f5d11251c786f3e8c8365d5fa",
+      "bytes": 17696
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedDailyExecutionStage.cs",
+      "gitBlobSha1": "5f8b763e125d79eb9eb9c191eb1664f37d2ab215",
+      "bytes": 131810
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedDemographyStage.cs",
+      "gitBlobSha1": "7b4f7892889100d3f3b2f4ed03f4111ba1c839ee",
+      "bytes": 96709
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedLocalKnowledgeOwnerBinding.cs",
+      "gitBlobSha1": "4d0c660beb579bcee492f2737c3ac240eb55d163",
+      "bytes": 14269
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedLocalKnowledgeRefreshStage.cs",
+      "gitBlobSha1": "e9f3eefefc4df43aa3e6c878af297e9d95114e07",
+      "bytes": 2696
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedMerchantTradeStateOperation.cs",
+      "gitBlobSha1": "76eaf43a75cbb3a5024bc6d97442d2b3e967c6ae",
+      "bytes": 42170
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedNpcPersonBindingOperation.cs",
+      "gitBlobSha1": "02e72f1efcf368de12432ef60c8f3dca394a2508",
+      "bytes": 21624
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedOwnerSectionCensusContract.cs",
+      "gitBlobSha1": "e6b7203f419318fcee3bf07d7195f5f1086c5ca8",
+      "bytes": 22002
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedRuntimeOwnerGraph.cs",
+      "gitBlobSha1": "1b161563120f50bc450d32a23fe77aca76b5519d",
+      "bytes": 167145
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedStealActionExecutionStage.cs",
+      "gitBlobSha1": "501fdd6af23d01aab3f2e67c43ee880fb66be9d0",
+      "bytes": 14537
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DailyV1SelectedTravelDayStage.cs",
+      "gitBlobSha1": "432baa5fe00d7d7319235ea25da52215d7176f42",
+      "bytes": 30161
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/DomainEventAuthority.cs",
+      "gitBlobSha1": "bc5b624bbd915f153ebe17b4bd983cca0157c850",
+      "bytes": 15181
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/FactualReadAdmission.cs",
+      "gitBlobSha1": "b42302dd63931a0041651fddbae63b6b5b6ca4e1",
+      "bytes": 6662
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/ScheduledDirectiveStore.cs",
+      "gitBlobSha1": "1554fe935d37a2971958c3cad56a0866f7f019ab",
+      "bytes": 19917
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/SimulationLogger.cs",
+      "gitBlobSha1": "4eb5a7e7a01e5069fe3d88782d6f65ccf93f469e",
+      "bytes": 24704
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/SimulationRuntimeAdmissionContext.cs",
+      "gitBlobSha1": "efeb6365ecd030238c5f4fa20adf11bdc27f2e56",
+      "bytes": 3767
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Application/SimulationRuntimeAdvanceFailure.cs",
+      "gitBlobSha1": "e5e4e0af4548d916f9f4e7a054eee7f9bdfb4374",
+      "bytes": 492
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Calendar/CalendarDefinition.cs",
+      "gitBlobSha1": "7d3af77b481cd5c763e74091f43787f147aee7fd",
+      "bytes": 6560
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Calendar/SimulationCalendar.cs",
+      "gitBlobSha1": "49bc6a9d90e61c15dea79001b25c7d26b7f9914e",
+      "bytes": 7939
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Calendar/SimulationDate.cs",
+      "gitBlobSha1": "2c44a21ecf633da4d08c6fa3c90246b131fe16ac",
+      "bytes": 2593
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Calendar/SimulationTime.cs",
+      "gitBlobSha1": "bcf2226a70134ec3b4b7b183046e3f35a047d93b",
+      "bytes": 3835
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Calendar/SimulationTimeOwnerBridge.cs",
+      "gitBlobSha1": "141db69e940c61a729f2745f36c8a84609f522d5",
+      "bytes": 1995
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/City/DailyV1CityEconomyContinuation.cs",
+      "gitBlobSha1": "6cd9d9bbcd5163457143da16ef9107ccdbdbbe40",
+      "bytes": 40252
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/City/DailyV1CityRuntimeOwners.cs",
+      "gitBlobSha1": "3d01dfd8e687a28812505bf2e1aae9b15d7353ed",
+      "bytes": 40728
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/City/DailyV1FiniteProductionSourceOwner.cs",
+      "gitBlobSha1": "e23a14fa01c3c3e709ce9477b53250cea24e5acb",
+      "bytes": 4663
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/City/DailyV1SelectedSoloTravelExecution.cs",
+      "gitBlobSha1": "2c47f1c10414fa554939568ee0605d7dfd04baae",
+      "bytes": 2286
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/City/DailyV1SelectedTravelPartyChargeExecution.cs",
+      "gitBlobSha1": "0a6664956714f2239d9e56c24343882459c00d63",
+      "bytes": 3669
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/City/DailyV1SelectedTravelPartyStartExecution.cs",
+      "gitBlobSha1": "2a75a5edda1e21489e348e011e787402900b4925",
+      "bytes": 25947
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/City/DailyV1SelectedTravelTransitionPlan.cs",
+      "gitBlobSha1": "7184e8a4ea7f1dd2d495088e94967ac52763f84b",
+      "bytes": 24483
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Configuration/SimulationCompositionValidator.cs",
+      "gitBlobSha1": "b605369e5df643a99fb33259733839a8a7bcc8b8",
+      "bytes": 1821
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Configuration/SimulationConfigurationDefaults.cs",
+      "gitBlobSha1": "84ff1b3500c298936871a2b8695d1e1201762f13",
+      "bytes": 1535
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Configuration/SimulationConfigurationResolver.cs",
+      "gitBlobSha1": "9f0a07184f88ac59df74f2f087639596995c303b",
+      "bytes": 10091
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Configuration/SimulationConfigurationTypes.cs",
+      "gitBlobSha1": "bb4fed7df67f2c98cdbf6a54586808750b76ae87",
+      "bytes": 20883
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Configuration/SimulationConfigurationValidationResult.cs",
+      "gitBlobSha1": "2a579cee53eda435325ca719abeee0438dfa2cf5",
+      "bytes": 564
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Configuration/SimulationConfigurationValidator.cs",
+      "gitBlobSha1": "2784d7326beb6636f905e2e9e3c1db07e6660a2e",
+      "bytes": 8068
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Conflict/PersistentBattleContracts.cs",
+      "gitBlobSha1": "2341ae10bfc483c711fdd15efbef7aebde5e7913",
+      "bytes": 14551
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Conflict/PersistentBattleStore.cs",
+      "gitBlobSha1": "07188fc949092b72d30dca5df98a3876d7483f66",
+      "bytes": 31698
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Conflict/PersistentConflictWarContracts.cs",
+      "gitBlobSha1": "0f8b7184107e8b81f79e62ba459a954d9719f028",
+      "bytes": 26436
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Conflict/PersistentConflictWarStores.cs",
+      "gitBlobSha1": "4662036a2449e0561b17084aa9ac0c2e2c09398a",
+      "bytes": 46218
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/DailyV1DecisionRecordOperation.cs",
+      "gitBlobSha1": "0e16f76254b5f04d74dd879f6d2669570993bae4",
+      "bytes": 7511
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/DailyV1DecisionRecords.cs",
+      "gitBlobSha1": "685b24f5ec7be96a3ac323607ca5046e4914a1c3",
+      "bytes": 15007
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1ContentProjection.cs",
+      "gitBlobSha1": "95e02a94ffcf326ee4c90ac91bf0627bdf29ec20",
+      "bytes": 50926
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1CrimeActionPlanning.cs",
+      "gitBlobSha1": "ee515fa455c65f4d7785af3102d9b0e5f79c1ade",
+      "bytes": 21319
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1DefinitionIdentity.cs",
+      "gitBlobSha1": "707d567ff9e19eccc16370ab2b76c6d646eeafe8",
+      "bytes": 26796
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1EffectiveDefinitions.cs",
+      "gitBlobSha1": "d6520b30b7589fd447ce526db2aa5a25b0e63378",
+      "bytes": 20188
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1GuardActionPlanning.cs",
+      "gitBlobSha1": "f77e34cf027bbcdfb4229ac05ac9efb694c6e801",
+      "bytes": 7915
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1MerchantActionPlanning.cs",
+      "gitBlobSha1": "3cfee827708d6d6179e36205f2ebc433d8015f2e",
+      "bytes": 46211
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1NpcActionDecision.cs",
+      "gitBlobSha1": "64e6a500efc031c33f750961dcd5c26fd6773864",
+      "bytes": 31278
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1NpcDefinitionRules.cs",
+      "gitBlobSha1": "d4331ec9613a03877900f0527b6699300d254b18",
+      "bytes": 14305
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1NpcStatusOwner.cs",
+      "gitBlobSha1": "320913c35fd8919b5e18dd90c952c4db36ee9358",
+      "bytes": 4212
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1TravelActionPlanning.cs",
+      "gitBlobSha1": "d2bba0c83334f6c220c70b2602ac0dd97c256b98",
+      "bytes": 1138
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Definitions/DailyV1TypedDefinitionValues.cs",
+      "gitBlobSha1": "d53758154143ed01ea5647f14ec04556e397c003",
+      "bytes": 27917
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Determinism/DeterministicRandom.cs",
+      "gitBlobSha1": "04bd60534f4881c27540c736531703b211acfb09",
+      "bytes": 6363
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/DomainEvents.cs",
+      "gitBlobSha1": "7d432e048b941a379dd68494fa2a75c10651c6e7",
+      "bytes": 20976
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/CityConsumptionResult.cs",
+      "gitBlobSha1": "6fac79c96b5321df6a2f881ac43008c29424eaa8",
+      "bytes": 1691
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/CityMaterialFlowProfiles.cs",
+      "gitBlobSha1": "1c39aab9e56867bcdd302ba41d33f32f31d2a49b",
+      "bytes": 518
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/CityProductionResult.cs",
+      "gitBlobSha1": "0e037a8958d09d19ae72936fe81b7ade76690d0a",
+      "bytes": 1666
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1InventoryMarketOwners.cs",
+      "gitBlobSha1": "369a7059f4ee2d30fa6d0d0d16e4a4f960d6d48c",
+      "bytes": 34851
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1KeyedSaleReceiptOwner.cs",
+      "gitBlobSha1": "2b73b58d1783c37ae807f795a83acd359d8c8b5a",
+      "bytes": 25990
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1MixedSourceProfileAdmission.cs",
+      "gitBlobSha1": "38c14d324752f6d4171bb212692b862278125bdf",
+      "bytes": 3543
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1MoneyTransferOperation.cs",
+      "gitBlobSha1": "23bf72a41386ea318c2ef9fe9d8c1dc90c374ca1",
+      "bytes": 3839
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1PopulationConsumptionOperation.cs",
+      "gitBlobSha1": "abd3f17f6f07b889dc09071d6380258df2afb2cc",
+      "bytes": 10194
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1SelectedCrossCityBuyExecution.cs",
+      "gitBlobSha1": "58a27e8c663aeb00f5a3c5751a8fcd70e92648a8",
+      "bytes": 11869
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1SelectedMarketSaleProfit.cs",
+      "gitBlobSha1": "0b79550be3940e3f19395024c0ceeac06812cfbf",
+      "bytes": 393
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1SelectedNpcTradeExecution.cs",
+      "gitBlobSha1": "787783c51032b303afbcd08349a702a56ad4f089",
+      "bytes": 9061
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1SelectedOpenMarketActionExecution.cs",
+      "gitBlobSha1": "e9d0193d9436dd01d95c45d3e138be95f4405cf4",
+      "bytes": 2783
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1SelectedOpenMarketPurchase.cs",
+      "gitBlobSha1": "9fcefd83043db96593027a5eb0bd845ac5bef813",
+      "bytes": 12632
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/DailyV1SelectedOpenMarketSale.cs",
+      "gitBlobSha1": "e9e144d161dea790b430b76f725613939498a106",
+      "bytes": 12552
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/EconomyTransactionResult.cs",
+      "gitBlobSha1": "81773ed657cb3f882040ebc710ae7f0e15ff834e",
+      "bytes": 6822
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/FiniteSourceProductionKernel.cs",
+      "gitBlobSha1": "dbd0fef0ccd75c3698d7bcbe173a9f85105d7540",
+      "bytes": 10611
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/FiniteSourceScenarioRuntime.cs",
+      "gitBlobSha1": "d207b36283331a79a7673a3f17b81c28c989c20f",
+      "bytes": 16780
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/LocalDailyMaterialFlow.cs",
+      "gitBlobSha1": "b905ffcd5d7fc8b74970f7060be099360a543995",
+      "bytes": 3990
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/MarketCounterpartyRuntime.cs",
+      "gitBlobSha1": "ff54a1285568056e95df2362c0ac6ad9ad3b8c8a",
+      "bytes": 1692
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/MarketItemDefinition.cs",
+      "gitBlobSha1": "75e245ff2beaf36f897dc60188a7d4f2cfd7caee",
+      "bytes": 373
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/MarketPriceCalculator.cs",
+      "gitBlobSha1": "ab28416e6c6634377a9c96f6165bc97f6f55abbb",
+      "bytes": 688
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/MoneyAccountOwnerBridge.cs",
+      "gitBlobSha1": "f6e103496ef4474d7ac17d26f81f9000cd0ac967",
+      "bytes": 2244
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/MoneyAccountRuntime.cs",
+      "gitBlobSha1": "6db5855735427a30c3e24843d10e09a51f48444e",
+      "bytes": 5852
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Economy/PopulationEconomyRuntime.cs",
+      "gitBlobSha1": "d21df1790fc2447c27e1155816370342a6d8869a",
+      "bytes": 2552
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/ExpeditionCensusProvider.cs",
+      "gitBlobSha1": "5c78646a34ed740b91cc22c9d66086d1685dd763",
+      "bytes": 846
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/ExpeditionRuntime.cs",
+      "gitBlobSha1": "4b8a4a161d1cf2f3499ac565e2e9805162b1af43",
+      "bytes": 26385
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/ExpeditionStore.cs",
+      "gitBlobSha1": "9d9ec8ffc59aec396e138c9ee2f0d623e7613fdf",
+      "bytes": 13952
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/ExplorableSiteRuntime.cs",
+      "gitBlobSha1": "cd5b7eea7d438c8914c78566b500e6b110bb0140",
+      "bytes": 3110
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/ExplorableSiteStore.cs",
+      "gitBlobSha1": "ccd5bb35bee5b7d11a40368090242433a4222aad",
+      "bytes": 16295
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Genealogy/GenealogyCensusProvider.cs",
+      "gitBlobSha1": "c52fef6ab897502e73d1c1773531ab266fc3287b",
+      "bytes": 817
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Genealogy/GenealogyContracts.cs",
+      "gitBlobSha1": "feede4d2fd1065fc29d9d3bb2daf00201d1fc84e",
+      "bytes": 5144
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Genealogy/GenealogyOwnerBridge.cs",
+      "gitBlobSha1": "8a2cb332e9f97808ad5bf40d6b3aa0169f3d401b",
+      "bytes": 2314
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Genealogy/GenealogyStore.cs",
+      "gitBlobSha1": "e8b6a9caefcac3a285c90b93a1627c13f8ed41d9",
+      "bytes": 16542
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/ConnectedWorldTopologyContract.cs",
+      "gitBlobSha1": "3ab1718e5dae459a182c1eae4b6eb0938622df58",
+      "bytes": 14189
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/ConnectedWorldTopologyGenesis.cs",
+      "gitBlobSha1": "d853155631ed4de45d18d2917f9c2a9e640deb56",
+      "bytes": 36112
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/DailyV1CoreLocalTopologyIdentityRegistry.cs",
+      "gitBlobSha1": "46d8d410ded2697fc4655aec3b1944eb39a9ccf9",
+      "bytes": 14752
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/GeographyRecords.cs",
+      "gitBlobSha1": "006a08739b36cd1d897d1ab3ba712e26916a208d",
+      "bytes": 3076
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/LegacySpatialAnchorBindingStore.cs",
+      "gitBlobSha1": "35c248abc359911e3ad8139e3748d2ac1b951381",
+      "bytes": 18295
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/LocalTopologyFoundation.cs",
+      "gitBlobSha1": "58bd493567436e7afa9d51bef85d85888582e1c7",
+      "bytes": 81566
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/LocalTopologyPath.cs",
+      "gitBlobSha1": "5390476db0bdb36959d895635c7ae20472c0bae8",
+      "bytes": 2891
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/LocalTopologyStamp.cs",
+      "gitBlobSha1": "e550e804306de0148b31953b99d094a8fee00ceb",
+      "bytes": 9072
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/P12P8CCensusProviders.cs",
+      "gitBlobSha1": "1d93b0382a9f096267448a1ddbb986fddd76d630",
+      "bytes": 1584
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/P12P8DCensusProviders.cs",
+      "gitBlobSha1": "ae8006c009e599c61cc0f47c0e4fe2ec79fa1659",
+      "bytes": 1585
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/P8ETravelTransactionCoordinator.cs",
+      "gitBlobSha1": "8fd2383ae6f8f22f80be925e3ffaf2d9603631bb",
+      "bytes": 13207
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/PersonRoutePlanStore.cs",
+      "gitBlobSha1": "13636960c1ac30ad5579f6533fa7d4917cef2001",
+      "bytes": 23453
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/PersonSpatialPositionStore.cs",
+      "gitBlobSha1": "7e16287fbede06b215caecf8e02906ac5f94333a",
+      "bytes": 24886
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialAuthority.cs",
+      "gitBlobSha1": "6798d7bc2fc5c657aa499df5da7f4aa0a4f7ccef",
+      "bytes": 49587
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialGeography.cs",
+      "gitBlobSha1": "51010657696bdd6a4970e082860da66cd04c6da8",
+      "bytes": 8841
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialNetworkOwner.cs",
+      "gitBlobSha1": "9f6e3f2e70a5a7ef957cc6b6dd7de926c7ed13a3",
+      "bytes": 9777
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialPassageAuthority.cs",
+      "gitBlobSha1": "9cf635fb0926e0dd49a9edb68a52cbed7ef505b5",
+      "bytes": 41165
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialPassageIdentity.cs",
+      "gitBlobSha1": "3fb1bed330deb225bdf21944d32842c7ee468402",
+      "bytes": 5050
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialPassageTraversalOptionResolver.cs",
+      "gitBlobSha1": "2247586705831bd8160b544625872795ac7ffe45",
+      "bytes": 1506
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialRouteKnowledge.cs",
+      "gitBlobSha1": "76cf3bebfedc66ce1d49345b38d8e4260b9a0bcc",
+      "bytes": 21480
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialRouteKnowledgeStore.cs",
+      "gitBlobSha1": "a6a8c826f8aa408640dfdda81cfedb8b1bd03f40",
+      "bytes": 21771
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialRoutePlanningSystem.cs",
+      "gitBlobSha1": "09ae08e52b3d96ff255dbad0a2bb349d06558ad2",
+      "bytes": 18537
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Geography/SpatialRuntimeValues.cs",
+      "gitBlobSha1": "4e83fb35019fc16c531a2ee4ef38ea17c235bf0e",
+      "bytes": 1837
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/IAuthoritativeMutationStatus.cs",
+      "gitBlobSha1": "eabd3dc94a1e405b69971ad8a278cffbb1733aa5",
+      "bytes": 252
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Identity/DailyV1RuntimeIdentityIndex.cs",
+      "gitBlobSha1": "4e0ea1c25bab825e63c3e97529111bb2b3b95005",
+      "bytes": 8378
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Identity/PersonId.cs",
+      "gitBlobSha1": "f9e122d315d813898347564c219154e33b6df577",
+      "bytes": 1618
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Identity/RuntimeIdAllocator.cs",
+      "gitBlobSha1": "3d00321d87781557e540c4e03b89dadc4e0bbb71",
+      "bytes": 16285
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Identity/RuntimeIdAllocatorCensusCounter.cs",
+      "gitBlobSha1": "c30c13f69fc8e38eee07152afb6cffcdb2eb81c9",
+      "bytes": 361
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Identity/RuntimeIdAllocatorCensusProviders.cs",
+      "gitBlobSha1": "975a07195bca73d1355cb500a013fec34c262417",
+      "bytes": 5130
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Identity/RuntimeIdAllocatorOwnerBridge.cs",
+      "gitBlobSha1": "a4ac8b1470e5a346c2595155655fd583be8ee980",
+      "bytes": 3012
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Identity/StableKeyEncoding.cs",
+      "gitBlobSha1": "e41a9f9bdbf4a46055d68dd13db379e86eb7a73f",
+      "bytes": 627
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Identity/WorldIdentity.cs",
+      "gitBlobSha1": "e899021332789cff62f01f6fde73aef2814f2a91",
+      "bytes": 2377
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Institution/InstitutionalVacancyRecognition.cs",
+      "gitBlobSha1": "8e45e2d729ee35b7b04104c1be3fb85bb0b76ae3",
+      "bytes": 6610
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Institution/InstitutionContracts.cs",
+      "gitBlobSha1": "bc2e038dc73d99359c1c79f4448bd22eff3e314f",
+      "bytes": 14604
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Institution/InstitutionOfficeCensusProviders.cs",
+      "gitBlobSha1": "3776f72da1363026fdf4e2ac9f9dce6123eec79e",
+      "bytes": 3732
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Institution/InstitutionOfficeOwnerBridge.cs",
+      "gitBlobSha1": "ad1e7430201bd53d4f278cb48671433562dc59b5",
+      "bytes": 3827
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Institution/InstitutionStores.cs",
+      "gitBlobSha1": "fc641431e0c14e31a79d46aaf76d4e66cd2b55b6",
+      "bytes": 22888
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/IOwnerSectionCensusProvider.cs",
+      "gitBlobSha1": "35989ac3f1cec42fafc5e6abbaa54d59b1ec88bb",
+      "bytes": 177
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/AdventureSiteIntelValues.cs",
+      "gitBlobSha1": "a7edab3aa0ec19d32bf9759d1335d6e5108dd704",
+      "bytes": 8339
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/CommercialActionEvidence.cs",
+      "gitBlobSha1": "17656ae5f89a19be80c1deef0ace1f0fbc283c54",
+      "bytes": 11729
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/DailyV1AdventureSiteIntelKnowledgeOwner.cs",
+      "gitBlobSha1": "0d3027cc8fe6a8d4be157fd51560e9d5ab180d69",
+      "bytes": 11343
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/DailyV1CommercialKnowledgeOwner.cs",
+      "gitBlobSha1": "3f600f2444d312b5d16e9a23e29fd9443e829429",
+      "bytes": 33850
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/DailyV1ExplorableSiteKnowledgeOwner.cs",
+      "gitBlobSha1": "06a4fbfa6a77c09d9e9bb3ea379dea8623440f1e",
+      "bytes": 5887
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/DailyV1NpcLocalTopologyKnowledgeEmptyOwner.cs",
+      "gitBlobSha1": "d0b0b6912e2c91c83cb92e90e34762caf1508f2a",
+      "bytes": 1474
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/ExplorableSiteKnowledgeValues.cs",
+      "gitBlobSha1": "ad94cbaf06d609819c0fe0d150824d029687fba0",
+      "bytes": 1996
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/PlaceAccessState.cs",
+      "gitBlobSha1": "bf4da31d052f288767f03ce97cb1a316f0ff3c6a",
+      "bytes": 174
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Knowledge/SpatialKnowledgeRuntime.cs",
+      "gitBlobSha1": "05c20db83083f32acaef1b3b31c143af8bbe7bc5",
+      "bytes": 9647
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Military/ArmedForceContracts.cs",
+      "gitBlobSha1": "c02b65ffd89798c61e0288d72f71c7c63cbb992d",
+      "bytes": 21207
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Military/ArmedForceSpatialPosition.cs",
+      "gitBlobSha1": "4d8e963dd457cffc7c0d453026805bbc1e330e9c",
+      "bytes": 50562
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Military/ArmedForceStore.cs",
+      "gitBlobSha1": "44cf3322191a553db86f7e685fad5114272fa4f6",
+      "bytes": 50444
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Military/ArmedForceStoreCensusProviders.cs",
+      "gitBlobSha1": "cb2eae3601c21bb2e8ed96435bebce113c9646c3",
+      "bytes": 2574
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Military/MilitaryManpowerFoundation.cs",
+      "gitBlobSha1": "58a55d852a462fea3d2fee68bb60532044b79081",
+      "bytes": 71293
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Mutation/AuthoritativeMutationGuard.cs",
+      "gitBlobSha1": "7c7973399b549bb7a0387ee2c343f1b39e447280",
+      "bytes": 2365
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/MutationStatusBinding.cs",
+      "gitBlobSha1": "90bb800206824d48f1f978333e99f16b7c7f34b9",
+      "bytes": 886
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/NpcChronicle.cs",
+      "gitBlobSha1": "451910a405baf1d5076ef4b86c1d86c1d969d3eb",
+      "bytes": 16555
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Numerics/UnityMathfCompatibility.cs",
+      "gitBlobSha1": "7783e92715c213da4f932c737f39d778e405541c",
+      "bytes": 2076
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/P12FExpeditionOwnerSnapshot.cs",
+      "gitBlobSha1": "ce707ce4ad157bde01fbd7d707f96c6e6571ace0",
+      "bytes": 9063
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/ActorChoiceCensusProviders.cs",
+      "gitBlobSha1": "bf19003af4c333d6488c4caf18115b16659d005f",
+      "bytes": 1534
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/AtomicFileSlot.cs",
+      "gitBlobSha1": "dec79123f27b8da612b7a1d33455f968c65fdd72",
+      "bytes": 7242
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/ContinuationDescriptorV2.cs",
+      "gitBlobSha1": "d38f2f54af300f22b1ef9f4c10daf90216e41eb3",
+      "bytes": 16841
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/ContinuationWire.cs",
+      "gitBlobSha1": "62d543e2eaf037401e9b780c204e821f78ef5211",
+      "bytes": 2817
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1CompatibilityDescriptorFactory.cs",
+      "gitBlobSha1": "a5c11a493171995873c2aeece6d0d29bc1f6c2d1",
+      "bytes": 11284
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1CompatibilityFingerprint.cs",
+      "gitBlobSha1": "75a8987b039fc892c1c395a670f25ea6ec31dfc6",
+      "bytes": 3787
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12DCityCoreOwnerHydrator.cs",
+      "gitBlobSha1": "1759e1499d846708817bca4b3d505a71b4a40a06",
+      "bytes": 8784
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12DNpcCoreOwnerHydrator.cs",
+      "gitBlobSha1": "5b2df3ce3b7309395cca6fb8b483c081b5a8c1b7",
+      "bytes": 41295
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12DRelationshipValidator.cs",
+      "gitBlobSha1": "45462d3b1a9900a000a30ac24a0eecb7b49a217f",
+      "bytes": 9512
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12DSelectedCoreOwnerStager.cs",
+      "gitBlobSha1": "ebcc7177c8d9f007a58f99f4f72a83a9b9ec4915",
+      "bytes": 21543
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12DSelectedOwnerGraphStager.cs",
+      "gitBlobSha1": "bf6c0571899f15e2ab982145200e62653528b5af",
+      "bytes": 14378
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12ECoreOwnerRestoreStager.cs",
+      "gitBlobSha1": "ff1836592ef5e059c1e3386797c801de8792cd39",
+      "bytes": 23657
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12ECoreOwnerSourceCapture.cs",
+      "gitBlobSha1": "3ab0fbbb0a314c32c0e0f6761232fcaea20675b2",
+      "bytes": 34320
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12FTravelPartyOwnerStager.cs",
+      "gitBlobSha1": "5db275ee682857f56494679bcc157af61767cfb5",
+      "bytes": 5647
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12GContinuationSourceWitness.cs",
+      "gitBlobSha1": "a126c9d32c544f4a7ef8370d8fe1cbe490d11677",
+      "bytes": 32730
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12GCoreBoundCityOwnerSources.cs",
+      "gitBlobSha1": "8b43d4b20495f556d4ebd6339b81b8208eb58077",
+      "bytes": 16405
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1P12GCoreBoundOwnerSources.cs",
+      "gitBlobSha1": "8d533a47fb4a4b05ee8c80cad8b6f6fbc93b51ac",
+      "bytes": 47739
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/DailyV1RestoredOwnerVectorContract.cs",
+      "gitBlobSha1": "4a318760b86d629e446484c96f021d0c3fb268f9",
+      "bytes": 12518
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/ExplorableSiteOwnerSnapshot.cs",
+      "gitBlobSha1": "65398d40e78e966473f2ebff7f49a2984f92000b",
+      "bytes": 3277
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/GenealogyOwnerSnapshot.cs",
+      "gitBlobSha1": "df8aecbada42212e796873d111f919ba0f0182ab",
+      "bytes": 1017
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/IP12ECrimeSocialAppraisalCaptureSource.cs",
+      "gitBlobSha1": "e330b48006316062af2fbee95c6934d87b03cbe5",
+      "bytes": 238
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/IP12EFactionCaptureSource.cs",
+      "gitBlobSha1": "a900c16b592f9cf99f9d43d1f1e4282bcb7d2cd3",
+      "bytes": 225
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/IP12EPoliticalClaimCaptureSource.cs",
+      "gitBlobSha1": "ebbd4ae56e6c2cd2bd3b44aeecd8474e2598aac1",
+      "bytes": 232
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/IP12EPoliticalDecisionCaptureSource.cs",
+      "gitBlobSha1": "d199cdc55ad76825e40d2c57bc007c0f2b64db55",
+      "bytes": 236
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/IP12EPoliticalSupportCaptureSource.cs",
+      "gitBlobSha1": "a0d60394e79613c10d9aa3855f311b7075493076",
+      "bytes": 234
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/NumericProfileIdentity.cs",
+      "gitBlobSha1": "28790c31e6368dd2223f4aa5d071b3f45bc23a30",
+      "bytes": 3027
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AActorChoiceCodec.cs",
+      "gitBlobSha1": "f8eb30a7f4cd368449206b23e779c8362ae49f88",
+      "bytes": 12052
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ACausalRootImageCodec.cs",
+      "gitBlobSha1": "15b08a861d6ceb907dd9c0c625b0a53bdd618b1f",
+      "bytes": 9789
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ACausalRootOwnerCodec.cs",
+      "gitBlobSha1": "57b16d34e2324f01ab140011c68e49fbe0add726",
+      "bytes": 17843
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ACompatibilityDescriptor.cs",
+      "gitBlobSha1": "28060afeb39cefebb6dcb95ea63bc7eaf603cb6c",
+      "bytes": 10780
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AContinuationCodec.cs",
+      "gitBlobSha1": "23ca9f44fa5a088f809e34feb906b1d762fb52d3",
+      "bytes": 18877
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AContinuationImage.cs",
+      "gitBlobSha1": "7c89b3c630a79f1212537d80bdac841543d41345",
+      "bytes": 30033
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AContinuationStore.cs",
+      "gitBlobSha1": "25b156e4985b29746cc047f9f8170661840ed54b",
+      "bytes": 10442
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ACP9ManifestCodec.cs",
+      "gitBlobSha1": "c3713eea29ce919b7d2c21addec13a4e4e790654",
+      "bytes": 12275
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ACSpatialAuthorityCodec.cs",
+      "gitBlobSha1": "120f88d5bb84c896b6e4c636e7b243af4318c15c",
+      "bytes": 16483
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ADailyV1ImageComposer.cs",
+      "gitBlobSha1": "298c4e83b94ac654d0fb477bfacfc7b5240b4a57",
+      "bytes": 5283
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ADailyV1ImageOwnerDecoder.cs",
+      "gitBlobSha1": "ae6f1eb0f913bc3e23d07583879dd24a76ba27f8",
+      "bytes": 16728
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ADailyV1NpcOwnerBatchDecoder.cs",
+      "gitBlobSha1": "8d99ec7781b87ec6bf2381ba3f6ed5c3843970fc",
+      "bytes": 5008
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AExactEmptyOwnerCodec.cs",
+      "gitBlobSha1": "be988ae67d88ab477a949982378a7132b4886a26",
+      "bytes": 2467
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AFCommitmentOwnerCodec.cs",
+      "gitBlobSha1": "c82daadc7c23132e8c7dc004b02308dba3bc2ddb",
+      "bytes": 19808
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AFPoliticalKnowledgeCodec.cs",
+      "gitBlobSha1": "e9136531bbf2d212a1337327215952611832f595",
+      "bytes": 21688
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AFScheduledDirectiveCodec.cs",
+      "gitBlobSha1": "b865a9bf5aaef98b6030c6ace9c92eb71b6dfb8f",
+      "bytes": 8426
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AGenealogyOwnerCodec.cs",
+      "gitBlobSha1": "52ab45966526cd85710fa6d649d3aace5589cf93",
+      "bytes": 10983
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcAdventureIntelOwnerCodec.cs",
+      "gitBlobSha1": "aa4e94ae6d2e2766d80c5bf873b5c732e96c5096",
+      "bytes": 25910
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcCommercialKnowledgeOwnerCodec.cs",
+      "gitBlobSha1": "0e381b67e3bf7ec96e4bfdd583cab2a08d45d519",
+      "bytes": 26702
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcCurrentActionOwnerCodec.cs",
+      "gitBlobSha1": "877d31c2f475d37b626a70d36fd416eff806e26d",
+      "bytes": 23694
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcExplorableSiteKnowledgeOwnerCodec.cs",
+      "gitBlobSha1": "5901d8731d5ca0ec9630978c38365cafa4cfccb9",
+      "bytes": 10304
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcInventoryOwnerCodec.cs",
+      "gitBlobSha1": "6aeec584e5da4c15a8a43497c94f8301ac81b1b2",
+      "bytes": 13430
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcLifeStateOwnerCodec.cs",
+      "gitBlobSha1": "a97dc17e74edbb309cd46d4ae7405b85dd6b4769",
+      "bytes": 8728
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcLocalTopologyKnowledgeEmptyOwnerCodec.cs",
+      "gitBlobSha1": "c7970a59510706a03aa01ab6248b4e09770737aa",
+      "bytes": 5793
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcMerchantTradePlanOwnerCodec.cs",
+      "gitBlobSha1": "a9b970f1a4eb44d557b31773091482eec9b3e43c",
+      "bytes": 10432
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcMoneyAccountOwnerCodec.cs",
+      "gitBlobSha1": "907377bd7e9e707b6271db8370075ca1e809e4a9",
+      "bytes": 7239
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcOwnerCodec.cs",
+      "gitBlobSha1": "ead9ccef274312e49932dbd74980371674fd974c",
+      "bytes": 9214
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcOwnerDecoder.cs",
+      "gitBlobSha1": "e049db9c0a3102acd2bd10b5c3aa5f3eb0ab5280",
+      "bytes": 18239
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcReceiptEmptyOwnerCodec.cs",
+      "gitBlobSha1": "9863868b9fa09ae8ce36f2b58b9c9006141bdf49",
+      "bytes": 5286
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcResidenceOwnerCodec.cs",
+      "gitBlobSha1": "d6e093d3f8dad1306827a74085b1882a35ab0630",
+      "bytes": 8225
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcSpatialKnowledgeOwnerCodec.cs",
+      "gitBlobSha1": "7217773f36acabb49a1cdd67a76fbdc1b1d4d31d",
+      "bytes": 15055
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcStatusCrimeOwnerCodec.cs",
+      "gitBlobSha1": "6b978e6e5d035e55a77a2089642ec46cdbbc0aa3",
+      "bytes": 11492
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcTravelPlanOwnerCodec.cs",
+      "gitBlobSha1": "7a88dac0d3c5759783e497db01fbb02a2022cf46",
+      "bytes": 9607
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ANpcTravelStateOwnerCodec.cs",
+      "gitBlobSha1": "1c63210a652d678bd0b66f617aba152709b3395a",
+      "bytes": 15176
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12APersonLifeResidenceOwnerCodec.cs",
+      "gitBlobSha1": "e47ba4cc18502ef40e8e4184d710ecc87170c6fa",
+      "bytes": 9799
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12APersonStoreOwnerCodec.cs",
+      "gitBlobSha1": "65263327ea766368559bd2e7b9a7341d17006f76",
+      "bytes": 22430
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12AReceiptOwnerCodec.cs",
+      "gitBlobSha1": "28137f8465989a9999f9350702440413e7994113",
+      "bytes": 17388
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ARuntimeIdentityOwnerCodec.cs",
+      "gitBlobSha1": "7b78b91632469b5b73bef2151a5ca10c7198d79a",
+      "bytes": 10751
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ASpatialNetworkOwnerCodec.cs",
+      "gitBlobSha1": "b402934937659768d321b6a8a3a6dbbb3a83dd69",
+      "bytes": 11567
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12CP9GenesisManifestCoreSnapshot.cs",
+      "gitBlobSha1": "2c64c5ef9507442db56f6ca3e8b78f7c9995a77c",
+      "bytes": 38841
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12CrimeSocialAppraisalOwnerContract.cs",
+      "gitBlobSha1": "c9df0690909c9a5574f5261e57ac6cf91d826cf8",
+      "bytes": 465
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12CRuntimeIdentityOwnerSnapshot.cs",
+      "gitBlobSha1": "ae99d84db41d02de8949babdba6fe030c28ee7f2",
+      "bytes": 853
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12CRuntimeIdentitySectionContract.cs",
+      "gitBlobSha1": "3de645cf31f180e9f6a3b6ad68a9088e7bb2e338",
+      "bytes": 966
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12CSelectedCoreRootStager.cs",
+      "gitBlobSha1": "d11846f57320aa68bb71266d75372a94d7ef48fc",
+      "bytes": 10352
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12CWorldIdentitySnapshot.cs",
+      "gitBlobSha1": "e39067d235fec2d24b31bb086f84784a004187d4",
+      "bytes": 2058
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12DCityOwnerImageDecoder.cs",
+      "gitBlobSha1": "14747fdd3bed53f0a23357280547840df357faea",
+      "bytes": 29282
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12DNpcCommercialShareReceiptValue.cs",
+      "gitBlobSha1": "e11a764ff2e1398e333e2566fb5942b749a2fb23",
+      "bytes": 2908
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12DNpcFRow.cs",
+      "gitBlobSha1": "ae90c8454e678d54ca5366a30cada9c28ffc499d",
+      "bytes": 4415
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12DSelectedOwnerRows.cs",
+      "gitBlobSha1": "65bebff3e43f0e1814ed523479d532dca0c9a63f",
+      "bytes": 9956
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12DSpatialNetworkOwnerHydrator.cs",
+      "gitBlobSha1": "a4e86aa79ddb3292527a29d8ba3ab9b9da353ed0",
+      "bytes": 7344
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ECrimeSocialAppraisalOwnerCodec.cs",
+      "gitBlobSha1": "72672f1ffdaf2165362615488205453dd571b08f",
+      "bytes": 30434
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12ECrimeSocialAppraisalOwnerSnapshot.cs",
+      "gitBlobSha1": "ceb756a06bbec825a9b918cce08e15e45d42d530",
+      "bytes": 45636
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EFactionOwnerCodec.cs",
+      "gitBlobSha1": "e481a46e9127c76887610037b4e116ad34b1579c",
+      "bytes": 19509
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EFactionOwnerSnapshot.cs",
+      "gitBlobSha1": "046a84b41303042e3c027d8b95707ce37611afaf",
+      "bytes": 16265
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EInstitutionOfficeOwnerCodec.cs",
+      "gitBlobSha1": "12d1e796346250a25551a073c9af90f85d591570",
+      "bytes": 21940
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EInstitutionOfficeOwnerSnapshot.cs",
+      "gitBlobSha1": "1f68302b59e6e86283ef87e64a6e5f434b1e2d04",
+      "bytes": 28084
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EJusticeRecordsOwnerCodec.cs",
+      "gitBlobSha1": "afd495f9d838a6cfef0379e493d980e0a34544be",
+      "bytes": 14581
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EJusticeRecordsOwnerSnapshot.cs",
+      "gitBlobSha1": "906675657a12cc927372a8028a03b0e8f5c233f9",
+      "bytes": 16780
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EMilitaryOwnerCensusProviders.cs",
+      "gitBlobSha1": "2c4e92a30354351ec6ba5664bd7e29a6b520f637",
+      "bytes": 1418
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EMilitaryOwnerCodec.cs",
+      "gitBlobSha1": "ce802c55bb823a3629152e5afd2342e3f2031820",
+      "bytes": 24036
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EMilitaryOwnerSnapshot.cs",
+      "gitBlobSha1": "ed0ceb9cb6a2b1618c361f8f9c8f0f085e34edc0",
+      "bytes": 55300
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EPersistentConflictWarBattleOwnerCodec.cs",
+      "gitBlobSha1": "0feea582826212522d6e3eafb0102e8460394b8e",
+      "bytes": 30321
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EPoliticalClaimOwnerCodec.cs",
+      "gitBlobSha1": "18675f7f8dfeaf248b3cbc1d1d4d5ecaae2a3f5b",
+      "bytes": 26000
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EPoliticalClaimOwnerSnapshot.cs",
+      "gitBlobSha1": "2e4aba5863772ab56d6f587183998444464ad126",
+      "bytes": 24860
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EPoliticalDecisionOwnerCodec.cs",
+      "gitBlobSha1": "c8f2212884770fda0c578ba808920b3b543805a4",
+      "bytes": 10276
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EPoliticalDecisionOwnerSnapshot.cs",
+      "gitBlobSha1": "c3c07111fdb501d1725db1b94cdb731ebab4c004",
+      "bytes": 28196
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EPoliticalSupportOwnerCodec.cs",
+      "gitBlobSha1": "c3c6235809ccb49718b1df7bbc0ceab1e08b103b",
+      "bytes": 8486
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EPoliticalSupportOwnerSnapshot.cs",
+      "gitBlobSha1": "d852a1afcdf93dd9f87abe51684367337cd772f8",
+      "bytes": 20269
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12EPropertyEstateOwnerCodec.cs",
+      "gitBlobSha1": "7b889a51feb89720112f5f006d84e5c6857a19e0",
+      "bytes": 22421
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12FActorChoiceSnapshot.cs",
+      "gitBlobSha1": "9a10a4d21dba448e21c9814f7560c2721c201009",
+      "bytes": 7534
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12FExpeditionOwnerSnapshotStager.cs",
+      "gitBlobSha1": "9d1663064fc6896721bc02850d8c8ec8543c679b",
+      "bytes": 8459
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12FScheduledDirectiveOwnerSnapshot.cs",
+      "gitBlobSha1": "f679b2e921e35d29092af9f64070fba2147fc46a",
+      "bytes": 11407
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12FStandaloneOwnerSnapshots.cs",
+      "gitBlobSha1": "912f23ce9d56b922e6e380bcc915585388b2dc1d",
+      "bytes": 7419
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12FTravelPartyOwnerSnapshot.cs",
+      "gitBlobSha1": "541bb8ce7265c585e3b29ac260bad6b1044069e8",
+      "bytes": 13121
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P12P8AImageSectionContract.cs",
+      "gitBlobSha1": "3d8cd8ce8a22efe27ead29c42ee40d4f934ce6ca",
+      "bytes": 483
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/P18DCommercialSharingCodec.cs",
+      "gitBlobSha1": "d420cd5ae7de48e3ddb2601f37b46df49a49e0d1",
+      "bytes": 20714
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/PersistentBattleCensusProvider.cs",
+      "gitBlobSha1": "88cea704537a40583418eee38a21078db515f833",
+      "bytes": 673
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/PersistentBattleOwnerSnapshot.cs",
+      "gitBlobSha1": "37c99b29cfe17d3d20404f62eb92ead3b3ae3fb4",
+      "bytes": 42904
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/PersistentConflictCensusProvider.cs",
+      "gitBlobSha1": "bdbb89b7109c8332c7414b0e2e99081aa806c701",
+      "bytes": 685
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/PersistentConflictOwnerSnapshot.cs",
+      "gitBlobSha1": "13ccab97ff53e7f3f391645dc855993360839c84",
+      "bytes": 24574
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/PersistentWarCensusProvider.cs",
+      "gitBlobSha1": "68cf06c75317c250ff636f3a4a380ed25758c595",
+      "bytes": 655
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/PersistentWarOwnerSnapshot.cs",
+      "gitBlobSha1": "6d1aab9fa061407032719c7330fe9b683550141b",
+      "bytes": 21930
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/PropertyEstateOwnerSnapshot.cs",
+      "gitBlobSha1": "f029b745a7e42f36a9396826d1f1b28145be26cf",
+      "bytes": 27194
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/ScheduledDirectiveCensusProvider.cs",
+      "gitBlobSha1": "1dce6e1c1ea9338918d45b76de93376ff83580df",
+      "bytes": 634
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/SimulationRecordSequence.cs",
+      "gitBlobSha1": "018e7961d3cd1e18701a46fdcfee52a1a208f2ed",
+      "bytes": 4044
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/SimulationRecordSequenceCensus.cs",
+      "gitBlobSha1": "e4e6f983f258a78a5744f5317941bbddc3aa510d",
+      "bytes": 1034
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/SimulationRecordSequenceOwnerBridge.cs",
+      "gitBlobSha1": "a0a91f906b8c06a21941ac8b5e7f4cb6fa203fb3",
+      "bytes": 2582
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/SpatialAuthorityContinuationSnapshot.cs",
+      "gitBlobSha1": "b0926651426230587f2dd6f32b5e63b9224d5ec5",
+      "bytes": 20919
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/SpatialNetworkOwnerSnapshot.cs",
+      "gitBlobSha1": "e715dee4b4b600b508c9005b30ffb8a3869ca98b",
+      "bytes": 3621
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Persistence/TravelPartyCensusProvider.cs",
+      "gitBlobSha1": "f501a0ad6fd35109b6261a51117bea553f144957",
+      "bytes": 682
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/DailyV1JusticeRecordsOwner.cs",
+      "gitBlobSha1": "95e0e983c7c88077656e56150bfca415988fcf5c",
+      "bytes": 20467
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/DailyV1NpcMerchantTradePlanOwner.cs",
+      "gitBlobSha1": "3048b7b9fe2fe5df81a0c2b0fea5e164314b2f16",
+      "bytes": 24244
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/DailyV1NpcMerchantTradeStateReceiptOwner.cs",
+      "gitBlobSha1": "589ad0c5cedfc846afb54303ab61f4e1101b4f72",
+      "bytes": 25966
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/DailyV1NpcOwnerCensusProviders.cs",
+      "gitBlobSha1": "1fd7f9e4ab7bbcc9892af23b9cc5702cfcff939d",
+      "bytes": 42231
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/DailyV1NpcRuntimeOwners.cs",
+      "gitBlobSha1": "01c75b449e0699ab4d871d5781e3387829fb507d",
+      "bytes": 48756
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/NpcLifeState.cs",
+      "gitBlobSha1": "7a05e317776dcf24b3876dba923d156cb3756ee2",
+      "bytes": 1012
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonAgeCalculator.cs",
+      "gitBlobSha1": "272686fde429618aa3be47ed99a604af35eaddfe",
+      "bytes": 3707
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonChronologyOwnerBridge.cs",
+      "gitBlobSha1": "93ce39530080fd7a56271b9c9fff7042ba6fbd0c",
+      "bytes": 2539
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonChronologyResults.cs",
+      "gitBlobSha1": "a828e80be37b1d96ea876298f954142083072b47",
+      "bytes": 1827
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonMaturityCalculator.cs",
+      "gitBlobSha1": "babfa629a28517b409b6169275c0adf0a6dff949",
+      "bytes": 3840
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonNaturalMortalityQuery.cs",
+      "gitBlobSha1": "59e108e9578015b2a39a0d68efad21198aca95b5",
+      "bytes": 5759
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonRuntime.cs",
+      "gitBlobSha1": "eb6bf1ee06e5b2ee53d83fe285159392bf82f4a1",
+      "bytes": 8957
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonRuntimeOwnerBridge.cs",
+      "gitBlobSha1": "62644e4d7cd4d254c3a7b40b40ae78a81398d7bf",
+      "bytes": 3958
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonStore.cs",
+      "gitBlobSha1": "c0e0b11d3da2f836405f5386b7652a32a48de6cf",
+      "bytes": 19504
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Person/PersonStoreCensusProviders.cs",
+      "gitBlobSha1": "eebb899ba9b2c23125562a61ca7ed63eba562122",
+      "bytes": 3039
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/FactionContracts.cs",
+      "gitBlobSha1": "d9063842b8440d0e8590b6604abbe500f79836f4",
+      "bytes": 9292
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/FactionStore.cs",
+      "gitBlobSha1": "fc0ec05ee5ecf69665770f1a0458b82dfc98679c",
+      "bytes": 18044
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/FactionStoreCensusProviders.cs",
+      "gitBlobSha1": "2afda06d8d756f421db9fa7626a1218734f1e316",
+      "bytes": 1920
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/FactionTransitions.cs",
+      "gitBlobSha1": "e792ab9d7e53cfb7d88ca2d3bf3a28427a0b48ed",
+      "bytes": 9524
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalClaimContracts.cs",
+      "gitBlobSha1": "54102a8bb9b8d230021edf710da3aecb9a869513",
+      "bytes": 19812
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalClaimOwnerBridge.cs",
+      "gitBlobSha1": "9e2bf3f9cefcd5e0602c8a51a1c6c17ceb3d542f",
+      "bytes": 3380
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalClaimStore.cs",
+      "gitBlobSha1": "d44a0206a45551ead996475b63f78484c900f21d",
+      "bytes": 14533
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalClaimStoreCensusProviders.cs",
+      "gitBlobSha1": "6cf593efcb9d39811d62de55e4565e019c1bcb21",
+      "bytes": 2003
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalClaimTransitions.cs",
+      "gitBlobSha1": "caba7dc4b2f91cba4779150a0c3eb2dd0661d279",
+      "bytes": 11644
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalDecision.cs",
+      "gitBlobSha1": "f7fbeea43bed8c8aa7cafbb6608138d90d209072",
+      "bytes": 22280
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalDecisionStoreCensusProvider.cs",
+      "gitBlobSha1": "c340e69eee9882178e928e7beaebc0c216550585",
+      "bytes": 714
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalKnowledge.cs",
+      "gitBlobSha1": "35e0b198093f482091ea3a2334aa9e4ba228e9dd",
+      "bytes": 39189
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalKnowledgeStore.cs",
+      "gitBlobSha1": "68eaff5e39d40ad47261140f1e6743257e5202a5",
+      "bytes": 25306
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalKnowledgeStoreCensusProvider.cs",
+      "gitBlobSha1": "20b4c9d2ffff8f2f91af32de2c8e8718f7f44c7c",
+      "bytes": 719
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalSupportContracts.cs",
+      "gitBlobSha1": "b538080ebc2ad857bfd89e0e5f2055f008a2d35d",
+      "bytes": 11220
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalSupportStore.cs",
+      "gitBlobSha1": "4365480dc62a23787a45103ad4ea2cfe47bb2341",
+      "bytes": 26388
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalSupportStoreCensusProviders.cs",
+      "gitBlobSha1": "ff391b27bc38feedc0d45a984cbe028d7f50ad4a",
+      "bytes": 1270
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Political/PoliticalSupportTransitions.cs",
+      "gitBlobSha1": "b747de6dd8fd68047d3ee60d7c1b6d262d63ad8a",
+      "bytes": 3807
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/AggregateDemographyContracts.cs",
+      "gitBlobSha1": "60a1003c25bf088cb870961582fc05b82fd525f9",
+      "bytes": 818
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/AggregateDemographyPolicyContracts.cs",
+      "gitBlobSha1": "a453c5cc0dd8d0b032ac67a187e5c0f9c6457d6a",
+      "bytes": 4049
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/AggregateDemographySystem.cs",
+      "gitBlobSha1": "7de6cf29590fa2034a8c12b919065f71260d0647",
+      "bytes": 14914
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/AggregateDemographyTransition.cs",
+      "gitBlobSha1": "bb3feb9edbedb081f6822d5d2fd5586c71f743a9",
+      "bytes": 3030
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/DemographicSampling.cs",
+      "gitBlobSha1": "fad64675daa181996594b27057d55d290b37693f",
+      "bytes": 2336
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/DeterministicAggregateDemographyProvider.cs",
+      "gitBlobSha1": "1c857f3e1d557d5c139e0bd75f489736ad802dec",
+      "bytes": 2876
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/PopulationChangeSet.cs",
+      "gitBlobSha1": "a7e5ce18234d5bdb4f0b425d4fa5572f9e860730",
+      "bytes": 1751
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/PopulationOwnerBridge.cs",
+      "gitBlobSha1": "9b304200dd562ffcaf99cd0da6540ecc2ceebf0c",
+      "bytes": 7149
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/PopulationRollbackPoint.cs",
+      "gitBlobSha1": "1bda286863cd308460336a258b078ce0096231b0",
+      "bytes": 585
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/SettlementPopulationRuntime.cs",
+      "gitBlobSha1": "91ad9814d573ad3f3f5066801d8e1b3a7b0f67d7",
+      "bytes": 25141
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/SettlementPopulationSystem.cs",
+      "gitBlobSha1": "af7ccc809a59e864f474201e278e0eb1bde44ae2",
+      "bytes": 2187
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Population/SettlementPopulationTransition.cs",
+      "gitBlobSha1": "21bda8ceaec40bb8e2d4d04831a9bd2dca0e61cd",
+      "bytes": 3528
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Property/EstateCensusProvider.cs",
+      "gitBlobSha1": "710255eeec43815f91797f14114c2b962b28770b",
+      "bytes": 640
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Property/EstateContracts.cs",
+      "gitBlobSha1": "b19832e300ef2acf9850385bdf947df1694a7cc3",
+      "bytes": 7406
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Property/EstateStore.cs",
+      "gitBlobSha1": "73f69c2fa3e6a365570151ccf4d31b9891862346",
+      "bytes": 5946
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Property/PropertyContracts.cs",
+      "gitBlobSha1": "94990bb7586e1fd839fcc78aa70e0064aa9a4e8f",
+      "bytes": 4772
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Property/PropertyOwnershipCensusProvider.cs",
+      "gitBlobSha1": "27570182528dc6c60fe41f8477745c9dfe326c7f",
+      "bytes": 2123
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Property/PropertyOwnershipStore.cs",
+      "gitBlobSha1": "9e4999a0052b764fc4b8bc211772dd75286c7e81",
+      "bytes": 11164
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Property/PropertyTransferContracts.cs",
+      "gitBlobSha1": "64868d4757ec9f6bd14b4261becb030100d29db3",
+      "bytes": 5861
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Property/PropertyTransferSystem.cs",
+      "gitBlobSha1": "cf67e39fafd7c2f4e8042363c82f85755a414206",
+      "bytes": 7875
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Social/CrimeSocialAppraisal.cs",
+      "gitBlobSha1": "c6e04543ba47de53280a33b772d012b025568836",
+      "bytes": 51490
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Social/P12CrimeSocialAppraisalBoundaries.cs",
+      "gitBlobSha1": "669460c1278022134bae37c51020ad54c272cb3e",
+      "bytes": 556
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Social/SocialAppraisalContracts.cs",
+      "gitBlobSha1": "d93ba0a70bcfeb2c0dd3c2c3f5f1391eb02aa237",
+      "bytes": 32119
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Temporal/LogicalTimeline.cs",
+      "gitBlobSha1": "9cbfa581e8fee7159dd05fed2a6b04a3996d43b0",
+      "bytes": 56374
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Temporal/P18DDailyBoundaryOwner.cs",
+      "gitBlobSha1": "b29df50105a8f1af0ad4ce9d693df6c22831cb01",
+      "bytes": 21106
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/Travel/TravelPartyOwners.cs",
+      "gitBlobSha1": "417b86c5f58fb8a8791fba54cd707858e7a539cd",
+      "bytes": 16807
+    },
+    {
+      "path": "Packages/com.simulation.core/Runtime/WorldCommandValues.cs",
+      "gitBlobSha1": "ead9b75912223af2d788961364af506727c433b4",
+      "bytes": 388
+    },
+    {
+      "path": "src/Simulation.Core/LabObservation/DailyV1LabObservationRun.cs",
+      "gitBlobSha1": "9126e2913846395aac99cfa8be5f19ddde4f8218",
+      "bytes": 56546
+    },
+    {
+      "path": "src/Simulation.Core/LabObservation/DailyV1NoSaveGenesisRun.cs",
+      "gitBlobSha1": "e075222f6ce6c06cfb190f13051607089d173247",
+      "bytes": 5809
+    },
+    {
+      "path": "src/Simulation.Core/ReferenceContent/DailyV1LabSelectedReferenceInputs.cs",
+      "gitBlobSha1": "e3613dbe2415da32f2cc3ffca2b9e21fb86c5c06",
+      "bytes": 168119
+    },
+    {
+      "path": "src/Simulation.Core/Simulation.Core.csproj",
+      "gitBlobSha1": "36ddef4cb2f38222607c1392ec4f36674b1bb002",
+      "bytes": 55161
+    },
+    {
+      "path": "Tools/Simulation.Lab.GenesisNet10/ConnectedWorldProfileAcceptance.cs",
+      "gitBlobSha1": "86c661d45e57009a3ff75164194590df20f7f3cc",
+      "bytes": 22933
+    },
+    {
+      "path": "Tools/Simulation.Lab.GenesisNet10/DailyV1GenesisNet10StdioRuntimeAdapter.cs",
+      "gitBlobSha1": "4638fa540c8214049639fdb3e10f955a8fcce0e8",
+      "bytes": 3112
+    },
+    {
+      "path": "Tools/Simulation.Lab.GenesisNet10/global.json",
+      "gitBlobSha1": "1f4a1376689ff600b99a16acaeba110dcd8daf0b",
+      "bytes": 105
+    },
+    {
+      "path": "Tools/Simulation.Lab.GenesisNet10/packages.lock.json",
+      "gitBlobSha1": "fcfe65acb155136a114967bb4d73d99269577af9",
+      "bytes": 154
+    },
+    {
+      "path": "Tools/Simulation.Lab.GenesisNet10/Program.cs",
+      "gitBlobSha1": "016a7c81d6bed6ef35b093e062767d7aac8807c6",
+      "bytes": 874
+    },
+    {
+      "path": "Tools/Simulation.Lab.GenesisNet10/Simulation.Lab.GenesisNet10.csproj",
+      "gitBlobSha1": "3f3a3a18ca18e6199c88e0575aeb4b5a4466fcbf",
+      "bytes": 1662
+    },
+    {
+      "path": "Tools/Simulation.Lab/ConnectedWorldObservationV1Encoder.cs",
+      "gitBlobSha1": "7ad80303c190e2fede73914a6342a74fede7d8d0",
+      "bytes": 14140
+    },
+    {
+      "path": "tools/Simulation.Lab/DailyV1ObservationProducer.cs",
+      "gitBlobSha1": "46481520ea8c43604335ad222fb94f2bd9eb2ae1",
+      "bytes": 45843
+    },
+    {
+      "path": "Tools/Simulation.Lab/DailyV1PrivateScratchRoot.cs",
+      "gitBlobSha1": "07a3dd3350bb265236ff687f1d7783fddb5cc36f",
+      "bytes": 35729
+    },
+    {
+      "path": "tools/Simulation.Lab/DailyV1StdioChildHost.cs",
+      "gitBlobSha1": "055ee28d6740d85783559ac38a7d8b939a53a997",
+      "bytes": 36545
+    },
+    {
+      "path": "tools/Simulation.Lab/DailyV1StdioRuntimeAdapter.cs",
+      "gitBlobSha1": "5442329446925e2ef2f2dcdd452e4aa7ca7f430c",
+      "bytes": 3402
+    }
+  ],
+  "omittedScope": [
+    "Original candidate history and unrelated repository paths are not included.",
+    "The separate Simulation.Core.Tests project is not included; no Core.Tests result is claimed."
+  ]
+}
