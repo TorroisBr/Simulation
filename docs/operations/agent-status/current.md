@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-13 22:42 BRT (America/Sao_Paulo)
+**Updated:** 2026-12-14 12:04 BRT (America/Sao_Paulo)
 
 ## Current assignment
 
@@ -34,6 +34,13 @@ This is a read-only route assessment. No SDK, build, test, application, root, or
 **Cross-consumer boundary:** The approved .NET 10 selection method is to invoke the exact approved host from the target project's `global.json` scope, use process-scoped `DOTNET_ROOT`, leave `MSBuildSDKsPath` unset, and verify selected SDK/MSBuild/runtime before the first SDK command. This procedure is not a consumer authorization or handoff. A shared SDK installation in protected custody does not establish access for any executor, and missing access does not prove machine-wide absence. Do not install, probe, substitute, change persistent environment, or bypass custody. The general validation-environment guide covers process-scoped environment checks, not consumer-specific root authorization.
 
 Host V4 / Atlas V3 receipts, complete publication inventory, protected custody and independent Create/Verify apply to receipt-bound publication/RunOnce only. Commercial rights/notices/source-publication remain later release gates. Neither set blocks unrelated Studio work.
+
+## Dungeon package-audit workflow review — 2026-12-14
+
+- Owner-reported hosted restore failure: locked restore stopped on audited `System.Text.Json` 10.0.15 advisories; build/test were skipped and no TRX was generated. No audit suppression or package-file change was made here.
+- Infrastructure/Security reviewed the local-only package-resolution workflow candidate read-only. Review is **NEEDS_CHANGES** before publication: the bound public source snapshot and its pinned input manifest omit `DungeonStudio/scripts/resolve-packages.ps1`, which the workflow invokes; `.tools` is not ignored in that source snapshot, so the junction and NuGet cache under `DungeonStudio/.tools` would be reported as unexpected untracked paths; and artifact upload uses `if-no-files-found: warn`, which does not enforce durable proposal output.
+- The smallest correction is to bind the approved resolver script and any required dependencies into the exact public snapshot/manifest (or use an already-approved bound route), account narrowly for the generated `.tools` contents in the diff check, and require the proposal artifact. Do not broaden the source snapshot or weaken audit controls. Fresh exact-tip review is needed after correction.
+- No SDK/restore/build/test/workflow execution occurred. Repository owner remains responsible for updating the central pin and regenerating/reviewing affected lockfiles through the approved resolver; subsequent validation restore remains locked and audit-enabled.
 
 ## Dungeon Studio 1 internal execution-route handoff — 2026-12-13
 
