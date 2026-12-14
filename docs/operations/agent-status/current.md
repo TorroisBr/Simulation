@@ -30,3 +30,11 @@ Architecture Lab's exact-tip static review is reported **PASS/no findings**. Ind
 ## Authorization and next action
 
 No SDK, build, test, or product process was started in this checkpoint. Further Atlas executable qualification requires its separately approved execution and evidence route. Release should coordinate that qualification and keep production Host/Atlas pairing as a separate gate.
+
+## Hosted CW-5 public CI checkpoint — 2026-12-14
+
+- The local Atlas candidate remains `a19825e4a36e75ffd768a480afd8dde910453878` / tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05`, exact-tip Architecture Lab source review PASS/no findings. Build/tests remain NOT_RUN.
+- Read-only comparison found the candidate is 47 commits and 123 changed paths beyond the published Atlas standalone baseline. The required final source includes newly exposed DungeonStudio Core/ProjectFiles code plus CityStudio and Atlas code/fixtures. The current Release report still records Dungeon source redistribution rights as unresolved.
+- The existing 47-commit branch was not published. A candidate-specific snapshot could avoid exposing incremental author history while preserving the exact reviewed source tree, but it would still disclose the required Dungeon source; that does not resolve the rights blocker.
+- No Atlas CI branch/workflow was created or pushed; no test cases ran and no TRX exists. The 17-case filter remains planned only. Production Host identity/pairing remains separate and UNVERIFIED.
+- Blocker/next action: Release to confirm whether the exact required DungeonStudio source is eligible for public CI disclosure and select the snapshot route. Resume hosted workflow publication only after that disposition. No product package, promotion, or commercial publication is implied.
