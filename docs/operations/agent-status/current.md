@@ -1,8 +1,8 @@
 # Architecture General — current status
 
-**Updated** 2026-12-13 17:11 UTC
+**Updated** 2026-12-14 00:50 UTC
 
-**Assignment** Independent exact-tip review of the City Studio 2 codec correction and City v1 reference coverage. Other handoffs are carried below.
+**Assignment** Bounded Dungeon Studio 1 TRX and direct-execution preflight disposition. Other handoffs are carried below.
 
 ## Connected World CW-2 — NEEDS_CHANGES
 
@@ -48,6 +48,16 @@ For an authorized run, bind the run ID to exact candidate and effective source/t
 **BLOCKED for execution.** The identified Windows account is custodian. The direct-executor designation and approved route are still pending. Use fresh, disjoint scratch and evidence children under approved parents. Dungeon tests use the process temp path, so verify actual resolved TEMP/TMP and any separate runner work/results locations. Before launch and stage changes, bind stable directory identities, check non-reparse ancestry, containment and effective access, and verify run isolation. Scratch denies unauthorized mutation and substitution. Evidence also protects the originals from unauthorized access and supports an approved reviewer handoff. Check ancestor mutation rights and retain the parent ACLs. A reviewed, run-bound custodian preflight can satisfy the predicate if approved for this consumer. The inspected records identify no approved Dungeon route yet. [Validation environment guidance](https://github.com/TorroisBr/Simulation/blob/codex/core/canonical/docs/operations/VALIDATION_ENVIRONMENT_HEALTH.md)
 
 **Handoff ARCH-20261212-D1-INTERNAL** Architecture General → Release, Infrastructure and Dungeon Studio Orchestrator. Approve the smallest actual Dungeon preflight and capture route, resolve the SDK to the designated executor in protected custody, then request fresh exact execution authorization. Preserve the existing held caller, advanced tooling findings and historical results. No root, ACL, SDK, build, test, launch or promotion action occurred.
+
+### Dungeon Studio 1 — per-case TRX amendment accepted in principle
+
+I independently verified the D1 candidate tree, project SDK selector (10.0.404), single-target `net10.0` NUnit/VSTest project and use of the process temp path. The exact revised Headless vector may append `--logger "trx;LogFileName=Dungeon.Studio.Tests.trx"` and `--results-directory <fresh protected results child>` as four argv entries to the existing unfiltered command. Retain the existing CWD and flags, and review the expanded exact vector before fresh authorization. Confirm the effective VSTest runner and logger used. Its original TRX plus the protected process records is sufficient for the per-case evidence requirement for the two internal automated gates. [Microsoft VSTest command](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test-vstest)
+
+Bind the unchanged original TRX by byte length and SHA-256 to the exact run, Headless invocation, actual runner/logger and test outputs from the successful captured Release build. Preserve complete native exits and streams for both stages. Reconcile discovered and recorded cases, runner totals and TRX outcomes, including skips or cases that did not execute. Missing, incomplete, empty or unreconciled results cannot satisfy the gate. Retain protected originals with an approved reviewer route. No TRX transformation, promotion package or advanced caller is required for this bounded claim. [Validation evidence policy](https://github.com/TorroisBr/Simulation/blob/codex/core/canonical/docs/operations/VALIDATION_EVIDENCE_POLICY.md)
+
+The D1 root preflight can be an approved, run-bound custodian check. Bind the named executor, RunId, fresh disjoint scratch and evidence children of approved parents, and the protected results child inside evidence. Verify process-resolved TEMP and TMP, plus any separate writable test-work location. Check canonical path and stable directory identity, non-reparse ancestry, containment, isolation, and effective access on the children and relevant ancestors before launch and before each stage. Reject unauthorized writes, substitution or redirection, including an ancestor's effective delete-child right where it could remove a path component. Retain parent ACLs. Permit only authorized writes to scratch/evidence and restrict access to evidence originals to approved parties. Recheck result containment and evidence protection on readback. Use a Dungeon-approved effective-access predicate with the actual identities and roots. [Validation environment guidance](https://github.com/TorroisBr/Simulation/blob/codex/core/canonical/docs/operations/VALIDATION_ENVIRONMENT_HEALTH.md)
+
+**Handoff ARCH-D1-HEADLESS-TRX** Architecture General → Release, Infrastructure and Dungeon Studio Orchestrator. Freeze and review the exact revised vector. Execution remains blocked by the named executor and private approved SDK handoff, plus the operational Dungeon root/capture route. The Windows custodian designation is already recorded and does not assign the executor. Obtain fresh direct authorization after preflight is ready. Build and Headless remain NOT_EXECUTED. No root, ACL, SDK, process, test, promotion or product publication action occurred.
 
 ## Carried decisions
 
