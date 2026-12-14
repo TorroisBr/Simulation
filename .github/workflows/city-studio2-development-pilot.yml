@@ -1,0 +1,136 @@
+name: City Studio 2 development pilot
+
+on:
+  push:
+    branches:
+      - codex/ci/city-studio2-reference-fix-20261214
+
+permissions:
+  contents: read
+
+jobs:
+  city-studio:
+    name: City domain and codec (.NET 10.0.404)
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: CityStudio
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Bind source and publish development scope
+        working-directory: .
+        env:
+          CITY_SOURCE_COMMIT: 600f87e89d9fe6a1d1d2e25bb09977ee8d785a91
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $workflowCommit = $env:GITHUB_SHA
+          $sourceCommit = $env:CITY_SOURCE_COMMIT
+          git fetch --no-tags --depth=1 origin refs/heads/codex/city/studio-2-reference-fix-20261214
+          if ($LASTEXITCODE -ne 0) { throw 'The approved public City source ref could not be fetched.' }
+          $fetchedSourceCommit = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedSourceCommit -ne $sourceCommit) { throw 'The published City source ref does not match the approved exact commit.' }
+
+          $sourceTree = (git rev-parse "$sourceCommit^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'The approved City source commit could not be resolved.' }
+          Write-Host "Workflow commit: $workflowCommit"
+          Write-Host "City product source commit: $sourceCommit"
+          Write-Host "City product source tree: $sourceTree"
+          Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
+          @'
+          ## City Studio development feedback
+
+          This workflow is intended to provide development feedback through a hosted Release build and focused authoring/codec tests for the exact City source commit above. It does not establish formal or native acceptance, independent City v1 fixed references for seeds 21 and 42, promotion, or release.
+          '@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+          $changedPaths = @(git diff --no-renames --name-only $sourceCommit $workflowCommit)
+          if ($LASTEXITCODE -ne 0) { throw 'The workflow commit could not be compared with the approved City source.' }
+          $allowedWorkflowPath = '.github/workflows/city-studio2-development-pilot.yml'
+          $unexpectedPaths = @($changedPaths | Where-Object { -not [System.StringComparer]::Ordinal.Equals($_, $allowedWorkflowPath) })
+          if ($unexpectedPaths.Count -ne 0) { throw 'The pilot branch contains changes outside its workflow file.' }
+
+      - name: Select the City Studio SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: CityStudio/global.json
+          architecture: x64
+
+      - name: Verify selected SDK
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $selectedSdk = (& dotnet --version).Trim()
+          $dotnetExit = $LASTEXITCODE
+          Write-Host "Selected .NET SDK: $selectedSdk"
+          if ($dotnetExit -ne 0) { exit $dotnetExit }
+          if ($selectedSdk -ne '10.0.404') { throw "Expected SDK 10.0.404, selected $selectedSdk." }
+
+      - name: Restore locked dependencies
+        run: |
+          dotnet restore .\CityStudio.sln --locked-mode -m:1 -p:BuildInParallel=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Release
+        run: |
+          dotnet build .\CityStudio.sln --configuration Release --no-restore --verbosity minimal -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run City authoring and codec tests
+        id: city_tests
+        run: |
+          dotnet test .\tests\City.Tests\City.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -p:BuildInParallel=false -m:1 --filter "FullyQualifiedName~City.Tests.CityAuthoringTests|FullyQualifiedName~City.Tests.CityAuthoringCodecTests" --logger "trx;LogFileName=City-Studio2-Authoring-Codec.trx" --results-directory .\TestResults
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Report and validate TRX outcomes
+        if: always() && steps.city_tests.outcome != 'skipped'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $trxPath = Join-Path $env:GITHUB_WORKSPACE 'CityStudio\TestResults\City-Studio2-Authoring-Codec.trx'
+          if (-not (Test-Path -LiteralPath $trxPath -PathType Leaf)) { throw 'The focused test invocation did not produce its TRX result file.' }
+
+          $trx = [System.Xml.XmlDocument]::new()
+          $trx.Load($trxPath)
+          $summaries = $trx.SelectNodes("//*[local-name()='ResultSummary']")
+          $counterNodes = $trx.SelectNodes("//*[local-name()='Counters']")
+          $resultRows = @($trx.SelectNodes("//*[local-name()='UnitTestResult']"))
+          if ($summaries.Count -ne 1 -or $counterNodes.Count -ne 1) { throw 'The TRX summary shape is missing or ambiguous.' }
+
+          $counters = $counterNodes[0]
+          $total = [int]$counters.GetAttribute('total')
+          $executed = [int]$counters.GetAttribute('executed')
+          $passed = [int]$counters.GetAttribute('passed')
+          $failed = [int]$counters.GetAttribute('failed')
+          $notExecuted = [int]$counters.GetAttribute('notExecuted')
+          $summaryOutcome = $summaries[0].GetAttribute('outcome')
+          $outcomeCounts = @{}
+          foreach ($row in $resultRows) {
+            $outcome = $row.GetAttribute('outcome')
+            if (-not $outcomeCounts.ContainsKey($outcome)) { $outcomeCounts[$outcome] = 0 }
+            $outcomeCounts[$outcome]++
+          }
+
+          Write-Host "TRX summary: outcome=$summaryOutcome total=$total executed=$executed passed=$passed failed=$failed notExecuted=$notExecuted resultRows=$($resultRows.Count)"
+          foreach ($outcome in ($outcomeCounts.Keys | Sort-Object)) { Write-Host "TRX result rows ($outcome): $($outcomeCounts[$outcome])" }
+
+          if ($total -le 0) { throw 'The focused test filter discovered no tests.' }
+          if ($summaryOutcome -ne 'Completed') { throw "The TRX summary outcome is $summaryOutcome, not Completed." }
+          if ($resultRows.Count -ne $total) { throw 'The TRX result-row count does not match its total counter.' }
+          if ($executed -ne $total -or $passed -ne $total -or $failed -ne 0 -or $notExecuted -ne 0) { throw 'The TRX counters include failed, skipped, or unexecuted cases.' }
+          if ($outcomeCounts.Count -ne 1 -or -not $outcomeCounts.ContainsKey('Passed') -or $outcomeCounts['Passed'] -ne $total) { throw 'Every focused test result row must have Passed outcome.' }
+
+      - name: Upload focused TRX result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: city-studio2-authoring-codec-trx-${{ github.run_id }}
+          path: CityStudio/TestResults/City-Studio2-Authoring-Codec.trx
+          if-no-files-found: warn
+          retention-days: 7
