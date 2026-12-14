@@ -38,3 +38,12 @@ No SDK, build, test, or product process was started in this checkpoint. Further 
 - The existing 47-commit branch was not published. A candidate-specific snapshot could avoid exposing incremental author history while preserving the exact reviewed source tree, but it would still disclose the required Dungeon source; that does not resolve the rights blocker.
 - No Atlas CI branch/workflow was created or pushed; no test cases ran and no TRX exists. The 17-case filter remains planned only. Production Host identity/pairing remains separate and UNVERIFIED.
 - Blocker/next action: Release to confirm whether the exact required DungeonStudio source is eligible for public CI disclosure and select the snapshot route. Resume hosted workflow publication only after that disposition. No product package, promotion, or commercial publication is implied.
+
+## Hosted CW-5 CI checkpoint — 2026-12-14
+
+- Release reports run 49214330987 stopped at source-binding preflight because the shallow checkout lacked the public-base object. SDK selection, restore, build, tests, and TRX were not started. This is Release-reported run status; no local rerun occurred.
+- Independently verified the preserved remote CI branch at workflow commit `ac2ded6f5349e95744f8d146c86d7d0f08d4a84d` / tree `e63ce1e505cf5ff7e5bcb513ff650104e4807fcd`, with source snapshot `fb8761bcf6fa75ea28ed3918f668271cc57dc100` / tree `ddf34bf2f9a5e0ea637390aecce05a92ef29aa73`. Its public input manifest binds the original a19825e4 candidate/tree and 140 selected inputs; the snapshot tree is intentionally not the original candidate tree.
+- The preserved worktree has one uncommitted workflow correction (11 additions, 7 deletions); static diff-check passes. It fetches the expected snapshot and public-base commits before the ancestry check. It remains uncommitted and unexecuted.
+- Commit-metadata review found the two public CI commits use non-GitHub-noreply contact metadata in their raw Git objects. The current branch is preserved; no rewrite, deletion, or further write was made. Future CI writes need an approved nonpersonal author/committer identity and an additive successor branch. The new immutable successor does not yet exist.
+- CW-5 test execution remains NOT_RUN; the planned 17 cases remain planned, not executed. Production Host identity and paired Host/Atlas behavior remain UNVERIFIED.
+- Next action: Release to approve the commit-metadata handling and exact additive successor; retain the current branch and workflow correction until then.
