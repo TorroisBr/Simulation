@@ -1,8 +1,8 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-14 15:07 UTC  
+**Updated:** 2026-12-14 15:12 UTC  
 **Assignment:** Correct the bounded CW-2 shared-Core topology implementation against accepted design `f6542c78b0eb8934db0f094388bb0775ffdc5825`.  
-**Status:** Corrected source candidate `926fcf183e3c77c40bfaa6f215936e280150f93a` / tree `42c2c6da4c0c8055dd62be2316696f78a3f382a0` has independent Architecture static **PASS**. A fresh isolated CI snapshot/workflow is prepared locally; exact workflow review is pending. No build, acceptance, or hosted run has been performed for this source candidate.
+**Status:** Corrected source candidate `926fcf183e3c77c40bfaa6f215936e280150f93a` / tree `42c2c6da4c0c8055dd62be2316696f78a3` has independent Architecture static **PASS**. A public-base CI snapshot and workflow are prepared locally; final exact-tip workflow review is pending. No build, acceptance, or hosted run has been performed for this source candidate.
 
 ## Baseline and implementation
 
@@ -15,11 +15,11 @@
 
 ## Hosted development feedback
 
-- Earlier workflow run **49307925193** failed its manifest checkout-byte preflight. The one-line workflow correction was independently reviewed at `7a8856241e515e4e6581f1dea94537406cc6ac54`.
+- Earlier workflow run **49307925193** failed its manifest checkout-byte preflight. Workflow-only correction `7a8856241e515e4e6581f1dea94537406cc6ac54` was independently reviewed.
 - GitHub Actions run **49309334768**, on earlier source snapshot `d469a7ca7d41ae5911e448bdf9cb6ee7b401de77` (candidate `829e34f`), passed source binding, SDK 10.0.404 selection, and locked win-x64 restore (native exit 0), then failed Release build with CS1026 “) expected” in `ConnectedWorldProfileAcceptance.cs` (native exit 1). Lab acceptance was skipped. This preserved compiler finding does not apply to corrected `926fcf1`.
-- Fresh snapshot commit `f617827de172c2fef73058a333b0879fd6a2cc15` / tree `16b7f66039c045fd587470456c9017fd06035bfc` has public main `002a55859544d1e26247c274e6d52590fa671a90` as its sole parent and adds only 359 manifest-bound inputs plus the manifest. The 359 paths are additive; six compiled inputs differ from the prior snapshot. Core.Tests remains outside this Lab closure.
-- Workflow successor `73f980caff8e75901c02d6ba6cc7282b6b5a482f` / tree `58311e73d2ba09234045f4cb2e038097808b5f7d` adds only `.gitattributes` and the workflow. It disables text conversion for the checkout, with explicit LF for the manifest/workflow, and verifies each manifested file's raw checked-out bytes against its committed Git blob and length.
-- Local preflight: fresh attribute-aware prefixed checkout matched all 359 raw blobs; manifest SHA-256 matched; five embedded PowerShell run blocks parse with zero errors; diff-check passes; public main still matches the snapshot parent. Both newly exposed commits have the approved project author and committer identity. Independent exact-tip workflow review is **pending**. No source candidate build or hosted CI run occurred.
+- Fresh source snapshot `f617827de172c2fef73058a333b0879fd6a2cc15` / tree `16b7f66039c045fd587470456c9017fd06035bfc` has public main `002a55859544d1e26247c274e6d52590fa671a90` as sole parent and adds only 359 manifest-bound inputs plus the manifest. All 359 paths are additive; six compiled inputs differ from the prior snapshot. Core.Tests remains outside this Lab closure.
+- Workflow successor `73f980caff8e75901c02d6ba6cc7282b6b5a482f` added only `.gitattributes` and the workflow. It disables text conversion for the checkout, with explicit LF for the manifest/workflow, and verifies each manifested file's raw checked-out bytes against its committed Git blob and length. Architecture review found the pinned manifest digest still represented the CRLF working copy, so the exact review was **NEEDS_CHANGES**; no hosted run was started.
+- One-line workflow successor `136a6a2c6d6590be215715dedab54f582c2c5e43` pins the SHA-256 of the committed 69,816-byte LF manifest blob. A fresh attribute-aware checkout of the manifest matched its committed blob and LF digest; the 359-input source checkout matched all Git blobs. Five embedded PowerShell blocks parse with zero errors; diff-check passes; public main still matches the snapshot parent. All three newly exposed commits have the approved project author and committer identity. Independent exact-tip review of `136a6a2` is pending. No source build or hosted CI run occurred.
 
 ## Next action and boundaries
 
