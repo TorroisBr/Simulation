@@ -1,8 +1,8 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-14 14:48 UTC  
+**Updated:** 2026-12-14 15:07 UTC  
 **Assignment:** Correct the bounded CW-2 shared-Core topology implementation against accepted design `f6542c78b0eb8934db0f094388bb0775ffdc5825`.  
-**Status:** Corrected source candidate `926fcf183e3c77c40bfaa6f215936e280150f93a` / tree `42c2c6da4c0c8055dd62be2316696f78a3`, parent `ac2738177912db40265706d92ca84ce8c01b0479`, has independent Architecture static **PASS**. It has not been built or tested.
+**Status:** Corrected source candidate `926fcf183e3c77c40bfaa6f215936e280150f93a` / tree `42c2c6da4c0c8055dd62be2316696f78a3f382a0` has independent Architecture static **PASS**. A fresh isolated CI snapshot/workflow is prepared locally; exact workflow review is pending. No build, acceptance, or hosted run has been performed for this source candidate.
 
 ## Baseline and implementation
 
@@ -10,17 +10,19 @@
 - Accepted immutable design: `f6542c78b0eb8934db0f094388bb0775ffdc5825` / tree `ce4898c8931b20e0c023eac722df3d2b2cb0fb4c`.
 - Candidate `829e34f0cc30738939f580e92a31477fbb5b5f20` moved the unchanged Unity-independent `LocalTopologyPath` type into shared Core compilation. Architecture static review passed that correction.
 - Candidate `ac2738177912db40265706d92ca84ce8c01b0479` added the missing parenthesis reported by hosted compiler CS1026. Architecture static review passed that correction.
-- Candidate `926fcf183e3c77c40bfaa6f215936e280150f93a` restores the approved opaque topology stamp from the validated pre-copy owner-cut witness, emits the approved four-field site row, and requires stamp stability through Days 1–3 and between deterministic runs. Publication rollback is bound to a unique pending session-exchange token, consumed on successful session CAS; post-commit rollback is rejected. Core.Tests updates the closed profile row and malformed-stamp negatives. Daily-v1 behavior is unchanged. Scope is seven paths. Architecture's exact-tip static review is **PASS**, no findings.
-- Static verification: exact commit/tree/parent and clean worktree verified; `git diff --check` passes. No local build or tests were run.
+- Candidate `926fcf183e3c77c40bfaa6f215936e280150f93a` restores the approved opaque topology stamp from the validated pre-copy owner-cut witness, emits the approved four-field site row, and requires stamp stability through Days 1–3 and between deterministic runs. Publication rollback is bound to a unique pending session-exchange token, consumed on successful session CAS; post-commit rollback is rejected. Core.Tests updates the closed profile row and malformed-stamp negatives. Daily-v1 behavior is unchanged. Scope is seven paths. Architecture exact-tip static review is **PASS**, no findings.
+- Static source verification: exact commit/tree/parent and clean worktree; `git diff --check` passes. No local build or tests.
 
 ## Hosted development feedback
 
-- A hosted workflow preflight exposed a CRLF-versus-LF manifest hash assumption. The workflow-only correction was independently reviewed and committed at `7a8856241e515e4e6581f1dea94537406cc6ac54`.
-- GitHub Actions run **49309334768**, on the earlier `829e34f` source snapshot, passed exact source binding, SDK 10.0.404 selection, and locked win-x64 restore (native exit 0), then failed Release build with **CS1026: `)` expected** in `ConnectedWorldProfileAcceptance.cs` (native exit 1). Lab acceptance was skipped. This compiler result is preserved and does not apply to corrected `926fcf1`.
-- A fresh public-base snapshot and workflow for exact candidate `926fcf1` is being prepared. It will be independently checked for input/source correspondence and author/committer metadata before publication to its dedicated `codex/ci/*` branch.
+- Earlier workflow run **49307925193** failed its manifest checkout-byte preflight. The one-line workflow correction was independently reviewed at `7a8856241e515e4e6581f1dea94537406cc6ac54`.
+- GitHub Actions run **49309334768**, on earlier source snapshot `d469a7ca7d41ae5911e448bdf9cb6ee7b401de77` (candidate `829e34f`), passed source binding, SDK 10.0.404 selection, and locked win-x64 restore (native exit 0), then failed Release build with CS1026 “) expected” in `ConnectedWorldProfileAcceptance.cs` (native exit 1). Lab acceptance was skipped. This preserved compiler finding does not apply to corrected `926fcf1`.
+- Fresh snapshot commit `f617827de172c2fef73058a333b0879fd6a2cc15` / tree `16b7f66039c045fd587470456c9017fd06035bfc` has public main `002a55859544d1e26247c274e6d52590fa671a90` as its sole parent and adds only 359 manifest-bound inputs plus the manifest. The 359 paths are additive; six compiled inputs differ from the prior snapshot. Core.Tests remains outside this Lab closure.
+- Workflow successor `73f980caff8e75901c02d6ba6cc7282b6b5a482f` / tree `58311e73d2ba09234045f4cb2e038097808b5f7d` adds only `.gitattributes` and the workflow. It disables text conversion for the checkout, with explicit LF for the manifest/workflow, and verifies each manifested file's raw checked-out bytes against its committed Git blob and length.
+- Local preflight: fresh attribute-aware prefixed checkout matched all 359 raw blobs; manifest SHA-256 matched; five embedded PowerShell run blocks parse with zero errors; diff-check passes; public main still matches the snapshot parent. Both newly exposed commits have the approved project author and committer identity. Independent exact-tip workflow review is **pending**. No source candidate build or hosted CI run occurred.
 
 ## Next action and boundaries
 
-- After exact snapshot/workflow checks pass, publish the fresh dedicated CI branch and run its focused Core/Lab Release build plus in-process acceptance. This provides development feedback only.
+- After exact workflow review passes, publish the fresh dedicated `codex/ci/*` branch and run its focused Core/Lab Release build plus in-process acceptance once. This is development feedback only and launches zero child processes.
 - Core.Tests remains deferred because its effective input closure and four documentation CSV fixture classifications are unresolved. Do not substitute the Lab job for Core.Tests or CoreValidation.
 - No CoreValidation, Host, Atlas, Unity, application launch, promotion, publication qualification, Phase closure, or V2 implementation occurred. The separate CW-3 population candidate remains preserved and unchanged.
