@@ -10,6 +10,8 @@
 
 ## Connected World
 
+**CW-2 explicit-owner correction — source and snapshot static PASS, workflow NEEDS_CHANGES.** Independently verified the owner descriptor for both inner directories and the exact 359-file snapshot, LF manifest digest and additive ancestry. The workflow's recursive cleanup remains reachable after outer preflight rejection and relies on a pathname and a creation flag. Require cleanup of the verified owned object only, with no recursive fallback, and sanitize filesystem exceptions before reporting them. Exact local identities are in the authorized review handoff. No execution, retry or workflow publication occurred.
+
 **CW-2 scratch provisioning — technical handoff sent to Core.** Keep the existing helper when an approved executor meets both owner checks. Otherwise create the fresh outer child and both handle-relative inner directories with the effective token user as explicit owner at creation, keeping the protected user-only DACL and existing identity and cleanup checks. Reject collisions or assignment failures within the existing bounded creation rules. Core is to submit the exact source/workflow candidate. Run 49327669702 remains a pre-genesis setup failure. No execution or retry occurred.
 
 **Full Lab acceptance remains blocked at hosted scratch ownership.** Core has the handoff for compatible same-token provisioning and preflight with the owner and DACL checks intact. Existing topology, stamp, encoder and profile-selector fixtures provide a separate in-memory development route. It needs an approved test-project build context and cannot substitute for the hosted two-run Day 1–3 acceptance. No new execution, root operation or source edit occurred.
