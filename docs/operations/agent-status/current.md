@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-14  
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.  
-**Status:** A second hosted City Studio run passed locked restore and Release build, then exposed five real focused-test failures (20 passed, 5 failed). A separately reviewed frozen-baseline reference-capture workflow is ready locally but has not been published because Windows denied Git Credential Manager before any remote write. This is development feedback only; acceptance and promotion remain separate.
+**Status:** The corrected City candidate’s hosted build passed and its focused tests exposed five real failures (20 passed, 5 failed). The separately reviewed frozen-baseline capture workflow then passed on GitHub Actions and produced the independent seed 21/42 City v1 references. The original test failures remain open; the new run does not establish product acceptance or promotion.
 
 ## Execution policy and SDK handoff
 
@@ -84,9 +84,14 @@ No main/canonical promotion, commercial publication, or product acceptance is im
 
 The product owner has approved eligible development candidates and required eligible source history for isolated public CI branches under `codex/ci/*`. This standing authorization covers ordinary locked restore, compilation, automated tests, corrections driven by concrete failures, and non-sensitive result artifacts. It does not cover canonical promotion, commercial release, protected evidence, credentials, private machine details, or restricted assets. The public-disclosure scan must precede each source publication; use a sanitized snapshot only with an accurate source relationship and applicable review.
 
-### City baseline capture publication blocker
+### City baseline capture run
 
-The frozen-baseline reference workflow remains locally reviewed and ready at candidate `0abf137efeccfc68cc1a0a5486876a4f2f858c7d`. The exact-tip Architecture General, Infrastructure, and City-owner reviews passed. The prior Git push dry-run failed before remote ref creation when Windows returned access denied while creating an MSYS2 BaseNamedObjects directory for Git Credential Manager. The repository GCM helper is configured and found in the Git installation; the remote is GitHub and the local username pin exists. Read-only environment counters show user/system/process PATH lengths of 678/1,045/3,213 characters and an estimated process environment of 8,493 characters, so PATH or environment-block growth is not a supported explanation. No credentials were retrieved, no credential or ACL setting was changed, and no alternate write route was used. The dedicated branch was not created, and no baseline generation/Actions run occurred. This is a Windows helper-process launch/access restriction; the next step is to restore normal GCM process launch for this account through its authorized Windows support path, then publish the preserved branch and run the already-approved capture.
+- The reviewed baseline-only workflow was published to `codex/ci/city-v1-baseline-reference-capture-20261214` at commit `0abf137efeccfc68cc1a0a5486876a4f2f858c7d` / tree `b5be3047634840c4b3ff620ad14034817b314ed3`. It binds exact frozen source `75d72047e56339382b10e39bd7fde941bec40291` / tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`.
+- [Run 49206548305](https://github.com/TorroisBr/Simulation/actions/runs/49206548305) completed successfully on `windows-2022`, x64, image `20261207.389.1`. SDK 10.0.404 selection, locked restore, Release build, and capture validation passed. Capture TRX: Completed, 2 total / 2 executed / 2 passed / 0 failed / 0 not executed; two Passed result rows.
+- **Seed 21 reference:** 4,521 bytes, SHA-256 `48a42c1962b004e7352e08ecf27f999643db91d9d018b2cf42b298f09aed8ec7`.
+- **Seed 42 reference:** 4,521 bytes, SHA-256 `6f9aff54d8ec636a692c76de955ce16525d41932a3c8d9b38ac6dfceea4315f3`.
+- Manifest SHA-256 `e0a5dbeef9fccfc7df413453dd63bd73c39b95b6ebeff5619ff5780be23e2891`. Artifact `city-v1-baseline-reference-capture-49206548305`, ID 16714981310, SHA-256 `c9b3505ea6e94d11981587d21020b4cce090d7a882c0d3d9848c436050c6cc5e`, expires 2027-03-14. It contains both full JSON files, the manifest and original TRX.
+- Git Credential Manager works in the owner's normal Windows session. The restricted Codex child-process dry-run returned `NtCreateDirectoryObject(..., 0xC0000022)`; the same documented dry-run through the approved elevated route succeeded, then a normal non-force push created the dedicated branch. No credentials or ACLs were changed. Remote branch identity was verified against the exact commit and tree.
 
 ### Development-track readiness
 
@@ -96,3 +101,10 @@ The frozen-baseline reference workflow remains locally reviewed and ready at can
 - No Dungeon, Atlas, or Core CI branch/workflow has been published. The public source-access errors establish only that those exact objects are not currently reachable there; they do not establish disclosure eligibility. No local source, protected evidence, SDK custody record, or machine data was copied to GitHub.
 
 The standing policy removes per-iteration product-owner approval for eligible ordinary CI. It does not remove the pre-push disclosure screen, the Windows GCM process restriction, or independent review for product acceptance and promotion.
+
+
+### Preliminary CI source-disclosure inventory
+
+Against public `main` head `002a55859544d1e26247c274e6d52590fa671a90`, the raw local lineages are broad: Dungeon is 1,027 commits / 1,228 changed paths beyond that head; Atlas is 997 commits / 1,258 changed paths; CW-2 Core is 3,194 commits / 4,916 changed paths, including 789 binary numstat rows. A tip-tree heuristic found no known credential-token patterns or absolute user-path patterns in those three current trees. This is not a complete cumulative-history or third-party-rights disclosure clearance.
+
+The raw candidate ancestries are therefore not yet cleared for public CI publication. Next, screen their cumulative commit metadata/blobs and identify restricted binary/assets; where the full lineage includes unrelated or protected material, prepare a reviewed minimal input-complete snapshot and bind it accurately to the original candidate. No Dungeon, Atlas, or Core CI source was pushed and no workflow was created for those tracks. Their development work continues locally; the City capture result is independent.
