@@ -108,3 +108,34 @@ The standing policy removes per-iteration product-owner approval for eligible or
 Against public `main` head `002a55859544d1e26247c274e6d52590fa671a90`, the raw local lineages are broad: Dungeon is 1,027 commits / 1,228 changed paths beyond that head; Atlas is 997 commits / 1,258 changed paths; CW-2 Core is 3,194 commits / 4,916 changed paths, including 789 binary numstat rows. A tip-tree heuristic found no known credential-token patterns or absolute user-path patterns in those three current trees. This is not a complete cumulative-history or third-party-rights disclosure clearance.
 
 The raw candidate ancestries are therefore not yet cleared for public CI publication. Next, screen their cumulative commit metadata/blobs and identify restricted binary/assets; where the full lineage includes unrelated or protected material, prepare a reviewed minimal input-complete snapshot and bind it accurately to the original candidate. No Dungeon, Atlas, or Core CI source was pushed and no workflow was created for those tracks. Their development work continues locally; the City capture result is independent.
+
+
+## Current operational checkpoint — 2026-12-14
+
+### Windows Git authentication and City baseline branch
+
+The owner confirmed Git 2.46.0.windows.1 and Git Credential Manager 2.5.1 launch normally in an unelevated Windows PowerShell session; the configured helper is `manager`. The earlier `NtCreateDirectoryObject(..., 0xC0000022)` restriction is specific to the ordinary Codex child process. The documented no-write dry run and a normal non-force push succeeded through the approved Git execution route; no credential, ACL, or machine security setting changed.
+
+The frozen City v1 capture branch is remotely verified at `codex/ci/city-v1-baseline-reference-capture-20261214`, commit `0abf137efeccfc68cc1a0a5486876a4f2f858c7d`, tree `b5be3047634840c4b3ff620ad14034817b314ed3`. No manual push is needed. The exact local worktree and verification/push commands were returned privately to the owner.
+
+### Dungeon Studio 1 hosted development checkpoint
+
+The public CI branch uses a sanitized input snapshot based on public `main`, not the original local-only f46 commit or full tree. Snapshot source is `36143217f65935db2caba3f20e6219777c00804f` / tree `d1cc24673692033d08afc6544d894a8d5ebc23f3`; it contains 101 exact candidate Git blobs plus its source-binding manifest. The original relationship and omitted history are explicitly documented.
+
+Workflow branch `codex/ci/dungeon-d1-development-snapshot-20261214` currently points to `c3eb8daae70c5d41f0f5a2723481af34e5eff987` / tree `e816e85932da097b4c467e833974f105f5def8da`. The workflow binds source and manifest identities, selects the pinned SDK, restores locked packages, builds Release and then runs the complete unfiltered Headless suite with an original TRX artifact and reconciled result counters. Product inputs were unchanged through the workflow-only corrections.
+
+- [Run 49210118402](https://github.com/TorroisBr/Simulation/actions/runs/49210118402): source binding and SDK 10.0.404 passed; locked restore exited 1 with NU1004 because the locked solution graph requires `win-x64`. Build and Headless were NOT_STARTED.
+- [Run 49210440239](https://github.com/TorroisBr/Simulation/actions/runs/49210440239): source binding stopped before SDK selection because the shallow clone lacked the public comparison base.
+- [Run 49210855573](https://github.com/TorroisBr/Simulation/actions/runs/49210855573): source binding stopped before SDK selection because the shallow clone lacked the exact snapshot source object.
+- [Run 49211025327](https://github.com/TorroisBr/Simulation/actions/runs/49211025327): source binding and SDK selection passed; locked restore exited 1 with NU1903, treating two high-severity NuGet audit findings as errors for locked `System.Text.Json` 10.0.15. The notices identify GHSA-jhxf-6qff-p2jg and GHSA-mr7c-36pq-2g89; the advisories list 10.0.16 as the fixed package version ([first advisory](https://github.com/advisories/GHSA-jhxf-6qff-p2jg), [second advisory](https://github.com/advisories/GHSA-mr7c-36pq-2g89)). Build and Headless were NOT_STARTED; no TRX exists. The run's diagnostic artifact is retained as artifact 16715874024, SHA-256 `25bfa2c18be44e75bdbcc4273c4c09bdc3e35721d395013cde7f1c9287b94c57`, expiring 2027-03-14.
+
+No audit suppression, lockfile update or further run was made. D1's product build/full Headless result remains NOT_ESTABLISHED for f46. Dungeon owner review of the locked dependency and security notices is the next required source decision; preserve the original f46 candidate and the historical d69 result (99 passed, 2 failed, 0 skipped) separately.
+
+### Core/Lab focused development route
+
+Core owns the active 4cbc CW-2 correction; do not run the current dirty source state or substitute SDKs. Once the owner produces an immutable source checkpoint, the focused hosted route uses two project-specific SDK scopes:
+
+- Core contract tests: repository-root CWD, root `global.json` selects SDK 9.0.315. Locked restore, Release build without restore, then no-build/no-restore test filtered to `FullyQualifiedName~Simulation.Core.Tests.Geography.ConnectedWorldTopologyContractTests`. Project TFM is net8.0; its references include Simulation.Core, DailyV1.DotNetHostIdentity, Simulation.Lab and the process-host fixture project.
+- Connected World Lab acceptance: CWD `Tools/Simulation.Lab.GenesisNet10`, whose nested `global.json` pins SDK 10.0.404. Use the project-native locked restore and Release build for `Simulation.Lab.GenesisNet10.csproj`, then invoke `--acceptance-connected-world-v1 <owned-temp-parent>`. The project pins win-x64, runtime 10.0.15 and SelfContained. This acceptance runs inside the Lab process and its implementation declares `childProcesses=0`; it does not launch the DailyV1 Host. It uses the existing owner-checked scratch creator and produces no evidence files, so hosted job logs/result summary retain its exit and PASS marker separately from Core TRX.
+
+Both hosted job parts must carry process-local `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false`, exact selected SDK probes, native exits and their own non-sensitive artifacts. Formal CoreValidation's local protected-evidence profile remains separate; no SDK 10.0.404 is substituted into its 9.0.315 root profile. No Core or Lab command was executed in this checkpoint.
