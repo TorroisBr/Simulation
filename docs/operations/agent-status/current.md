@@ -1,6 +1,6 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-14 15:21 UTC  
+**Updated:** 2026-12-14 16:41 UTC  
 **Assignment:** Correct bounded CW-2 shared-Core topology implementation against accepted design `f6542c78b0eb8934db0f094388bb0775ffdc5825`.  
 **Status:** Source candidate `926fcf183e3c77c40bfaa6f215936e280150f93a` / tree `42c2c6da4c0c8055dd62be2316696f78a3` has independent Architecture static **PASS**. Its public-base snapshot/workflow passed exact-tip review and disclosure/checkout-byte checks. Hosted job **49319090756** completed: SDK selection, locked restore, and Release build passed; in-process acceptance exited 1 before genesis. CW-2 remains unqualified.
 
@@ -23,5 +23,5 @@
 
 ## Boundaries
 
-- Core.Tests remains deferred because its effective closure and four documentation CSV fixture classifications are unresolved. This Lab job does not replace Core.Tests or CoreValidation.
+- Core.Tests focused fixtures remain **NOT_RUN**. The reported four fixtures are in-memory and do not launch the process host, but a test filter would not remove project-build dependencies. Read-only inspection of the available non-candidate checkout found the `net8.0` test project governed by the root SDK `9.0.315` pin and a `ReferenceOutputAssembly=false` process-host project reference. That checkout does not contain the named fixtures, so it cannot bind or establish the exact 6a4 candidate closure. The SDK `10.0.404` approved for the nested Net10 Host project is not a substitute for the test-project pin. The r4 snapshot excluded Core.Tests; its effective closure and four CSV fixture classifications remain unresolved. A focused run needs a candidate-bound complete input closure and an approved SDK `9.0.315` build context. No Core.Tests execution occurred; this Lab job does not replace Core.Tests or CoreValidation.
 - No CoreValidation, Host, Atlas, Unity, product application launch, promotion, publication qualification, Phase closure, or V2 implementation occurred. The separate CW-3 population candidate remains preserved and unchanged.
