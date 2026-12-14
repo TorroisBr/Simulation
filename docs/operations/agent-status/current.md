@@ -1,12 +1,12 @@
 # Architecture General — current status
 
-**Updated** 2026-12-14 01:36 UTC
+**Updated** 2026-12-14 01:39 UTC
 
-**Assignment** Follow-up source review of the development CI pilot.
+**Assignment** Follow-up source review of the City Studio 2 development CI pilot.
 
-**Status** Review complete. NEEDS_CHANGES. The pilot remains held. No CI run, SDK command, build or test was started in this review.
+**Status** Static review PASS. The workflow-only correction closes the previous findings. Hosted execution, restore, build and tests remain NOT_EXECUTED.
 
-**Handoff** Release and the workflow owner should use the current review in the authorized coordination thread to prepare the workflow-only successor. Development CI remains separate from formal acceptance, promotion and release.
+**Handoff** Release and the workflow owner have the exact disposition in the authorized review thread. This checkpoint covers development CI only. Formal and native acceptance, independent City v1 reference coverage, promotion and release remain separate. The review grants no additional execution or publication authorization.
 
 ## Other ongoing assignments
 
