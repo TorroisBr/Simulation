@@ -1,9 +1,9 @@
 # City Studio owner — current status
 
 **Agent/role:** Simulation UI Orchestrator / City Studio owner  
-**Updated:** 2026-12-13 22:57 BRT  
-**Assignment:** City Studio 2 test-source correction from the authorized CI run; Save/recovery design and City v1 seeds 21/42 remain separate open items.  
-**Status:** Workflow scope review is **PASS** for `2caa3d7111c140994b22fb7b591141f5e23b8da9`. The hosted CI run failed at Release build on the nullable test call reported below; focused tests were skipped and no TRX was produced. A narrow test-only correction is committed and remotely available as `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b` / tree `16de7ad4fa8bd921288d1589f52bd2565f1185dd`. `git diff --check` passed. No new build/test has been run; independent implementation review and candidate-bound validation remain pending.
+**Updated:** 2026-12-13 23:57 BRT  
+**Assignment:** City Studio 2 hosted validation triage and review of the frozen City v1 seed 21/42 capture candidate.  
+**Status:** Workflow scope review remains **PASS**. Hosted run `49199975258` built the source candidate and executed 25 focused tests: 20 passed and 5 failed; the failure causes below are Release-reported, while run/job/artifact metadata was independently confirmed. The source fix `6bbcf2f…` remains the last product candidate; no correction or rerun has been made. The baseline-only reference capture candidate `d3ce621fc086fc0fc8ef3441e3d8b77f215d5676` received static owner review **PASS**; it has not been executed. City v1 seed 21/42 references remain open until captured outputs are independently reviewed.
 
 ## Exact identities
 
@@ -11,8 +11,10 @@
 - **Save/recovery design:** base `3b802800fba4a858e2aedb747595a1133565ac43` / tree `40817c2cb5051e9e745929b5680f4c854a30580d`; candidate `a5b71584168e984408a856e056420193da411bd9` / tree `b3467bc266a43cf90d87194e14581c44cbe3c62f`, branch `codex/city/studio-2-design-20261212`. One documentation file changed; Architecture exact-tip review is pending.
 - **City CI pilot product source:** `4e1849b7a0c10a89c1fde261290d87fbc63aec45` / tree `f29e7b5699195e4b2e339d585797c265bf899c1c`. The remote source branch `codex/city/studio-2-domain-codec-20261213` independently resolves to this exact commit.
 - **CI pilot workflow:** `2caa3d7111c140994b22fb7b591141f5e23b8da9` / tree `16ba4cc1726c2c1406517ac1ce700bdf872b92e5`, branch `codex/ci/city-studio2-development-pilot-20261213`; exact product scope review PASS.
-- **CI run:** [run 49193951595](https://github.com/TorroisBr/Simulation/actions/runs/49193951595) on workflow tip `2caa3d7111c140994b22fb7b591141f5e23b8da9` and product source `4e1849b7a0c10a89c1fde261290d87fbc63aec45`.
+- **Earlier CI run:** [run 49193951595](https://github.com/TorroisBr/Simulation/actions/runs/49193951595) on workflow tip `2caa3d7111c140994b22fb7b591141f5e23b8da9` and source `4e1849b7a0c10a89c1fde261290d87fbc63aec45`; Release reported locked restore PASS, Release build failure at the nullable test call, and no tests/TRX.
+- **Latest hosted CI run:** [run 49199975258](https://github.com/TorroisBr/Simulation/actions/runs/49199975258) on workflow `b7f28d933c28ac21d1b7d17cd13ca6429a7f72cc` and source `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b`. Actions API confirms Release build PASS, test step FAIL, TRX validation FAIL, artifact upload PASS (artifact `16712430632`). Release reports 25 tests: 20 passed, 5 failed, 0 skipped.
 - **Test nullability fix:** `6bbcf2f8cf123225bc8d0a2f6a54971c90927a7b` / tree `16de7ad4fa8bd921288d1589f52bd2565f1185dd`, parent `4e1849b7a0c10a89c1fde261290d87fbc63aec45`, branch `codex/city/studio-2-nullability-fix-20261214`. The branch and commit are remotely verified; only `CityStudio/tests/City.Tests/CityAuthoringTests.cs` changed.
+- **Baseline-only golden-capture candidate:** `d3ce621fc086fc0fc8ef3441e3d8b77f215d5676` / tree `b276565f0d62520fc310339b7243863e1d8dff01`, parent frozen baseline `75d72047e56339382b10e39bd7fde941bec40291` / tree `225475d8c8f5a6a3830d4204c10e53dcdebac8b3`. Exactly two additions: capture workflow and auxiliary capture test.
 
 ## Completed work and review
 
@@ -21,9 +23,15 @@
 - The workflow Release-builds `CityStudio.sln` and filters tests to `City.Tests.CityAuthoringTests` and `City.Tests.CityAuthoringCodecTests`. This matches the authorized focused domain/codec scope. Its TRX guard requires one completed summary, a nonempty total, matching result-row count, all cases executed and passed, zero failures or unexecuted cases, and every row marked Passed.
 - The workflow describes its output as development feedback and excludes formal/native acceptance, promotion/release, and independent seed 21/42 references. No product-command or test-filter mismatch was found.
 - The source correction binds `created.Snapshot!` once to `createdSnapshot` after the existing successful-create assertion and reuses that nonnullable reference through the rejection/success DeleteDistrict cases. This is a test-only nullability correction; it changes no City command behavior or expected result.
+- **Release-reported failures on run 49199975258:** `Digest_binds_authored_records_and_base_identity_and_digest` got null instead of `city.authoring-base-mismatch`; both fixed digest-vector tests reported expected/actual SHA differences; `Authoring_operations_leave_the_city_v1_document_and_encoded_bytes_unchanged` failed for seeds 0 and -1 due to CRLF/LF difference only at the final newline. No source correction has been made yet. Triage: the base-digest tamper uses hardcoded `10f2…`; derive the mutation from the snapshot's actual base digest and assert it changed the JSON. Verify fixed digest constants by independently hashing the literal canonical payload bytes before changing the codec. The v1 golden files need checkout line-ending preservation (current worktree reports no matching Git attribute and `core.autocrlf=true`); keep exact byte equality and use a narrow `.gitattributes` rule for City golden `.city.json` files.
 - The authorized hosted run completed with failure. **Release-reported outcome:** locked restore succeeded; Release build exited 1 with CS8604 at `CityAuthoringTests.cs:122:75`, where nullable `created.Snapshot` was passed to `DeleteDistrict`; the focused tests were skipped/not executed and no TRX artifact exists. **Independently verified:** GitHub Actions metadata identifies run 49193951595, workflow head `2caa3d7…`, and conclusion `failure`. Compiler details are carried from the Release handoff, not re-derived from private logs.
 - The codec's existing seed 21/42 paired-byte cases are same-run retention checks, not independent fixed references. The seed 21/42 gate remains open.
 - Product Architect previously passed the City 2 semantic scope. Architecture General passed the pure domain/codec design; the Save/recovery successor remains pending its exact-tip review. Architecture's codec source review accepted the Unicode corrections but left the independent seed 21/42 reference gate open.
+
+## Baseline capture review
+
+- Static review PASS: the two-file candidate is rooted at the exact frozen source/tree and adds only `CityV1ReferenceCaptureTests.cs` plus its workflow. The test runs only `CityGenerator.TryGenerate` and `CityProjectCodec.TryEncode` for seeds 21/42, checks success and 76 draws, then writes full returned bytes with `CreateNew`, exclusive sharing, `WriteThrough`, and `Flush(true)`.
+- The workflow verifies the frozen commit/tree, two-path allowlist, pinned baseline SDK, locked restore and Release build, and focused two-case filter. It retains the original TRX, validates exactly two Passed rows and exactly two named output files, verifies schema/generator/rules/request identities, and binds lengths/SHA-256 plus run/source/workflow/SDK/invocation/TRX in a manifest. No City-specific change is requested before publication. This PASS is static product-scope review, not execution or golden-reference acceptance.
 
 ## Dependencies, blockers, and authorization
 
@@ -37,4 +45,4 @@
 - **Independently verified:** CI workflow source scope and command/filter match; exact CI run head and failed conclusion via Actions API; source-fix commit/tree/parent/branch via GitHub API; one-file source fix; clean candidate status; and `git diff --check` PASS.
 - **Review outcome:** workflow product/test-scope review is PASS. The new source correction has not received independent implementation review. The Actions failure is not CI workflow misconfiguration.
 - **Previously reported reviewer findings:** Product Architect and Architecture General dispositions are carried from their published reports; no new exact-tip Architecture review is claimed.
-- **Execution outcome:** the hosted authorized run is recorded above; no local workflow/SDK/build/test, reference capture, retry, or native operation was run for the source-fix candidate.
+- **Execution outcome:** the hosted run metadata and capture-candidate source diff were read-only verified. Compiler/test diagnostics are Release-reported. No capture workflow, generator, SDK, build, test, or retry was run by this owner in this checkpoint.
