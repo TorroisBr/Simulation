@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-13 17:19:48 UTC
+**Updated:** 2026-12-13 21:52 BRT (America/Sao_Paulo)
 
 ## Current assignment
 
@@ -24,6 +24,15 @@ This is a read-only route assessment. No SDK, build, test, application, root, or
 **Cross-consumer boundary:** The approved .NET 10 selection method is to invoke the exact approved host from the target project's `global.json` scope, use process-scoped `DOTNET_ROOT`, leave `MSBuildSDKsPath` unset, and verify selected SDK/MSBuild/runtime before the first SDK command. This procedure is not a consumer authorization or handoff. A shared SDK installation in protected custody does not establish access for any executor, and missing access does not prove machine-wide absence. Do not install, probe, substitute, change persistent environment, or bypass custody. The general validation-environment guide covers process-scoped environment checks, not consumer-specific root authorization.
 
 Host V4 / Atlas V3 receipts, complete publication inventory, protected custody and independent Create/Verify apply to receipt-bound publication/RunOnce only. Commercial rights/notices/source-publication remain later release gates. Neither set blocks unrelated Studio work.
+
+## Dungeon Studio 1 internal execution-route handoff — 2026-12-13
+
+- **Bounded claim:** Architecture General conditionally accepts a directly authorized no-restore Release build followed by the full unfiltered no-build/no-restore Headless suite as sufficient for the two automated internal gates. The advanced caller and versioned restore receipt are not required for this claim; this does not establish native acceptance, promotion, or execution authorization. Candidate `f46eb51ef75b2ce21c835e93e7defbe19913ec64` / tree `8cd8bda93220553d6cfdb0c921eda038e0586e99` remains the target. See [Architecture's D1 disposition](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md) and [Release's exact command handoff](https://github.com/TorroisBr/Simulation/blob/codex/status/release/docs/operations/agent-status/current.md).
+- **SDK:** The approved .NET SDK 10.0.404 identity and selection procedure are reported in protected custodian custody. The procedure is exact-host selection from the Dungeon project `global.json` scope, process-local `DOTNET_ROOT`, no `MSBuildSDKsPath` override, and pre-command SDK/MSBuild/runtime verification. The same Windows account is designated custodian only; there is no record confirming that this account has received the private SDK handoff or has been designated as executor. This is an executor/custody handoff gap, not evidence of machine-wide SDK absence.
+- **Existing capture/root mechanisms:** No end-to-end Dungeon protected-root preflight is currently established. The reviewed process helper `519a4d9d64f8787f4525383c8bf6d60665ed307c` captures child results/streams but is not integrated into this run route, its synthetic suite is **NOT_EXECUTED**, and it does not attest roots. The Atlas evidence-root helper is not approved for Dungeon scratch/TEMP. Architecture allows a reviewed, run-bound custodian preflight if approved for this consumer; it does not identify a currently approved D1 preflight.
+- **Minimum route approval:** Release must explicitly designate the executor (the owner's Windows account may be designated for both roles, but custodian status alone does not do so) and separately authorize the two commands. The SDK custodian must privately hand off the exact approved identity/selection procedure to that executor. Release and Architecture must approve the run-specific custodian preflight/capture procedure and approved parent locations before any root operation. It must use fresh separate scratch and evidence children; bind the actual resolved TEMP/TMP and any test work/results directories; verify stable directory identities, canonical containment, non-reparse ancestry, effective access/isolation, and ancestor mutation rights; preserve parent DACLs; protect originals and provide reviewer access. Capture native exit, stdout/stderr, build outputs and the complete unfiltered per-case Headless result. The frozen Headless vector currently has no TRX logger/results argument; the capture procedure must retain/reconcile full case outcomes without silently changing the vector. Any changed invocation must be frozen and freshly authorized.
+- **Stage order and status:** Run Headless only after Build completes with native exit 0 and its capture is finalized. Both commands remain **NOT_EXECUTED**; no SDK, root, ACL, build, test, or process action occurred. The remaining concrete gates are executor designation and handoff, approved D1 root/capture preflight, then fresh exact execution authorization.
+
 
 ## Proportionate development-support checkpoint — 2026-12-12
 
