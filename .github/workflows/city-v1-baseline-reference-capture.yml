@@ -1,0 +1,258 @@
+name: City v1 frozen-baseline reference capture
+
+on:
+  push:
+    branches:
+      - codex/ci/city-v1-baseline-reference-capture-20261214
+
+permissions:
+  contents: read
+
+jobs:
+  capture-city-v1-references:
+    name: Frozen City v1 reference capture (.NET 10.0.404)
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: CityStudio
+    steps:
+      - name: Checkout frozen-baseline candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Bind exact frozen source and capture-only scope
+        id: source
+        working-directory: .
+        env:
+          CITY_BASELINE_COMMIT: 75d72047e56339382b10e39bd7fde941bec40291
+          CITY_BASELINE_TREE: 225475d8c8f5a6a3830d4204c10e53dcdebac8b3
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sourceCommit = $env:CITY_BASELINE_COMMIT
+          $workflowCommit = $env:GITHUB_SHA
+          git fetch --no-tags --depth=1 origin $sourceCommit
+          if ($LASTEXITCODE -ne 0) { throw 'The frozen City baseline could not be fetched.' }
+          $fetchedCommit = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedCommit -ne $sourceCommit) { throw 'The fetched source does not match the frozen City baseline.' }
+
+          $sourceTree = (git rev-parse "$sourceCommit^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0 -or $sourceTree -ne $env:CITY_BASELINE_TREE) { throw 'The frozen City baseline tree does not match the approved tree.' }
+          $workflowTree = (git rev-parse "$workflowCommit^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'The workflow candidate tree could not be resolved.' }
+
+          $changed = @(git diff --no-renames --name-status $sourceCommit $workflowCommit)
+          if ($LASTEXITCODE -ne 0) { throw 'The full source-to-workflow tree comparison failed.' }
+          $allowed = @(
+            "A`t.github/workflows/city-v1-baseline-reference-capture.yml",
+            "A`tCityStudio/tests/City.Tests/CityV1ReferenceCaptureTests.cs"
+          )
+          if ($changed.Count -ne 2) { throw 'The capture candidate must add exactly the reviewed workflow and auxiliary test.' }
+          foreach ($entry in $changed) {
+            if (-not [System.StringComparer]::Ordinal.Equals($entry, $allowed[0]) -and
+                -not [System.StringComparer]::Ordinal.Equals($entry, $allowed[1])) {
+              throw "Unexpected path or change type in the capture candidate: $entry"
+            }
+          }
+
+          "source_commit=$sourceCommit" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "source_tree=$sourceTree" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "workflow_commit=$workflowCommit" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "workflow_tree=$workflowTree" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Frozen source commit: $sourceCommit"
+          Write-Host "Frozen source tree: $sourceTree"
+          Write-Host "Workflow commit: $workflowCommit"
+          Write-Host "Workflow tree: $workflowTree"
+          Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
+          @'
+          ## City v1 baseline reference capture
+
+          This workflow runs only the frozen baseline generator and City v1 codec for seeds 21 and 42. It adds no expectations from the City Studio 2 candidate and does not establish application acceptance or release.
+          '@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+      - name: Select the frozen baseline SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: CityStudio/global.json
+          architecture: x64
+
+      - name: Verify selected SDK
+        id: sdk
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $selectedSdk = (& dotnet --version).Trim()
+          $dotnetExit = $LASTEXITCODE
+          Write-Host "Selected .NET SDK: $selectedSdk"
+          "native_exit=$dotnetExit" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "version=$selectedSdk" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          if ($dotnetExit -ne 0) { exit $dotnetExit }
+          if ($selectedSdk -ne '10.0.404') { throw "Expected SDK 10.0.404, selected $selectedSdk." }
+
+      - name: Restore locked City solution
+        id: restore
+        run: |
+          dotnet restore .\CityStudio.sln --locked-mode -m:1 -p:BuildInParallel=false
+          $exitCode = $LASTEXITCODE
+          "native_exit=$exitCode" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          if ($exitCode -ne 0) { exit $exitCode }
+
+      - name: Build frozen baseline in Release
+        id: build
+        run: |
+          dotnet build .\CityStudio.sln --configuration Release --no-restore --verbosity minimal -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1
+          $exitCode = $LASTEXITCODE
+          "native_exit=$exitCode" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          if ($exitCode -ne 0) { exit $exitCode }
+
+      - name: Capture the two full City v1 files
+        id: capture
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $resultsDirectory = Join-Path $env:GITHUB_WORKSPACE 'CityStudio\TestResults'
+          if (Test-Path -LiteralPath $resultsDirectory) { throw 'The result directory already exists; refusing to reuse it.' }
+          $captureDirectory = Join-Path $resultsDirectory 'City-V1ReferenceCapture'
+          New-Item -ItemType Directory -Path $captureDirectory -Force | Out-Null
+          $env:CITY_V1_REFERENCE_OUTPUT = $captureDirectory
+
+          dotnet test .\tests\City.Tests\City.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -p:BuildInParallel=false -m:1 --filter "FullyQualifiedName~City.Tests.CityV1ReferenceCaptureTests.Capture_baseline_city_v1_reference_bytes" --logger "trx;LogFileName=City-V1-Reference-Capture.trx" --results-directory $resultsDirectory
+          $exitCode = $LASTEXITCODE
+          "native_exit=$exitCode" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          if ($exitCode -ne 0) { exit $exitCode }
+
+      - name: Validate capture and bind complete bytes
+        if: always() && steps.capture.outcome != 'skipped'
+        env:
+          SOURCE_COMMIT: ${{ steps.source.outputs.source_commit }}
+          SOURCE_TREE: ${{ steps.source.outputs.source_tree }}
+          WORKFLOW_COMMIT: ${{ steps.source.outputs.workflow_commit }}
+          WORKFLOW_TREE: ${{ steps.source.outputs.workflow_tree }}
+          SDK_VERSION: ${{ steps.sdk.outputs.version }}
+          SDK_NATIVE_EXIT: ${{ steps.sdk.outputs.native_exit }}
+          RESTORE_NATIVE_EXIT: ${{ steps.restore.outputs.native_exit }}
+          BUILD_NATIVE_EXIT: ${{ steps.build.outputs.native_exit }}
+          CAPTURE_NATIVE_EXIT: ${{ steps.capture.outputs.native_exit }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $resultsDirectory = Join-Path $env:GITHUB_WORKSPACE 'CityStudio\TestResults'
+          $trxPath = Join-Path $resultsDirectory 'City-V1-Reference-Capture.trx'
+          if (-not (Test-Path -LiteralPath $trxPath -PathType Leaf)) { throw 'The capture test did not produce its TRX file.' }
+
+          $trx = [System.Xml.XmlDocument]::new()
+          $trx.Load($trxPath)
+          $summaries = $trx.SelectNodes("//*[local-name()='ResultSummary']")
+          $counterNodes = $trx.SelectNodes("//*[local-name()='Counters']")
+          $rows = @($trx.SelectNodes("//*[local-name()='UnitTestResult']"))
+          if ($summaries.Count -ne 1 -or $counterNodes.Count -ne 1) { throw 'The capture TRX summary shape is missing or ambiguous.' }
+          $counters = $counterNodes[0]
+          $total = [int]$counters.GetAttribute('total')
+          $executed = [int]$counters.GetAttribute('executed')
+          $passed = [int]$counters.GetAttribute('passed')
+          $failed = [int]$counters.GetAttribute('failed')
+          $notExecuted = [int]$counters.GetAttribute('notExecuted')
+          $outcomeCounts = @{}
+          foreach ($row in $rows) {
+            $outcome = $row.GetAttribute('outcome')
+            if (-not $outcomeCounts.ContainsKey($outcome)) { $outcomeCounts[$outcome] = 0 }
+            $outcomeCounts[$outcome]++
+          }
+          $summaryOutcome = $summaries[0].GetAttribute('outcome')
+          Write-Host "Capture TRX: outcome=$summaryOutcome total=$total executed=$executed passed=$passed failed=$failed notExecuted=$notExecuted rows=$($rows.Count)"
+          foreach ($outcome in ($outcomeCounts.Keys | Sort-Object)) { Write-Host "Capture TRX result rows ($outcome): $($outcomeCounts[$outcome])" }
+          @"
+          ### Capture test result
+
+          - TRX summary: outcome=$summaryOutcome; total=$total; executed=$executed; passed=$passed; failed=$failed; notExecuted=$notExecuted; resultRows=$($rows.Count)
+          - Native exit: $env:CAPTURE_NATIVE_EXIT
+          "@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+          if ($env:SDK_NATIVE_EXIT -ne '0' -or $env:RESTORE_NATIVE_EXIT -ne '0' -or $env:BUILD_NATIVE_EXIT -ne '0' -or $env:CAPTURE_NATIVE_EXIT -ne '0') { throw 'A required SDK, restore, build, or capture process did not exit zero.' }
+          if ($env:SDK_VERSION -ne '10.0.404') { throw 'The actual SDK identity is not the approved version.' }
+          if ($summaryOutcome -ne 'Completed' -or $total -ne 2 -or $executed -ne 2 -or $passed -ne 2 -or $failed -ne 0 -or $notExecuted -ne 0 -or $rows.Count -ne 2) { throw 'The capture TRX must contain exactly two completed, passed test rows and no skipped or failed cases.' }
+          if ($outcomeCounts.Count -ne 1 -or -not $outcomeCounts.ContainsKey('Passed') -or $outcomeCounts['Passed'] -ne 2) { throw 'Both capture test result rows must have Passed outcome.' }
+
+          $captureDirectory = Join-Path $resultsDirectory 'City-V1ReferenceCapture'
+          if (-not (Test-Path -LiteralPath $captureDirectory -PathType Container)) { throw 'The capture output directory is missing.' }
+          $actualEntries = @(Get-ChildItem -LiteralPath $captureDirectory -Force)
+          if ($actualEntries.Count -ne 2 -or @($actualEntries | Where-Object { $_.PSIsContainer }).Count -ne 0) { throw 'The capture directory must contain exactly two files and no subdirectories.' }
+          $expectedFiles = @('seed-21.city.json', 'seed-42.city.json')
+          $actualNames = @($actualEntries | ForEach-Object Name | Sort-Object)
+          $expectedNames = @($expectedFiles | Sort-Object)
+          if ([string]::Join("`n", $actualNames) -cne [string]::Join("`n", $expectedNames)) { throw 'The capture outputs do not match the two approved seed files.' }
+
+          $references = @(
+            foreach ($fileName in $expectedFiles) {
+              $path = Join-Path $captureDirectory $fileName
+              $item = Get-Item -LiteralPath $path
+              $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+              $seed = if ($fileName -eq 'seed-21.city.json') { 21 } else { 42 }
+              $project = Get-Content -LiteralPath $path -Raw | ConvertFrom-Json -Depth 8
+              $origin = $project.city.origin
+              $rulesSha256 = 'a9d265ce34be09f2de8322d0048b919ab01a22c9209b0adfb3e6f08830c25963'
+              if ($project.format -cne 'simulation.city.project' -or [int]$project.schemaVersion -ne 1) { throw "Reference file $fileName has the wrong City project schema." }
+              if ($origin.generatorId -cne 'city.orthogonal-grid' -or [int]$origin.generatorVersion -ne 1 -or $origin.rulesId -cne 'city.orthogonal-grid/rules-v1' -or $origin.rulesSha256 -cne $rulesSha256 -or $origin.seed -cne $seed.ToString([System.Globalization.CultureInfo]::InvariantCulture)) { throw "Reference file $fileName does not bind the approved generator inputs." }
+              $requestMaterial = "simulation.city.request/v1`ncity.orthogonal-grid`n1`n$rulesSha256`n$seed`n"
+              $sha = [System.Security.Cryptography.SHA256]::Create()
+              try { $expectedRequestSha256 = [System.BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($requestMaterial))).Replace('-', '').ToLowerInvariant() }
+              finally { $sha.Dispose() }
+              if ($origin.requestSha256 -cne $expectedRequestSha256) { throw "Reference file $fileName has an unexpected request digest." }
+              [ordered]@{
+                seed = $seed
+                path = "CityStudio/TestResults/City-V1ReferenceCapture/$fileName"
+                generatorId = $origin.generatorId
+                generatorVersion = [int]$origin.generatorVersion
+                rulesId = $origin.rulesId
+                rulesSha256 = $origin.rulesSha256
+                requestSha256 = $origin.requestSha256
+                drawCount = 76
+                byteLength = $item.Length
+                sha256 = $hash
+              }
+            }
+          )
+          $trxItem = Get-Item -LiteralPath $trxPath
+          $trxHash = (Get-FileHash -LiteralPath $trxPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $dotnetExecutable = (Get-Command dotnet -CommandType Application).Source
+          $cityWorkingDirectory = (Resolve-Path (Join-Path $env:GITHUB_WORKSPACE 'CityStudio')).Path
+          $manifest = [ordered]@{
+            schema = 'city-v1-baseline-reference-capture/v1'
+            repository = $env:GITHUB_REPOSITORY
+            source = [ordered]@{ commit = $env:SOURCE_COMMIT; tree = $env:SOURCE_TREE }
+            workflow = [ordered]@{ commit = $env:WORKFLOW_COMMIT; tree = $env:WORKFLOW_TREE }
+            run = [ordered]@{ id = $env:GITHUB_RUN_ID; attempt = $env:GITHUB_RUN_ATTEMPT; url = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"; runnerImage = 'windows-2022'; runnerImageVersion = $env:ImageVersion; runnerName = $env:RUNNER_NAME; os = $env:RUNNER_OS; architecture = $env:RUNNER_ARCH }
+            sdk = [ordered]@{ version = $env:SDK_VERSION; dotnetExecutable = $dotnetExecutable; workingDirectory = $cityWorkingDirectory; nativeExitCode = [int]$env:SDK_NATIVE_EXIT }
+            generatorContract = [ordered]@{ format = 'simulation.city.project'; schemaVersion = 1; generatorId = 'city.orthogonal-grid'; generatorVersion = 1; rulesId = 'city.orthogonal-grid/rules-v1'; rulesSha256 = 'a9d265ce34be09f2de8322d0048b919ab01a22c9209b0adfb3e6f08830c25963'; drawCountPerSeed = 76 }
+            invocations = @(
+              [ordered]@{ executable = $dotnetExecutable; workingDirectory = $cityWorkingDirectory; argv = @('dotnet','restore','.\CityStudio.sln','--locked-mode','-m:1','-p:BuildInParallel=false'); nativeExitCode = [int]$env:RESTORE_NATIVE_EXIT },
+              [ordered]@{ executable = $dotnetExecutable; workingDirectory = $cityWorkingDirectory; argv = @('dotnet','build','.\CityStudio.sln','--configuration','Release','--no-restore','--verbosity','minimal','-p:UseSharedCompilation=false','-p:BuildInParallel=false','-m:1'); nativeExitCode = [int]$env:BUILD_NATIVE_EXIT },
+              [ordered]@{ executable = $dotnetExecutable; workingDirectory = $cityWorkingDirectory; argv = @('dotnet','test','.\tests\City.Tests\City.Tests.csproj','--configuration','Release','--no-build','--no-restore','--verbosity','minimal','-p:BuildInParallel=false','-m:1','--filter','FullyQualifiedName~City.Tests.CityV1ReferenceCaptureTests.Capture_baseline_city_v1_reference_bytes','--logger','trx;LogFileName=City-V1-Reference-Capture.trx','--results-directory',$resultsDirectory); nativeExitCode = [int]$env:CAPTURE_NATIVE_EXIT }
+            )
+            references = $references
+            trx = [ordered]@{ path = 'CityStudio/TestResults/City-V1-Reference-Capture.trx'; byteLength = $trxItem.Length; sha256 = $trxHash; summaryOutcome = $summaryOutcome; total = $total; executed = $executed; passed = $passed; failed = $failed; notExecuted = $notExecuted; resultRows = $rows.Count }
+          }
+          $manifestPath = Join-Path $resultsDirectory 'city-v1-reference-capture-manifest.json'
+          $manifestJson = $manifest | ConvertTo-Json -Depth 10
+          [System.IO.File]::WriteAllText($manifestPath, $manifestJson + "`n", [System.Text.UTF8Encoding]::new($false))
+          $manifestHash = (Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          Write-Host "Reference capture manifest SHA-256: $manifestHash"
+          Write-Host "Seed 21 reference: $($references[0].byteLength) bytes SHA-256 $($references[0].sha256)"
+          Write-Host "Seed 42 reference: $($references[1].byteLength) bytes SHA-256 $($references[1].sha256)"
+          Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value "- Reference manifest SHA-256: $manifestHash" -Encoding utf8
+
+      - name: Upload baseline reference result package
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: city-v1-baseline-reference-capture-${{ github.run_id }}
+          path: |
+            CityStudio/TestResults/City-V1-Reference-Capture.trx
+            CityStudio/TestResults/City-V1ReferenceCapture/seed-21.city.json
+            CityStudio/TestResults/City-V1ReferenceCapture/seed-42.city.json
+            CityStudio/TestResults/city-v1-reference-capture-manifest.json
+          if-no-files-found: warn
+          retention-days: 90
