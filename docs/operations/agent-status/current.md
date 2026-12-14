@@ -75,6 +75,24 @@ No promotion, formal closure or commercial distribution is authorized by this st
 ### Hosted CI expansion and source-publication boundary
 
 - Public Actions cannot currently resolve the exact local-only Dungeon D1, Atlas CW-5, or Core CW-2 commits (GitHub returned “No commit found for SHA” for each exact source; the frozen Core baseline is likewise absent). No workflows were created for these tracks, and no source or protected evidence was published.
-- The product owners’ existing local candidate restrictions remain in force. To use public Actions for any of these tracks, the owner must explicitly authorize publishing that track’s exact candidate **and the cumulative source history it requires** to the public repository. Without that decision, retain the source as local-only and use the consumer’s authorized local route when its environment prerequisites are ready. Native acceptance and production Host/Atlas pairing remain separate.
+- The product owner has since authorized eligible Simulation development source and required eligible history on dedicated public `codex/ci/*` branches. This does not authorize canonical promotion. Before each push, screen the exact candidate and every newly exposed commit/tree/blob for secrets, private machine data, protected evidence, restricted third-party material, and redistribution limits. If protected material appears, do not push that ancestry; assess a reviewed sanitized snapshot without misrepresenting its relationship. Native acceptance and production Host/Atlas pairing remain separate.
 
-No main/canonical promotion, commercial publication, product acceptance, or additional track authorization is implied by this checkpoint.
+No main/canonical promotion, commercial publication, or product acceptance is implied by this checkpoint.
+
+
+## Adopted development CI publication policy — 2026-12-14
+
+The product owner has approved eligible development candidates and required eligible source history for isolated public CI branches under `codex/ci/*`. This standing authorization covers ordinary locked restore, compilation, automated tests, corrections driven by concrete failures, and non-sensitive result artifacts. It does not cover canonical promotion, commercial release, protected evidence, credentials, private machine details, or restricted assets. The public-disclosure scan must precede each source publication; use a sanitized snapshot only with an accurate source relationship and applicable review.
+
+### City baseline capture publication blocker
+
+The frozen-baseline reference workflow remains locally reviewed and ready at candidate `0abf137efeccfc68cc1a0a5486876a4f2f858c7d`. The exact-tip Architecture General, Infrastructure, and City-owner reviews passed. The prior Git push dry-run failed before remote ref creation when Windows returned access denied while creating an MSYS2 BaseNamedObjects directory for Git Credential Manager. The repository GCM helper is configured and found in the Git installation; the remote is GitHub and the local username pin exists. Read-only environment counters show user/system/process PATH lengths of 678/1,045/3,213 characters and an estimated process environment of 8,493 characters, so PATH or environment-block growth is not a supported explanation. No credentials were retrieved, no credential or ACL setting was changed, and no alternate write route was used. The dedicated branch was not created, and no baseline generation/Actions run occurred. This is a Windows helper-process launch/access restriction; the next step is to restore normal GCM process launch for this account through its authorized Windows support path, then publish the preserved branch and run the already-approved capture.
+
+### Development-track readiness
+
+- **Dungeon D1:** the candidate and required history are absent from the public repository. Candidate/history disclosure screening and a dedicated CI branch/workflow have not been performed. Its local D1 build/full Headless package remains separately preserved; hosted CI does not replace native acceptance.
+- **Atlas CW-5:** the consumer candidate/history is absent from the public repository. Its prepared focused test filter remains a source-owner plan, not a CI result. Any hosted route must perform the candidate/history disclosure screen and preserve the original TRX; production Host/Atlas pairing remains separate.
+- **Core/Lab CW-2:** the implementation candidate/history is absent from the public repository and still has active Architecture corrections. Development CI may provide compiler feedback before final source PASS once the current candidate is ready and its disclosure screen passes. Select each project’s actual SDK/profile; do not substitute .NET 10.0.404 into the CoreValidation profile pinned to 9.0.315.
+- No Dungeon, Atlas, or Core CI branch/workflow has been published. The public source-access errors establish only that those exact objects are not currently reachable there; they do not establish disclosure eligibility. No local source, protected evidence, SDK custody record, or machine data was copied to GitHub.
+
+The standing policy removes per-iteration product-owner approval for eligible ordinary CI. It does not remove the pre-push disclosure screen, the Windows GCM process restriction, or independent review for product acceptance and promotion.
