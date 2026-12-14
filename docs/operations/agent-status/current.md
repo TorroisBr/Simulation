@@ -1,13 +1,23 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-13 22:02 BRT (America/Sao_Paulo)
+**Updated:** 2026-12-13 22:34 BRT (America/Sao_Paulo)
 
 ## Current assignment
 
 Publish a read-only per-consumer matrix for approved SDK access, execution authority, and validation evidence routes; preserve all candidate and custody boundaries. No SDK, build, test, process, root, ACL, publication, or product operation is authorized here.
 
 **Status:** This report reconciles the latest exact review states for CW-2, City Studio 2, and Atlas CW-5 while preserving prior SDK/executor/custody findings. The bounded process helper `519a4d9d64f8787f4525383c8bf6d60665ed307c` remains Architecture static-review PASS; its synthetic suite is **NOT_EXECUTED**. The latest local-only Dungeon provenance successor remains Architecture **NEEDS_CHANGES**; its unpublished source identity is omitted. No SDK, build, test, process, root, ACL, publication, or product operation occurred.
+
+## City Studio 2 development workflow review — 2026-12-13
+
+A read-only infrastructure/security review of a local-only one-file workflow candidate returned **NEEDS_CHANGES**. Its unpublished source identity is retained in the review handoff, not this public status. The workflow has not been pushed or run.
+
+- **Checked and passing in the reviewed file:** full-SHA pins match the official `actions/checkout` v7.0.1, `actions/setup-dotnet` v6.1.0, and `actions/upload-artifact` v7.0.2 tags; runner is explicitly `windows-2022`; trigger is push-only on the dedicated pilot branch; `GITHUB_TOKEN` permissions are `contents: read`; checkout credentials are not persisted; no secrets are referenced; SDK selection uses `CityStudio/global.json` and verifies 10.0.404; restore is locked; build/test use `--no-restore`; only the focused TRX is uploaded with seven-day retention.
+- **Finding:** the source guard compares only the `CityStudio` subtree against its approved source commit, but the built solution also includes `SharedDesktopUi/src/Simulation.Ui.Viewport` by project reference. A later push could change that dependency while the current guard still passes, so the run would not be fully bound to the approved product source. Extend the guard to compare `SharedDesktopUi` as well, or bind that exact subtree/input identity.
+- **Public-data boundary:** the workflow uses the public repository and hosted runner, references no secrets, and uploads only the focused TRX artifact as intended. The status finding does not require broader artifact retention or access.
+- **Next action:** make only the narrow source-binding correction and request a fresh exact-tip review before any workflow run or push. No workflow execution occurred in this review.
+
 
 ## Cross-consumer SDK and validation-route matrix — 2026-12-13
 
