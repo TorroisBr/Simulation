@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-14 12:04 BRT (America/Sao_Paulo)
+**Updated:** 2026-12-14 12:06 BRT (America/Sao_Paulo)
 
 ## Current assignment
 
@@ -34,6 +34,12 @@ This is a read-only route assessment. No SDK, build, test, application, root, or
 **Cross-consumer boundary:** The approved .NET 10 selection method is to invoke the exact approved host from the target project's `global.json` scope, use process-scoped `DOTNET_ROOT`, leave `MSBuildSDKsPath` unset, and verify selected SDK/MSBuild/runtime before the first SDK command. This procedure is not a consumer authorization or handoff. A shared SDK installation in protected custody does not establish access for any executor, and missing access does not prove machine-wide absence. Do not install, probe, substitute, change persistent environment, or bypass custody. The general validation-environment guide covers process-scoped environment checks, not consumer-specific root authorization.
 
 Host V4 / Atlas V3 receipts, complete publication inventory, protected custody and independent Create/Verify apply to receipt-bound publication/RunOnce only. Commercial rights/notices/source-publication remain later release gates. Neither set blocks unrelated Studio work.
+
+## Dungeon package-resolution workflow exact-tip review — 2026-12-14
+
+- The bounded successor received Infrastructure/Security **PASS/no findings** for its reviewed exact tip. It binds the owner resolver as an additional manifest input, verifies the unchanged original input inventory, narrows generated `.tools` handling, requires the proposal artifact, keeps audit enabled, and contains no build/test step.
+- Review was source-only. YAML/PowerShell parse, manifest comparison, and diff-check results were owner-reported; Infrastructure did not rerun them. No SDK, restore, build, test, workflow, or product process was run. The candidate remains unpublished; its source commit identity is omitted from this public report.
+- Next action: after the authorized dedicated-branch push, inspect the single package-resolution artifact and full props/six-lock diff before any corrected source snapshot or product validation. Preserve the original candidate and failed CI run.
 
 ## Dungeon package-audit workflow review — 2026-12-14
 
