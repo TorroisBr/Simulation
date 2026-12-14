@@ -32,7 +32,7 @@ jobs:
         env:
           EXPECTED_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
           EXPECTED_SOURCE_TREE: d1cc24673692033d08afc6544d894a8d5ebc23f3
-          EXPECTED_WORKFLOW_PARENT: dff50dad9dee13e64cde8aa36260db52bb9d8587
+          EXPECTED_WORKFLOW_PARENT: faa14bec06f425380e4d8f84b906542cc7deb93a
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
@@ -89,6 +89,10 @@ jobs:
 
           $expectedPaths = @($manifest.inputs | ForEach-Object { $_.path }) + $manifestPath
           $expectedPaths = @($expectedPaths | Sort-Object -Unique)
+          git fetch --no-tags --depth=1 origin $env:EXPECTED_PUBLIC_BASE
+          if ($LASTEXITCODE -ne 0) { throw 'The public base commit could not be fetched for full path comparison.' }
+          $fetchedBase = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedBase -ne $env:EXPECTED_PUBLIC_BASE) { throw 'The fetched public base does not match the approved snapshot base.' }
           $actualChanges = @(git diff --no-renames --name-status $env:EXPECTED_PUBLIC_BASE $env:EXPECTED_SOURCE_COMMIT)
           if ($LASTEXITCODE -ne 0 -or $actualChanges.Count -ne $expectedPaths.Count) { throw 'The source snapshot path count differs from the manifest.' }
           $actualPaths = @()
