@@ -12,4 +12,6 @@
 
 **Full Lab acceptance remains blocked at hosted scratch ownership.** Core has the handoff for compatible same-token provisioning and preflight with the owner and DACL checks intact. Existing topology, stamp, encoder and profile-selector fixtures provide a separate in-memory development route. It needs an approved test-project build context and cannot substitute for the hosted two-run Day 1–3 acceptance. No new execution, root operation or source edit occurred.
 
+**Focused Core.Tests route — BLOCKED.** Independently confirmed the candidate's root SDK pin is 9.0.315, the test target is net8.0, and the full project references the Daily process-host build and four CSV inputs even when test execution is filtered. Core and Release have no qualified execution route for this exact closure. Core can bind the inputs to the candidate and classify the four CSV fixtures before a public CI proposal, or use a separately verified local SDK route. The existing hosted Lab attempt and full-acceptance blocker remain recorded.
+
 [Previous Architecture report](https://github.com/TorroisBr/Simulation/blob/6b56ee9cfddd33f63af40f4aff235c1f22bd7d1b/docs/operations/agent-status/current.md)
