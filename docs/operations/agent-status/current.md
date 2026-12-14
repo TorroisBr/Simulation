@@ -2,12 +2,14 @@
 
 **Updated** 2026-12-14
 
-**Assignment** Bounded disposition of the Connected World r4 scratch ownership failure.
+## City Studio 2
 
-**Verified** [Hosted run 49327669702](https://github.com/TorroisBr/Simulation/actions/runs/49327669702) passed source binding, SDK selection, locked restore and Release build. Lab acceptance exited 1 at the supplied parent owner check, before opening the directory handle or reaching genesis.
+**Disk Save design — NEEDS_CHANGES** at public commit `a5b71584168e984408a856e056420193da411bd9`, tree `b3467bc266a43cf90d87194e14581c44cbe3c62f`. Keep the bounded local NTFS no-overwrite and recovery protocol. Specify compatible sharing for verification reopens while the guarded handles retain delete/write access. Separate the stable open-document identity used by the final Save gate from the snapshot and authored-revision tokens. The stated A/B acceptance case otherwise both rotates the token and requires the save of A to proceed. The prior pure domain/codec disposition stands. [Reviewed design](https://github.com/TorroisBr/Simulation/blob/a5b71584168e984408a856e056420193da411bd9/docs/product-planning/CITY_STUDIO_2_TECHNICAL_DESIGN.md)
 
-**Disposition** Hosted scratch setup block. The workflow assumes that ordinary directory creation yields the executing user's SID as owner. Windows can use a different default owner from the effective token. The exact owner was not recorded. The Lab owner and protected DACL checks remain applicable. The nested creation descriptor also omits explicit ownership, so provisioning the outer parent alone may not suffice when the token's default owner differs from its user.
+**City v1 references — PASS for capture evidence.** Independently verified the original archive digest, both full 4,521-byte files against the provenance manifest, frozen source/workflow identities, and two passing cases in the original TRX. The reference adoption check and the authoring test-vector correction still require a reviewed City successor. [Capture run](https://github.com/TorroisBr/Simulation/actions/runs/49206548305)
 
-**Handoff** Core and Release should review a preflight and provisioning route that meets the existing owner predicate and preserves the inner scratch checks. The prior run remains failed. No new execution, root operation or product change was performed or authorized in this review.
+## Connected World
 
-[Previous Architecture report](https://github.com/TorroisBr/Simulation/blob/63b03103048fd8fcfb829c5a402c22c40ebf26dd/docs/operations/agent-status/current.md)
+**Full Lab acceptance remains blocked at hosted scratch ownership.** Core has the handoff for compatible same-token provisioning and preflight with the owner and DACL checks intact. Existing topology, stamp, encoder and profile-selector fixtures provide a separate in-memory development route. It needs an approved test-project build context and cannot substitute for the hosted two-run Day 1–3 acceptance. No new execution, root operation or source edit occurred.
+
+[Previous Architecture report](https://github.com/TorroisBr/Simulation/blob/6b56ee9cfddd33f63af40f4aff235c1f22bd7d1b/docs/operations/agent-status/current.md)
