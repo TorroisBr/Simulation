@@ -40,6 +40,11 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $workflowCommit = $env:GITHUB_SHA
           $sourceCommit = $env:CITY_SOURCE_COMMIT
+          git fetch --no-tags --depth=1 origin refs/heads/codex/city/studio-2-domain-codec-20261213
+          if ($LASTEXITCODE -ne 0) { throw 'The approved public City source ref could not be fetched.' }
+          $fetchedSourceCommit = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedSourceCommit -ne $sourceCommit) { throw 'The published City source ref does not match the approved exact commit.' }
+
           $sourceTree = (git rev-parse "$sourceCommit^{tree}").Trim()
           if ($LASTEXITCODE -ne 0) { throw 'The approved City source commit could not be resolved.' }
           Write-Host "Workflow commit: $workflowCommit"
@@ -48,13 +53,10 @@ jobs:
           Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
           Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
 
-          git fetch --no-tags --depth=1 origin refs/heads/codex/city/studio-2-domain-codec-20261213
-          if ($LASTEXITCODE -ne 0) { throw 'The approved public City source ref could not be fetched.' }
-          $fetchedSourceCommit = (git rev-parse FETCH_HEAD).Trim()
-          if ($LASTEXITCODE -ne 0 -or $fetchedSourceCommit -ne $sourceCommit) { throw 'The published City source ref does not match the approved exact commit.' }
-
-          git diff --quiet $sourceCommit $workflowCommit -- CityStudio
-          if ($LASTEXITCODE -ne 0) { throw 'CityStudio product files differ from the approved source commit.' }
+          $changedPaths = @(git diff --name-only $sourceCommit $workflowCommit)
+          if ($LASTEXITCODE -ne 0) { throw 'The workflow commit could not be compared with the approved City source.' }
+          $unexpectedPaths = @($changedPaths | Where-Object { $_ -ne '.github/workflows/city-studio2-development-pilot.yml' })
+          if ($unexpectedPaths.Count -ne 0) { throw 'The pilot branch contains changes outside its workflow file.' }
 
       - name: Verify selected SDK
         run: |
@@ -101,6 +103,7 @@ jobs:
           $passed = [int]$counters.GetAttribute('passed')
           $failed = [int]$counters.GetAttribute('failed')
           $notExecuted = [int]$counters.GetAttribute('notExecuted')
+          $summaryOutcome = $summaries[0].GetAttribute('outcome')
           $outcomeCounts = @{}
           foreach ($row in $resultRows) {
             $outcome = $row.GetAttribute('outcome')
@@ -108,10 +111,11 @@ jobs:
             $outcomeCounts[$outcome]++
           }
 
-          Write-Host "TRX summary: total=$total executed=$executed passed=$passed failed=$failed notExecuted=$notExecuted resultRows=$($resultRows.Count)"
+          Write-Host "TRX summary: outcome=$summaryOutcome total=$total executed=$executed passed=$passed failed=$failed notExecuted=$notExecuted resultRows=$($resultRows.Count)"
           foreach ($outcome in ($outcomeCounts.Keys | Sort-Object)) { Write-Host "TRX result rows ($outcome): $($outcomeCounts[$outcome])" }
 
           if ($total -le 0) { throw 'The focused test filter discovered no tests.' }
+          if ($summaryOutcome -ne 'Completed') { throw "The TRX summary outcome is $summaryOutcome, not Completed." }
           if ($resultRows.Count -ne $total) { throw 'The TRX result-row count does not match its total counter.' }
           if ($executed -ne $total -or $passed -ne $total -or $failed -ne 0 -or $notExecuted -ne 0) { throw 'The TRX counters include failed, skipped, or unexecuted cases.' }
           if ($outcomeCounts.Count -ne 1 -or -not $outcomeCounts.ContainsKey('Passed') -or $outcomeCounts['Passed'] -ne $total) { throw 'Every focused test result row must have Passed outcome.' }
