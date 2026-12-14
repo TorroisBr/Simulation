@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-14 12:20 BRT (America/Sao_Paulo)
+**Updated:** 2026-12-14 13:10 BRT (America/Sao_Paulo)
 
 ## Current assignment
 
@@ -34,6 +34,11 @@ This is a read-only route assessment. No SDK, build, test, application, root, or
 **Cross-consumer boundary:** The approved .NET 10 selection method is to invoke the exact approved host from the target project's `global.json` scope, use process-scoped `DOTNET_ROOT`, leave `MSBuildSDKsPath` unset, and verify selected SDK/MSBuild/runtime before the first SDK command. This procedure is not a consumer authorization or handoff. A shared SDK installation in protected custody does not establish access for any executor, and missing access does not prove machine-wide absence. Do not install, probe, substitute, change persistent environment, or bypass custody. The general validation-environment guide covers process-scoped environment checks, not consumer-specific root authorization.
 
 Host V4 / Atlas V3 receipts, complete publication inventory, protected custody and independent Create/Verify apply to receipt-bound publication/RunOnce only. Commercial rights/notices/source-publication remain later release gates. Neither set blocks unrelated Studio work.
+
+## Dungeon manifest-digest successor review — 2026-12-14
+
+- The workflow-only successor received Infrastructure/Security **PASS/no findings**. It fixes the expected manifest digest to the actual SHA-256 of the committed Git blob and binds its exact parent to the reviewed workflow predecessor. Infrastructure independently recomputed the digest from the committed blob; the corrected source snapshot and its reviewed tree are unchanged.
+- The change is limited to the workflow file; prior source/scope/disclosure review remains applicable. No SDK, restore, build, test, workflow, or product process was run. The candidate remains unpublished; no source identity is added to this public report.
 
 ## Dungeon corrected source/workflow pre-publication review — 2026-12-14
 
