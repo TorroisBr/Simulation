@@ -1,7 +1,7 @@
 # _Garbage — current status
 
 **Agent/role:** `_Garbage` — infrastructure / environment owner  
-**Updated:** 2026-12-14 12:10 BRT (America/Sao_Paulo)
+**Updated:** 2026-12-14 12:20 BRT (America/Sao_Paulo)
 
 ## Current assignment
 
@@ -34,6 +34,13 @@ This is a read-only route assessment. No SDK, build, test, application, root, or
 **Cross-consumer boundary:** The approved .NET 10 selection method is to invoke the exact approved host from the target project's `global.json` scope, use process-scoped `DOTNET_ROOT`, leave `MSBuildSDKsPath` unset, and verify selected SDK/MSBuild/runtime before the first SDK command. This procedure is not a consumer authorization or handoff. A shared SDK installation in protected custody does not establish access for any executor, and missing access does not prove machine-wide absence. Do not install, probe, substitute, change persistent environment, or bypass custody. The general validation-environment guide covers process-scoped environment checks, not consumer-specific root authorization.
 
 Host V4 / Atlas V3 receipts, complete publication inventory, protected custody and independent Create/Verify apply to receipt-bound publication/RunOnce only. Commercial rights/notices/source-publication remain later release gates. Neither set blocks unrelated Studio work.
+
+## Dungeon corrected source/workflow pre-publication review — 2026-12-14
+
+- Infrastructure/Security exact-tip static review: **PASS/no findings** for the handed-off source snapshot and its workflow successor. The source changes only the source-binding manifest, central `System.Text.Json` pin, and ProjectFiles lock; the workflow changes only the dedicated D1 validation workflow.
+- The workflow checks the corrected snapshot/tree and parent lineage, original manifest and all 101 input paths, blobs, lengths and SHA-256 values, exactly 99 unchanged inputs plus the two approved package inputs, and the pinned package-resolution proposal references. Locked restore, Release build, full unfiltered Headless, TRX reconciliation, read-only token permissions, and non-persisted checkout credentials remain in place.
+- Disclosure review found no private machine paths, credentials, protected evidence, or unrelated original candidate history in the changed snapshot/workflow. Publicly referenced run/artifact/review identifiers are bound as the package-correction provenance. Source remains an input snapshot, not the original full candidate tree.
+- Static YAML/PowerShell parsing, manifest comparison and diff-check were owner-reported; no SDK, build, test, workflow or product process was run by Infrastructure. Candidate remains pending authorized publication and subsequent hosted validation. Its unpublished source identities are omitted from this public status report.
 
 ## Dungeon package-resolution proposal artifact review — 2026-12-14
 
