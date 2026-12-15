@@ -309,9 +309,9 @@
     },
     {
       "path": "DungeonStudio/tests/Dungeon.Studio.Tests/MainWindowHeadlessTests.cs",
-      "bytes": 234935,
-      "sha256": "1e994d4f5998f2056ebefaec2fd6c38eff18982eb5bf4f4cda9094078e43a181",
-      "gitBlobSha1": "7d2423eccd604e1fffd6871a274df5c68499c898"
+      "bytes": 236350,
+      "sha256": "acf78d622900d843457b9be3cc5379d3f49693994acf54ed7d6e5908bdde616e",
+      "gitBlobSha1": "6e96348eccb48ec952ea1f60e2a75c9313451614"
     },
     {
       "path": "DungeonStudio/tests/Dungeon.Studio.Tests/NetworkDungeonGenerationTests.cs",

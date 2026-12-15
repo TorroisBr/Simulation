@@ -843,7 +843,28 @@ public sealed class MainWindowHeadlessTests
         Assert.That(window.Canvas.ZoomScale, Is.EqualTo(scaleBeforeMapSelection));
 
         viewModel.SelectedPassageId = originalId;
-        await ClickAsync(window, window.DeletePassageButton);
+        Assert.That(viewModel.SelectedPassageId, Is.EqualTo(originalId));
+        var deleteButton = window.DeletePassageButton;
+        Assert.That(deleteButton.Command, Is.SameAs(viewModel.DeleteSelectedPassageCommand));
+        Assert.That(deleteButton.Command!.CanExecute(deleteButton.CommandParameter), Is.True);
+        deleteButton.BringIntoView();
+        Dispatcher.UIThread.RunJobs();
+        Assert.That(deleteButton.Focus(), Is.True, "The selected passage's Delete button must accept keyboard focus.");
+        Dispatcher.UIThread.RunJobs();
+        var deleteClicked = false;
+        void ObserveDeleteClick(object? sender, Avalonia.Interactivity.RoutedEventArgs args) => deleteClicked = true;
+        deleteButton.Click += ObserveDeleteClick;
+        try
+        {
+            window.KeyPress(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
+            window.KeyRelease(Key.Space, RawInputModifiers.None, PhysicalKey.Space, " ");
+            Dispatcher.UIThread.RunJobs();
+        }
+        finally { deleteButton.Click -= ObserveDeleteClick; }
+        Assert.That(deleteClicked, Is.True, "The focused Delete button must raise Click.");
+        Assert.That(viewModel.StatusIsError, Is.False,
+            $"Delete was rejected for {originalId}: {viewModel.StatusText}; {string.Join(", ", viewModel.StatusDiagnostics.Select(diagnostic => diagnostic.Code))}");
+        Assert.That(viewModel.StatusText, Does.Contain(originalId).And.Contain("deleted"));
         Assert.That(viewModel.Document!.Connections.Select(connection => connection.Id), Is.EquivalentTo(new[] { newConnection.Id }));
         Assert.That(viewModel.Document.Corridors.Select(corridor => corridor.ConnectionId), Is.EquivalentTo(new[] { newConnection.Id }));
         Assert.That(viewModel.Document.Doors.All(door => door.CorridorId == newCorridor.Id), Is.True);
