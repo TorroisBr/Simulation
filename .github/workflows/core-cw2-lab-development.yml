@@ -1,0 +1,635 @@
+name: CW-2 Core and Lab focused development
+
+on:
+  push:
+    branches:
+      - codex/ci/cw2-lab-development-20261214-r10
+
+permissions:
+  contents: read
+
+jobs:
+  core-lab:
+    name: Core plus Connected World Lab acceptance
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: Tools/Simulation.Lab.GenesisNet10
+    steps:
+      - name: Checkout isolated source snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify exact source and workflow binding
+        working-directory: .
+        env:
+          EXPECTED_SOURCE_COMMIT: 098b07b05b25dee8c82ca23fb7443f0d3c2177e2
+          EXPECTED_SOURCE_TREE: d9de85f395dec33d6e65090a431aa12651f95661
+          EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
+          EXPECTED_MANIFEST_BLOB: dadfc22a97f4850c170e91f206b834c2dfbd18eb
+          EXPECTED_MANIFEST_SHA256: ee6a1819f0156e75d716eb5b7ae135f840527c92c5dc65e53d8a1bde29827435
+          EXPECTED_INPUT_COUNT: '359'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REF -cne 'refs/heads/codex/ci/cw2-lab-development-20261214-r10') { throw 'Unexpected CI branch.' }
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) { throw 'Workflow checkout identity mismatch.' }
+          $source = $env:EXPECTED_SOURCE_COMMIT
+          git merge-base --is-ancestor $source $head
+          $sourceAncestorExit = $LASTEXITCODE
+          if ($sourceAncestorExit -ne 0) { throw 'Approved source snapshot is not an ancestor of workflow tip.' }
+          if ((git rev-parse ($source + '^1')).Trim() -cne $env:EXPECTED_PUBLIC_BASE) { throw 'Source snapshot public-base binding mismatch.' }
+          if ((git rev-parse ($source + '^{tree}')).Trim() -cne $env:EXPECTED_SOURCE_TREE) { throw 'Source snapshot tree mismatch.' }
+
+          $workflowDelta = @(git diff --no-renames --name-status $source $head)
+          if ($LASTEXITCODE -ne 0 -or $workflowDelta.Count -ne 2) { throw 'Workflow successor must add exactly the workflow and line-ending policy files.' }
+          $workflowPaths = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($entry in $workflowDelta) {
+            $parts = $entry.Split([char]9, 2)
+            if ($parts.Count -ne 2 -or $parts[0] -cne 'A') { throw 'Workflow successor contains an unexpected modification or deletion.' }
+            $null = $workflowPaths.Add($parts[1])
+          }
+          foreach ($required in @('.gitattributes','.github/workflows/core-cw2-lab-development.yml')) {
+            if (-not $workflowPaths.Contains($required)) { throw 'Workflow successor path set mismatch.' }
+          }
+
+          $manifestPath = '.ci/source-bindings/cw2-lab-5c532932-inputs.json'
+          $manifestSpec = $source + ':' + $manifestPath
+          if ((git rev-parse $manifestSpec).Trim() -cne $env:EXPECTED_MANIFEST_BLOB) { throw 'Manifest Git blob mismatch.' }
+          $manifestHash = (Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($manifestHash -cne $env:EXPECTED_MANIFEST_SHA256) { throw 'Manifest checkout bytes mismatch.' }
+          $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'simulation-ci-source-snapshot/v1' -or
+              $manifest.sourceCandidateCommit -cne '5c532932ceaff59388b6c60ebba83ca5b2fe8f09' -or
+              $manifest.sourceCandidateTree -cne 'a124de229485b5979c375433d66fb0b7d622114b' -or
+              $manifest.publicBaseCommit -cne $env:EXPECTED_PUBLIC_BASE -or
+              [int]$manifest.selectedInputCount -ne [int]$env:EXPECTED_INPUT_COUNT -or
+              $manifest.inputs.Count -ne [int]$env:EXPECTED_INPUT_COUNT) { throw 'Manifest source identity or count mismatch.' }
+
+          $sourceEntries = [System.Collections.Generic.Dictionary[string,object]]::new([StringComparer]::Ordinal)
+          $sourceTreeRows = @(git ls-tree -r -l --full-tree $source)
+          if ($LASTEXITCODE -ne 0) { throw 'Source tree inventory failed.' }
+          foreach ($row in $sourceTreeRows) {
+            $tab = $row.IndexOf([char]9)
+            if ($tab -lt 0) { throw 'Malformed source tree entry.' }
+            $metadata = $row.Substring(0, $tab) -split '\s+'
+            if ($metadata.Count -ne 4) { throw 'Malformed source-tree metadata.' }
+            if ($metadata[1] -cne 'blob') { continue }
+            $entry = @{ blob = [string]$metadata[2]; bytes = [int64]$metadata[3] }
+            if (-not $sourceEntries.TryAdd($row.Substring($tab + 1), $entry)) { throw 'Duplicate source tree path.' }
+          }
+
+          $basePaths = @(git ls-tree -r --name-only --full-tree $env:EXPECTED_PUBLIC_BASE)
+          if ($LASTEXITCODE -ne 0) { throw 'Public-base tree inventory failed.' }
+          $baseSet = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($path in $basePaths) { $null = $baseSet.Add([string]$path) }
+
+          $expected = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          $null = $expected.Add($manifestPath)
+          $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($input in $manifest.inputs) {
+            $path = [string]$input.path
+            if ([string]::IsNullOrWhiteSpace($path) -or $path.StartsWith('/') -or $path.Contains('\') -or
+                $path.Contains([char]9) -or $path -match '(^|/)\.\.(/|$)' -or $path -match '^[A-Za-z]:') { throw 'Unsafe source-manifest path.' }
+            if (-not $seen.Add($path)) { throw 'Duplicate source-manifest path.' }
+            if (-not $sourceEntries.ContainsKey($path)) { throw 'Source tree is missing a manifest input.' }
+            $entry = $sourceEntries[$path]
+            if ($entry.blob -cne [string]$input.gitBlobSha1 -or $entry.bytes -ne [int64]$input.bytes) { throw 'Source blob identity or length mismatch.' }
+            if ($baseSet.Contains($path)) { throw 'Input is not additive to the approved public base.' }
+            $null = $expected.Add($path)
+
+            $fullPath = [IO.Path]::GetFullPath((Join-Path $PWD.Path $path))
+            if (-not (Test-Path -LiteralPath $fullPath -PathType Leaf)) { throw 'A manifested checkout input is missing.' }
+            $raw = [IO.File]::ReadAllBytes($fullPath)
+            if ($raw.LongLength -ne [int64]$input.bytes) { throw 'A manifested checkout input has a different byte length.' }
+            $sha1 = [Security.Cryptography.IncrementalHash]::CreateHash([Security.Cryptography.HashAlgorithmName]::SHA1)
+            try {
+              $header = [Text.Encoding]::ASCII.GetBytes('blob ' + [string]$raw.LongLength)
+              $sha1.AppendData($header)
+              $sha1.AppendData([byte[]]@(0))
+              $sha1.AppendData($raw)
+              $checkoutBlob = [Convert]::ToHexString($sha1.GetHashAndReset()).ToLowerInvariant()
+            }
+            finally { $sha1.Dispose() }
+            if ($checkoutBlob -cne [string]$input.gitBlobSha1) { throw 'A manifested checkout input differs from its committed raw bytes.' }
+          }
+
+          $snapshotDelta = @(git diff --no-renames --name-status $env:EXPECTED_PUBLIC_BASE $source)
+          if ($LASTEXITCODE -ne 0 -or $snapshotDelta.Count -ne 360 -or $expected.Count -ne 360) { throw 'Snapshot input closure count mismatch.' }
+          $actual = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($entry in $snapshotDelta) {
+            $parts = $entry.Split([char]9, 2)
+            if ($parts.Count -ne 2 -or $parts[0] -cne 'A' -or -not $actual.Add($parts[1])) { throw 'Snapshot contains a non-additive or duplicate path.' }
+          }
+          foreach ($path in $expected) {
+            if (-not $actual.Contains($path)) { throw 'Snapshot has a missing or unexpected source path.' }
+          }
+          Write-Host 'Source binding PASS: 359 source inputs; committed source blobs and checked-out raw bytes match exactly.'
+
+      - name: Install pinned SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.404
+
+      - name: Verify SDK selection
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH -cne 'false') { throw 'Global-tools PATH setting is not explicitly false.' }
+          if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -ne [System.Runtime.InteropServices.Architecture]::X64) { throw 'Runner process is not x64.' }
+          $sdk = (& dotnet --version)
+          $sdkExit = $LASTEXITCODE
+          if ($sdkExit -ne 0 -or $sdk.Trim() -cne '10.0.404') { throw 'Nested project SDK identity mismatch.' }
+          & dotnet --info
+          $infoExit = $LASTEXITCODE
+          if ($infoExit -ne 0) { throw 'dotnet --info failed.' }
+          Write-Host ('sdk-probe-native-exit=' + $sdkExit + '; info-native-exit=' + $infoExit)
+
+      - name: Locked win-x64 restore
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & dotnet restore Simulation.Lab.GenesisNet10.csproj --locked-mode --runtime win-x64 --verbosity minimal
+          $restoreExit = $LASTEXITCODE
+          Write-Host ('restore-native-exit=' + $restoreExit)
+          if ($restoreExit -ne 0) { exit $restoreExit }
+
+      - name: Release build
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & dotnet build Simulation.Lab.GenesisNet10.csproj --configuration Release --no-restore --runtime win-x64 --verbosity minimal -m:1 -nr:false
+          $buildExit = $LASTEXITCODE
+          Write-Host ('build-native-exit=' + $buildExit)
+          if ($buildExit -ne 0) { exit $buildExit }
+
+      - name: In-process Connected World acceptance
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path $PWD 'bin/Release/net10.0/win-x64/Simulation.Lab.GenesisNet10.exe'
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Built Lab acceptance executable is missing.' }
+          $scratchParentCreated = $false
+          $scratchParent = $null
+          $parentLease = $null
+          $scratchParentPreflightPassed = $false
+          $scratchParentCleanupFailed = $false
+          $expected = 'CW2_ACCEPTANCE PASS connectedRuns=2 boundariesPerRun=3 legacyDaily=1 childProcesses=0 evidenceFiles=0'
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          using Microsoft.Win32.SafeHandles;
+
+          public static class Cw2SecureScratchParentCreate
+          {
+              private const uint DeleteAccess = 0x00010000;
+              private const uint ReadAttributes = 0x00000080;
+              private const uint ListDirectory = 0x00000001;
+              private const uint AddSubdirectory = 0x00000004;
+              private const uint Traverse = 0x00000020;
+              private const uint Synchronize = 0x00100000;
+              private const uint ShareRead = 0x00000001;
+              private const uint ShareWrite = 0x00000002;
+              private const uint OpenExisting = 3;
+              private const uint FileFlagOpenReparsePoint = 0x00200000;
+              private const uint FileFlagBackupSemantics = 0x02000000;
+              private const uint FileAttributeDirectory = 0x00000010;
+              private const uint FileAttributeReparsePoint = 0x00000400;
+              private const uint ObjectCaseInsensitive = 0x00000040;
+              private const uint FileAttributeDirectoryForCreate = 0x00000010;
+              private const uint FileCreate = 2;
+              private const uint FileDirectoryFile = 0x00000001;
+              private const uint FileSynchronousIoNonAlert = 0x00000020;
+              private const int StatusObjectNameCollision = unchecked((int)0xC0000035);
+              private const int FileDispositionInfoClass = 4;
+
+              [StructLayout(LayoutKind.Sequential)]
+              internal struct ByHandleFileInformation
+              {
+                  public uint FileAttributes;
+                  public uint CreationTimeLow;
+                  public uint CreationTimeHigh;
+                  public uint LastAccessTimeLow;
+                  public uint LastAccessTimeHigh;
+                  public uint LastWriteTimeLow;
+                  public uint LastWriteTimeHigh;
+                  public uint VolumeSerialNumber;
+                  public uint FileSizeHigh;
+                  public uint FileSizeLow;
+                  public uint NumberOfLinks;
+                  public uint FileIndexHigh;
+                  public uint FileIndexLow;
+              }
+
+              [StructLayout(LayoutKind.Sequential)]
+              private struct UnicodeString
+              {
+                  public ushort Length;
+                  public ushort MaximumLength;
+                  public IntPtr Buffer;
+              }
+
+              [StructLayout(LayoutKind.Sequential)]
+              private struct ObjectAttributes
+              {
+                  public uint Length;
+                  public IntPtr RootDirectory;
+                  public IntPtr ObjectName;
+                  public uint Attributes;
+                  public IntPtr SecurityDescriptor;
+                  public IntPtr SecurityQualityOfService;
+              }
+
+              [StructLayout(LayoutKind.Sequential)]
+              private struct IoStatusBlock
+              {
+                  public IntPtr Status;
+                  public UIntPtr Information;
+              }
+
+              [StructLayout(LayoutKind.Sequential)]
+              private struct FileDispositionInformation
+              {
+                  [MarshalAs(UnmanagedType.Bool)]
+                  public bool DeleteFile;
+              }
+
+              [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              private static extern bool ConvertStringSecurityDescriptorToSecurityDescriptorW(
+                  string sddl, uint revision, out IntPtr securityDescriptor, out uint size);
+
+              [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+              private static extern SafeFileHandle CreateFileW(
+                  string path, uint desiredAccess, uint shareMode, IntPtr securityAttributes,
+                  uint creationDisposition, uint flagsAndAttributes, IntPtr templateFile);
+
+              [DllImport("kernel32.dll", SetLastError = false)]
+              private static extern IntPtr LocalFree(IntPtr memory);
+
+              [DllImport("kernel32.dll", SetLastError = true)]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              private static extern bool GetFileInformationByHandle(
+                  SafeFileHandle file, out ByHandleFileInformation information);
+
+              [DllImport("kernel32.dll", SetLastError = true)]
+              [return: MarshalAs(UnmanagedType.Bool)]
+              private static extern bool SetFileInformationByHandle(
+                  SafeFileHandle file, int informationClass,
+                  ref FileDispositionInformation information, uint bufferSize);
+
+              [DllImport("ntdll.dll")]
+              private static extern int NtCreateFile(
+                  out IntPtr fileHandle, uint desiredAccess, ref ObjectAttributes objectAttributes,
+                  out IoStatusBlock ioStatusBlock, IntPtr allocationSize, uint fileAttributes,
+                  uint shareAccess, uint createDisposition, uint createOptions,
+                  IntPtr eaBuffer, uint eaLength);
+
+              [DllImport("ntdll.dll")]
+              private static extern uint RtlNtStatusToDosError(int status);
+
+              public sealed class ParentLease : IDisposable
+              {
+                  private SafeFileHandle childHandle;
+                  private SafeFileHandle parentHandle;
+                  private readonly uint volumeSerialNumber;
+                  private readonly ulong fileIndex;
+                  private readonly uint attributes;
+
+                  internal ParentLease(
+                      SafeFileHandle childHandle, SafeFileHandle parentHandle,
+                      ByHandleFileInformation information)
+                  {
+                      this.childHandle = childHandle;
+                      this.parentHandle = parentHandle;
+                      volumeSerialNumber = information.VolumeSerialNumber;
+                      fileIndex = ((ulong)information.FileIndexHigh << 32) | information.FileIndexLow;
+                      attributes = information.FileAttributes;
+                  }
+
+                  public string VolumeSerialHex
+                  {
+                      get { return volumeSerialNumber.ToString("X8", System.Globalization.CultureInfo.InvariantCulture); }
+                  }
+
+                  public string FileIndexHex
+                  {
+                      get { return fileIndex.ToString("X16", System.Globalization.CultureInfo.InvariantCulture); }
+                  }
+
+                  public bool IsDirectory
+                  {
+                      get { return (attributes & FileAttributeDirectory) != 0; }
+                  }
+
+                  public bool IsReparsePoint
+                  {
+                      get { return (attributes & FileAttributeReparsePoint) != 0; }
+                  }
+
+                  public bool DeleteEmpty(out int win32Error)
+                  {
+                      win32Error = 0;
+                      if (childHandle == null || childHandle.IsInvalid || childHandle.IsClosed)
+                      {
+                          win32Error = 6;
+                          return false;
+                      }
+
+                      ByHandleFileInformation current;
+                      if (!GetFileInformationByHandle(childHandle, out current))
+                      {
+                          win32Error = Marshal.GetLastWin32Error();
+                          return false;
+                      }
+
+                      ulong currentFileIndex = ((ulong)current.FileIndexHigh << 32) | current.FileIndexLow;
+                      if (current.VolumeSerialNumber != volumeSerialNumber ||
+                          currentFileIndex != fileIndex ||
+                          (current.FileAttributes & FileAttributeDirectory) == 0 ||
+                          (current.FileAttributes & FileAttributeReparsePoint) != 0)
+                      {
+                          win32Error = 13;
+                          return false;
+                      }
+
+                      var disposition = new FileDispositionInformation { DeleteFile = true };
+                      if (!SetFileInformationByHandle(
+                              childHandle, FileDispositionInfoClass, ref disposition,
+                              (uint)Marshal.SizeOf<FileDispositionInformation>()))
+                      {
+                          win32Error = Marshal.GetLastWin32Error();
+                          return false;
+                      }
+
+                      childHandle.Dispose();
+                      childHandle = null;
+                      parentHandle.Dispose();
+                      parentHandle = null;
+                      return true;
+                  }
+
+                  public void Dispose()
+                  {
+                      if (childHandle != null)
+                      {
+                          childHandle.Dispose();
+                          childHandle = null;
+                      }
+                      if (parentHandle != null)
+                      {
+                          parentHandle.Dispose();
+                          parentHandle = null;
+                      }
+                  }
+              }
+
+              public static ParentLease TryCreateLease(
+                  string parentPath, string childName, string userSid,
+                  out int win32Error, out int ntStatus)
+              {
+                  win32Error = 0;
+                  ntStatus = 0;
+                  if (String.IsNullOrWhiteSpace(parentPath) ||
+                      String.IsNullOrWhiteSpace(childName) ||
+                      String.IsNullOrWhiteSpace(userSid) ||
+                      childName == "." || childName == ".." ||
+                      childName.IndexOf('\\') >= 0 || childName.IndexOf('/') >= 0)
+                  {
+                      win32Error = 87;
+                      return null;
+                  }
+
+                  SafeFileHandle parentHandle = CreateFileW(
+                      parentPath, ReadAttributes | ListDirectory | AddSubdirectory | Traverse | Synchronize,
+                      ShareRead | ShareWrite, IntPtr.Zero, OpenExisting,
+                      FileFlagBackupSemantics | FileFlagOpenReparsePoint, IntPtr.Zero);
+                  if (parentHandle == null || parentHandle.IsInvalid)
+                  {
+                      win32Error = Marshal.GetLastWin32Error();
+                      parentHandle?.Dispose();
+                      return null;
+                  }
+
+                  bool parentReference = false;
+                  IntPtr descriptor = IntPtr.Zero;
+                  IntPtr nameBuffer = IntPtr.Zero;
+                  IntPtr unicodeName = IntPtr.Zero;
+                  SafeFileHandle childHandle = null;
+                  try
+                  {
+                      ByHandleFileInformation parentInformation;
+                      if (!GetFileInformationByHandle(parentHandle, out parentInformation))
+                      {
+                          win32Error = Marshal.GetLastWin32Error();
+                          return null;
+                      }
+                      if ((parentInformation.FileAttributes & FileAttributeDirectory) == 0 ||
+                          (parentInformation.FileAttributes & FileAttributeReparsePoint) != 0)
+                      {
+                          win32Error = 13;
+                          return null;
+                      }
+
+                      string sddl = "O:" + userSid + "D:P(A;;FA;;;" + userSid + ")";
+                      uint descriptorSize;
+                      if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(
+                              sddl, 1, out descriptor, out descriptorSize))
+                      {
+                          win32Error = Marshal.GetLastWin32Error();
+                          return null;
+                      }
+
+                      nameBuffer = Marshal.StringToHGlobalUni(childName);
+                      unicodeName = Marshal.AllocHGlobal(Marshal.SizeOf<UnicodeString>());
+                      var name = new UnicodeString
+                      {
+                          Length = checked((ushort)(childName.Length * sizeof(char))),
+                          MaximumLength = checked((ushort)((childName.Length + 1) * sizeof(char))),
+                          Buffer = nameBuffer
+                      };
+                      Marshal.StructureToPtr(name, unicodeName, false);
+
+                      var attributes = new ObjectAttributes
+                      {
+                          Length = checked((uint)Marshal.SizeOf<ObjectAttributes>()),
+                          RootDirectory = parentHandle.DangerousGetHandle(),
+                          ObjectName = unicodeName,
+                          Attributes = ObjectCaseInsensitive,
+                          SecurityDescriptor = descriptor
+                      };
+
+                      IntPtr rawChildHandle;
+                      int status;
+                      try
+                      {
+                          parentHandle.DangerousAddRef(ref parentReference);
+                          status = NtCreateFile(
+                              out rawChildHandle,
+                              DeleteAccess | ReadAttributes | Synchronize,
+                              ref attributes,
+                              out _,
+                              IntPtr.Zero,
+                              FileAttributeDirectoryForCreate,
+                              ShareRead | ShareWrite,
+                              FileCreate,
+                              FileDirectoryFile | FileSynchronousIoNonAlert,
+                              IntPtr.Zero,
+                              0);
+                      }
+                      finally
+                      {
+                          if (parentReference) parentHandle.DangerousRelease();
+                      }
+
+                      ntStatus = status;
+                      if (status != 0)
+                      {
+                          win32Error = status == StatusObjectNameCollision
+                              ? 183
+                              : unchecked((int)RtlNtStatusToDosError(status));
+                          return null;
+                      }
+
+                      childHandle = new SafeFileHandle(rawChildHandle, ownsHandle: true);
+                      if (childHandle.IsInvalid)
+                      {
+                          win32Error = 6;
+                          return null;
+                      }
+
+                      ByHandleFileInformation childInformation;
+                      if (!GetFileInformationByHandle(childHandle, out childInformation))
+                      {
+                          win32Error = Marshal.GetLastWin32Error();
+                          return null;
+                      }
+                      if ((childInformation.FileAttributes & FileAttributeDirectory) == 0 ||
+                          (childInformation.FileAttributes & FileAttributeReparsePoint) != 0)
+                      {
+                          win32Error = 13;
+                          return null;
+                      }
+
+                      var lease = new ParentLease(childHandle, parentHandle, childInformation);
+                      childHandle = null;
+                      parentHandle = null;
+                      return lease;
+                  }
+                  finally
+                  {
+                      childHandle?.Dispose();
+                      parentHandle?.Dispose();
+                      if (descriptor != IntPtr.Zero) LocalFree(descriptor);
+                      if (unicodeName != IntPtr.Zero) Marshal.FreeHGlobal(unicodeName);
+                      if (nameBuffer != IntPtr.Zero) Marshal.FreeHGlobal(nameBuffer);
+                  }
+              }
+          }
+          '@
+          try {
+            $tokenIdentity = [System.Security.Principal.WindowsIdentity]::GetCurrent()
+            if ($null -eq $tokenIdentity.User) { throw 'Current token user is unavailable.' }
+            $tokenOwnerMatchesUser = $null -ne $tokenIdentity.Owner -and $tokenIdentity.Owner.Equals($tokenIdentity.User)
+            $tokenOwnerStatus = if ($tokenOwnerMatchesUser) { 'true' } else { 'false' }
+            Write-Host ('token-owner-matches-user=' + $tokenOwnerStatus)
+
+            $scratchParentName = 'cw2-' + [guid]::NewGuid().ToString('N')
+            $scratchParent = Join-Path $env:RUNNER_TEMP $scratchParentName
+            $createError = 0
+            $createNtStatus = 0
+            $parentLease = [Cw2SecureScratchParentCreate]::TryCreateLease(
+              $env:RUNNER_TEMP, $scratchParentName, $tokenIdentity.User.Value,
+              [ref]$createError, [ref]$createNtStatus)
+            if ($null -eq $parentLease) {
+              Write-Host ('scratch-parent-create-win32=' + $createError + ';ntstatus=0x' + $createNtStatus.ToString('X8'))
+              throw 'Could not create and bind an exclusively owned scratch parent.'
+            }
+            $scratchParentCreated = $true
+            if (-not $parentLease.IsDirectory -or $parentLease.IsReparsePoint) {
+              Write-Host 'scratch-parent-identity-preflight=FAIL'
+              throw 'Scratch parent failed directory identity checks.'
+            }
+            try {
+              $parentAcl = Get-Acl -LiteralPath $scratchParent
+              $parentOwnerMatches = $parentAcl.GetOwner(
+                  [System.Security.Principal.SecurityIdentifier]).Equals($tokenIdentity.User)
+              $parentRules = @($parentAcl.GetAccessRules(
+                  $true, $true, [System.Security.Principal.SecurityIdentifier]))
+              $parentRuleMatches = $false
+              if ($parentRules.Count -eq 1 -and
+                  $parentRules[0] -is [System.Security.AccessControl.FileSystemAccessRule]) {
+                $rule = $parentRules[0]
+                $parentRuleMatches = $rule.IdentityReference.Equals($tokenIdentity.User) -and
+                  $rule.AccessControlType -eq [System.Security.AccessControl.AccessControlType]::Allow -and
+                  $rule.FileSystemRights -eq [System.Security.AccessControl.FileSystemRights]::FullControl -and
+                  -not $rule.IsInherited -and
+                  $rule.InheritanceFlags -eq [System.Security.AccessControl.InheritanceFlags]::None -and
+                  $rule.PropagationFlags -eq [System.Security.AccessControl.PropagationFlags]::None
+              }
+              $parentPreflightPass = $parentOwnerMatches -and $parentAcl.AreAccessRulesProtected -and
+                $parentRuleMatches -and $parentLease.IsDirectory -and -not $parentLease.IsReparsePoint
+            }
+            catch {
+              Write-Host ('scratch-parent-preflight-hresult=' + [int]$_.Exception.HResult)
+              throw 'Scratch parent security preflight failed.'
+            }
+            if (-not $parentPreflightPass) {
+              Write-Host 'scratch-parent-owner-dacl-identity-preflight=FAIL'
+              throw 'Scratch parent failed owner, protected-DACL, or directory-identity checks.'
+            }
+            $scratchParentPreflightPassed = $true
+            Write-Host 'scratch-parent-owner-dacl-identity-preflight=PASS'
+            $parentVolumeSerial = [string]$parentLease.VolumeSerialHex
+            $parentFileIndex = [string]$parentLease.FileIndexHex
+            if ($parentVolumeSerial -cnotmatch '^[0-9A-F]{8}$' -or
+                $parentFileIndex -cnotmatch '^[0-9A-F]{16}$') {
+              throw 'Scratch parent handle identity serialization failed.'
+            }
+            $output = @(& $exe '--acceptance-connected-world-v1' $scratchParent $parentVolumeSerial $parentFileIndex 2>&1)
+            $acceptanceExit = $LASTEXITCODE
+            $output | ForEach-Object { Write-Host ([string]$_) }
+            Write-Host ('acceptance-native-exit=' + $acceptanceExit)
+            $matches = @($output | ForEach-Object { [string]$_ } | Where-Object { $_ -ceq $expected })
+            if ($acceptanceExit -ne 0 -or $matches.Count -ne 1) { throw 'In-process Connected World acceptance did not produce its exact passing contract.' }
+          }
+          finally {
+            if ($scratchParentCreated) {
+              if ($null -ne $parentLease -and $scratchParentPreflightPassed) {
+                try {
+                  $cleanupError = 0
+                  if ($parentLease.DeleteEmpty([ref]$cleanupError)) {
+                    Write-Host 'scratch-parent-cleanup=PASS'
+                  }
+                  else {
+                    Write-Host ('scratch-parent-cleanup-win32=' + $cleanupError)
+                    $scratchParentCleanupFailed = $true
+                  }
+                }
+                catch {
+                  Write-Host ('scratch-parent-cleanup-hresult=' + [int]$_.Exception.HResult)
+                  $scratchParentCleanupFailed = $true
+                }
+              }
+              else {
+                Write-Host 'scratch-parent-cleanup=SKIPPED_UNVERIFIED'
+                $scratchParentCleanupFailed = $true
+              }
+            }
+            if ($null -ne $parentLease) {
+              try { $parentLease.Dispose() }
+              catch { Write-Host ('scratch-parent-handle-close-hresult=' + [int]$_.Exception.HResult); $scratchParentCleanupFailed = $true }
+            }
+          }
+          if ($scratchParentCleanupFailed) { throw 'Scratch parent cleanup failed; no acceptance PASS is qualified.' }
+          Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value @(
+              '## CW-2 focused development result',
+              '',
+              '- Source: Core candidate 5c532932ceaff59388b6c60ebba83ca5b2fe8f09 in a public-main-based, 359-input snapshot.',
+              '- Toolchain: SDK 10.0.404 selected by the nested project pin; win-x64 locked restore and Release build.',
+              '- Connected World acceptance: 2 fresh runs, 3 boundaries per run, 1 legacy Daily compatibility check.',
+              '- Child processes: 0. Evidence files: 0. The Lab rechecks the created scratch-parent volume/file identity before Genesis.',
+              '- Scope: compile and in-process Lab feedback only. Core.Tests, Host app, Atlas app, Unity, promotion and publication qualification are not claimed.'
+          )
