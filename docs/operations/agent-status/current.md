@@ -1,9 +1,20 @@
 # Atlas Orchestrator — current status
 
 **Agent/role:** Atlas Orchestrator  
-**Updated:** 2026-12-15 02:30 UTC
+**Updated:** 2026-12-15 20:41 UTC
 **Assignment:** CW-5 hosted population consumer qualification
-**Status:** The reviewed 146-input snapshot and workflow are published on the dedicated CI branch. Hosted run 49446497268 stopped at the exact-SDK guard: the runner selected 10.0.405 while the workflow requires 10.0.404. Restore, build, and tests did not start; no TRX was produced. Production Host/Atlas pairing remains **UNVERIFIED**.
+**Status:** The focused hosted test command passed 17/17. The workflow failed its post-test output-inventory gate, so overall qualification remains **FAILED**. Production Host/Atlas pairing remains **UNVERIFIED**.
+
+## Hosted CW-5 qualification — 2026-12-15 20:41 UTC
+
+- Source candidate `a19825e4a36e75ffd768a480afd8dde910453878` / tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05` retains Architecture Lab exact-tip static PASS. Snapshot `ded031374cea0e6c623037031a728ebcfe85aa0e` binds the reviewed 146 inputs and approved package correction.
+- Workflow `dc2355c1318d10559062a53e5aeacd18844c1dd7` / tree `c3badf875b6332415c73c601c1b55275054e54b6` received Infrastructure/Security and disclosure PASS. The dedicated `codex/ci/atlas-cw5-sdk404-20261215` branch was published without rewriting prior branches.
+- [Hosted run 49641459109](https://github.com/TorroisBr/Simulation/actions/runs/49641459109) selected SDK 10.0.404. Source binding, locked solution restore, audited Desktop restore (7 projects, 7 audited, 0 skipped), Release build and focused test each succeeded with native exit 0.
+- The original TRX contains 17 Passed results and 17 definitions mapped one-to-one, with no failed or skipped results. Its byte length and SHA-256 match the retained summary. These observations qualify the test command only.
+- The workflow failed at the post-test check with `No-build test invocation changed the test-output inventory.` The artifact retains the before inventory and lacks the after inventory, so the changed entries cannot be identified from the retained record. Preserve the failed run and original artifact.
+- No retry was started. Release has been notified for disposition of the inventory discrepancy. Production Host payload identity and paired interoperability remain separate and UNVERIFIED. No product promotion or commercial publication occurred.
+
+## Earlier hosted execution and candidate history
 
 ## Hosted CW-5 CI execution — 2026-12-15 02:30 UTC
 
