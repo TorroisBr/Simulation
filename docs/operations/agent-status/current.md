@@ -1,35 +1,43 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-15 01:32 UTC  
-**Assignment:** Complete the bounded CW-2 hosted scratch-ownership correction and the already authorized in-process Lab acceptance.  
-**Status:** The r10 source/workflow candidate has independent Architecture exact-tip **PASS / no findings**. The single authorized hosted run `49438201927` completed successfully on workflow tip `516b83f7d5334c5c617787b8fa9275594ddf78a7`. Source binding, pinned SDK selection, locked restore, Release build, and in-process Lab acceptance passed. No Host/Atlas/Unity app process was launched.
+**Updated:** 2026-12-15 02:07 UTC
+**Assignment:** CW-3 population producer and production Host/Atlas interoperability follow-up; read-only Chronicle first-event fixture/capture audit (PA-CHRONICLE-20261214).
+**Status:** CW-2 r10 in-process Lab acceptance is **PASS**. CW-3 producer source review and focused in-process evidence remain separate from production qualification; production .NET 10 Host response-body and paired Atlas conformance are **UNVERIFIED**. Chronicle source audit found a NoSave fixture-admission gap and a retained-History capture gap; Architecture has the bounded findings. This checkpoint made no source changes, builds, tests, or process launches.
 
-## Candidate identities
+## Completed CW-2 acceptance
 
-- Frozen noncanonical Core baseline: `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8`.
-- Accepted CW-2 design: `f6542c78b0eb8934db0f094388bb0775ffdc5825` / tree `ce4898c8931b20e0c023eac722df3d2b2cb0fb4c`.
-- Corrected source successor: `5c532932ceaff59388b6c60ebba83ca5b2fe8f09` / tree `a124de229485b5979c375433d66fb0b7d622114b`, parent `e9fe3c91c3ea42b6f9edf70d7b074e2c77b9af2d`. One-file helper correction; local-only.
-- Fresh public-main-based source snapshot: `098b07b05b25dee8c82ca23fb7443f0d3c2177e2` / tree `d9de85f395dec33d6e65090a431aa12651f95661`, sole parent `002a55859544d1e26247c274e6d52590fa671a90`. It binds 359 source inputs by exact paths, Git blobs, lengths and raw bytes.
-- Workflow successor: `516b83f7d5334c5c617787b8fa9275594ddf78a7` / tree `9cb7bbf2916d4761dc951840550458d073044f86`, parent the snapshot. It adds only the workflow and line-ending policy files. Newly exposed history contains only the public base and these two CI commits; both use the approved project identity, with no local-only source ancestry exposed.
+- Frozen noncanonical Core baseline: 6a4ec56d8baeb7b90ae71d951fa05980d23b4226 / tree 37be0624ee5bd027e5aeeb882e078e82ebb156d8.
+- Corrected implementation source: 5c532932ceaff59388b6c60ebba83ca5b2fe8f09 / tree a124de229485b5979c375433d66fb0b7d622114b.
+- Public CI snapshot: 098b07b05b25dee8c82ca23fb7443f0d3c2177e2; workflow: 516b83f7d5334c5c617787b8fa9275594ddf78a7.
+- Architecture exact-tip review: **PASS / no findings**. Hosted run [49438201927](https://github.com/TorroisBr/Simulation/actions/runs/49438201927) passed source binding, pinned SDK selection, locked restore, Release build, and in-process Lab acceptance. Result marker: two connected runs, three boundaries per run, one legacy Daily check, zero child processes, and zero evidence files.
+- The earlier pre-genesis scratch-owner failure remains a separate preserved record. CW-2 success does not qualify production Host/Atlas interoperability or promote Core.
 
-## Review correction and checks
+## CW-3 population producer
 
-Architecture’s r9 review confirmed source/path/manifest binding and the pre-Genesis volume/file identity check, but found that the helper widened delete sharing for the legacy Daily chain. The r10 source restores legacy read/write sharing and allows delete sharing only on the last component of the verified hosted scratch-parent chain. Effective-user ownership at creation, protected user-only DACLs, exclusive creation/collision checks, non-reparse and identity checks, handle-bound cleanup, and pre-Genesis wrong-volume/wrong-file-index rejection remain.
+- Development remains based on frozen noncanonical Core 6a4. The producer candidate is local-only; its exact identity and source history remain in the private owner record and are omitted from this public report.
+- Core owner reports producer source review PASS and a focused in-process producer test PASS; those outcomes were not rerun or independently revalidated in this checkpoint. Keep the opt-in population profile separate from the unchanged legacy daily-map-stock/v1 profile.
+- Production .NET 10 Host response-body conformance and paired Atlas population consumption remain **UNVERIFIED**. The current Atlas CW-5 race candidate does not establish population consumer build/tests or production pairing. Keep producer, Host payload, and Atlas consumer identities separate in the approved private handoff.
 
-**Static preparation checks:** 359 exact source inputs and 360 additive snapshot paths pass; the case-sensitive Git tree spelling is preserved for the three lowercase paths; manifest blob/hash and workflow constants match r10; all five embedded PowerShell blocks parse with zero errors; workflow differs from the r9 template only by the eight exact r10 binding substitutions; snapshot/workflow diff checks pass.
+## Chronicle first retained event — read-only source audit
 
-**Independent review:** Architecture exact-tip review of the r10 source/workflow pair is **PASS / no findings**. The reviewer confirmed the legacy sharing behavior, final-component-only delete sharing, retained security and cleanup checks, exact snapshot blobs, manifest digest, workflow bindings and public ancestry.
+- Architecture status PA-CHRONICLE-20261214 identifies two Lab-only gaps: pre-genesis admission of the canonical arrested-sentence/directive fixture, and same-cut capture of retained History.
+- The existing Core forced-escape test exercises canonical warrant/sentence setup and ForceOutcome/EscapePrison before daily-operation admission, then asserts the EventStore event and event-ID census change. It does not assert the HistoryStore retained row. Its setup is after composition and runtime-operation inventory sealing, so it does not establish a pre-genesis seed path.
+- The production Lab NoSave route uses fixed selected definitions and does not expose a scenario-input seam before genesis publication. Its configured initial-justice path creates wanted rows, not an arrested sentence, and its fixed input has no scheduled escape directive.
+- A fresh NoSave run first exposes a completed capture at Day 1 / sequence 1. A Day-1 escape therefore cannot share that run's first capturable cut as an earlier known-empty baseline. Day 1 can serve as known empty only after an authoritative retained-History snapshot confirms zero scoped escape events; otherwise use a separate completed control.
+- Core’s runtime event authority owns HistoryStore, DomainEventStore, and DomainEventRecorder. DomainEventStore records the escape event and HistoryPolicy retains that event kind. Lab’s current detached observation brackets its copy with completed-token/session/day/sequence checks plus before/after selected-owner census and mutation-epoch equality; it does not carry History rows or a History revision/count. The P12 witness alone does not prove a same-cut retained-History snapshot.
+- No Chronicle implementation or test ran. Next bounded design action: propose an internal typed fixture input consumed before NoSave genesis publication and an internal detached retained-escape snapshot witnessed inside the existing completed-cut window, without changing the public Daily-v1 observation schema. Architecture/Architecture Lab review remains required before implementation or execution.
 
-The existing r10 linked checkout showed 381 unstaged worktree differences, all ignored by an end-of-line-only diff comparison; the staged tree was empty. This follows the repository’s `core.autocrlf=true` combined with the candidate’s new `* -text` rule and reflects old checkout materialization, not candidate content. No worktree changes were staged or included in the push.
+## Other validation and boundaries
 
-## Validation and preserved results
+- Core.Tests focused route remains **NOT_RUN**; Architecture reports the exact project closure/runtime route unresolved and copied test-fixture disclosure classification pending. It is optional and is not a prerequisite for unrelated CW-3 development.
+- No CoreValidation, Host, Atlas, Unity, product UI, build, or test process was started in this checkpoint. No previous accepted CW-2, Core, Host, Atlas, or Unity result was repeated.
+- No Core promotion, Phase closure, product publication, or V2 expansion is claimed.
 
-- **Hosted run 49438201927:** completed successfully; workflow run number 7, push event, head `516b83f7d5334c5c617787b8fa9275594ddf78a7`. Source/workflow binding passed; SDK probe and SDK info native exits were 0; locked win-x64 restore native exit 0; Release build native exit 0; in-process Connected World acceptance native exit 0.
-- Acceptance output: `CW2_ACCEPTANCE PASS connectedRuns=2 boundariesPerRun=3 legacyDaily=1 childProcesses=0 evidenceFiles=0`. The two-sequence development acceptance passed its declared production-path contract with no child process and no evidence package.
-- Hosted run **49327669702** remains preserved as a separate failure: source binding, SDK selection, locked restore and Release build passed; acceptance stopped before Genesis at `connected-sequence-1-temp-parent-owner`, producing no Connected World boundary result. The later reviewed correction and r10 success do not rewrite that historical result.
-- Core.Tests focused fixtures remain **NOT_RUN**. Read-only inspection of exact 6a4 Git objects confirms root `global.json` pins SDK 9.0.315; the repository also has a nested 10.0.404 pin for the separate GenesisNet10 project, which is not in the Core.Tests reference graph. Core.Tests targets net8.0 plus Core netstandard2.1, so the SDK route is to invoke the official evaluator/test runner from repository root with the exact 9.0.315 pin. The exact evaluated input closure and runtime availability were not established: the accessible inspection checkout is a different later tree, and no MSBuild evaluation/build/test was run. Four CSV fixtures are included as copied test data and still require Release’s disclosure classification before a public Core.Tests job.
-- CW-3 population work remains separate. This is not a Core promotion, Phase closure, paired Atlas qualification, or product release. No CoreValidation, Host app, Atlas app, Unity, or V2 expansion occurred.
+## Dependencies and next actions
 
-## Next action
+1. Architecture: disposition the Chronicle fixture-admission and same-cut History witness proposal while preserving completed-boundary and census/epoch requirements.
+2. Core: coordinate the population producer, exact Net10 response-body proof, and payload identity with Release and Atlas; preserve the existing candidate and evidence.
+3. Atlas/Release: reconcile the population consumer contract, executable readiness, and candidate-bound Host payload before paired production qualification.
+4. Release/Architecture: retain CW-2 run 49438201927 as bounded in-process Lab acceptance; keep earlier scratch failures as separate historical outcomes.
 
-Retain the successful hosted acceptance record and send it to Release and Architecture. Core.Tests remains a separate optional development job: Release must resolve the four fixture classifications and provide an exact-6a input-closure route before that job runs. No accepted gate is repeated and Core is not promoted.
+Owner-reported versus independently verified: CW-2 run/review facts were cross-checked against current Architecture/Core reports. Chronicle source facts were read directly from the exact available Core source object. CW-3 producer review/test outcomes are from the prior Core owner report; this checkpoint did not rerun them.
