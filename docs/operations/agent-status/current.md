@@ -22,7 +22,22 @@
 - Release handoff requested for D1 native acceptance. The hosted artifact contains test evidence, and no Windows executable was published by this workflow. No native launch or acceptance has occurred.
 - Proposed native artifact from source `378c18375f3f1f7391c65fa9d31b166c115ac335` / tree `dc1e6ea061b6703d6510b58d5b14c8ebf36f206e` is `DungeonStudio/.artifacts/d1-native-3cb7602f/win-x64/DungeonStudio.exe`. Release must designate the Windows build executor and authorize local publication. Record the executable SHA-256 after building. The product owner performs the manual inspection.
 - Native route on a disposable project. Open a document with two parallel passages, distinguish their directory labels, navigate with arrows and commit each with Enter or Space. Select each corridor on the map and verify the Inspector shows its exact connection, corridor and doors. Edit a valid passage property, delete one selected passage, verify its sibling remains, then Undo and Redo. Save and reopen, checking identities, edits and parallel labels. Record each result and the executable hash. Focus alone must not change the committed selection; Delete in the directory must not delete the committed passage.
-- Proposed build commands after Release authorization use SDK 10.0.404 and the pinned source in a clean checkout. From `DungeonStudio` run `dotnet restore .\\DungeonStudio.sln --locked-mode --runtime win-x64` then `dotnet publish .\\src\\Dungeon.Studio\\Dungeon.Studio.csproj --configuration Release --runtime win-x64 --self-contained true --no-restore --output .\\.artifacts\\d1-native-3cb7602f\\win-x64 -p:BuildInParallel=false -p:UseSharedCompilation=false -m:1`. Keep audit enabled and stop on any nonzero exit. Launch only for the user’s manual acceptance after authorization.
+- Revised proposed native build route, subject to Release authorization. The Windows executor and approved SDK identity are still unassigned. From DungeonStudio in a clean checkout of the source above, use the approved absolute SDK host as $dotnet. Set DOTNET_ROOT and DOTNET_ROOT_X64 for the process to its directory and require version 10.0.404. Use a fresh $bundle at .artifacts/d1-native-3cb7602f/win-x64. Keep auditing enabled and stop on any nonzero exit.
+
+  ```powershell
+$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH = 'false'
+$env:DOTNET_ROOT = Split-Path -Parent $dotnet
+$env:DOTNET_ROOT_X64 = $env:DOTNET_ROOT
+if ((& $dotnet --version).Trim() -ne '10.0.404' -or $LASTEXITCODE -ne 0) { throw 'SDK mismatch' }
+$bundle = Join-Path (Get-Location) '.artifacts/d1-native-3cb7602f/win-x64'
+if (Test-Path -LiteralPath $bundle) { throw 'Bundle already exists' }
+& $dotnet restore .\src\Dungeon.Studio\Dungeon.Studio.csproj --locked-mode --runtime win-x64 -p:Configuration=Release -p:SelfContained=true
+if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+& $dotnet publish .\src\Dungeon.Studio\Dungeon.Studio.csproj --configuration Release --runtime win-x64 --self-contained true --no-restore --output $bundle -p:BuildInParallel=false -p:UseSharedCompilation=false -m:1
+if ($LASTEXITCODE -ne 0) { throw 'Publish failed' }
+```
+
+- Retain the complete bundle and relative-path, length and SHA-256 inventory. Verify the apphost, managed DLL, deps/runtimeconfig, native runtime dependencies and content/core manifest and payload against the bound source. Record the initial fixture identity. After separate launch approval, the Windows operator can run the apphost with --open and a writable fixture copy. No build or launch has occurred.
 - Once native results are recorded, Release can authorize the reviewed D2 content implementation.
 - D2 design remains at specialized PASS `3579cb6a031d7f2992b5ca986ebf2ebe970e4190` / tree `afd418c110d7ee5c5fe4ca9b9e8d242e24bd3dde`. D2 implementation requires D1 qualification and separate Release authorization.
 - No automatic rerun, promotion, product publication or D2 implementation is authorized by this result.
