@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-15
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
-**Status:** CW-2 bounded Lab acceptance passed. City 2 domain/codec passed 25/25; City 1 passed 43/48. Dungeon Headless passed 101/101. Atlas source binding passed but SDK selection stopped the run. These are development results, not promotion or formal acceptance.
+**Status:** CW-2 bounded Lab acceptance passed. City 2 domain/codec passed 25/25; City 1 passed 43/48. Dungeon Headless passed 101/101. Atlas focused tests passed 17/17, with a post-test inventory failure. These are development results, not promotion or formal acceptance.
 
 ## Development CI
 
@@ -31,12 +31,13 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 
 ### Atlas CW-5
 
+- Run [49641459109](https://github.com/TorroisBr/Simulation/actions/runs/49641459109) passed exact SDK 10.0.404, source binding, locked solution restore, audited Desktop restore (7 projects, 7 audited, 0 skipped), Release build and **17/17** focused tests. The overall workflow failed at post-test output inventory comparison. Atlas and Infrastructure are correcting the evidence diagnostic without changing population semantics; a reviewed hosted rerun is authorized.
 - Focused workflow [49446497268](https://github.com/TorroisBr/Simulation/actions/runs/49446497268) passed checkout and 146-input source/byte binding, then failed exact SDK verification: runner selected 10.0.405 versus required 10.0.404. Restore, build, tests and TRX were not started; the global.json pin is unchanged. Atlas is resolving a compliant exact-SDK route. Production Host/Atlas pairing remains unverified.
 
 ## Product and architecture checkpoints
 
 - **CW-2:** bounded Lab acceptance PASS at run 49438201927; Architecture PASS. Core.Tests and promotion remain separate.
-- **CW-3/CW-5 population:** Core producer source review and Atlas consumer Architecture Lab exact-tip review are PASS. Consumer builds/tests remain NOT_RUN; production Host response and paired Atlas consumption remain UNVERIFIED.
+- **CW-3/CW-5 population:** Core producer and Atlas consumer source reviews are PASS. CW-5 focused tests passed 17/17; the workflow's post-test inventory check failed. Production Host response and paired Atlas consumption remain UNVERIFIED. Atlas and Infrastructure are preparing the candidate-bound publication and protected execution route for separate review.
 - **City Studio 2:** domain/codec validation PASS 25/25. Save/recovery design 5ff93e2 is Architecture PASS; Release has authorized implementation from the validated baseline. Focused filesystem validation is separate from native UI interaction acceptance.
 - **Chronicle:** Product Architect recommends a first retained `NpcEscapedEvent` History projection. The bounded design route is active; Core/Lab seam confirmation for retained History and scenario admission remains a dependency. No implementation/execution authorized by that design handoff.
 - **Host V4 / Atlas V3:** exact-tip static Architecture review is PASS; executable tooling qualification remains UNVERIFIED.
@@ -46,7 +47,7 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 
 1. City: implement approved disk persistence from the 25/25 validated domain/codec baseline; continue City 1's five-failure correction loop independently.
 2. Dungeon: record the 101/101 automated Headless pass. Native interaction acceptance and Dungeon 2 integration remain separate.
-3. Atlas: resolve exact SDK 10.0.404 selection after source/byte preflight PASS; no restore/test result exists yet.
+3. Atlas: resolve the post-test inventory discrepancy and rerun the reviewed workflow. Preserve the 17/17 test pass and failed workflow disposition.
 4. Chronicle/Core: confirm the retained-History/scenario-admission seam and complete bounded design; preserve CW-2 PASS and keep production Host launches separately gated.
 5. Release: refresh this report after meaningful runs and reviews. No additional product-owner decision or execution authorization is requested here.
 
