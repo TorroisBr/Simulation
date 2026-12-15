@@ -849,16 +849,28 @@ public sealed class MainWindowHeadlessTests
         Assert.That(viewModel.Document.Doors.All(door => door.CorridorId == newCorridor.Id), Is.True);
         Assert.That(viewModel.SelectedPassageId, Is.Null);
         viewModel.SelectRoom(rooms[0].Id);
+        var remainingConnectionId = viewModel.Document.Connections.Single().Id;
+        var remainingOrdinal = viewModel.Document.Connections.OrderBy(connection => connection.Id, StringComparer.Ordinal)
+            .Select((connection, index) => (connection.Id, Ordinal: index + 1))
+            .Single(item => item.Id == remainingConnectionId).Ordinal;
         Assert.That(viewModel.RoomConnectionOptions.Select(option => option.Label),
-            Is.EqualTo(new[] { "Passage 01 → South Hall" }),
-            "Deleting an earlier passage renumbers the remaining passage by document order.");
+            Is.EqualTo(new[] { $"Passage {remainingOrdinal:D2} → South Hall" }),
+            "Deleting a passage keeps the remaining identity's canonical ConnectionId ordinal.");
         Assert.That(viewModel.StatusText, Does.Contain(originalId).And.Contain("deleted"),
             "The UI confirms which of two visually similar parallel passages was removed.");
         viewModel.Undo();
         Assert.That(viewModel.Document!.Connections.Count, Is.EqualTo(2));
+        var ordinalsAfterUndo = viewModel.Document.Connections.OrderBy(connection => connection.Id, StringComparer.Ordinal)
+            .Select((connection, index) => (connection.Id, Ordinal: index + 1))
+            .ToDictionary(item => item.Id, item => item.Ordinal, StringComparer.Ordinal);
+        foreach (var option in viewModel.RoomConnectionOptions)
+        {
+            Assert.That(option.Label,
+                Is.EqualTo($"Passage {ordinalsAfterUndo[option.Id]:D2} → South Hall"),
+                "Undo keeps the same display ordinal attached to each ConnectionId.");
+        }
         Assert.That(viewModel.RoomConnectionOptions.Select(option => option.Label),
-            Is.EqualTo(new[] { "Passage 01 → South Hall", "Passage 02 → South Hall" }),
-            "Undo restores the same document-order labels.");
+            Is.EquivalentTo(new[] { "Passage 01 → South Hall", "Passage 02 → South Hall" }));
         viewModel.Redo();
         Assert.That(viewModel.Document!.Connections.Select(connection => connection.Id), Is.EquivalentTo(new[] { newConnection.Id }));
         Assert.That(viewModel.RoomConnectionOptions.Select(option => option.Label),
@@ -1926,9 +1938,19 @@ public sealed class MainWindowHeadlessTests
             "Each incident connection, including the parallel passage, is listed by its stable identity.");
         var parallelLabels = window.RoomConnectionsPanel.Children.OfType<Button>().Select(button => button.Content!.ToString()!).ToArray();
         Assert.That(parallelLabels, Is.EquivalentTo(new[] { "Passage 01 → South Hall", "Passage 02 → South Hall" }),
-            "Parallel passages remain distinct through stable document ordering.");
+            "Parallel passages remain distinct through canonical ConnectionId ordering.");
         Assert.That(parallelLabels.All(label => !label.Contains(firstConnection.ConnectionId, StringComparison.Ordinal)
             && !label.Contains(parallelId, StringComparison.Ordinal)), Is.True);
+        var canonicalOrdinals = viewModel.Document.Connections.OrderBy(connection => connection.Id, StringComparer.Ordinal)
+            .Select((connection, index) => (connection.Id, Ordinal: index + 1))
+            .ToDictionary(item => item.Id, item => item.Ordinal, StringComparer.Ordinal);
+        foreach (var passageButton in window.RoomConnectionsPanel.Children.OfType<Button>())
+        {
+            var connectionId = (string)passageButton.Tag!;
+            Assert.That(passageButton.Content!.ToString(),
+                Is.EqualTo($"Passage {canonicalOrdinals[connectionId]:D2} → South Hall"),
+                "Each readable passage ordinal is bound to its canonical ConnectionId.");
+        }
 
         var passageButton = window.RoomConnectionsPanel.Children.OfType<Button>()
             .Single(button => Equals(button.Tag, parallelId));
@@ -1944,8 +1966,9 @@ public sealed class MainWindowHeadlessTests
             "PassageEndpointsGroup", "CorridorGeometryGroup", "PassageValidationGroup", "PassageActionsGroup"
         }));
         var parallelCorridorId = viewModel.Document.Corridors.Single(corridor => corridor.ConnectionId == parallelId).Id;
+        var parallelOrdinal = canonicalOrdinals[parallelId];
         Assert.That(window.PassageInspectorText.Text,
-            Does.Contain("Passage 02").And.Contain("From: North Hall").And.Contain("To: South Hall")
+            Does.Contain($"Passage {parallelOrdinal:D2}").And.Contain("From: North Hall").And.Contain("To: South Hall")
                 .And.Contain("Route: ").And.Contain("Minimum width: 200 cm"));
         Assert.That(window.PassageInspectorText.Text, Does.Not.Contain(parallelId));
         Assert.That(window.PassageInspectorText.Text, Does.Not.Contain(parallelCorridorId));
@@ -2179,13 +2202,14 @@ public sealed class MainWindowHeadlessTests
         var roomWithPassage = regeneratedDocument.Rooms.First(room => regeneratedDocument.Connections.Any(connection =>
             connection.FromRoomId == room.Id || connection.ToRoomId == room.Id));
         viewModel.SelectRoom(roomWithPassage.Id);
-        var passageIndexes = regeneratedDocument.Connections.Select((connection, index) => (connection, index))
+        var passageIndexes = regeneratedDocument.Connections.OrderBy(connection => connection.Id, StringComparer.Ordinal)
+            .Select((connection, index) => (connection, index))
             .Where(item => item.connection.FromRoomId == roomWithPassage.Id || item.connection.ToRoomId == roomWithPassage.Id)
             .ToDictionary(item => item.connection.Id, item => item.index + 1, StringComparer.Ordinal);
         Assert.That(viewModel.RoomConnectionOptions.All(option => option.Label.StartsWith(
             "Passage " + passageIndexes[option.Id].ToString("D2", System.Globalization.CultureInfo.InvariantCulture) + " → ",
             StringComparison.Ordinal)), Is.True,
-            "Regenerated passages use their current authoritative document order for labels.");
+            "Regenerated passages use canonical ConnectionId ordering for labels.");
 
         window.Close();
         Dispatcher.UIThread.RunJobs();
