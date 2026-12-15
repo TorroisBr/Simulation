@@ -1,9 +1,9 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-15 02:18 UTC  
+**Updated:** 2026-12-15 02:27 UTC  
 **Assignment:** Complete the reviewed D1 checkout correction and prepare the bounded follow-up for the two residual Headless failures.  
-**Status:** The byte-preservation correction eliminated the common payload-hash failure. Hosted run **49441530282 FAILED** after source binding, SDK selection, locked audited restore, and Release build passed. Full Headless executed 101 tests (**99 passed, 2 failed, 0 skipped**) and TRX reconciliation passed. Release authorized a bounded correction candidate. A test audit found additional document-order assumptions in the affected parallel-passage assertions, so the earlier local candidate was superseded by a narrow test/manifest/workflow successor. Infrastructure exact-tip and disclosure review are pending. No SDK, build, test, product launch, hosted rerun, or source publication was performed for the successor.
+**Status:** The byte-preservation correction eliminated the common payload-hash failure. Hosted run **49441530282 FAILED** after source binding, SDK selection, locked audited restore, and Release build passed. Full Headless executed 101 tests (**99 passed, 2 failed, 0 skipped**) and TRX reconciliation passed. Release authorized a bounded correction candidate. Infrastructure review found a C# local-variable shadowing error in its regression test; a narrow rename and corresponding manifest/workflow binding successor were prepared. Infrastructure exact-tip source/binding and disclosure review passed for that successor. No SDK, build, test, product launch, hosted rerun, or source publication has occurred. Fresh Release authorization is still required before publication or another hosted attempt.
 
 ## Corrected source and workflow
 
@@ -39,6 +39,6 @@
 
 ## Next action
 
-Complete exact-tip review/disclosure for the current bounded D1 residual correction candidate, then wait for the fresh Release authorization before any hosted attempt. Preserve run 49441530282 and all prior evidence. Do not repeat dependency resolution or weaken test expectations.
+Await fresh Release authorization. If granted, publish the reviewed successor to the dedicated CI branch and run the one authorized full validation, preserving all previous runs and artifacts. Do not repeat dependency resolution or weaken test expectations.
 
 **Fact source:** Source/worktree state, exact tree/parent, static checks, focused manifest lookup, and checkout-filter hash comparison were independently inspected. The hosted failure, stage outcomes, TRX counters/hash, and artifact digest were verified from GitHub job/run evidence. Infrastructure/Security dispositions and Release authorizations are from their recorded messages.
