@@ -1,6 +1,6 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-15 01:31 UTC  
+**Updated:** 2026-12-15 01:32 UTC  
 **Assignment:** Complete the bounded CW-2 hosted scratch-ownership correction and the already authorized in-process Lab acceptance.  
 **Status:** The r10 source/workflow candidate has independent Architecture exact-tip **PASS / no findings**. The single authorized hosted run `49438201927` completed successfully on workflow tip `516b83f7d5334c5c617787b8fa9275594ddf78a7`. Source binding, pinned SDK selection, locked restore, Release build, and in-process Lab acceptance passed. No Host/Atlas/Unity app process was launched.
 
@@ -27,7 +27,7 @@ The existing r10 linked checkout showed 381 unstaged worktree differences, all i
 - **Hosted run 49438201927:** completed successfully; workflow run number 7, push event, head `516b83f7d5334c5c617787b8fa9275594ddf78a7`. Source/workflow binding passed; SDK probe and SDK info native exits were 0; locked win-x64 restore native exit 0; Release build native exit 0; in-process Connected World acceptance native exit 0.
 - Acceptance output: `CW2_ACCEPTANCE PASS connectedRuns=2 boundariesPerRun=3 legacyDaily=1 childProcesses=0 evidenceFiles=0`. The two-sequence development acceptance passed its declared production-path contract with no child process and no evidence package.
 - Hosted run **49327669702** remains preserved as a separate failure: source binding, SDK selection, locked restore and Release build passed; acceptance stopped before Genesis at `connected-sequence-1-temp-parent-owner`, producing no Connected World boundary result. The later reviewed correction and r10 success do not rewrite that historical result.
-- Core.Tests focused fixtures remain **NOT_RUN**. Read-only inspection of exact 6a4 Git objects confirms root `global.json` pins SDK 9.0.315 and only that global.json exists; the Core.Tests graph targets net8.0 plus Core netstandard2.1, so the SDK route is to invoke the official evaluator/test runner from repository root with the exact 9.0.315 pin. The exact evaluated input closure and runtime availability were not established: the accessible inspection checkout is a different later tree, and no MSBuild evaluation/build/test was run. Four CSV fixtures are included as copied test data and still require Release’s disclosure classification before a public Core.Tests job.
+- Core.Tests focused fixtures remain **NOT_RUN**. Read-only inspection of exact 6a4 Git objects confirms root `global.json` pins SDK 9.0.315; the repository also has a nested 10.0.404 pin for the separate GenesisNet10 project, which is not in the Core.Tests reference graph. Core.Tests targets net8.0 plus Core netstandard2.1, so the SDK route is to invoke the official evaluator/test runner from repository root with the exact 9.0.315 pin. The exact evaluated input closure and runtime availability were not established: the accessible inspection checkout is a different later tree, and no MSBuild evaluation/build/test was run. Four CSV fixtures are included as copied test data and still require Release’s disclosure classification before a public Core.Tests job.
 - CW-3 population work remains separate. This is not a Core promotion, Phase closure, paired Atlas qualification, or product release. No CoreValidation, Host app, Atlas app, Unity, or V2 expansion occurred.
 
 ## Next action
