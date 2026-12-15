@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-15
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
-**Status:** CW-2 bounded Lab acceptance passed. City 2 domain/codec passed 25/25; City 1 passed 43/48. Dungeon Headless passed 100/101 on its latest run. Atlas source binding passed but SDK selection stopped the run. These are development results, not promotion or formal acceptance.
+**Status:** CW-2 bounded Lab acceptance passed. City 2 domain/codec passed 25/25; City 1 passed 43/48. Dungeon Headless passed 101/101. Atlas source binding passed but SDK selection stopped the run. These are development results, not promotion or formal acceptance.
 
 ## Development CI
 
@@ -27,6 +27,8 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 - Full Headless development run [49211025327](https://github.com/TorroisBr/Simulation/actions/runs/49211025327): source binding and pinned SDK selection passed. Locked restore failed with NU1903-as-error for locked System.Text.Json 10.0.15, citing two high-severity advisories. Release build, Headless suite, and TRX reconciliation were skipped.
 - Infrastructure confirmed the System.Text.Json 10.0.16 lock correction. Latest D1 run [49447064427](https://github.com/TorroisBr/Simulation/actions/runs/49447064427) passed source binding, exact SDK, locked restore, Release build and TRX reconciliation; Headless was **100 passed, 1 failed, 0 skipped**. The remaining passage deletion assertion is not yet root-caused; the earlier label assertion now passes. A bounded correction/diagnosis is underway; no retry yet.
 
+- The later [D1 run 49640482896](https://github.com/TorroisBr/Simulation/actions/runs/49640482896) passed source binding, SDK 10.0.404, locked restore, Release build and TRX reconciliation. Full Headless: **101 passed, 0 failed, 0 skipped**, native exit 0. The corrected parallel-fixture test uses keyboard button activation. The separate pointer-based test remains in the suite. Original TRX artifact 16928345683 is retained; native interaction acceptance remains separate.
+
 ### Atlas CW-5
 
 - Focused workflow [49446497268](https://github.com/TorroisBr/Simulation/actions/runs/49446497268) passed checkout and 146-input source/byte binding, then failed exact SDK verification: runner selected 10.0.405 versus required 10.0.404. Restore, build, tests and TRX were not started; the global.json pin is unchanged. Atlas is resolving a compliant exact-SDK route. Production Host/Atlas pairing remains unverified.
@@ -43,7 +45,7 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 ## Next actions
 
 1. City: implement approved disk persistence from the 25/25 validated domain/codec baseline; continue City 1's five-failure correction loop independently.
-2. Dungeon: diagnose/fix the single remaining Headless passage deletion failure; require exact-tip review before a fresh bounded run authorization.
+2. Dungeon: record the 101/101 automated Headless pass. Native interaction acceptance and Dungeon 2 integration remain separate.
 3. Atlas: resolve exact SDK 10.0.404 selection after source/byte preflight PASS; no restore/test result exists yet.
 4. Chronicle/Core: confirm the retained-History/scenario-admission seam and complete bounded design; preserve CW-2 PASS and keep production Host launches separately gated.
 5. Release: refresh this report after meaningful runs and reviews. No additional product-owner decision or execution authorization is requested here.
