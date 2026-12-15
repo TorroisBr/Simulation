@@ -1,9 +1,9 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-15 02:27 UTC  
+**Updated:** 2026-12-15 02:28 UTC
 **Assignment:** Complete the reviewed D1 checkout correction and prepare the bounded follow-up for the two residual Headless failures.  
-**Status:** The byte-preservation correction eliminated the common payload-hash failure. Hosted run **49441530282 FAILED** after source binding, SDK selection, locked audited restore, and Release build passed. Full Headless executed 101 tests (**99 passed, 2 failed, 0 skipped**) and TRX reconciliation passed. Release authorized a bounded correction candidate. Infrastructure review found a C# local-variable shadowing error in its regression test; a narrow rename and corresponding manifest/workflow binding successor were prepared. Infrastructure exact-tip source/binding and disclosure review passed for that successor. No SDK, build, test, product launch, hosted rerun, or source publication has occurred. Fresh Release authorization is still required before publication or another hosted attempt.
+**Status:** The byte-preservation correction eliminated the common payload-hash failure. Hosted run **49441530282 FAILED** after source binding, SDK selection, locked audited restore, and Release build passed. Full Headless executed 101 tests (**99 passed, 2 failed, 0 skipped**) and TRX reconciliation passed. Infrastructure exact-tip source/binding and disclosure review passed after a narrow C# local-shadowing correction. The reviewed successor is published on the dedicated CI branch as commit `5c627ba8f27013bc1332a96588e5b2cfff69dbad` / tree `da0a5ddc3ed523519b56724d704ff1b804e2dd72`. Its single authorized hosted attempt [49447064427](https://github.com/TorroisBr/Simulation/actions/runs/49447064427) is IN_PROGRESS. No final restore/build/Headless/TRX outcome is claimed yet.
 
 ## Corrected source and workflow
 
@@ -39,6 +39,6 @@
 
 ## Next action
 
-Await fresh Release authorization. If granted, publish the reviewed successor to the dedicated CI branch and run the one authorized full validation, preserving all previous runs and artifacts. Do not repeat dependency resolution or weaken test expectations.
+Collect and reconcile the final outcome and TRX from run 49447064427. Preserve this run and all previous artifacts. Do not start another attempt automatically or weaken test expectations.
 
 **Fact source:** Source/worktree state, exact tree/parent, static checks, focused manifest lookup, and checkout-filter hash comparison were independently inspected. The hosted failure, stage outcomes, TRX counters/hash, and artifact digest were verified from GitHub job/run evidence. Infrastructure/Security dispositions and Release authorizations are from their recorded messages.
