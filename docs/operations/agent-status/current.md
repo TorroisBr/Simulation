@@ -1,8 +1,8 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-15 01:24 UTC  
+**Updated:** 2026-12-15 01:27 UTC  
 **Assignment:** Complete the bounded CW-2 hosted scratch-ownership correction and the already authorized in-process Lab acceptance.  
-**Status:** The r10 source/workflow candidate has independent Architecture exact-tip **PASS / no findings**. Final remote and author/committer checks pass: public main remains at the expected base, the r10 CI branch does not yet exist remotely, and both new commits use the approved non-personal project identity. No r10 CI run or product process has started.
+**Status:** The r10 source/workflow candidate has independent Architecture exact-tip **PASS / no findings** and is published on the dedicated `codex/ci/*` branch. GitHub confirms the branch head is `516b83f7d5334c5c617787b8fa9275594ddf78a7`. Its single push-triggered run is `49438201927`; exact source/workflow binding and pinned SDK install/selection passed, and locked win-x64 restore is in progress. No acceptance process has started.
 
 ## Candidate identities
 
@@ -20,15 +20,15 @@ Architecture’s r9 review confirmed source/path/manifest binding and the pre-Ge
 
 **Independent review:** Architecture exact-tip review of the r10 source/workflow pair is **PASS / no findings**. The reviewer confirmed the legacy sharing behavior, final-component-only delete sharing, retained security and cleanup checks, exact snapshot blobs, manifest digest, workflow bindings and public ancestry. No build/test or product launch occurred during review.
 
-The existing r10 linked checkout shows 381 unstaged worktree differences, all ignored by an end-of-line-only diff comparison; the staged tree is empty. This follows the repository’s `core.autocrlf=true` combined with the candidate’s new `* -text` rule and reflects old checkout materialization, not candidate content. The commit trees and input-binding checks remain the authority; no worktree changes were staged.
+The existing r10 linked checkout showed 381 unstaged worktree differences, all ignored by an end-of-line-only diff comparison; the staged tree was empty. This follows the repository’s `core.autocrlf=true` combined with the candidate’s new `* -text` rule and reflects old checkout materialization, not candidate content. No worktree changes were staged or included in the push.
 
 ## Preserved results and boundaries
 
 - Hosted run **49327669702** remains preserved: source binding, SDK selection, locked restore and Release build passed; Lab acceptance failed before Genesis at `connected-sequence-1-temp-parent-owner`. It produced no Connected World boundary result.
-- The current resumed assignment authorizes one hosted in-process Lab acceptance after exact source binding and review pass. The reviewed r10 branch is not yet published or dispatched.
+- Current authorized r10 attempt: one hosted CI run, `49438201927`; source binding and SDK checks passed; locked win-x64 restore is in progress. The Lab acceptance mode is in-process and declares `childProcesses=0`.
 - Core.Tests focused fixtures remain **NOT_RUN**; the full project input closure and SDK 9.0.315 route remain unresolved and are not included in this Lab snapshot.
 - CW-3 population work remains separate. No CoreValidation, Host app, Atlas app, Unity, canonical promotion, Phase closure, or V2 expansion occurred.
 
 ## Next action
 
-Publish the reviewed r10 public-base CI pair and perform the single authorized in-process Lab acceptance. Preserve failures; no automatic retry.
+Capture the result of run `49438201927`, classify the native workflow stage accurately, and publish a sanitized status update. No automatic retry.
