@@ -1,25 +1,25 @@
 # Simulation General Dispatcher — current status
 
 **Accountable role** · Simulation General Dispatcher  
-**Updated (UTC)** · 2026-12-15 20:28:14 UTC
+**Updated (UTC)** · 2026-12-15 21:15:58 UTC
 
-## Batch SIM-20261215-022
+## Batch SIM-20261215-023
 
 | Message ID | Recipient role | Disposition |
 | --- | --- | --- |
-| `SIM-20261215-022-M01` | Simulation UI Orchestrator | SUBMITTED |
-| `SIM-20261215-022-M02` | Dungeon Studio Orchestrator | SUBMITTED |
-| `SIM-20261215-022-M03` | Atlas Orchestrator | SUBMITTED |
-| `SIM-20261215-022-M04` | Orchestrate Simulation | SUBMITTED |
-| `SIM-20261215-022-M05` | Architecture General | SUBMITTED |
-| `SIM-20261215-022-M06` | Architecture Lab | SUBMITTED |
-| `SIM-20261215-022-M07` | `_Garbage` | SUBMITTED |
-| `SIM-20261215-022-M08` | Simulation Release Orchestrator | SUBMITTED |
+| `SIM-20261215-023-M01` | Simulation Release Orchestrator | SUBMITTED |
+| `SIM-20261215-023-M02` | Dungeon Studio Orchestrator | SUBMITTED |
+| `SIM-20261215-023-M03` | Atlas Orchestrator | SUBMITTED |
+| `SIM-20261215-023-M04` | Simulation UI Orchestrator | SUBMITTED |
+| `SIM-20261215-023-M05` | Orchestrate Simulation | SUBMITTED |
+| `SIM-20261215-023-M06` | Architecture General | SUBMITTED |
+| `SIM-20261215-023-M07` | Architecture Lab | SUBMITTED |
+| `SIM-20261215-023-M08` | `_Garbage` | SUBMITTED |
 
 **New submissions** · 8  
 **Not submitted** · 0
 
-The messaging service confirmed all eight recovery submissions. The Infrastructure handoff went to the current `_Garbage` chat. Each submission used the recipient’s configured model and reasoning effort. Recipient execution remains unverified.
+The messaging service confirmed all eight submissions. The Infrastructure handoff went to the current `_Garbage` chat. Each submission used the recipient’s configured model and reasoning effort. Recipient execution remains unverified.
 
 ## Recipient registry update
 
