@@ -1661,7 +1661,8 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
     }
 
     private static IReadOnlyDictionary<string, string> BuildPassageDisplayLabels(DungeonDocument document) =>
-        document.Connections.Select((connection, index) => (connection.Id, Label: "Passage " + (index + 1).ToString("D2", CultureInfo.InvariantCulture)))
+        document.Connections.OrderBy(connection => connection.Id, StringComparer.Ordinal)
+            .Select((connection, index) => (connection.Id, Label: "Passage " + (index + 1).ToString("D2", CultureInfo.InvariantCulture)))
             .ToDictionary(item => item.Id, item => item.Label, StringComparer.Ordinal);
 
     private static string DescribeRoom(RoomModel room, string displayLabel, string floorLabel)

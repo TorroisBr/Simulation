@@ -634,6 +634,9 @@ public sealed class MainWindowHeadlessTests
         {
             var directoryEntry = viewModel.PassageDirectoryEntries.Single(entry => entry.Id == parallelIds[index]);
             var cue = $"Parallel {index + 1} of {parallelIds.Length}";
+            var passageOrdinal = "Passage " + (index + 1).ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
+            Assert.That(directoryEntry.Label, Does.Contain(passageOrdinal),
+                "Passage display ordinals follow ConnectionId order and remain stable after save and reopen.");
             Assert.That(directoryEntry.Label, Does.Contain(cue).And.Contain("North Hall").And.Contain("South Hall"),
                 "Parallel cues use ordinal connection identity while retaining both endpoint names.");
             Assert.That(AutomationProperties.GetName(window.DirectoryButtons[(DungeonDirectoryEntityKind.Passage, parallelIds[index])]),
@@ -767,16 +770,27 @@ public sealed class MainWindowHeadlessTests
         Assert.That(parallelReopenedViewModel.PassageDirectoryEntries.Select(entry => entry.Label),
             Is.EquivalentTo(viewModel.PassageDirectoryEntries.Select(entry => entry.Label)),
             "Directory labels and ordinal parallel cues are stable after save and reopen.");
+        for (var index = 0; index < parallelIds.Length; index++)
+        {
+            var reopenedEntry = parallelReopenedViewModel.PassageDirectoryEntries.Single(entry => entry.Id == parallelIds[index]);
+            var passageOrdinal = "Passage " + (index + 1).ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
+            var parallelCue = $"Parallel {index + 1} of {parallelIds.Length}";
+            Assert.That(reopenedEntry.Label, Does.Contain(passageOrdinal).And.Contain(parallelCue),
+                "The exact ConnectionId keeps its display ordinal and parallel cue after save and reopen.");
+        }
         var existingCorridor = viewModel.Document.Corridors.Single(corridor => corridor.ConnectionId == originalId);
         var newCorridor = viewModel.Document.Corridors.Single(corridor => corridor.ConnectionId == newConnection.Id);
         Assert.That(PolygonGeometry.PolygonsTouchOrOverlap(existingCorridor.Polygon, newCorridor.Polygon), Is.False);
 
         var newClick = CenterlineClickPoint(viewModel.Document, newConnection);
         ClickMapWorldPoint(window, newClick);
+        var newConnectionOrdinal = "Passage " + (Array.IndexOf(parallelIds, newConnection.Id) + 1)
+            .ToString("D2", System.Globalization.CultureInfo.InvariantCulture);
         Assert.That(viewModel.SelectedPassageId, Is.EqualTo(newConnection.Id),
             "Clicking the corridor selects that exact connection identity.");
         Assert.That(viewModel.SelectedRoomId, Is.Null);
-        Assert.That(viewModel.PassageInspectorText, Does.Contain("Passage 02").And.Contain("From: North Hall").And.Contain("To: South Hall"));
+        Assert.That(viewModel.PassageInspectorText, Does.Contain(newConnectionOrdinal)
+            .And.Contain("From: North Hall").And.Contain("To: South Hall"));
         Assert.That(viewModel.PassageInspectorText, Does.Not.Contain(newConnection.Id));
         Assert.That(viewModel.PassageInspectorText, Does.Not.Contain(newCorridor.Id));
         var canvasCenter = new Point(window.Canvas.Bounds.Width / 2, window.Canvas.Bounds.Height / 2);

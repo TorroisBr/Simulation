@@ -43,6 +43,8 @@ internal static class UiTheme
         Height = 36,
         MinHeight = 36,
         MaxHeight = 36,
+        // FluentTheme scales buttons while pressed; dialog actions keep fixed bounds.
+        RenderTransform = null,
         HorizontalAlignment = HorizontalAlignment.Stretch,
         HorizontalContentAlignment = HorizontalAlignment.Center,
         VerticalContentAlignment = VerticalAlignment.Center
