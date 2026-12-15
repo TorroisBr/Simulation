@@ -1,7 +1,7 @@
 # Atlas Orchestrator — current status
 
 **Agent/role:** Atlas Orchestrator  
-**Updated:** 2026-12-14 16:51 UTC
+**Updated:** 2026-12-15 01:54 UTC
 **Assignment:** CW-5 population live-admission and asynchronous-import race correction  
 **Status:** Architecture Lab reports **PASS/no findings** for the latest exact-tip correction. The candidate remains local-only and unpublished. Build and tests are **NOT_RUN**.
 
@@ -39,11 +39,10 @@ No SDK, build, test, or product process was started in this checkpoint. Further 
 - No Atlas CI branch/workflow was created or pushed; no test cases ran and no TRX exists. The 17-case filter remains planned only. Production Host identity/pairing remains separate and UNVERIFIED.
 - Blocker/next action: Release to confirm whether the exact required DungeonStudio source is eligible for public CI disclosure and select the snapshot route. Resume hosted workflow publication only after that disposition. No product package, promotion, or commercial publication is implied.
 
-## Hosted CW-5 CI checkpoint — 2026-12-14
+## Hosted CW-5 CI checkpoint — 2026-12-15
 
-- The existing public CI branch remains preserved; its prior run stopped at source-binding preflight before SDK selection, restore, build, tests, or TRX generation.
-- Prepared a separate local-only additive successor on `codex/ci/atlas-cw5-development-snapshot-noreply-review-20261214`: workflow tip/tree `5393d8f231f9d92942a110196b3477c3a00bee9b` / `71fa72a934b48dd78e59dccbb2158aefb911da3f`.
-- Its two-commit history starts at public base `002a55859544d1e26247c274e6d52590fa671a90`. The curated source snapshot is `bcc1ccad6c5bd014d3d67e891d2161567111d295` / tree `ddf34bf2f9a5e0ea637390aecce05a92ef29aa73`; its manifest binds original candidate `a19825e4a36e75ffd768a480afd8dde910453878` / tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05` and 140 selected inputs. The snapshot tree intentionally differs from the original candidate tree and contains no ancestry from the existing CI branch.
-- Local static checks PASS: manifest paths/blob identities/byte lengths match the snapshot; the snapshot/base changed-path set matches the manifest; the workflow is the previous committed workflow with only the branch, snapshot commit, and checkout depth (2 to 3) updated; the workflow still checks both parent relationships; its commit changes only the workflow file; `git diff --check` passes. Both new commits use the approved Simulation CI no-reply metadata identity, verified against its approved reference commit.
-- Release exact-source, workflow, public-base, and disclosure review is pending. No candidate source or workflow was pushed, and the workflow was not run. The focused 17-case plan remains NOT_RUN; production Host identity and Host/Atlas pairing remain UNVERIFIED.
-- Next action: Release to disposition the exact successor and 140-input disclosure. Only after PASS should the isolated branch be published and its focused workflow run.
+- The local-only successor at workflow `5393d8f231f9d92942a110196b3477c3a00bee9b` / tree `71fa72a934b48dd78e59dccbb2158aefb911da3f` is held and superseded before publication or execution. Its source snapshot binds 140 selected inputs but omits effective build/restore inputs identified by Infrastructure: four applicable project-level props. Its bound Dungeon.ProjectFiles lock resolves System.Text.Json 10.0.15, which fails the current audited restore policy.
+- Release directed the next candidate snapshot to include the effective props and the approved System.Text.Json 10.0.16 correction, with affected locks verified for the Atlas project graph. Exact source/workflow and disclosure review remains required before publication.
+- A local Windows checkout check also found LF-to-CRLF conversion in a source fixture under the current Git setting. The next workflow must control checkout materialization before SDK setup and compare raw materialized bytes/lengths for every bound input to the manifest; no byte-preservation successor is yet reviewed.
+- The previous public CI branch and all prior evidence remain preserved. No candidate successor was pushed; no SDK, restore, build, test, or workflow run started. The 17 focused cases remain NOT_RUN. Production Host/Atlas pairing remains UNVERIFIED.
+- Next action: prepare a corrected, complete input snapshot and workflow with the approved package correction and byte-preserving checkout; obtain exact Infrastructure/Release source, workflow, public-base and disclosure PASS, then use the existing hosted validation authorization. Keep production pairing separate.
