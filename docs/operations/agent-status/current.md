@@ -1,9 +1,9 @@
 # Atlas Orchestrator — current status
 
 **Agent/role:** Atlas Orchestrator  
-**Updated:** 2026-12-15 01:54 UTC
-**Assignment:** CW-5 population live-admission and asynchronous-import race correction  
-**Status:** Architecture Lab reports **PASS/no findings** for the latest exact-tip correction. The candidate remains local-only and unpublished. Build and tests are **NOT_RUN**.
+**Updated:** 2026-12-15 02:28 UTC
+**Assignment:** CW-5 hosted population consumer qualification preparation
+**Status:** The corrected 146-input snapshot/workflow passed Infrastructure exact-tip and public-disclosure review; Release authorized this isolated hosted development run. The candidate is not yet pushed. SDK/restore/build/tests remain **NOT_RUN**.
 
 ## Current candidate
 
@@ -39,10 +39,11 @@ No SDK, build, test, or product process was started in this checkpoint. Further 
 - No Atlas CI branch/workflow was created or pushed; no test cases ran and no TRX exists. The 17-case filter remains planned only. Production Host identity/pairing remains separate and UNVERIFIED.
 - Blocker/next action: Release to confirm whether the exact required DungeonStudio source is eligible for public CI disclosure and select the snapshot route. Resume hosted workflow publication only after that disposition. No product package, promotion, or commercial publication is implied.
 
-## Hosted CW-5 CI checkpoint — 2026-12-15
+## Hosted CW-5 CI checkpoint — 2026-12-15 02:18 UTC
 
-- The local-only successor at workflow `5393d8f231f9d92942a110196b3477c3a00bee9b` / tree `71fa72a934b48dd78e59dccbb2158aefb911da3f` is held and superseded before publication or execution. Its source snapshot binds 140 selected inputs but omits effective build/restore inputs identified by Infrastructure: four applicable project-level props. Its bound Dungeon.ProjectFiles lock resolves System.Text.Json 10.0.15, which fails the current audited restore policy.
-- Release directed the next candidate snapshot to include the effective props and the approved System.Text.Json 10.0.16 correction, with affected locks verified for the Atlas project graph. Exact source/workflow and disclosure review remains required before publication.
-- A local Windows checkout check also found LF-to-CRLF conversion in a source fixture under the current Git setting. The next workflow must control checkout materialization before SDK setup and compare raw materialized bytes/lengths for every bound input to the manifest; no byte-preservation successor is yet reviewed.
-- The previous public CI branch and all prior evidence remain preserved. No candidate successor was pushed; no SDK, restore, build, test, or workflow run started. The 17 focused cases remain NOT_RUN. Production Host/Atlas pairing remains UNVERIFIED.
-- Next action: prepare a corrected, complete input snapshot and workflow with the approved package correction and byte-preserving checkout; obtain exact Infrastructure/Release source, workflow, public-base and disclosure PASS, then use the existing hosted validation authorization. Keep production pairing separate.
+- The prior local-only workflow `5393d8f231f9d92942a110196b3477c3a00bee9b` / tree `71fa72a934b48dd78e59dccbb2158aefb911da3f` remains held and superseded before publication or execution. It bound 140 inputs, omitted six effective project props, and retained the audited-restore-blocking System.Text.Json 10.0.15 lock.
+- A corrected local-only source snapshot is prepared at `ded031374cea0e6c623037031a728ebcfe85aa0e` / tree `54c6645ead713ee33a9ebf1f28e854a521ffce72`, directly based on public base `002a55859544d1e26247c274e6d52590fa671a90`. Its closed v2 manifest binds 146 inputs: 144 original candidate blobs plus two explicitly attributed public Dungeon correction blobs (central package props and ProjectFiles lock at 10.0.16). The six missing City, Dungeon and SharedDesktopUi project props are included. Infrastructure's static graph comparison confirms the corrected ProjectFiles lock is suitable for Atlas's referenced projects; this is **not** an Atlas restore result.
+- The local workflow candidate is `20b082d9aca69c19490fd39e91e5e449756ffaa2` / tree `20af201c964156f78a916816915181603baf5100`, directly based on the snapshot. It applies the reviewed D1 checkout-level `core.autocrlf=false` setting and validates exact source provenance, Git blob identity, byte length, raw SHA-256, and materialized file bytes for every manifest input before SDK setup. Its depth-3 checkout contains the bound public-base parent before the ancestry check; the superseded intermediate workflow did not.
+- Local static checks: 146 sorted regular-file records (144 original, two correction), snapshot/workflow parent and tree bindings, clean candidate worktree, byte-identical materialization for every input, and full candidate `git diff --check` **PASS**. Eleven embedded PowerShell blocks parse with zero syntax errors. The commits use the approved CI project identity. These checks are owner-performed; independent exact-tip review is pending.
+- Infrastructure exact-tip/source-closure and public-disclosure review: **PASS**. Release authorized the isolated public development-CI publication and the existing focused workflow. No candidate or workflow has been pushed yet; no SDK, restore, build, test, TRX, or workflow run has started. The 17 focused test cases remain **NOT_RUN**; production Host/Atlas pairing remains **UNVERIFIED**.
+- Next action: push only the reviewed snapshot/workflow branch, run the authorized focused workflow once, reconcile its original TRX and stage outcomes, and keep production Host/Atlas pairing separate.
