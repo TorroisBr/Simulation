@@ -1944,10 +1944,10 @@ public sealed class MainWindowHeadlessTests
         var canonicalOrdinals = viewModel.Document.Connections.OrderBy(connection => connection.Id, StringComparer.Ordinal)
             .Select((connection, index) => (connection.Id, Ordinal: index + 1))
             .ToDictionary(item => item.Id, item => item.Ordinal, StringComparer.Ordinal);
-        foreach (var passageButton in window.RoomConnectionsPanel.Children.OfType<Button>())
+        foreach (var directoryPassageButton in window.RoomConnectionsPanel.Children.OfType<Button>())
         {
-            var connectionId = (string)passageButton.Tag!;
-            Assert.That(passageButton.Content!.ToString(),
+            var connectionId = (string)directoryPassageButton.Tag!;
+            Assert.That(directoryPassageButton.Content!.ToString(),
                 Is.EqualTo($"Passage {canonicalOrdinals[connectionId]:D2} → South Hall"),
                 "Each readable passage ordinal is bound to its canonical ConnectionId.");
         }
