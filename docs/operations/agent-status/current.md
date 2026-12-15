@@ -1,9 +1,9 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-14 22:28 UTC  
-**Assignment:** Diagnose the completed Dungeon Studio 1 hosted validation failure and prepare the smallest reviewed workflow correction.  
-**Status:** Run **49406566001 FAILED** after restore and Release build passed; Headless executed 101 tests (**17 passed, 84 failed, 0 skipped**) and TRX reconciliation passed. The workflow-only byte-preservation successor `cd0eeb957cb341d08b58219ff8375a8019087588` received focused Infrastructure/Security and disclosure **PASS**, was published to the dedicated CI branch, and its single Release-authorized follow-up run **49441530282 is in progress**. No outcome is claimed yet.
+**Updated:** 2026-12-15 02:07 UTC  
+**Assignment:** Complete the reviewed D1 checkout correction and prepare the bounded follow-up for the two residual Headless failures.  
+**Status:** The byte-preservation correction eliminated the common payload-hash failure. Hosted run **49441530282 FAILED** after source binding, SDK selection, locked audited restore, and Release build passed. Full Headless executed 101 tests (**99 passed, 2 failed, 0 skipped**) and TRX reconciliation passed. Release authorized a bounded correction candidate; exact-tip review is pending. No further hosted attempt is claimed.
 
 ## Corrected source and workflow
 
@@ -25,7 +25,10 @@
 - Its summary artifact is [artifact 16806974934](https://github.com/TorroisBr/Simulation/actions/runs/49392150268/artifacts/16806974934), 996 bytes, SHA-256 `121331601acf9252f433b4740fd86dc964272467c7dd7b4ae4034a2eadfa02c4`. The first failed run 49370212631 and its artifact remain separate and preserved.
 - The correction is published as `44baf77cb70377efe70522be138799eeccacddb7`, tree `e74594b2b250ecbd64087cfbcae0f2fface1443d), parent `5a5b95dbd26a18f8ff003a759e5544cf59725ae9`. It changes only the existing workflow: the manifest loop now uses `$manifestEntry` rather than PowerShell’s automatic `$input`, and the expected workflow parent binds to 5a5b95db. Infrastructure/Security exact-tip, binding, and disclosure review: **PASS**. YAML and 7/7 embedded PowerShell blocks parse; the focused binding loop matched all 101 entries (99 unchanged, 2 approved package inputs changed); diff-check passes. Source snapshot, manifest, and package inputs are unchanged. Release authorized one further hosted attempt after these checks; no local SDK/build/test occurred.
 
-- The byte-preservation workflow successor `cd0eeb957cb341d08b58219ff8375a8019087588` / tree `920960b1343d92265d7f88cd53ccfd2f68894b1c` has focused Infrastructure/Security and disclosure **PASS** and is published as a workflow-only fast-forward over `44baf77cb70377efe70522be138799eeccacddb7`. The checkout step pins `core.autocrlf=false`; before SDK setup, source binding verifies byte length and SHA-256 for all 101 materialized inputs. A local CRLF-materialized worktree differed on 12 entries, while a Git checkout-filter simulation with the exact override matched 101/101. The built-in `core.json` payload is 1,187 bytes and matches the unchanged pack-manifest SHA-256 `9898b070d63dd93aad4e019ff3febbf3c3bfa6fbf90b34672df8a83b637acf58`. The single authorized hosted run 49441530282 is in progress. No product source/package inputs changed.
+- The byte-preservation workflow successor `cd0eeb957cb341d08b58219ff8375a8019087588` / tree `920960b1343d92265d7f88cd53ccfd2f68894b1c` has focused Infrastructure/Security and disclosure **PASS** and is published as a workflow-only fast-forward over `44baf77cb70377efe70522be138799eeccacddb7`. The checkout step pins `core.autocrlf=false`; before SDK setup, source binding verifies byte length and SHA-256 for all 101 materialized inputs. A local CRLF-materialized worktree differed on 12 entries, while a Git checkout-filter simulation with the exact override matched 101/101. The built-in `core.json` payload is 1,187 bytes and matches the unchanged pack-manifest SHA-256 `9898b070d63dd93aad4e019ff3febbf3c3bfa6fbf90b34672df8a83b637acf58`. Run 49441530282 then passed source binding, SDK 10.0.404 selection, locked audited restore, and Release build (0 warnings/errors). The payload mismatch did not recur.
+
+- Run [49441530282](https://github.com/TorroisBr/Simulation/actions/runs/49441530282) completed with **99 passed / 2 failed / 0 skipped / 101 total**. TRX row/counter reconciliation passed; TRX SHA-256 `b30b0ccf7a6ad0223bdd99294588f3fd2b8a69d84bed3888e88d4eb46fc103cd` (144,311 bytes). Artifact [16834700707](https://github.com/TorroisBr/Simulation/actions/runs/49441530282/artifacts/16834700707), 28,805 bytes, SHA-256 `9459daf24f37cc91e326d9cf3535963f7ce519de39fdae9ba5a2ef732d860bb7`.
+- The two remaining failures are separate from the prior shared loader failure: `AboutDialog_UsesBoundedScrollableLayoutAcrossCommonLogicalDisplaySizes` measured pressed-state width 115.8945 against 116.0 ±0.1; `PassageInspectorAddsAndDeletesAnIndependentParallelPassage` found that Passage 01/02 labels swap their associated parallel cues after save/reopen. The original 0.1 bounds tolerance remains unchanged. Release authorized a bounded local correction candidate for stable ConnectionId-ordered display ordinals and fixed dialog bounds while pressed; exact-tip review is pending. The package payload, pack hash/manifest, loader security, schemas, and D2 design remain unchanged.
 
 ## Historical evidence and acceptance
 
@@ -36,6 +39,6 @@
 
 ## Next action
 
-Record the result and complete TRX reconciliation for the single authorized run 49441530282. Preserve all prior runs and artifacts. Do not repeat dependency resolution or run local SDK/build/tests; no further hosted attempt is authorized automatically.
+Complete exact-tip review/disclosure for the bounded D1 residual correction candidate, then obtain the promised fresh Release authorization before any next hosted attempt. Preserve run 49441530282 and all prior evidence. Do not repeat dependency resolution or weaken test expectations.
 
 **Fact source:** Source/worktree state, exact tree/parent, static checks, focused manifest lookup, and checkout-filter hash comparison were independently inspected. The hosted failure, stage outcomes, TRX counters/hash, and artifact digest were verified from GitHub job/run evidence. Infrastructure/Security dispositions and Release authorizations are from their recorded messages.
