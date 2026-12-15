@@ -1,9 +1,9 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-15 02:28 UTC
+**Updated:** 2026-12-15 02:35 UTC
 **Assignment:** Complete the reviewed D1 checkout correction and prepare the bounded follow-up for the two residual Headless failures.  
-**Status:** The byte-preservation correction eliminated the common payload-hash failure. Hosted run **49441530282 FAILED** after source binding, SDK selection, locked audited restore, and Release build passed. Full Headless executed 101 tests (**99 passed, 2 failed, 0 skipped**) and TRX reconciliation passed. Infrastructure exact-tip source/binding and disclosure review passed after a narrow C# local-shadowing correction. The reviewed successor is published on the dedicated CI branch as commit `5c627ba8f27013bc1332a96588e5b2cfff69dbad` / tree `da0a5ddc3ed523519b56724d704ff1b804e2dd72`. Its single authorized hosted attempt [49447064427](https://github.com/TorroisBr/Simulation/actions/runs/49447064427) is IN_PROGRESS. No final restore/build/Headless/TRX outcome is claimed yet.
+**Status:** The byte-preservation correction eliminated the common payload-hash failure. Run **49441530282** passed source binding, SDK selection, locked audited restore, and Release build; Headless had 99 passed / 2 failed / 0 skipped with TRX reconciliation. Infrastructure exact-tip source/binding and disclosure review passed after a narrow C# local-shadowing correction. Reviewed successor `5c627ba8f27013bc1332a96588e5b2cfff69dbad` / tree `da0a5ddc3ed523519b56724d704ff1b804e2dd72` was published to the dedicated CI branch. Its single authorized hosted attempt [49447064427](https://github.com/TorroisBr/Simulation/actions/runs/49447064427) completed: source binding, SDK 10.0.404, locked restore, and Release build (0 warnings/errors) passed; Headless had 100 passed / 1 failed / 0 skipped, and TRX reconciliation passed. The sole failure was the passage-delete assertion; D1 qualification remains open and no further attempt is authorized.
 
 ## Corrected source and workflow
 
@@ -28,7 +28,7 @@
 - The byte-preservation workflow successor `cd0eeb957cb341d08b58219ff8375a8019087588` / tree `920960b1343d92265d7f88cd53ccfd2f68894b1c` has focused Infrastructure/Security and disclosure **PASS** and is published as a workflow-only fast-forward over `44baf77cb70377efe70522be138799eeccacddb7`. The checkout step pins `core.autocrlf=false`; before SDK setup, source binding verifies byte length and SHA-256 for all 101 materialized inputs. A local CRLF-materialized worktree differed on 12 entries, while a Git checkout-filter simulation with the exact override matched 101/101. The built-in `core.json` payload is 1,187 bytes and matches the unchanged pack-manifest SHA-256 `9898b070d63dd93aad4e019ff3febbf3c3bfa6fbf90b34672df8a83b637acf58`. Run 49441530282 then passed source binding, SDK 10.0.404 selection, locked audited restore, and Release build (0 warnings/errors). The payload mismatch did not recur.
 
 - Run [49441530282](https://github.com/TorroisBr/Simulation/actions/runs/49441530282) completed with **99 passed / 2 failed / 0 skipped / 101 total**. TRX row/counter reconciliation passed; TRX SHA-256 `b30b0ccf7a6ad0223bdd99294588f3fd2b8a69d84bed3888e88d4eb46fc103cd` (144,311 bytes). Artifact [16834700707](https://github.com/TorroisBr/Simulation/actions/runs/49441530282/artifacts/16834700707), 28,805 bytes, SHA-256 `9459daf24f37cc91e326d9cf3535963f7ce519de39fdae9ba5a2ef732d860bb7`.
-- The two remaining failures are separate from the prior shared loader failure: `AboutDialog_UsesBoundedScrollableLayoutAcrossCommonLogicalDisplaySizes` measured pressed-state width 115.8945 against 116.0 ±0.1; `PassageInspectorAddsAndDeletesAnIndependentParallelPassage` found that Passage 01/02 labels swap their associated parallel cues after save/reopen. The original 0.1 bounds tolerance remains unchanged. Release authorized a bounded local correction candidate for stable ConnectionId-ordered display ordinals and fixed dialog bounds while pressed; exact-tip review is pending. The package payload, pack hash/manifest, loader security, schemas, and D2 design remain unchanged.
+- In run 49441530282, `AboutDialog_UsesBoundedScrollableLayoutAcrossCommonLogicalDisplaySizes` measured pressed-state width 115.8945 against 116.0 ±0.1; `PassageInspectorAddsAndDeletesAnIndependentParallelPassage` found that parallel labels swapped their associated passages after Save/Reopen. The original tolerance remained unchanged. The reviewed correction stabilizes label ordinals by ConnectionId and prevents pressed-state scaling in dialog actions. In the authorized follow-up run below, these assertions passed. The package payload, pack hash/manifest, loader security, schemas, and D2 design were unchanged.
 
 ## Historical evidence and acceptance
 
@@ -39,6 +39,6 @@
 
 ## Next action
 
-Collect and reconcile the final outcome and TRX from run 49447064427. Preserve this run and all previous artifacts. Do not start another attempt automatically or weaken test expectations.
+Keep D1 qualification open and await Release disposition for the remaining passage-delete test failure. Preserve both hosted runs and artifacts. Do not start another attempt or weaken test expectations without fresh authorization.
 
 **Fact source:** Source/worktree state, exact tree/parent, static checks, focused manifest lookup, and checkout-filter hash comparison were independently inspected. The hosted failure, stage outcomes, TRX counters/hash, and artifact digest were verified from GitHub job/run evidence. Infrastructure/Security dispositions and Release authorizations are from their recorded messages.
