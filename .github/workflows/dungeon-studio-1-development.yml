@@ -34,16 +34,16 @@ jobs:
         id: source
         working-directory: .
         env:
-          EXPECTED_SOURCE_COMMIT: cec1711a04c8532dbdb252d79d91517be38d5d56
-          EXPECTED_SOURCE_TREE: 86d2ef5228f1c75c4c055bd151089880111105fc
-          EXPECTED_SOURCE_PARENT: c3eb8daae70c5d41f0f5a2723481af34e5eff987
-          EXPECTED_WORKFLOW_PARENT: 44baf77cb70377efe70522be138799eeccacddb7
+          EXPECTED_SOURCE_COMMIT: 6cdc4ab1e067d8497daeafbc4556cc73b129a73a
+          EXPECTED_SOURCE_TREE: 738e0d64f8029ccaaf5d435522a86c0aabdf1ed1
+          EXPECTED_SOURCE_PARENT: cd0eeb957cb341d08b58219ff8375a8019087588
+          EXPECTED_WORKFLOW_PARENT: 6cdc4ab1e067d8497daeafbc4556cc73b129a73a
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
           EXPECTED_ORIGINAL_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
           EXPECTED_ORIGINAL_MANIFEST_SHA256: d54d969d8812c414aedfad33c758732979cb45315d486e4c50ef4be98f1e2fca
-          EXPECTED_MANIFEST_SHA256: fd6213bedcd451c412b674f3b01b4616f7a0d78ed87a87781274a0f4f632f07e
+          EXPECTED_MANIFEST_SHA256: 3fbd49766351e6369b340a8004a7fa0683a4834089e03d61c5c3ee2f7503160a
           EXPECTED_PACKAGE_RESOLUTION_RUN: '49323160759'
           EXPECTED_PACKAGE_RESOLUTION_ARTIFACT_ID: '16771847514'
           EXPECTED_PACKAGE_PATCH_SHA256: 9d6e695522e943a6a92e7d4c33a76c89d1ba60292d8fdc51304b6054d844a98c
@@ -105,11 +105,12 @@ jobs:
           $snapshotChanges = @(git diff --no-renames --name-status $env:EXPECTED_SOURCE_PARENT $env:EXPECTED_SOURCE_COMMIT)
           $expectedSnapshotChanges = @(
             ('M' + [char]9 + '.ci/source-bindings/dungeon-d1-f46-inputs.json'),
-            ('M' + [char]9 + 'DungeonStudio/Directory.Packages.props'),
-            ('M' + [char]9 + 'DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json')
+            ('M' + [char]9 + 'DungeonStudio/src/Dungeon.Studio/StudioViewModel.cs'),
+            ('M' + [char]9 + 'DungeonStudio/src/Dungeon.Studio/UiTheme.cs'),
+            ('M' + [char]9 + 'DungeonStudio/tests/Dungeon.Studio.Tests/MainWindowHeadlessTests.cs')
           ) | Sort-Object
           $snapshotChanges = @($snapshotChanges | Sort-Object)
-          if ($LASTEXITCODE -ne 0 -or $snapshotChanges.Count -ne $expectedSnapshotChanges.Count -or [string]::Join('|', $snapshotChanges) -cne [string]::Join('|', $expectedSnapshotChanges)) { throw 'The corrected source snapshot must contain only the manifest and two reviewed package inputs.' }
+          if ($LASTEXITCODE -ne 0 -or $snapshotChanges.Count -ne $expectedSnapshotChanges.Count -or [string]::Join('|', $snapshotChanges) -cne [string]::Join('|', $expectedSnapshotChanges)) { throw 'The D1 correction snapshot must contain only its manifest and three reviewed Studio inputs.' }
 
           $worktreeStatus = @(git status --porcelain --untracked-files=all)
           if ($LASTEXITCODE -ne 0 -or $worktreeStatus.Count -ne 0) { throw 'The workflow checkout contains unbound working-tree changes.' }
@@ -144,9 +145,11 @@ jobs:
           if ([string]::Join('|', @($manifestPaths | Sort-Object)) -cne [string]::Join('|', @($originalPaths | Sort-Object))) { throw 'The selected input set differs from the original 101-path manifest.' }
 
           $approvedUpdatedInputs = @('DungeonStudio/Directory.Packages.props','DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json')
+          $approvedStudioCorrectionInputs = @('DungeonStudio/src/Dungeon.Studio/StudioViewModel.cs','DungeonStudio/src/Dungeon.Studio/UiTheme.cs','DungeonStudio/tests/Dungeon.Studio.Tests/MainWindowHeadlessTests.cs')
           $updatedInputs = @($manifest.packageCorrection.updatedInputs | Sort-Object)
           if ([string]::Join('|', $updatedInputs) -cne [string]::Join('|', @($approvedUpdatedInputs | Sort-Object))) { throw 'The package correction manifest does not identify exactly the reviewed input paths.' }
-          $changedInputs = @()
+          $changedPackageInputs = @()
+          $changedStudioInputs = @()
           foreach ($manifestEntry in $manifest.inputs) {
             $objectSpec = $env:EXPECTED_SOURCE_COMMIT + ':' + $manifestEntry.path
             $actualBlob = (git rev-parse $objectSpec).Trim()
@@ -165,11 +168,16 @@ jobs:
             if ($originalInput.Count -ne 1) { throw "Original Git input is missing or duplicated for $($manifestEntry.path)." }
             if ($manifestEntry.path -in $approvedUpdatedInputs) {
               if ($actualBlob -ceq $originalInput[0].gitBlobSha1) { throw "Approved package input was not updated: $($manifestEntry.path)." }
-              $changedInputs += $manifestEntry.path
+              $changedPackageInputs += $manifestEntry.path
+            }
+            elseif ($manifestEntry.path -in $approvedStudioCorrectionInputs) {
+              if ($actualBlob -ceq $originalInput[0].gitBlobSha1) { throw "Approved Studio correction input was not updated: $($manifestEntry.path)." }
+              $changedStudioInputs += $manifestEntry.path
             }
             elseif ($actualBlob -cne $originalInput[0].gitBlobSha1) { throw "An unapproved source input changed: $($manifestEntry.path)." }
           }
-          if ($changedInputs.Count -ne 2) { throw 'The correction must change exactly the two approved package inputs.' }
+          if ($changedPackageInputs.Count -ne 2) { throw 'The package correction must change exactly its two approved inputs.' }
+          if ($changedStudioInputs.Count -ne 3 -or [string]::Join('|', @($changedStudioInputs | Sort-Object)) -cne [string]::Join('|', @($approvedStudioCorrectionInputs | Sort-Object))) { throw 'The Studio correction must change exactly its three approved inputs.' }
 
           $packageProps = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'DungeonStudio/Directory.Packages.props') -Raw
           if ($packageProps -notmatch 'System\.Text\.Json" Version="10\.0\.16"') { throw 'The central System.Text.Json package pin is not 10.0.16.' }
@@ -182,21 +190,21 @@ jobs:
           Write-Host "Corrected source snapshot: $($env:EXPECTED_SOURCE_COMMIT) / $sourceTree"
           Write-Host "Workflow commit: $workflowCommit"
           Write-Host "Source manifest: Git blob $manifestBlob; $manifestLength bytes; SHA-256 $manifestHash"
-          Write-Host "Selected candidate inputs: 101; unchanged: 99; reviewed package inputs updated: $($changedInputs.Count)"
+          Write-Host "Selected candidate inputs: 101; unchanged from f46: 96; reviewed package inputs updated: $($changedPackageInputs.Count); reviewed Studio correction inputs updated: $($changedStudioInputs.Count)"
           Write-Host "Package resolution: run $($env:EXPECTED_PACKAGE_RESOLUTION_RUN); artifact $($env:EXPECTED_PACKAGE_RESOLUTION_ARTIFACT_ID); patch SHA-256 $($env:EXPECTED_PACKAGE_PATCH_SHA256)"
           Write-Host "Actions run: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
           Write-Host "Runner image: windows-2022; OS: $env:RUNNER_OS; architecture: $env:RUNNER_ARCH; image version: $env:ImageVersion"
           @"
           ## Dungeon Studio 1 development validation
 
-          This job validates a corrected sanitized input snapshot of f46eb51ef75b2ce21c835e93e7defbe19913ec64. Ninety-nine selected inputs match the original candidate exactly. The central System.Text.Json pin and its ProjectFiles lock were regenerated by the approved owner workflow to 10.0.16 after locked restore identified the prior version through NU1903. The original candidate history and unrelated full-tree changes are omitted; this is not the original candidate commit or full tree.
+          This job validates an incremental D1 correction snapshot based on the previously reviewed public input snapshot for f46eb51ef75b2ce21c835e93e7defbe19913ec64. Ninety-six selected inputs match the original candidate exactly. The central System.Text.Json pin and its ProjectFiles lock retain the reviewed 10.0.16 correction. Three focused Studio inputs stabilize passage labels across save/reopen and keep dialog action bounds fixed while pressed. The original candidate history and unrelated full-tree changes are omitted; this is not the original candidate commit or full tree.
 
           - Original candidate/tree: $($env:EXPECTED_ORIGINAL_CANDIDATE) / $($env:EXPECTED_ORIGINAL_TREE)
           - Original sanitized snapshot: $($env:EXPECTED_ORIGINAL_SOURCE_COMMIT)
           - Corrected snapshot/tree: $($env:EXPECTED_SOURCE_COMMIT) / $sourceTree
           - Workflow commit: $workflowCommit
           - Input manifest SHA-256: $manifestHash
-          - Selected inputs: 101 (99 unchanged; 2 approved package inputs updated)
+          - Selected inputs: 101 (96 unchanged; 2 approved package inputs updated; 3 approved Studio correction inputs updated)
           - Package resolution evidence: run $($env:EXPECTED_PACKAGE_RESOLUTION_RUN), artifact $($env:EXPECTED_PACKAGE_RESOLUTION_ARTIFACT_ID)
           - Runner: windows-2022 / $env:RUNNER_ARCH / image $env:ImageVersion
           "@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
@@ -350,7 +358,7 @@ jobs:
             schema = 'dungeon-studio-development-run/v1'
             repository = $env:GITHUB_REPOSITORY
             workflow = [ordered]@{ name = 'Dungeon Studio 1 development validation'; commit = $workflowCommit; runId = $env:GITHUB_RUN_ID; runAttempt = $env:GITHUB_RUN_ATTEMPT; runUrl = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" }
-            source = [ordered]@{ snapshotCommit = $env:SOURCE_COMMIT; snapshotTree = $env:SOURCE_TREE; inputManifestGitBlob = $env:MANIFEST_GIT_BLOB; inputManifestBytes = $env:MANIFEST_BYTES; originalProductCandidate = 'f46eb51ef75b2ce21c835e93e7defbe19913ec64'; originalProductTree = '8cd8bda93220553d6cfdb0c921eda038e0586e99'; relationship = 'Public-base input snapshot; not the original candidate commit or full tree.' }
+            source = [ordered]@{ snapshotCommit = $env:SOURCE_COMMIT; snapshotTree = $env:SOURCE_TREE; inputManifestGitBlob = $env:MANIFEST_GIT_BLOB; inputManifestBytes = $env:MANIFEST_BYTES; originalProductCandidate = 'f46eb51ef75b2ce21c835e93e7defbe19913ec64'; originalProductTree = '8cd8bda93220553d6cfdb0c921eda038e0586e99'; relationship = 'Incremental D1 correction snapshot based on the reviewed public-base input snapshot; not the original candidate commit or full tree.' }
             runner = [ordered]@{ image = 'windows-2022'; imageVersion = $env:ImageVersion; os = $env:RUNNER_OS; architecture = $env:RUNNER_ARCH }
             sdk = [ordered]@{ requested = '10.0.404'; selected = $env:SDK_VERSION; nativeExit = $env:SDK_EXIT }
             commands = [ordered]@{
