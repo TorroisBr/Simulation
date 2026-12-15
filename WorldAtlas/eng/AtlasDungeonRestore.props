@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <_AtlasDungeonCoreProject>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)..\..\DungeonStudio\src\Dungeon.Core\Dungeon.Core.csproj'))</_AtlasDungeonCoreProject>
+    <_AtlasDungeonProjectFilesProject>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)..\..\DungeonStudio\src\Dungeon.ProjectFiles\Dungeon.ProjectFiles.csproj'))</_AtlasDungeonProjectFilesProject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectFullPath)' == '$(_AtlasDungeonCoreProject)'">
+    <RuntimeIdentifiers Condition="'$(RuntimeIdentifiers)' == ''">win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectFullPath)' == '$(_AtlasDungeonProjectFilesProject)'">
+    <RuntimeIdentifiers Condition="'$(RuntimeIdentifiers)' == ''">win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,1 @@
+-p:CustomAfterMicrosoftCommonProps="%MSBuildThisFileDirectory%eng\AtlasDungeonRestore.props"
