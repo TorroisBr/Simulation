@@ -10,7 +10,7 @@
 
 ## Connected World
 
-**CW-2 scratch correction — NEEDS_CHANGES.** Independently verified the hosted snapshot's 359 exact ordinal source bindings, manifest, YAML, public ancestry and the created-object identity handoff to the Lab before genesis. The existing Daily caller still opens every relative ancestor with delete sharing enabled after the correction. Restore the pre-r6 sharing for that caller and retain the isolated hosted scratch leaf exception. Core has the exact source finding through the authorized review. No build, test, push or retry was performed.
+**CW-2 scratch correction — static PASS.** The existing Daily scratch caller again opens its directory chain without delete sharing. The hosted exception is confined to the verified final directory with the retained creation handle. Independently verified the 359 exact Git source rows, LF manifest digest, YAML and public-base ancestry. The exact local pair is cleared for the separately authorized single hosted Lab development attempt. No build, test, candidate push or retry was performed in this review.
 
 **CW-2 scratch provisioning — technical handoff sent to Core.** Keep the existing helper when an approved executor meets both owner checks. Otherwise create the fresh outer child and both handle-relative inner directories with the effective token user as explicit owner at creation, keeping the protected user-only DACL and existing identity and cleanup checks. Reject collisions or assignment failures within the existing bounded creation rules. Core is to submit the exact source/workflow candidate. Run 49327669702 remains a pre-genesis setup failure. No execution or retry occurred.
 
