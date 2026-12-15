@@ -10,7 +10,7 @@
 
 ## Connected World
 
-**CW-2 scratch correction — NEEDS_CHANGES.** The new workflow parses as YAML and retains the handle from exclusive creation through empty-only cleanup. The public-base snapshot changes the case of three manifested paths and fails the ordinal preflight. The source change also enables delete sharing for the full Lab ancestor chain. Scope that exception to the verified hosted scratch object and bind the pathname used by the Lab to the created handle. Exact local identities and findings are in the authorized review handoff. No build, test, push or retry was performed.
+**CW-2 scratch correction — NEEDS_CHANGES.** Independently verified the hosted snapshot's 359 exact ordinal source bindings, manifest, YAML, public ancestry and the created-object identity handoff to the Lab before genesis. The existing Daily caller still opens every relative ancestor with delete sharing enabled after the correction. Restore the pre-r6 sharing for that caller and retain the isolated hosted scratch leaf exception. Core has the exact source finding through the authorized review. No build, test, push or retry was performed.
 
 **CW-2 scratch provisioning — technical handoff sent to Core.** Keep the existing helper when an approved executor meets both owner checks. Otherwise create the fresh outer child and both handle-relative inner directories with the effective token user as explicit owner at creation, keeping the protected user-only DACL and existing identity and cleanup checks. Reject collisions or assignment failures within the existing bounded creation rules. Core is to submit the exact source/workflow candidate. Run 49327669702 remains a pre-genesis setup failure. No execution or retry occurred.
 
