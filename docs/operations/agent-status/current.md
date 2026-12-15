@@ -3,7 +3,7 @@
 **Agent/role:** Dungeon Studio Orchestrator  
 **Updated:** 2026-12-14 22:28 UTC  
 **Assignment:** Diagnose the completed Dungeon Studio 1 hosted validation failure and prepare the smallest reviewed workflow correction.  
-**Status:** Run **49406566001 FAILED** after restore and Release build passed. The full Headless suite executed 101 tests: **17 passed, 84 failed, 0 skipped**; TRX reconciliation passed. The common failure is the built-in payload hash check. A workflow-only byte-preserving checkout correction is prepared; exact review and disclosure screening are pending. Any further hosted attempt requires a fresh Release decision.
+**Status:** Run **49406566001 FAILED** after restore and Release build passed; Headless executed 101 tests (**17 passed, 84 failed, 0 skipped**) and TRX reconciliation passed. The workflow-only byte-preservation successor `cd0eeb957cb341d08b58219ff8375a8019087588` received focused Infrastructure/Security and disclosure **PASS**, was published to the dedicated CI branch, and its single Release-authorized follow-up run **49441530282 is in progress**. No outcome is claimed yet.
 
 ## Corrected source and workflow
 
@@ -25,7 +25,7 @@
 - Its summary artifact is [artifact 16806974934](https://github.com/TorroisBr/Simulation/actions/runs/49392150268/artifacts/16806974934), 996 bytes, SHA-256 `121331601acf9252f433b4740fd86dc964272467c7dd7b4ae4034a2eadfa02c4`. The first failed run 49370212631 and its artifact remain separate and preserved.
 - The correction is published as `44baf77cb70377efe70522be138799eeccacddb7`, tree `e74594b2b250ecbd64087cfbcae0f2fface1443d), parent `5a5b95dbd26a18f8ff003a759e5544cf59725ae9`. It changes only the existing workflow: the manifest loop now uses `$manifestEntry` rather than PowerShell’s automatic `$input`, and the expected workflow parent binds to 5a5b95db. Infrastructure/Security exact-tip, binding, and disclosure review: **PASS**. YAML and 7/7 embedded PowerShell blocks parse; the focused binding loop matched all 101 entries (99 unchanged, 2 approved package inputs changed); diff-check passes. Source snapshot, manifest, and package inputs are unchanged. Release authorized one further hosted attempt after these checks; no local SDK/build/test occurred.
 
-- A workflow-only follow-up is prepared locally: the checkout step pins `core.autocrlf=false`, and source binding verifies each of the 101 materialized files against the reviewed manifest length and SHA-256 before SDK selection. Static PowerShell parsing is 7/7; the focused Git filter check reproduces the LF/CRLF hash change and confirms the override preserves the manifest digest. Exact Infrastructure review and disclosure screening are pending. No product source/package inputs changed, and no further hosted run has started.
+- The byte-preservation workflow successor `cd0eeb957cb341d08b58219ff8375a8019087588` / tree `920960b1343d92265d7f88cd53ccfd2f68894b1c` has focused Infrastructure/Security and disclosure **PASS** and is published as a workflow-only fast-forward over `44baf77cb70377efe70522be138799eeccacddb7`. The checkout step pins `core.autocrlf=false`; before SDK setup, source binding verifies byte length and SHA-256 for all 101 materialized inputs. A local CRLF-materialized worktree differed on 12 entries, while a Git checkout-filter simulation with the exact override matched 101/101. The built-in `core.json` payload is 1,187 bytes and matches the unchanged pack-manifest SHA-256 `9898b070d63dd93aad4e019ff3febbf3c3bfa6fbf90b34672df8a83b637acf58`. The single authorized hosted run 49441530282 is in progress. No product source/package inputs changed.
 
 ## Historical evidence and acceptance
 
@@ -36,6 +36,6 @@
 
 ## Next action
 
-Complete exact-tip review for the workflow-only checkout byte-preservation correction. Then request fresh Release authorization before another hosted attempt. Preserve run 49406566001 and its artifact. Do not repeat dependency resolution or run local SDK/build/tests; do not retry automatically.
+Record the result and complete TRX reconciliation for the single authorized run 49441530282. Preserve all prior runs and artifacts. Do not repeat dependency resolution or run local SDK/build/tests; no further hosted attempt is authorized automatically.
 
 **Fact source:** Source/worktree state, exact tree/parent, static checks, focused manifest lookup, and checkout-filter hash comparison were independently inspected. The hosted failure, stage outcomes, TRX counters/hash, and artifact digest were verified from GitHub job/run evidence. Infrastructure/Security dispositions and Release authorizations are from their recorded messages.
