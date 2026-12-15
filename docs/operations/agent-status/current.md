@@ -1,8 +1,8 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-15 02:07 UTC
-**Assignment:** CW-3 population producer and production Host/Atlas interoperability follow-up; read-only Chronicle first-event fixture/capture audit (PA-CHRONICLE-20261214).
-**Status:** CW-2 r10 in-process Lab acceptance is **PASS**. CW-3 producer source review and focused in-process evidence remain separate from production qualification; production .NET 10 Host response-body and paired Atlas conformance are **UNVERIFIED**. Chronicle source audit found a NoSave fixture-admission gap and a retained-History capture gap; Architecture has the bounded findings. This checkpoint made no source changes, builds, tests, or process launches.
+**Updated:** 2026-12-15 20:32 UTC
+**Assignment:** CW-3 production interoperability coordination and bounded Chronicle implementation-contract review.
+**Status:** CW-2 r10 remains accepted. CW-3 producer-only evidence is separate from unverified production Host and paired Atlas qualification. Chronicle contract submitted for independent Architecture review; no implementation or execution claimed.
 
 ## Completed CW-2 acceptance
 
@@ -18,14 +18,16 @@
 - Core owner reports producer source review PASS and a focused in-process producer test PASS; those outcomes were not rerun or independently revalidated in this checkpoint. Keep the opt-in population profile separate from the unchanged legacy daily-map-stock/v1 profile.
 - Production .NET 10 Host response-body conformance and paired Atlas population consumption remain **UNVERIFIED**. The current Atlas CW-5 race candidate does not establish population consumer build/tests or production pairing. Keep producer, Host payload, and Atlas consumer identities separate in the approved private handoff.
 
-## Chronicle first retained event — read-only source audit
+## Chronicle first retained event — contract submitted
 
 - Architecture status PA-CHRONICLE-20261214 identifies two Lab-only gaps: pre-genesis admission of the canonical arrested-sentence/directive fixture, and same-cut capture of retained History.
 - The existing Core forced-escape test exercises canonical warrant/sentence setup and ForceOutcome/EscapePrison before daily-operation admission, then asserts the EventStore event and event-ID census change. It does not assert the HistoryStore retained row. Its setup is after composition and runtime-operation inventory sealing, so it does not establish a pre-genesis seed path.
 - The production Lab NoSave route uses fixed selected definitions and does not expose a scenario-input seam before genesis publication. Its configured initial-justice path creates wanted rows, not an arrested sentence, and its fixed input has no scheduled escape directive.
 - A fresh NoSave run first exposes a completed capture at Day 1 / sequence 1. A Day-1 escape therefore cannot share that run's first capturable cut as an earlier known-empty baseline. Day 1 can serve as known empty only after an authoritative retained-History snapshot confirms zero scoped escape events; otherwise use a separate completed control.
 - Core’s runtime event authority owns HistoryStore, DomainEventStore, and DomainEventRecorder. DomainEventStore records the escape event and HistoryPolicy retains that event kind. Lab’s current detached observation brackets its copy with completed-token/session/day/sequence checks plus before/after selected-owner census and mutation-epoch equality; it does not carry History rows or a History revision/count. The P12 witness alone does not prove a same-cut retained-History snapshot.
-- No Chronicle implementation or test ran. Next bounded design action: propose an internal typed fixture input consumed before NoSave genesis publication and an internal detached retained-escape snapshot witnessed inside the existing completed-cut window, without changing the public Daily-v1 observation schema. Architecture/Architecture Lab review remains required before implementation or execution.
+- The submitted contract places the closed typed fixture after configured initial Justice in AuthoredActorsStage, before profile validation and publication. It uses canonical status, warrant, sentence and directive owners, with whole-composition rejection on failure. Two directed Day-1 runs and a matched completed control establish the bounded proof.
+- The proposed internal History copy is bracketed by the existing completed-cut checks. Compare complete detached rows and exact EventStore occurrence identity, reject inconsistent captures, and preserve optional decision identity without inferring directive attribution. Known empty requires a successful complete capture.
+- Independent Architecture disposition is pending. No Chronicle implementation or tests ran.
 
 ## Other validation and boundaries
 
@@ -35,8 +37,8 @@
 
 ## Dependencies and next actions
 
-1. Architecture: disposition the Chronicle fixture-admission and same-cut History witness proposal while preserving completed-boundary and census/epoch requirements.
-2. Core: coordinate the population producer, exact Net10 response-body proof, and payload identity with Release and Atlas; preserve the existing candidate and evidence.
+1. Architecture: review the submitted Chronicle fixture-admission and same-cut History witness contract while preserving completed-boundary and census/epoch requirements.
+2. Core, Release, Atlas and Architecture Lab: coordination requests sent for the exact candidate-bound Host payload, paired consumer and bounded executable acceptance. No production qualification claimed.
 3. Atlas/Release: reconcile the population consumer contract, executable readiness, and candidate-bound Host payload before paired production qualification.
 4. Release/Architecture: retain CW-2 run 49438201927 as bounded in-process Lab acceptance; keep earlier scratch failures as separate historical outcomes.
 
