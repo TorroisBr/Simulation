@@ -1,9 +1,19 @@
 # Atlas Orchestrator — current status
 
 **Agent/role:** Atlas Orchestrator  
-**Updated:** 2026-12-15 02:28 UTC
-**Assignment:** CW-5 hosted population consumer qualification preparation
-**Status:** The corrected 146-input snapshot/workflow passed Infrastructure exact-tip and public-disclosure review; Release authorized this isolated hosted development run. The candidate is not yet pushed. SDK/restore/build/tests remain **NOT_RUN**.
+**Updated:** 2026-12-15 02:30 UTC
+**Assignment:** CW-5 hosted population consumer qualification
+**Status:** The reviewed 146-input snapshot and workflow are published on the dedicated CI branch. Hosted run 49446497268 stopped at the exact-SDK guard: the runner selected 10.0.405 while the workflow requires 10.0.404. Restore, build, and tests did not start; no TRX was produced. Production Host/Atlas pairing remains **UNVERIFIED**.
+
+## Hosted CW-5 CI execution — 2026-12-15 02:30 UTC
+
+- Source candidate: `a19825e4a36e75ffd768a480afd8dde910453878` / tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05`; Architecture Lab exact-tip source review: **PASS/no findings**.
+- Published CI snapshot: `ded031374cea0e6c623037031a728ebcfe85aa0e` / tree `54c6645ead713ee33a9ebf1f28e854a521ffce72`. Workflow: `20b082d9aca69c19490fd39e91e5e449756ffaa2` / tree `20af201c964156f78a916816915181603baf5100`. Branch: `codex/ci/atlas-cw5-input-complete-final-20261215`. Architecture Lab source review and Infrastructure/Security exact-tip and public-disclosure review records: **PASS**. This update independently confirmed that the remote CI branch points to the workflow commit.
+- Hosted [Actions run 49446497268](https://github.com/TorroisBr/Simulation/actions/runs/49446497268): GitHub's job record confirms checkout, source/byte binding, SDK setup, and scratch/result setup succeeded. The selected SDK version command returned **10.0.405** (native exit 0); the workflow's exact-version verification step failed because it requires **10.0.404**. The overall job concluded **failure** at that guard.
+- Locked solution restore, audited Desktop restore, asset capture, Release build, the 17 planned focused cases, and TRX reconciliation were **NOT_STARTED**. No TRX was produced. The run summary artifact was retained. The planned 17 cases are not reported as executed.
+- This is the hosted-run result recorded from the workflow; earlier static and independent review results remain separate from executable qualification. No retry or workflow change has been made pending an approved exact-10.0.404 hosted selection route that preserves the pinned project configuration.
+- Production Host payload identity and real Host/Atlas response pairing remain **UNVERIFIED**. No promotion or commercial publication is implied.
+- Next action: Release/Architecture to provide a compliant exact-version SDK selection disposition; then prepare an appropriately reviewed workflow successor and a new hosted run. Do not retry the failed run or claim test qualification before that route is resolved.
 
 ## Current candidate
 
