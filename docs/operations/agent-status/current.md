@@ -1,7 +1,7 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-15 02:41 UTC
+**Updated:** 2026-12-15 02:39 UTC
 **Assignment:** Complete the reviewed D1 checkout correction and prepare the bounded follow-up for the two residual Headless failures.  
 **Status:** The byte-preservation correction eliminated the common payload-hash failure. Run **49441530282** passed source binding, SDK selection, locked audited restore, and Release build; Headless had 99 passed / 2 failed / 0 skipped with TRX reconciliation. Infrastructure exact-tip source/binding and disclosure review passed after a narrow C# local-shadowing correction. Reviewed successor `5c627ba8f27013bc1332a96588e5b2cfff69dbad` / tree `da0a5ddc3ed523519b56724d704ff1b804e2dd72` was published to the dedicated CI branch. Its single authorized hosted attempt [49447064427](https://github.com/TorroisBr/Simulation/actions/runs/49447064427) completed: source binding, SDK 10.0.404, locked restore, and Release build (0 warnings/errors) passed; Headless had 100 passed / 1 failed / 0 skipped, and TRX reconciliation passed. The sole failure was the passage-delete assertion; D1 qualification remains open and no further attempt is authorized.
 
