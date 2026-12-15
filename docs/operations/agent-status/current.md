@@ -1,8 +1,10 @@
 # Architecture General — current status
 
-**Updated** 2026-12-14
+**Updated** 2026-12-15
 
 ## Lab Chronicle — first retained world event
+
+**Concrete contract sent to Core on 2026-12-15.** Apply the typed Lab-only fixture in the private authored-actor composition after configured initial Justice and before profile validation builds and binds the owner graph. Reject the whole draft on setup failure. Capture immutable escape rows from the exact session History inside the completed-cut guard, verify complete ordered rows before and after copy, and corroborate the EventId in the bound EventStore. Prefer two directed Day 1 runs and a separate completed Day 1 control for known empty. Keep unresolved references explicit and scenario attribution absent unless the actual directive occurrence identifies the retained EventId. Core and Architecture Lab source audits reviewed. Concrete Core candidate pending. City reports its persistence implementation has not started and is awaiting Release's recorded authorization.
 
 **Disposition** Bounded design for PA-CHRONICLE-20261214. **Lab proof blocked on two implementation seams.** Independently checked the fixed-input NoSave wrapper and the pre-genesis Justice constraint against the audited Core candidate. The current path admits neither the required pre-seal sentence nor a retained-History snapshot. Keep the work Lab-scoped. The candidate that was inspected is source evidence, not a baseline selection for Chronicle. No implementation, execution or qualification occurred.
 
