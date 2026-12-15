@@ -34,16 +34,16 @@ jobs:
         id: source
         working-directory: .
         env:
-          EXPECTED_SOURCE_COMMIT: 6cdc4ab1e067d8497daeafbc4556cc73b129a73a
-          EXPECTED_SOURCE_TREE: 738e0d64f8029ccaaf5d435522a86c0aabdf1ed1
-          EXPECTED_SOURCE_PARENT: cd0eeb957cb341d08b58219ff8375a8019087588
-          EXPECTED_WORKFLOW_PARENT: 6cdc4ab1e067d8497daeafbc4556cc73b129a73a
+          EXPECTED_SOURCE_COMMIT: fbe06c42c52669bbcf6043f392ab8a1d0ab79131
+          EXPECTED_SOURCE_TREE: 359141b768dd9b92d70d60972cea84d6e8df69ba
+          EXPECTED_SOURCE_PARENT: ef4694fbb2671c0d71fdd32f160bd1c81dd595c9
+          EXPECTED_WORKFLOW_PARENT: fbe06c42c52669bbcf6043f392ab8a1d0ab79131
           EXPECTED_PUBLIC_BASE: 002a55859544d1e26247c274e6d52590fa671a90
           EXPECTED_ORIGINAL_CANDIDATE: f46eb51ef75b2ce21c835e93e7defbe19913ec64
           EXPECTED_ORIGINAL_TREE: 8cd8bda93220553d6cfdb0c921eda038e0586e99
           EXPECTED_ORIGINAL_SOURCE_COMMIT: 36143217f65935db2caba3f20e6219777c00804f
           EXPECTED_ORIGINAL_MANIFEST_SHA256: d54d969d8812c414aedfad33c758732979cb45315d486e4c50ef4be98f1e2fca
-          EXPECTED_MANIFEST_SHA256: 3fbd49766351e6369b340a8004a7fa0683a4834089e03d61c5c3ee2f7503160a
+          EXPECTED_MANIFEST_SHA256: 47c4cc67e353d33eddda504292cf168112d6668c5f1681336f927b22cde0cf51
           EXPECTED_PACKAGE_RESOLUTION_RUN: '49323160759'
           EXPECTED_PACKAGE_RESOLUTION_ARTIFACT_ID: '16771847514'
           EXPECTED_PACKAGE_PATCH_SHA256: 9d6e695522e943a6a92e7d4c33a76c89d1ba60292d8fdc51304b6054d844a98c
@@ -105,12 +105,10 @@ jobs:
           $snapshotChanges = @(git diff --no-renames --name-status $env:EXPECTED_SOURCE_PARENT $env:EXPECTED_SOURCE_COMMIT)
           $expectedSnapshotChanges = @(
             ('M' + [char]9 + '.ci/source-bindings/dungeon-d1-f46-inputs.json'),
-            ('M' + [char]9 + 'DungeonStudio/src/Dungeon.Studio/StudioViewModel.cs'),
-            ('M' + [char]9 + 'DungeonStudio/src/Dungeon.Studio/UiTheme.cs'),
             ('M' + [char]9 + 'DungeonStudio/tests/Dungeon.Studio.Tests/MainWindowHeadlessTests.cs')
           ) | Sort-Object
           $snapshotChanges = @($snapshotChanges | Sort-Object)
-          if ($LASTEXITCODE -ne 0 -or $snapshotChanges.Count -ne $expectedSnapshotChanges.Count -or [string]::Join('|', $snapshotChanges) -cne [string]::Join('|', $expectedSnapshotChanges)) { throw 'The D1 correction snapshot must contain only its manifest and three reviewed Studio inputs.' }
+          if ($LASTEXITCODE -ne 0 -or $snapshotChanges.Count -ne $expectedSnapshotChanges.Count -or [string]::Join('|', $snapshotChanges) -cne [string]::Join('|', $expectedSnapshotChanges)) { throw 'The D1 follow-up snapshot must contain only its manifest and reviewed label regression tests.' }
 
           $worktreeStatus = @(git status --porcelain --untracked-files=all)
           if ($LASTEXITCODE -ne 0 -or $worktreeStatus.Count -ne 0) { throw 'The workflow checkout contains unbound working-tree changes.' }
