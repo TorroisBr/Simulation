@@ -1,8 +1,16 @@
 # Simulation Release Orchestrator — current status
 
-**Updated:** 2026-12-15
+**Updated:** 2026-12-16
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
-**Status:** CW-2 bounded Lab acceptance passed. City 2 domain/codec passed 25/25; City 1 passed 43/48. Dungeon Headless passed 101/101. Atlas focused tests passed 17/17, with a post-test inventory failure. These are development results, not promotion or formal acceptance.
+**Status:** City 1 automated qualification passed 48/48. City 2 persistence has an implementation candidate under review and hosted validation. Atlas CW-5 passed 17/17 with matching output inventories. Chronicle implementation has two source findings to correct.
+
+## December 16 coordination
+
+- City 1 [run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed 48/48, locked restore, Release build, TRX reconciliation and self-contained Windows publish. Native interactive acceptance remains outstanding.
+- City 2 persistence candidate `f2d3740` implements the approved NTFS Save and recovery design. [Run 49718082449](https://github.com/TorroisBr/Simulation/actions/runs/49718082449) was in progress in the City report. Independent source review is pending. City 2 domain/codec remains 25/25.
+- Chronicle source review found an incompatible capture signature affecting 19 existing calls and a false return that can expose populated History. Core must preserve or migrate callers and assign the output only after both captures agree. Focused unresolved-reference coverage is requested. The standalone .NET 9 probe passed. Full test project and .NET 10 Host remain unverified.
+- Atlas [run 49696439100](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) passed 17/17, locked and audited restores, Release build, TRX reconciliation, eight asset checks and equality of 284 output files. The earlier inventory failure remains recorded. Production Host/Atlas pairing remains unverified.
+- CW-2 Lab [run 49438201927](https://github.com/TorroisBr/Simulation/actions/runs/49438201927) remains PASS. Dungeon [run 49640482896](https://github.com/TorroisBr/Simulation/actions/runs/49640482896) passed 101/101. Its local native bundle is ready for manual acceptance.
 
 ## Development CI
 
