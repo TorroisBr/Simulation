@@ -4,13 +4,13 @@
 
 ## City Studio 2 persistence
 
-The implementation candidate is `8f7d18cc7d27a6dc9e7376db6e9da13717ce269c` / tree `7a6fffd9f85acbe16a3abc23e87278ceca04a06f` on `codex/city/studio-2-persistence-20261215`. It descends from validated domain/codec source `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91` and follows approved design `5ff93e2f36a148750c54da8f078389559614738a`.
+The implementation candidate is `484005118344e24162e8d54daa9bb4bfdec8ff96` / tree `633e608dcc4dc6ba5448b60f725ccdc53d35c8a7` on `codex/city/studio-2-persistence-20261215`. It descends from validated domain/codec source `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91` and follows approved design `5ff93e2f36a148750c54da8f078389559614738a`.
 
 The candidate adds the NTFS companion store, revision capture and focused tests. It uses guarded handles, relative no-overwrite rename, named identity and digest verification, and explicit recovery. City v1 geometry and bytes remain unchanged.
 
 [Run 49718082449](https://github.com/TorroisBr/Simulation/actions/runs/49718082449) built successfully but failed 2/16 tests. [Diagnostic run 49902157035](https://github.com/TorroisBr/Simulation/actions/runs/49902157035) stopped at CS0168 in diagnostic code. [Run 49902755927](https://github.com/TorroisBr/Simulation/actions/runs/49902755927) identified Win32 error 87 in rename. The successor uses native handle-relative rename. [Run 49903263691](https://github.com/TorroisBr/Simulation/actions/runs/49903263691), workflow `40ddf6659e547fa233eea82bf9e762b334510cde`, passed locked restore, Release build, 16/16 focused tests and TRX reconciliation. Original TRX is retained in the run artifact.
 
-Independent Architecture implementation review remains pending. Review the exact candidate against the approved Windows/NTFS contract, including recovery, sharing and revision concurrency. Native Studio integration and acceptance remain separate.
+The concurrency correction captures and validates the disk baseline at Save admission before encoding, then rechecks it at commit. A deterministic regression completes a later Save first and verifies rejection of the earlier Save. [Run 49907205848](https://github.com/TorroisBr/Simulation/actions/runs/49907205848), workflow `5bfccbf251d25398bb42157993fc4e9da699fc85`, passed locked restore, Release build and 17/17 focused tests with TRX reconciliation. Independent Architecture review of this successor remains pending. Review the exact candidate against the approved Windows/NTFS contract, including recovery, sharing and revision concurrency. Native Studio integration and acceptance remain separate.
 
 ## City Studio 1 qualification
 
