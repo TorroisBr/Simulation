@@ -2,13 +2,13 @@
 
 **Updated:** 2026-12-16
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
-**Status:** City 1 automated qualification passed 48/48. City 2 persistence has an implementation candidate under review and hosted validation. Atlas CW-5 passed 17/17 with matching output inventories. Chronicle implementation has two source findings to correct.
+**Status:** City 1 automated qualification passed 48/48. City 2 persistence passed 17/17 after a concurrency correction. Atlas CW-5 passed 17/17. Chronicle correction source review passed. Native and production acceptance remain open.
 
 ## December 16 coordination
 
-- City 1 [run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed 48/48, locked restore, Release build, TRX reconciliation and self-contained Windows publish. Native interactive acceptance remains outstanding.
-- City 2 persistence candidate `f2d3740` implements the approved NTFS Save and recovery design. [Run 49718082449](https://github.com/TorroisBr/Simulation/actions/runs/49718082449) was in progress in the City report. Independent source review is pending. City 2 domain/codec remains 25/25.
-- Chronicle source review found an incompatible capture signature affecting 19 existing calls and a false return that can expose populated History. Core must preserve or migrate callers and assign the output only after both captures agree. Focused unresolved-reference coverage is requested. The standalone .NET 9 probe passed. Full test project and .NET 10 Host remain unverified.
+- City 1 [run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed 48/48, locked restore, Release build, TRX reconciliation and self-contained Windows publish. Native interaction remains outstanding.
+- City 2 persistence [run 49907205848](https://github.com/TorroisBr/Simulation/actions/runs/49907205848) passed 17/17, locked restore, Release build and TRX reconciliation. The correction captures and validates the disk baseline at Save admission, then rechecks at commit. A regression rejects the earlier Save after a later one completes. Architecture review of this successor remains pending. Native Studio integration remains separate.
+- Chronicle correction `8c79854` received Architecture source PASS. The existing reader signature is preserved and rejected captures leave the output null. Core reports a full test project build with one existing warning and three focused tests passed. Real .NET 10 Host execution remains blocked on the approved SDK and runtime pack route.
 - Atlas [run 49696439100](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) passed 17/17, locked and audited restores, Release build, TRX reconciliation, eight asset checks and equality of 284 output files. The earlier inventory failure remains recorded. Production Host/Atlas pairing remains unverified.
 - CW-2 Lab [run 49438201927](https://github.com/TorroisBr/Simulation/actions/runs/49438201927) remains PASS. Dungeon [run 49640482896](https://github.com/TorroisBr/Simulation/actions/runs/49640482896) passed 101/101. Its local native bundle is ready for manual acceptance.
 
