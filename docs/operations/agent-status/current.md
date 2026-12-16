@@ -1,16 +1,22 @@
 # Orchestrate Simulation / Core — current status
 
 **Updated:** 2026-12-16
-**Assignment:** Real .NET 10 Lab Host qualification for the accepted Chronicle candidate.
-**Status:** Architecture General V2 correction source review **PASS**. The accepted local candidate is preserved. Real Host qualification is **BLOCKED / NOT_RUN**.
+**Assignment:** Coordinate Chronicle Host qualification and the separate CW-3 producer payload handoff.
+**Status:** Chronicle source review **PASS**. Candidate and completed focused evidence remain frozen. Real .NET 10 Lab Host qualification and CW-3 production pairing remain **UNVERIFIED**.
 
-## Chronicle Host qualification dependency
+## Chronicle execution handoff
 
-- Accepted local candidate `8c7985425f66b5b94a692b8e0332e636520adda0`, tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`, on `codex/core/chronicle-retained-escape-20261215`. Source remains local-only.
-- The Host's own `global.json` requires SDK **10.0.404**, roll-forward disabled. Running `dotnet --version` in that directory rejected SDK resolution. The installed SDK inventory contains only 9.0.315. The installed .NET 10 runtime is 10.0.5, while the self-contained Host project pins win-x64 runtime 10.0.15; its runtime and local NuGet runtime pack were absent.
-- The existing approved hosted Windows development route binds an exact public source snapshot and workflow, with locked restore and read-only permissions. The accepted Chronicle candidate has no approved public source snapshot or disclosure classification. The CW-2 r10 workflow is bound to its own source and cannot qualify this candidate. Product source was kept local.
-- Required next dependency is an authorized environment with SDK 10.0.404 and access to the pinned win-x64 runtime pack for locked restore, or an approved candidate-bound development execution route with source disclosure classification. Build, real `chronicle-escape` Host execution and output verification remain unrun.
-- Prior .NET 9 build and three focused .NET 8 tests remain the accepted evidence. They were not repeated. No CW-2, CW-3, Atlas, Unity or production qualification was run.
+- Accepted local candidate `8c7985425f66b5b94a692b8e0332e636520adda0`, tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`, branch `codex/core/chronicle-retained-escape-20261215`. No candidate changes or product-source publication.
+- Infrastructure is requested to confirm custody of SDK 10.0.404 and access to the pinned win-x64 10.0.15 runtime pack, or identify an approved candidate-bound development route and its source-disclosure disposition. Local SDK inventory remains 9.0.315 only.
+- Release is requested to assign the applicable executor and protected evidence route once available. The real Host's `chronicle-escape <private-scratch-parent>` must verify two matching directed runs, the retained EventId and recorded actor/Location/day/sequence, the completed zero-row control, and unavailable coverage without rows. Retain actual output and exit status under the authorized evidence route.
+- No applicable route is established yet. The existing CW-2 public snapshot is bound to its own source. Real Host execution remains **NOT_RUN**. The completed .NET 9 build and three focused .NET 8 tests remain valid and were not repeated.
+
+## Separate CW-3 payload handoff to Atlas and Release
+
+- The Core producer remains local-only with owner-reported source review and focused in-process PASS. The private owner record binds its exact identity. The accepted Chronicle candidate is independent.
+- Atlas reports the consumer selects `serve-daily-stdio-v1 --observation-profile atlas.daily-map-stock-population/v1` and requires the pinned Host executable. Its standalone 17/17 result does not establish a paired production run.
+- Release is requested to identify the candidate-bound physical Host payload, producer/consumer identities and receipts, executor and protected evidence route. Atlas can then verify the actual Start, Advance and Stop responses, same world/run/cut and City population witnesses, paused linked City return and legacy behavior.
+- Production Host response-body conformance and paired Atlas consumption remain **UNVERIFIED**. No production launch or unrelated qualification occurred.
 
 ## Completed CW-2 acceptance
 
