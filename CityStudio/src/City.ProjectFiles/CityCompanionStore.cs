@@ -80,14 +80,13 @@ public sealed class CityCompanionStore : IDisposable
 
     private string RecoveryPrefix => "." + companionLeaf + ".city2-recovery-";
 
-    public CityCompanionSaveOutcome Save(CitySaveRevision capture)
+    public CityCompanionSaveOutcome Save(CitySaveRevision capture) => Save(capture, CityAuthoringCodec.TryEncode);
+
+    internal CityCompanionSaveOutcome Save(CitySaveRevision capture, Func<AuthoringSnapshot?, CityAuthoringCodecResult> encode)
     {
-        var encoded = CityAuthoringCodec.TryEncode(capture.Snapshot);
-        if (!encoded.Succeeded || encoded.Bytes is not { } bytes)
-            return CityCompanionSaveOutcome.Rejected;
 
         Stamp? capturedBaseline;
-        SafeFileHandle staged;
+
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
@@ -99,12 +98,21 @@ public sealed class CityCompanionStore : IDisposable
             capturedBaseline = baseline;
             try
             {
-                staged = directory.Open(".city2-stage-" + Guid.NewGuid().ToString("N"),
-                    Read | Write | Delete, ShareRead, create: true)!;
+                using var current = directory.Open(companionLeaf, Read, ShareRead);
+                if (current is null ? capturedBaseline is not null : ReadStamp(current) != capturedBaseline)
+                    return CityCompanionSaveOutcome.Rejected;
             }
             catch (IOException error) { LastError = error; return CityCompanionSaveOutcome.Rejected; }
         }
-
+        var encoded = encode(capture.Snapshot);
+        if (!encoded.Succeeded || encoded.Bytes is not { } bytes) return CityCompanionSaveOutcome.Rejected;
+        SafeFileHandle staged;
+        lock (gate)
+        {
+            if (disposed || baseline != capturedBaseline || recoveryRequired) return CityCompanionSaveOutcome.Rejected;
+            try { staged = directory.Open(".city2-stage-" + Guid.NewGuid().ToString("N"), Read | Write | Delete, ShareRead, create: true)!; }
+            catch (IOException error) { LastError = error; return CityCompanionSaveOutcome.Rejected; }
+        }
         using (staged)
         {
             var preserveStage = false;

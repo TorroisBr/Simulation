@@ -33,6 +33,32 @@ public sealed class CityCompanionStoreTests
     }
 
     [Test]
+    public async Task Earlier_save_cannot_overwrite_a_later_completed_save()
+    {
+        using var scratch = new ScratchCity();
+        using var store = new CityCompanionStore(scratch.BasePath);
+        var first = CityAuthoringCodec.TryCreateEmpty(store.Base, AuthoringDocumentId.FromGuid(Guid.NewGuid())).Snapshot!;
+        var second = CityAuthoringCommands.SetBuildingDetails(store.Base, first, store.Base.Buildings[0].Id, "Bakery", null).Snapshot!;
+        using var admitted = new ManualResetEventSlim();
+        using var resume = new ManualResetEventSlim();
+        var earlier = Task.Run(() => store.Save(new CitySaveRevision(store.SessionId, first), snapshot =>
+        {
+            admitted.Set();
+            if (!resume.Wait(TimeSpan.FromSeconds(30))) throw new TimeoutException();
+            return CityAuthoringCodec.TryEncode(snapshot);
+        }));
+        try
+        {
+            Assert.That(admitted.Wait(TimeSpan.FromSeconds(30)), Is.True);
+            Assert.That(store.Save(new CitySaveRevision(store.SessionId, second)), Is.EqualTo(CityCompanionSaveOutcome.Saved));
+        }
+        finally { resume.Set(); }
+        Assert.That(await earlier, Is.EqualTo(CityCompanionSaveOutcome.Rejected));
+        Assert.That(store.PersistedRevision, Is.SameAs(second));
+        Assert.That(File.ReadAllBytes(scratch.CompanionPath), Is.EqualTo(CityAuthoringCodec.TryEncode(second).Bytes));
+    }
+
+    [Test]
     public void Unexpected_destination_remains_untouched()
     {
         using var scratch = new ScratchCity();
