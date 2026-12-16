@@ -1,18 +1,16 @@
 # Orchestrate Simulation / Core — current status
 
 **Updated:** 2026-12-16
-**Assignment:** Correct the two Architecture General V2 Chronicle findings.
-**Status:** Corrected local candidate ready for independent review. The pinned .NET 10 Host remains unqualified. CW-2 and CW-3 qualification boundaries are unchanged.
+**Assignment:** Real .NET 10 Lab Host qualification for the accepted Chronicle candidate.
+**Status:** Architecture General V2 correction source review **PASS**. The accepted local candidate is preserved. Real Host qualification is **BLOCKED / NOT_RUN**.
 
-## Chronicle correction — Architecture General V2 review requested
+## Chronicle Host qualification dependency
 
-- Approved parent: `6a4ec56d8baeb7b90ae71d951fa05980d23b4226`.
-- Corrected local candidate: `8c7985425f66b5b94a692b8e0332e636520adda0`, tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`. Parent `9b88cfb626de0d43eb244e1d92a6123343bbed00`.
-- Branch `codex/core/chronicle-retained-escape-20261215`; worktree `E:\GitHub\GeneralSimulation\MainSimulation\.worktrees\core-chronicle-retained-escape-20261215`. Product source remains local-only.
-- Restored the original eight-argument `TryCapture` entry point and three-argument observation-run constructor. The Chronicle repeat reader assigns its output only after the guarded capture and equality checks succeed. Rejected reads return null.
-- Added a regression through the guarded reader for unresolved actor, Location and decision IDs, absent decision identity, no map action, changed History rejection with null output, and an unavailable completed boundary.
-- Validation: .NET SDK 9.0.315, Release build of the full Core test project succeeded with one pre-existing CS0649 warning. Single-node MSBuild (`-m:1 -p:BuildInParallel=false`) was required after parallel build failures. Restore used static graph evaluation and the local package cache. Three focused .NET 8 tests passed, zero failed or skipped, covering Chronicle repetition/control, guarded rejection/unresolved references, and the existing adjacent-cut observation test. `git diff --check` passed.
-- Architecture General V2 is requested to review the exact local successor and both findings. The .NET 10 Host and real Host output remain **UNVERIFIED**. No unrelated qualification was repeated.
+- Accepted local candidate `8c7985425f66b5b94a692b8e0332e636520adda0`, tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`, on `codex/core/chronicle-retained-escape-20261215`. Source remains local-only.
+- The Host's own `global.json` requires SDK **10.0.404**, roll-forward disabled. Running `dotnet --version` in that directory rejected SDK resolution. The installed SDK inventory contains only 9.0.315. The installed .NET 10 runtime is 10.0.5, while the self-contained Host project pins win-x64 runtime 10.0.15; its runtime and local NuGet runtime pack were absent.
+- The existing approved hosted Windows development route binds an exact public source snapshot and workflow, with locked restore and read-only permissions. The accepted Chronicle candidate has no approved public source snapshot or disclosure classification. The CW-2 r10 workflow is bound to its own source and cannot qualify this candidate. Product source was kept local.
+- Required next dependency is an authorized environment with SDK 10.0.404 and access to the pinned win-x64 runtime pack for locked restore, or an approved candidate-bound development execution route with source disclosure classification. Build, real `chronicle-escape` Host execution and output verification remain unrun.
+- Prior .NET 9 build and three focused .NET 8 tests remain the accepted evidence. They were not repeated. No CW-2, CW-3, Atlas, Unity or production qualification was run.
 
 ## Completed CW-2 acceptance
 
