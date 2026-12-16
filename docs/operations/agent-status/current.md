@@ -36,3 +36,14 @@ Recipient execution for the six submitted recovery messages remains unverified.
 | `SIM-20261216-028-M01` | Architecture General V2 | SUBMITTED |
 
 Delivery receipts confirm submission. Recipient processing and review outcomes remain unconfirmed. The messaging interface has no speed setting.
+
+
+## Batch SIM-20261216-029
+
+| Message ID | Recipient | Disposition |
+| --- | --- | --- |
+| `SIM-20261216-029-M01` | Orchestrate Simulation V2 | SUBMITTED |
+| `SIM-20261216-029-M02` | Simulation UI Orchestrator | SUBMITTED |
+| `SIM-20261216-029-M03` | Simulation Release Orchestrator | SUBMITTED |
+
+Recipient results remain unconfirmed. Current model and reasoning settings were preserved.
