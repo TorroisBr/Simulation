@@ -107,8 +107,9 @@ internal sealed class CityNtfsDirectory : IDisposable
         BitConverter.GetBytes(name.Length).CopyTo(buffer, lengthOffset);
         name.CopyTo(buffer, nameOffset);
         // ReplaceIfExists is false in the zeroed header.
-        if (!SetFileInformationByHandle(file, 3, buffer, (uint)buffer.Length))
-            throw Error();
+        var status = NtSetInformationFile(file, out _, buffer, (uint)buffer.Length, 10);
+        if (status < 0)
+            throw new IOException("The City rename failed.", new Win32Exception((int)RtlNtStatusToDosError(status)));
         GC.KeepAlive(handle);
     }
 
@@ -191,6 +192,8 @@ internal sealed class CityNtfsDirectory : IDisposable
     private static extern int NtCreateFile(out SafeFileHandle file, uint access, ref ObjectAttributes attributes,
         out IoStatus ioStatus, IntPtr allocationSize, uint fileAttributes, uint share, uint disposition, uint options,
         IntPtr eaBuffer, uint eaLength);
+    [DllImport("ntdll.dll")]
+    private static extern int NtSetInformationFile(SafeFileHandle file, out IoStatus status, byte[] information, uint length, int informationClass);
     [DllImport("ntdll.dll")]
     private static extern uint RtlNtStatusToDosError(int status);
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode, ExactSpelling = true)]
