@@ -25,3 +25,14 @@
 - Production Host/Atlas pairing remains UNVERIFIED; this CI result does not establish it.
 
 Recipient execution for the six submitted recovery messages remains unverified.
+
+## Batches SIM-20261216-026 through 028
+
+| Message ID | Recipient | Disposition |
+| --- | --- | --- |
+| `SIM-20261216-026-M01` | Orchestrate Simulation V2 | SUBMITTED |
+| `SIM-20261216-027-M01` | Orchestrate Simulation V2 | SUBMITTED |
+| `SIM-20261216-027-M02` | Architecture General V2 | SUBMITTED |
+| `SIM-20261216-028-M01` | Architecture General V2 | SUBMITTED |
+
+Delivery receipts confirm submission. Recipient processing and review outcomes remain unconfirmed. The messaging interface has no speed setting.
