@@ -4,11 +4,11 @@
 
 ## City Studio 2 persistence
 
-Release and the product owner authorized the implementation. Source candidate `f2d3740c43fc7c5b3c419bfad95f76eb4f9fe1b6`, tree `3479eba3cb013afc71c45f0254413e42f0fe17bc`, is on `codex/city/studio-2-persistence-20261215`. It descends from validated domain/codec source `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91` and implements approved design `5ff93e2f36a148750c54da8f078389559614738a`.
+Release and the product owner authorized the implementation. Source candidate `28b74dfc066d1b98954e7db3270c4f8a6e0b42d5`, tree `3479eba3cb013afc71c45f0254413e42f0fe17bc`, is on `codex/city/studio-2-persistence-20261215`. It descends from validated domain/codec source `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91` and implements approved design `5ff93e2f36a148750c54da8f078389559614738a`.
 
 The five-file diff adds a handle-relative NTFS companion store, staged and verified no-overwrite saves, explicit recovery into an absent destination, and tests for first and second Save, conflicts, recovery, and revision identity. City v1 codec, geometry and Studio sources are unchanged. Local diff checks passed. Independent review was requested through Release and remains pending.
 
-[Focused hosted development run](https://github.com/TorroisBr/Simulation/actions/runs/49718082449) is in progress at this checkpoint. It binds workflow `414d65adf1f745ab7537c694d49fe6168ad995b2` to the exact candidate and selects persistence, revision and City v1 generation tests. The baseline's prior domain/codec result remains [25/25](https://github.com/TorroisBr/Simulation/actions/runs/49370986486).
+[Run 49718082449](https://github.com/TorroisBr/Simulation/actions/runs/49718082449) passed locked restore and Release build. Tests failed 2 of 16 cases, with 14 passed and none skipped. First/second Save and interrupted recovery returned failure outcomes. The diagnostic successor exposes the caught filesystem error to the focused assertion. [Diagnostic run 49902157035](https://github.com/TorroisBr/Simulation/actions/runs/49902157035) is in progress, using workflow `57d31212556f4aaad42774944c0dd2ba1df63ad1`.
 
 ## City Studio 1 qualification
 
