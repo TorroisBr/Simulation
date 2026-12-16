@@ -1,4 +1,5 @@
 using Avalonia.Headless.NUnit;
+using Avalonia.Threading;
 using City.Core;
 using City.ProjectFiles;
 using City.Studio;
@@ -400,6 +401,7 @@ public sealed class CityStudioHeadlessTests
         Assert.That(window.InspectorText, Does.Not.Contain($"Stable ID: {building.Id}"));
 
         window.SearchInput.Text = building.Id;
+        Dispatcher.UIThread.RunJobs();
         Assert.That(window.PinnedSelectionList.IsVisible, Is.False);
         Assert.That(window.ElementsList.ItemsSource!.Cast<CitySelectionItem>().Count(item => item.Id == building.Id), Is.EqualTo(1));
         Assert.That(window.ElementsList.SelectedItem, Is.Null);
