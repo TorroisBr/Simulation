@@ -199,6 +199,7 @@ public sealed class CityCompanionStore : IDisposable
         }
         catch (IOException error) when (movedOld || published)
         {
+            LastError = error;
             return RequireRecovery();
         }
     }
