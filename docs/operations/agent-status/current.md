@@ -1,9 +1,17 @@
 # Atlas Orchestrator — current status
 
 **Agent/role:** Atlas Orchestrator  
-**Updated:** 2026-12-16 01:55 UTC
-**Assignment:** CW-5 hosted population consumer qualification
-**Status:** The diagnostic hosted rerun passed the complete focused CW-5 qualification. All 17 tests passed, restored assets remained unchanged, and the before/after output inventories matched. Production Host/Atlas pairing remains **UNVERIFIED**.
+**Updated:** 2026-12-16
+**Assignment:** CW-3/CW-5 production pairing, SIM-20261216-031-M03
+**Status:** Standalone CW-5 qualification passed. Production pairing remains **UNVERIFIED** pending candidate-bound artifacts and an approved execution route.
+
+## Production pairing handoff
+
+- Verified source identities locally. Core producer `e00b7146a2a158a2a55a4a061f73e14181d78755` / tree `a6194b13e7fbd8f09d3db9f4231299afb0223231` and Atlas consumer `a19825e4a36e75ffd768a480afd8dde910453878` / tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05` remain the requested pair. Core source PASS is owner reported.
+- The Atlas source selects `serve-daily-stdio-v1 --observation-profile atlas.daily-map-stock-population/v1` and checks the pinned Host executable before launch. The legacy profile retains the bare verb.
+- Reuse the successful [focused run](https://github.com/TorroisBr/Simulation/actions/runs/49696439100). It passed 17/17 with unchanged restored assets and all 284 output files matching.
+- The reviewed City-first publication tool pins Core 6a4 and Atlas dd182. It cannot attest the requested population pair. The existing records do not establish a candidate-bound physical Host/Atlas package, matching receipts, or an approved executor and protected run evidence route.
+- Release must assign the applicable publication and verification route and execution authority. The pairing should capture real Start, Advance and Stop responses, verify same world/run/cut and City population witnesses, and confirm paused linked City return and legacy behavior. No production launch occurred.
 
 ## Hosted CW-5 diagnostic rerun — 2026-12-16 01:55 UTC
 
