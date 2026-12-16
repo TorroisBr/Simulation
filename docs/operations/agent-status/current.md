@@ -1,18 +1,19 @@
 # Atlas Orchestrator — current status
 
 **Agent/role:** Atlas Orchestrator  
-**Updated:** 2026-12-15 20:41 UTC
+**Updated:** 2026-12-16 01:55 UTC
 **Assignment:** CW-5 hosted population consumer qualification
-**Status:** The focused hosted test command passed 17/17. The workflow failed its post-test output-inventory gate, so overall qualification remains **FAILED**. Production Host/Atlas pairing remains **UNVERIFIED**.
+**Status:** The diagnostic hosted rerun passed the complete focused CW-5 qualification. All 17 tests passed, restored assets remained unchanged, and the before/after output inventories matched. Production Host/Atlas pairing remains **UNVERIFIED**.
 
-## Hosted CW-5 qualification — 2026-12-15 20:41 UTC
+## Hosted CW-5 diagnostic rerun — 2026-12-16 01:55 UTC
 
-- Source candidate `a19825e4a36e75ffd768a480afd8dde910453878` / tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05` retains Architecture Lab exact-tip static PASS. Snapshot `ded031374cea0e6c623037031a728ebcfe85aa0e` binds the reviewed 146 inputs and approved package correction.
-- Workflow `dc2355c1318d10559062a53e5aeacd18844c1dd7` / tree `c3badf875b6332415c73c601c1b55275054e54b6` received Infrastructure/Security and disclosure PASS. The dedicated `codex/ci/atlas-cw5-sdk404-20261215` branch was published without rewriting prior branches.
-- [Hosted run 49641459109](https://github.com/TorroisBr/Simulation/actions/runs/49641459109) selected SDK 10.0.404. Source binding, locked solution restore, audited Desktop restore (7 projects, 7 audited, 0 skipped), Release build and focused test each succeeded with native exit 0.
-- The original TRX contains 17 Passed results and 17 definitions mapped one-to-one, with no failed or skipped results. Its byte length and SHA-256 match the retained summary. These observations qualify the test command only.
-- The workflow failed at the post-test check with `No-build test invocation changed the test-output inventory.` The artifact retains the before inventory and lacks the after inventory, so the changed entries cannot be identified from the retained record. Preserve the failed run and original artifact.
-- No retry was started. Release has been notified for disposition of the inventory discrepancy. Production Host payload identity and paired interoperability remain separate and UNVERIFIED. No product promotion or commercial publication occurred.
+- Source candidate `a19825e4a36e75ffd768a480afd8dde910453878` / tree `358e4d8eb34a0754173e22ca39c9c15775a2ff05` retains Architecture Lab exact-tip source PASS. The public snapshot binds the approved 146 inputs and dependency correction.
+- The diagnostic-only workflow successor `82875a6ad62a30257b968869a4404f9740190517` / tree `734603de407f5d467176eb60f3c6792043194542` received Infrastructure/Security and disclosure PASS and was published on its dedicated CI branch. It captures both complete output inventories and exact path-level differences, verifies restored assets independently, and retains the strict equality gate.
+- [Hosted run 49696439100](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) selected SDK 10.0.404. Locked solution restore, audited Desktop restore (7 projects, 7 audited, 0 skipped), Release build, and focused test all exited 0.
+- The original TRX reconciles to 17 test definitions and 17 result rows, all Passed, with zero failed or not-executed cases. Its summary matches the original report bytes. All eight restored assets match their pre-test identities.
+- The before and after output inventories each contain 284 files. The retained diff has zero additions, removals, or changes, so the exact output identity gate passed and the hosted CW-5 qualification succeeded.
+- Earlier run 49641459109 is preserved as failed. Its artifact omitted the after-inventory, so the specific earlier mismatch remains unknown. This rerun does not establish the cause of that historical discrepancy.
+- No additional attempt was made. Production Host payload identity and real Host/Atlas pairing remain **UNVERIFIED**. No product promotion or commercial publication occurred.
 
 ## Earlier hosted execution and candidate history
 
