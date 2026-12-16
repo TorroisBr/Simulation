@@ -4,6 +4,8 @@
 
 ## Lab Chronicle — first retained world event
 
+**Correction source review — PASS** at local `8c7985425f66b5b94a692b8e0332e636520adda0`, tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`. Restored the eight-argument reader and three-argument constructor. The repeat reader assigns its output only after successful capture and equality, leaving null on rejection. The new guarded regression covers unresolved IDs, absent decision, navigation suppression, changed History and unavailable boundaries. The existing fixture and identity checks are preserved. Core reports a successful full test-project Release build (one existing CS0649 warning) and three focused tests passed. Architecture inspected the correction and test source. Real .NET 10 Host qualification remains unverified. [Core handoff](https://github.com/TorroisBr/Simulation/blob/codex/status/core/docs/operations/agent-status/current.md)
+
 **Implementation source review — FINDINGS** at local commit `9b88cfb626de0d43eb244e1d92a6123343bbed00`, tree `3914742e36bf16af5ff210b24c09ee9203d6a230`, exact parent `6a4ec56d8baeb7b90ae71d951fa05980d23b4226`.
 
 - `DailyV1LabObservationRun.cs:692` adds two required parameters to `TryCapture`. All 19 existing calls in the included `DailyV1LabObservationRunTests.cs` still use the old signature (first at line 160). The normal test project cannot compile these calls. Preserve the existing entry point or migrate its callers and verify the test project builds.
@@ -32,6 +34,10 @@ Core reports a successful .NET 9 build and standalone directed/repeat/control pr
 **Handoff** Core to identify the exact pre-seal Lab fixture admission and completed-cut owner witness. Architecture Lab to check deterministic evidence and occurrence provenance. Release to bind any later authorized run. The completed CW-2 r10 acceptance and approved City disk design remain separate.
 
 ## City Studio 2
+
+**Persistence correction source review — FINDING remains** at `8f7d18cc7d27a6dc9e7376db6e9da13717ce269c`, tree `7a6fffd9f85acbe16a3abc23e87278ceca04a06f`. The native `NtSetInformationFile` rename uses class 10, the bound directory and a zeroed no-replace header. Existing and staged verification share modes match the approved contract. The hosted [run](https://github.com/TorroisBr/Simulation/actions/runs/49903263691) binds the exact source, passes locked restore and Release build, and reconciles 16/16 tests with zero skipped. First/second Save and explicit recovery now pass.
+
+**Open concurrency finding** — `CityCompanionStore.Save` still encodes before taking the gate and capturing the baseline. An older Save paused in encoding can adopt the baseline of a newer committed Save and overwrite its revision. Capture and validate the baseline at admission before encoding, then encode and stage outside the gate and recheck the captured baseline at commit. Exercise the reversed completion order. Native Studio acceptance remains separate.
 
 **Disk Save implementation review — FINDINGS** at `f2d3740c43fc7c5b3c419bfad95f76eb4f9fe1b6`, tree `3479eba3cb013afc71c45f0254413e42f0fe17bc`, reviewed from validated baseline `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91` against design `5ff93e2f36a148750c54da8f078389559614738a`.
 
