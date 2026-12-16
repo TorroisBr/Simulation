@@ -15,7 +15,8 @@ public sealed class CityCompanionStoreTests
         using (var store = new CityCompanionStore(scratch.BasePath))
         {
             var first = CityAuthoringCodec.TryCreateEmpty(store.Base, AuthoringDocumentId.FromGuid(Guid.NewGuid())).Snapshot!;
-            Assert.That(store.Save(new CitySaveRevision(store.SessionId, first)), Is.EqualTo(CityCompanionSaveOutcome.Saved));
+            var firstResult = store.Save(new CitySaveRevision(store.SessionId, first));
+            Assert.That(firstResult, Is.EqualTo(CityCompanionSaveOutcome.Saved), store.LastError?.ToString());
             var building = store.Base.Buildings[0];
             var second = CityAuthoringCommands.SetBuildingDetails(store.Base, first, building.Id, "Bakery", null).Snapshot!;
             expected = CityAuthoringCodec.TryEncode(second).Bytes!;

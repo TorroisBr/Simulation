@@ -26,6 +26,8 @@ public sealed class CityCompanionStore : IDisposable
     private bool blocked;
     private bool recoveryRequired;
 
+    internal Exception? LastError { get; private set; }
+
     private readonly record struct Stamp(FileIdentity Identity, string Digest);
 
     public Guid SessionId { get; } = Guid.NewGuid();
@@ -100,7 +102,7 @@ public sealed class CityCompanionStore : IDisposable
                 staged = directory.Open(".city2-stage-" + Guid.NewGuid().ToString("N"),
                     Read | Write | Delete, ShareRead, create: true)!;
             }
-            catch (IOException) { return CityCompanionSaveOutcome.Rejected; }
+            catch (IOException error) { LastError = error; return CityCompanionSaveOutcome.Rejected; }
         }
 
         using (staged)
@@ -120,7 +122,7 @@ public sealed class CityCompanionStore : IDisposable
                     return result;
                 }
             }
-            catch (IOException) { return CityCompanionSaveOutcome.Rejected; }
+            catch (IOException error) { LastError = error; return CityCompanionSaveOutcome.Rejected; }
             finally
             {
                 if (!preserveStage)
@@ -195,7 +197,7 @@ public sealed class CityCompanionStore : IDisposable
             }
             return CityCompanionSaveOutcome.Saved;
         }
-        catch (IOException) when (movedOld || published)
+        catch (IOException error) when (movedOld || published)
         {
             return RequireRecovery();
         }
@@ -234,7 +236,7 @@ public sealed class CityCompanionStore : IDisposable
                 recoveryRequired = false;
                 return CityCompanionSaveOutcome.Saved;
             }
-            catch (IOException) { return CityCompanionSaveOutcome.RecoveryRequired; }
+            catch (IOException error) { LastError = error; return CityCompanionSaveOutcome.RecoveryRequired; }
         }
     }
 
