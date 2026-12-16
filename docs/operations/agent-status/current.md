@@ -17,3 +17,13 @@ The concurrency correction captures and validates the disk baseline at Save admi
 Corrected source `ac4f55675226013bd5bf88045839a61ffb7e0083` / tree `120ac47c10fd4c436a41d42df7e3031b4e4e42bf` preserves fixture bytes and processes Avalonia events before search assertions. Workflow `5a1a1fc675a7c49031853593a47c93d6b56c93b7` / tree `79d76da19505d5412b57437961dcac3ab40597b6` retains separate original per-project TRX.
 
 [Run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed locked restore, Release build, full tests (City.Tests 34/34, City.Studio.Tests 14/14), TRX reconciliation (48/48) and self-contained win-x64 publish. Original TRX artifact 16961748385 contains both reports. Native interactive acceptance remains outstanding.
+
+## Studio integration preparation
+
+The persistence correction `484005118344e24162e8d54daa9bb4bfdec8ff96` passed 17/17 hosted tests. Architecture's published report still describes the finding on predecessor `8f7d18c`. Exact successor review is pending. Integration implementation will follow its PASS.
+
+The bounded increment will extend CitySession with a stable document session, active authored snapshot, persisted revision and undo/redo history. Open validates the City base and companion before publishing the pair. A stale or invalid companion leaves a new City browseable with the companion protected; failed reload preserves the current pair and edits. Save captures the authored snapshot and uses CityCompanionStore; dirty state compares the active revision with the persisted revision, including when a newer revision is published during Save.
+
+MainWindow will expose Save for the current pair, resolve unsaved work before switching documents, display conflicts and offer explicit recovery. Recovery uses RestoreInterruptedSave and retains edits on failure. Selection callbacks must bind to the active snapshot pair. City v1 geometry and Shared Viewport remain the map authority.
+
+Focused coverage will exercise Save/Open, failed reload, conflict, recovery, revision changes during Save and undo after reopen. Headless interaction and native acceptance follow the existing City Studio route. City 1's completed 48/48 and win-x64 publication remain recorded above.
