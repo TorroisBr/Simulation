@@ -1,8 +1,20 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-15 20:32 UTC
-**Assignment:** CW-3 production interoperability coordination and bounded Chronicle implementation-contract review.
-**Status:** CW-2 r10 remains accepted. CW-3 producer-only evidence is separate from unverified production Host and paired Atlas qualification. Chronicle contract received Architecture PASS with a Day-1 eligibility check required before implementation acceptance. No implementation or execution claimed.
+**Updated:** 2026-12-16
+**Assignment:** Bounded Chronicle implementation and independent review handoff.
+**Status:** Chronicle candidate committed locally for Architecture General V2 review. The .NET 10 Host remains unqualified. CW-2 r10 remains accepted and CW-3 producer evidence remains separate from production Host and paired Atlas qualification.
+
+## Chronicle candidate — Architecture General V2 review requested
+
+- Approved parent: `6a4ec56d8baeb7b90ae71d951fa05980d23b4226`.
+- Local candidate: `9b88cfb626de0d43eb244e1d92a6123343bbed00`, tree `3914742e36bf16af5ff210b24c09ee9203d6a230`.
+- Branch: `codex/core/chronicle-retained-escape-20261215`.
+- Worktree: `E:\GitHub\GeneralSimulation\MainSimulation\.worktrees\core-chronicle-retained-escape-20261215`.
+- The candidate and product source remain local-only. Review the exact commit in the shared local clone using `git show 9b88cfb626de0d43eb244e1d92a6123343bbed00`.
+- Implementation admits the private typed fixture before owner-graph publication, checks eligibility immediately before the Day-1 forced turn, and captures detached retained History with EventStore identity corroboration inside the completed-cut guard. The matched control uses a pending Day-2 directive to satisfy the existing arrested-actor admission contract. Its completed Day-1 cut contains zero retained escapes.
+- Evidence: Core Release build with SDK 9.0.315 passed with zero warnings/errors. A focused standalone .NET 9 probe exercised the normal selected Core daily operation in two directed runs and one control, including repeated History reads and justice outcome checks. It passed with one matching event `event-000001`, actor `npc-000001`, location `location-000002`, Day 1, record sequence 1, and zero control rows. `git diff --check` passed. A persistent focused NUnit test is included; the full test-project route was not run.
+- The opt-in Lab command was compile-checked against .NET 9 with host stubs. The pinned .NET 10 Host, its real scratch ownership route and end-to-end Lab output remain **UNVERIFIED** because SDK 10 is unavailable. No production Host, Atlas, Unity, or CW-2/CW-3 qualification was rerun.
+- Architecture General V2 is requested to independently review the exact local candidate against the approved Chronicle contract, including pre-turn eligibility, fixture admission, same-cut History and occurrence identity, deterministic repetition, coverage and default NoSave isolation. Review disposition and .NET 10 qualification remain open.
 
 ## Completed CW-2 acceptance
 
@@ -18,7 +30,7 @@
 - Core owner reports producer source review PASS and a focused in-process producer test PASS; those outcomes were not rerun or independently revalidated in this checkpoint. Keep the opt-in population profile separate from the unchanged legacy daily-map-stock/v1 profile.
 - Production .NET 10 Host response-body conformance and paired Atlas population consumption remain **UNVERIFIED**. The current Atlas CW-5 race candidate does not establish population consumer build/tests or production pairing. Keep producer, Host payload, and Atlas consumer identities separate in the approved private handoff.
 
-## Chronicle first retained event — contract reviewed
+## Chronicle first retained event — prior design review
 
 - Architecture status PA-CHRONICLE-20261214 identifies two Lab-only gaps: pre-genesis admission of the canonical arrested-sentence/directive fixture, and same-cut capture of retained History.
 - The existing Core forced-escape test exercises canonical warrant/sentence setup and ForceOutcome/EscapePrison before daily-operation admission, then asserts the EventStore event and event-ID census change. It does not assert the HistoryStore retained row. Its setup is after composition and runtime-operation inventory sealing, so it does not establish a pre-genesis seed path.
