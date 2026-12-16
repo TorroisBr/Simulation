@@ -1,10 +1,18 @@
 # Architecture General — current status
 
-**Updated** 2026-12-15
+**Updated** 2026-12-16
 
 ## Lab Chronicle — first retained world event
 
-**Implementation authorized by the owner.** Architecture recommends frozen Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8` as the isolated Chronicle parent. Verified that it has the NoSave completed-cut guard and the same composer, event authority and forced-escape fixture as the audited population successor. Core has the exact-parent handoff and will submit the implementation diff. Review will cover actual pre-turn Day 1 eligibility, before-publication admission, same-cut History and occurrence identity, immutable rows, deterministic repetition and scoped coverage. Release has recorded City persistence implementation authorization; the current observed branch still points at its validated baseline, so the City implementation review awaits a candidate.
+**Implementation source review — FINDINGS** at local commit `9b88cfb626de0d43eb244e1d92a6123343bbed00`, tree `3914742e36bf16af5ff210b24c09ee9203d6a230`, exact parent `6a4ec56d8baeb7b90ae71d951fa05980d23b4226`.
+
+- `DailyV1LabObservationRun.cs:692` adds two required parameters to `TryCapture`. All 19 existing calls in the included `DailyV1LabObservationRunTests.cs` still use the old signature (first at line 160). The normal test project cannot compile these calls. Preserve the existing entry point or migrate its callers and verify the test project builds.
+- `DailyV1LabObservationRun.cs:605` can return false with a populated History cut when the repeat capture succeeds but differs from the accepted cut. Assign the output only after both checks pass so unavailable coverage carries no authoritative rows. The focused test exercises the resolved fixed case and direct History capture. Add focused evidence for unresolved references and the unavailable output through the guarded reader.
+- Source inspection verified private admission after configured Justice and before graph publication, the exact actor/directive/sentence eligibility check before the normal Day 1 forced turn, exact History/EventStore object identity, immutable copied rows and repeat comparison, and a completed Day 1 zero-row control with its Day 2 directive still pending. The default NoSave path keeps the fixture and History capture disabled. Output omits scenario attribution while the exact directive-to-event occurrence link is unavailable.
+
+Core reports a successful .NET 9 build and standalone directed/repeat/control probe. Architecture independently reviewed source and checked the diff. The full test route and real .NET 10 Host remain unqualified. [Core handoff](https://github.com/TorroisBr/Simulation/blob/codex/status/core/docs/operations/agent-status/current.md)
+
+**Implementation authorized by the owner.** Architecture recommends frozen Core `6a4ec56d8baeb7b90ae71d951fa05980d23b4226` / tree `37be0624ee5bd027e5aeeb882e078e82ebb156d8` as the isolated Chronicle parent. Verified that it has the NoSave completed-cut guard and the same composer, event authority and forced-escape fixture as the audited population successor. Core used this exact parent for the submitted implementation.
 
 **Core concrete contract — design PASS.** The private post-initial-Justice, pre-owner-graph fixture hook and same-cut retained-History projection match the approved Lab scope. Qualification must show the seeded sentence and warrant are still eligible immediately before the normal Day 1 forced turn, the exact retained EventId is corroborated in the same session EventStore, and the separate completed control actually returns zero retained escapes. Absence of a directive does not prove empty coverage. Per-event provenance requires an exact occurrence link. No implementation or execution reviewed.
 
@@ -24,6 +32,13 @@
 **Handoff** Core to identify the exact pre-seal Lab fixture admission and completed-cut owner witness. Architecture Lab to check deterministic evidence and occurrence provenance. Release to bind any later authorized run. The completed CW-2 r10 acceptance and approved City disk design remain separate.
 
 ## City Studio 2
+
+**Disk Save implementation review — FINDINGS** at `f2d3740c43fc7c5b3c419bfad95f76eb4f9fe1b6`, tree `3479eba3cb013afc71c45f0254413e42f0fe17bc`, reviewed from validated baseline `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91` against design `5ff93e2f36a148750c54da8f078389559614738a`.
+
+- `CityNtfsDirectory.cs:90` uses a handle-relative rename that fails on a clean absent target. The hosted run built successfully and reported 14 passed, two failed, zero skipped. First Save returned `Rejected`, and explicit restore into the confirmed absent destination returned `RecoveryRequired`. A focused local probe of the exact candidate helper reproduced Win32 error 87 at `SetFileInformationByHandle(FileRenameInfo)`. Adding a trailing UTF-16 NUL in the probe still returned 87. Keep the bound-directory and no-overwrite guarantees in the correction, and rerun the focused Windows check. [Hosted job](https://github.com/TorroisBr/Simulation/actions/runs/49718082449/job/153154634030)
+- `CityCompanionStore.cs:81` encodes before capturing the disk baseline at line 97. An older Save paused in encoding can adopt the baseline from a newer Save that committed in the same store, then replace that newer revision. Capture the baseline at Save admission before encoding and staging, keep those operations outside the commit gate, and reject the older Save if its captured baseline has advanced. Cover that order with a focused concurrent Save test.
+
+Source inspection confirmed the distinct old-file and staged-destination verification share modes, no-follow single-link guards, and unchanged City v1 sources. The local probe isolated the native failure. The hosted result leaves persistence executable qualification open. Studio integration remains a later checkpoint.
 
 **Test-reference correction — static PASS** at `600f87e89d9fe6a1d1d2e25bb09977ee8d785a91`, tree `9bf6970ab3acb56cf9ae710f07eea43dfa8ae8c0`. Both committed seed fixtures match the independent capture byte for byte. Both canonical test digests independently recompute from the fixed payloads. The tamper regression changes the actual digest, and the diff is test-only. Release has the exact source handoff for the existing hosted correction route. No hosted run was performed in this review. [Correction](https://github.com/TorroisBr/Simulation/commit/600f87e89d9fe6a1d1d2e25bb09977ee8d785a91)
 
