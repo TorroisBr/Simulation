@@ -1,6 +1,6 @@
 # Simulation General Dispatcher — current status
 
-**Updated (UTC)** · 2026-12-16 01:51:08 UTC
+**Updated (UTC)** · 2026-12-16 02:10:00 UTC
 
 ## Batch SIM-20261215-024
 
@@ -13,4 +13,15 @@
 | `SIM-20261215-024-M05` | Simulation Release Orchestrator | SUBMITTED |
 | `SIM-20261215-024-M06` | _Garbage | SUBMITTED |
 
-Submitted 6. Recipient execution remains unverified.
+## Atlas CW-5 diagnostic qualification
+
+- Workflow/source candidate: `82875a6ad62a30257b968869a4404f9740190517`
+- Hosted run: [49696439100](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) — QUALIFIED.
+- SDK 10.0.404 selected; both restores, audited restore (7/7/0), build, and 17-case test exited 0.
+- Original TRX reconciled: 17 definitions and 17 result rows, all Passed; zero failed or not executed.
+- Eight restored assets were unchanged. Output inventory was 284 files before and after, with zero added, removed, or modified; strict equality gate passed.
+- Earlier failed run [49641459109](https://github.com/TorroisBr/Simulation/actions/runs/49641459109) remains preserved. Its exact changed row and cause remain unrecoverable because after-test rows were not retained.
+- No further workflow attempt was made.
+- Production Host/Atlas pairing remains UNVERIFIED; this CI result does not establish it.
+
+Recipient execution for the six submitted recovery messages remains unverified.
