@@ -84,6 +84,8 @@ public sealed class CityCompanionStore : IDisposable
         if (!encoded.Succeeded || encoded.Bytes is not { } bytes)
             return CityCompanionSaveOutcome.Rejected;
 
+        Stamp? capturedBaseline;
+        SafeFileHandle staged;
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
@@ -92,12 +94,45 @@ public sealed class CityCompanionStore : IDisposable
                 (persisted is not null && persisted.AuthoringDocumentId != capture.Snapshot.AuthoringDocumentId))
                 return CityCompanionSaveOutcome.Rejected;
 
-            try { return Commit(capture.Snapshot, bytes); }
+            capturedBaseline = baseline;
+            try
+            {
+                staged = directory.Open(".city2-stage-" + Guid.NewGuid().ToString("N"),
+                    Read | Write | Delete, ShareRead, create: true)!;
+            }
             catch (IOException) { return CityCompanionSaveOutcome.Rejected; }
+        }
+
+        using (staged)
+        {
+            var preserveStage = false;
+            try
+            {
+                RandomAccess.Write(staged, bytes, 0);
+                RandomAccess.FlushToDisk(staged);
+                var expected = StampBytes(staged, bytes);
+                lock (gate)
+                {
+                    if (recoveryRequired) return CityCompanionSaveOutcome.RecoveryRequired;
+                    if (disposed || baseline != capturedBaseline) return CityCompanionSaveOutcome.Rejected;
+                    var result = Commit(capture.Snapshot, staged, expected);
+                    preserveStage = result != CityCompanionSaveOutcome.Rejected;
+                    return result;
+                }
+            }
+            catch (IOException) { return CityCompanionSaveOutcome.Rejected; }
+            finally
+            {
+                if (!preserveStage)
+                {
+                    try { Remove(staged); }
+                    catch (IOException) { /* A unique staged sibling has no authority over the companion. */ }
+                }
+            }
         }
     }
 
-    private CityCompanionSaveOutcome Commit(AuthoringSnapshot snapshot, byte[] bytes)
+    private CityCompanionSaveOutcome Commit(AuthoringSnapshot snapshot, SafeFileHandle staged, Stamp expected)
     {
         if (directory.FindRecovery(RecoveryPrefix).Count != 0)
         {
@@ -112,16 +147,12 @@ public sealed class CityCompanionStore : IDisposable
         if (old is null ? baseline is not null : ReadStamp(old) != baseline)
             return CityCompanionSaveOutcome.Rejected;
 
-        using var staged = directory.Open(".city2-stage-" + Guid.NewGuid().ToString("N"), Read | Write | Delete, ShareRead, create: true)!;
         var recoveryLeaf = RecoveryPrefix + Guid.NewGuid().ToString("N");
         var oldStamp = baseline;
         bool movedOld = false;
         bool published = false;
         try
         {
-            RandomAccess.Write(staged, bytes, 0);
-            RandomAccess.FlushToDisk(staged);
-            var expected = StampBytes(staged, bytes);
             directory.VerifyIdentity();
             if (old is not null)
             {
@@ -167,14 +198,6 @@ public sealed class CityCompanionStore : IDisposable
         catch (IOException) when (movedOld || published)
         {
             return RequireRecovery();
-        }
-        finally
-        {
-            if (!published && !recoveryRequired)
-            {
-                try { Remove(staged); }
-                catch (IOException) { /* A unique staged sibling has no authority over the companion. */ }
-            }
         }
     }
 
