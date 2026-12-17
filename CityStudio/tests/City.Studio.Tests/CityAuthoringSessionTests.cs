@@ -13,7 +13,7 @@ public sealed class CityAuthoringSessionTests
         using var scratch = new Scratch();
         using var session = new CitySession();
         Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
-        var initial = session.Authoring!;
+        var initial = session.AuthoringPublication!;
         var baseBytes = File.ReadAllBytes(scratch.Path);
         var building = session.Current!.Document.Buildings[0];
         var edited = session.Apply(initial, (city, snapshot) =>
@@ -26,7 +26,7 @@ public sealed class CityAuthoringSessionTests
         Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
         var reopened = session.Authoring!;
         Assert.That(reopened.BuildingDetails.Single().Name, Is.EqualTo("Bakery"));
-        var changed = session.Apply(reopened, (city, snapshot) =>
+        var changed = session.Apply(session.AuthoringPublication!, (city, snapshot) =>
             CityAuthoringCommands.SetBuildingDetails(city, snapshot, building.Id, "Bakery 2", null));
         Assert.That(changed.Succeeded, Is.True);
         session.UndoAuthoring();
@@ -35,6 +35,25 @@ public sealed class CityAuthoringSessionTests
         session.RedoAuthoring();
         Assert.That(session.IsDirty, Is.True);
         Assert.That(session.Apply(initial, (_, _) => throw new AssertionException("Stale action executed")).Succeeded, Is.False);
+    }
+
+    [Test]
+    public void Undo_and_redo_reject_callbacks_from_prior_publications()
+    {
+        using var scratch = new Scratch();
+        using var session = new CitySession();
+        Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
+        var a = session.AuthoringPublication!;
+        var building = session.Current!.Document.Buildings[0].Id;
+        Assert.That(session.Apply(a, (c, s) => CityAuthoringCommands.SetBuildingDetails(c, s, building, "Bakery", null)).Succeeded, Is.True);
+        var b = session.AuthoringPublication!;
+        session.UndoAuthoring();
+        Assert.That(session.Authoring, Is.SameAs(a.Snapshot));
+        Assert.That(session.AuthoringPublication, Is.Not.SameAs(a));
+        Assert.That(session.Apply(a, (_, _) => throw new AssertionException("Stale A executed")).Succeeded, Is.False);
+        session.RedoAuthoring();
+        Assert.That(session.Authoring, Is.SameAs(b.Snapshot));
+        Assert.That(session.Apply(b, (_, _) => throw new AssertionException("Stale B executed")).Succeeded, Is.False);
     }
 
     [Test]
@@ -50,11 +69,11 @@ public sealed class CityAuthoringSessionTests
         var membership = DistrictMembershipId.FromGuid(Guid.NewGuid());
         var establishment = EstablishmentId.FromGuid(Guid.NewGuid());
         var relation = OperatesAtId.FromGuid(Guid.NewGuid());
-        Assert.That(session.Apply(session.Authoring!, (c, s) => CityAuthoringCommands.CreateDistrict(
+        Assert.That(session.Apply(session.AuthoringPublication!, (c, s) => CityAuthoringCommands.CreateDistrict(
             c, s, district, "Market", null, new[] { new InitialDistrictMembership(membership, block) })).Succeeded, Is.True);
-        Assert.That(session.Apply(session.Authoring!, (c, s) => CityAuthoringCommands.CreateEstablishment(
+        Assert.That(session.Apply(session.AuthoringPublication!, (c, s) => CityAuthoringCommands.CreateEstablishment(
             c, s, establishment, "Bakery", EstablishmentKind.Shop)).Succeeded, Is.True);
-        Assert.That(session.Apply(session.Authoring!, (c, s) => CityAuthoringCommands.LinkEstablishmentToBuilding(
+        Assert.That(session.Apply(session.AuthoringPublication!, (c, s) => CityAuthoringCommands.LinkEstablishmentToBuilding(
             c, s, relation, establishment, building)).Succeeded, Is.True);
         Assert.That(session.SaveAuthoring(), Is.EqualTo(CityCompanionSaveOutcome.Saved));
         Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
@@ -72,7 +91,7 @@ public sealed class CityAuthoringSessionTests
         using var session = new CitySession();
         Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
         var building = session.Current!.Document.Buildings[0];
-        Assert.That(session.Apply(session.Authoring!, (city, snapshot) =>
+        Assert.That(session.Apply(session.AuthoringPublication!, (city, snapshot) =>
             CityAuthoringCommands.SetBuildingDetails(city, snapshot, building.Id, "Bakery", null)).Succeeded, Is.True);
         var active = session.Authoring;
         var companion = System.IO.Path.Combine(scratch.Root, "town.city.authoring.json");

@@ -3,6 +3,13 @@ using City.ProjectFiles;
 
 namespace City.Studio;
 
+/// <summary>Identifies one publication of an authored snapshot in this session.</summary>
+public sealed class CityAuthoringPublication
+{
+    internal CityAuthoringPublication(AuthoringSnapshot snapshot) => Snapshot = snapshot;
+    public AuthoringSnapshot Snapshot { get; }
+}
+
 public sealed partial class CitySession
 {
     private CityCompanionStore? _store;
@@ -12,6 +19,7 @@ public sealed partial class CitySession
     private readonly Stack<AuthoringSnapshot> _redo = new();
 
     public AuthoringSnapshot? Authoring => _authoring;
+    public CityAuthoringPublication? AuthoringPublication { get; private set; }
     public bool HasAuthoringFile => _store is not null;
     public bool IsDirty => !ReferenceEquals(_authoring, _clean);
     public bool RecoveryRequired => _store?.RecoveryRequired == true;
@@ -22,11 +30,18 @@ public sealed partial class CitySession
         _store?.Dispose();
         _store = null;
         _authoring = _clean = null;
+        AuthoringPublication = null;
         _undo.Clear();
         _redo.Clear();
     }
 
     public void Dispose() => ResetAuthoring();
+
+    private void PublishAuthoring(AuthoringSnapshot snapshot)
+    {
+        _authoring = snapshot;
+        AuthoringPublication = new CityAuthoringPublication(snapshot);
+    }
 
     private CityActionResult OpenPair(string path)
     {
@@ -46,20 +61,21 @@ public sealed partial class CitySession
         }
         ResetAuthoring();
         _store = candidate;
-        _authoring = _clean = authored;
+        _clean = authored;
+        PublishAuthoring(authored);
         Publish(new CitySnapshot(candidate.Base, encoded.ResultSha256!));
         return CityActionResult.Success();
     }
 
-    public CityActionResult Apply(AuthoringSnapshot expected, Func<CityDocument, AuthoringSnapshot, AuthoringResult> command)
+    public CityActionResult Apply(CityAuthoringPublication expected, Func<CityDocument, AuthoringSnapshot, AuthoringResult> command)
     {
-        if (Current is null || !ReferenceEquals(_authoring, expected) || RecoveryRequired || CompanionError is not null)
+        if (Current is null || AuthoringPublication is null || !ReferenceEquals(AuthoringPublication, expected) || RecoveryRequired || CompanionError is not null)
             return CityActionResult.Failure(new CityDiagnostic("city.stale-action", "/", "The active authored snapshot is unavailable or changed."));
-        var result = command(Current.Document, expected);
+        var result = command(Current.Document, expected.Snapshot);
         if (!result.Succeeded) return CityActionResult.Failure(result.Error!);
-        _undo.Push(expected);
+        _undo.Push(expected.Snapshot);
         _redo.Clear();
-        _authoring = result.Snapshot;
+        PublishAuthoring(result.Snapshot!);
         return CityActionResult.Success();
     }
 
@@ -67,14 +83,14 @@ public sealed partial class CitySession
     {
         if (_authoring is null || !_undo.TryPop(out var previous)) return;
         _redo.Push(_authoring);
-        _authoring = previous;
+        PublishAuthoring(previous);
     }
 
     public void RedoAuthoring()
     {
         if (_authoring is null || !_redo.TryPop(out var next)) return;
         _undo.Push(_authoring);
-        _authoring = next;
+        PublishAuthoring(next);
     }
 
     public CityCompanionSaveOutcome SaveAuthoring()
@@ -98,7 +114,7 @@ public sealed partial class CitySession
             _clean = _store.PersistedRevision;
             if (!hadUnsavedEdits)
             {
-                _authoring = _clean;
+                if (_clean is not null) PublishAuthoring(_clean);
                 _undo.Clear();
                 _redo.Clear();
             }

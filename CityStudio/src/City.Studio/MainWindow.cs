@@ -100,10 +100,10 @@ public sealed class MainWindow : Window
         _saveButton.Click += async (_, _) => await SaveAsync();
         _authorButton.Click += async (_, _) =>
         {
-            var expected = _session.Authoring;
+            var expected = _session.AuthoringPublication;
             var selected = _session.Selection;
             if (expected is null || selected is null) return;
-            var dialog = new CityAuthoringDialog(selected, expected);
+            var dialog = new CityAuthoringDialog(selected, expected.Snapshot);
             var command = await dialog.ShowDialog<CityAuthoringDialog.Command?>(this);
             if (command is null) return;
             var result = _session.Apply(expected, (city, snapshot) => command(city, snapshot));
