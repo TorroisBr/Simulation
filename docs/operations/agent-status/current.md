@@ -11,6 +11,13 @@ City may proceed with bounded Studio integration through the existing selection/
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
 **Status:** City 1 automated qualification passed 48/48. City 2 persistence passed 17/17 after a concurrency correction. Atlas CW-5 passed 17/17. Chronicle correction source review passed. Native and production acceptance remain open.
 
+## SIM-20261216-034-M03
+
+- Dungeon D1 owner manual acceptance passed. Release closes the bounded D1 acceptance checkpoint using the [101/101 automated pass](https://github.com/TorroisBr/Simulation/actions/runs/49640482896) and verified Windows bundle. Release authorizes D2 implementation against specialized design `3579cb6`, with focused tests and independent source review. The scope is editor document authoring, preserving D1 navigation and selection.
+- City 2 persistence successor `4840051` passed [17/17](https://github.com/TorroisBr/Simulation/actions/runs/49907205848) and Architecture review. City may proceed with the authorized Studio integration using active publication tokens and stable session, base and revision binding for Save. Verify stale callbacks, Undo, Save/reopen, failure recovery and geometry preservation.
+- Chronicle `8c79854` has Architecture source PASS. Core is the designated proposed local executor. Infrastructure has identified the custodian SDK route. Infrastructure delivered the SDK 10.0.404 handoff to Core and Atlas private threads. Executor acknowledgment and candidate-specific evidence custody remain pending. The real Host run requires applicable execution authorization.
+- Core `e00b7146` and Atlas `a19825e4` own the separate production population pair. Atlas owns consumer packaging. Core and Atlas need candidate-bound artifacts, complete inventories and receipts, independent verification, and an authorized protected execution route for Start, Advance and Stop. City-first receipts cannot attest this pair.
+
 ## December 16 coordination
 
 - City 1 [run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed 48/48, locked restore, Release build, TRX reconciliation and self-contained Windows publish. Native interaction remains outstanding.
