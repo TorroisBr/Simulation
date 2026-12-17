@@ -1,5 +1,13 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261217-036-M03 — native delivery standard
+
+- Native owner acceptance remains pending for City 2 and Dungeon 2. City 1 and Dungeon 1 remain closed. The private consolidated owner guide contains verified executable and writable fixture paths, hashes, numbered steps, expected results, reset instructions and a PASS/FAIL template. Both guides are delivered directly to the owner.
+- Reuse the City hosted native bundle pattern when source disclosure permits. Record exact candidate/tree, workflow/run, SDK, original test results, executable and fixture hashes. Verify package contents, existence and write access before handoff. For protected candidates use the existing approved local bundle route with complete inventory. Keep private paths and protected evidence out of public reports.
+- City 2 source a164803c passed [run 49959961437](https://github.com/TorroisBr/Simulation/actions/runs/49959961437), 82/82. Dungeon 2 local candidate has 110/110 Headless and a verified self-contained bundle. Public source disclosure for Dungeon 2 remains under Infrastructure review. No new CI run is needed for owner testing.
+- Infrastructure has been asked to confirm the reusable procedure and protected pairing custody. Core/Atlas production pairing remains independently verified only when candidate-bound receipts and actual paired execution are available. No production launch or promotion is implied.
+
+
 ## SIM-20261216-036-M02 — current execution disposition
 
 - **Chronicle:** Source review PASS for the retained-escape candidate. Core reports a real Host exit 0, matching directed runs, retained escape and a completed known-empty control. Candidate/build/fixture and same-cut History, EventStore and Lab receipt binding remain to be confirmed with Architecture Lab. The earlier NOT_RUN statements below predate this report. Core has been asked to complete that binding using the existing run, without repeating it.
