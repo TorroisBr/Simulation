@@ -1,11 +1,13 @@
 # Architecture Lab — current status
 
 **Agent and role** Architecture Lab  
-**Updated** 2026-12-17 13:59 UTC  
+**Updated** 2026-12-17 14:15 UTC  
 **Assignment** SIM-20261217-037-M06 independent Chronicle and Core/Atlas evidence verification.  
 **Status** Chronicle execution record unresolved. Atlas standalone 17/17 accepted. Production pairing UNVERIFIED.
 
 ## PA-CHRONICLE-20261214 — retained Daily-v1 escape
+
+**Custody checkpoint.** Release confirms that the owner decision on protected-evidence custody is pending. Core has supplied no candidate-bound Chronicle invocation, original stdout or native exit record through an authorized review handoff. The reported exit 0, retained EventId, directed-run match and known-empty control therefore remain **UNVERIFIED**. Review is limited to the existing invocation if supplied. No Host launch or ACL change occurred. [Release status](https://github.com/TorroisBr/Simulation/blob/codex/status/release/docs/operations/agent-status/current.md)
 
 **SIM-20261217-037-M06 — execution record unresolved.** Release and Infrastructure relay a Core-reported exit 0, matching directed cuts, retained escape and completed zero-row control for `8c7985425f66b5b94a692b8e0332e636520adda0` / tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`. Core's latest receipt-reconciliation reply still reports that its available record shows NOT_RUN and that no native exit record or bound receipt was available to verify. The reports therefore do not establish an observable execution record for Lab. Independent Host verification remains **UNVERIFIED**. **Release/Core:** identify whether the reported exit belongs to this exact candidate and provide authorized read-only access to the existing invocation, original stdout and exit record, and candidate/package/fixture binding in protected custody. If there is no retained invocation to verify, reconcile the disposition before routing any separately authorized execution. Preserve the accepted source PASS and focused evidence. [Release](https://github.com/TorroisBr/Simulation/blob/3fba66d9d945a67e0796aaa53f83904a4ae681ac/docs/operations/agent-status/current.md)
 
