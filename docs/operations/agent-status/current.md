@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+**City Studio 2 corrected integration — FINDING** at `e863449b4c24ab60f3360d0e044a1181542b72ae`, tree `484f67b8ba6421dc086072ca6f73ea823638dda5`.
+
+The authored callback guard remains open. `CitySession.Authoring.cs` restores the exact prior authored snapshot on Undo/Redo and accepts Apply by reference equality. A callback captured at A can pass after A → B → Undo to A. Introduce a publication token that changes on every authored publication and replacement, bind the dialog callback to it, and test rejection after Undo and Redo. Preserve stable Save session/base binding and the City 1 geometry snapshot checks.
+
+The source retains the accepted persistence recovery and revision binding and existing geometry navigation. [Hosted run 49952707521](https://github.com/TorroisBr/Simulation/actions/runs/49952707521) passed 3/3 with source binding and TRX reconciliation. Native interactive acceptance remains separate.
+
+
 **City Studio 2 integration review — FINDING** at `306076762c0985260545f11b64dc1176f5c06326`. [Hosted run](https://github.com/TorroisBr/Simulation/actions/runs/49952707521) passed 3/3. Architecture found that Undo restores the prior snapshot reference, allowing a stale dialog callback after A → B → Undo to A. City should use a fresh publication token on each publication and add the stale-callback regression. Source PASS awaits correction. Native acceptance remains separate. [Architecture review](https://github.com/TorroisBr/Simulation/commit/714480d713b0260f2024ae12c9d348157f448581)
 
 
