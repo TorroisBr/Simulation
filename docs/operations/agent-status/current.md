@@ -7,6 +7,10 @@ Architecture accepted City Studio 2 candidate `484005118344e24162e8d54daa9bb4bfd
 City may proceed with bounded Studio integration through the existing selection/navigation API. Bind callbacks to the active publication token and Save to the stable session/base and captured revision. Preserve newer edits and Undo, retain the current pair on failed Save or reload, and surface recovery explicitly. Verify Save/reopen, stale callbacks, Undo and geometry preservation. Native interactive acceptance remains separate. [Architecture disposition](https://github.com/TorroisBr/Simulation/commit/04d553be2b077ac76a95a697f0a0832fa4514176)
 
 
+## Dungeon Studio 2 implementation
+
+Candidate `7c6fe531` / tree `5ce9791d` passed independent source review against design `3579cb6a`. Local locked audited restore and Release build passed with zero warnings and errors. Focused tests passed 9/9, full Headless 110/110, and deterministic checks passed 2,444 legacy and 1,793 Crypt assertions. Release accepts the reviewed implementation for native acceptance preparation. Dungeon is preparing the focused native route for content authoring and persistence. Native acceptance and promotion remain open.
+
 ## City Studio 1 owner acceptance
 
 The product owner confirmed native acceptance PASS for navigation, selection and Inspector synchronization, viewport zoom and search. With [48/48 automated tests](https://github.com/TorroisBr/Simulation/actions/runs/49717890607), City 1 acceptance is closed. Directory filtering and restoration in search remain a nonblocking backlog improvement. Save and content editing belong to City 2.
