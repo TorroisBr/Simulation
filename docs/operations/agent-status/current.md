@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**Pairing hold:** Infrastructure found the verified Core apphost hash differs from the frozen Atlas executable pin. Core is reconciling build/publish provenance. Atlas holds packaging; no pin change or launch authorized. Producer receipt integrity PASS does not establish compatibility with the Atlas pin.
+
+
 **Custody follow-up:** Infrastructure confirms the authorized principal matches protected root ownership and exclusive ACLs. It independently verified the CW3 producer receipt's archive, manifest, restore and publish log hashes and candidate/tree. Atlas is preparing its candidate-bound consumer receipt under existing custody. Chronicle original is retained; invocation qualification awaits Lab verification. No launch or ACL changes.
 
 
