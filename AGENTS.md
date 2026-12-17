@@ -69,3 +69,13 @@ These files are reusable procedures, not new architecture or authorization. Read
 Routine read/search, Git, and relevant Unity validation operations may be performed within the active task and permission policy. If the sandbox requires technical approval, request the minimum permission. No operational rule here overrides a user's explicit read-only or narrower scope.
 
 The lifecycle and dependency vocabulary is in `docs/EXECUTION_MODEL.md`; it does not grant permission to execute the roadmap.
+
+## Native acceptance delivery
+
+Every native acceptance package must include a Brazilian Portuguese `LEIA-ME.txt` at the package root. Record the exact candidate commit and build/workflow identity, changes and limitations, executable and writable fixture locations, and applicable run and artifact links. Give numbered manual steps using actual UI labels, explicit values and observable expected results. Distinguish mandatory and optional checks. Include Save/reopen verification where applicable, safe fixture reset and a PASS/FAIL template.
+
+Verify executable and fixture existence, identities and write access before delivering the guide. Preserve original fixtures and evidence. Use the approved protected local route when public disclosure is not authorized. Documentation-only guide updates can reuse accepted executable evidence without repeating builds or tests. Native owner acceptance remains separate from automated validation.
+
+## Registered conversation routing
+
+Use registered active conversation IDs for all assignments and direct agent communications; never fall back to names or send to superseded IDs. Architecture General V2, Orchestrate Simulation V2 and _Garbage replace their legacy counterparts. If a registered recipient is unavailable, record the actionable handoff for Dispatcher rather than sending to a legacy conversation.
