@@ -69,3 +69,9 @@ The hosted Windows 2022 route selected SDK 10.0.404 and published a self-contain
 City 1 native owner PASS and 48/48 automated qualification remain accepted. Directory filtering and restoration after clearing search remain nonblocking backlog. No promotion or public product distribution is claimed.
 
 Next action is owner native City 2 Save/reopen and selection acceptance. The owner has the verified local paths and steps through the private handoff.
+
+## Native acceptance delivery standard
+
+The private City 2 owner guide now includes verified executable and writable fixture paths, exact source/build identities, numbered UI actions and expected results, mandatory/optional scope, Save/reopen values, PASS/FAIL reporting and safe fixture reset. Native owner execution remains pending. No agent launch or repeat validation occurred.
+
+Reusable procedure shared directly with Dungeon and Release. [Workflow](https://github.com/TorroisBr/Simulation/blob/a0b400f12392507edbf99597819256f08bb61897/.github/workflows/city-studio2-native-qualification.yml) and [run](https://github.com/TorroisBr/Simulation/actions/runs/49959961437) demonstrate source binding, pinned Windows SDK, locked restore, Release build, per-project TRX reconciliation, self-contained publish and success-only bundle with identity/hash manifest. Verify archive and file hashes and actual writable fixture access after extraction. Keep local paths in the private owner handoff.
