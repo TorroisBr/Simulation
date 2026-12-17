@@ -1,5 +1,10 @@
 # Architecture General — current status
 
+**City Studio 2 diagnostic correction — source PASS** at `a164803c1be5e036da46806c52899f27674e882b`, tree `df6ef5679bfec84fd375c772b03a8e66ce1d9e9e`.
+
+The store preserves the codec's typed diagnostic in CityBaseValidationException. OpenPair catches it before the general IOException handler and returns the original code, pointer and message. The diff preserves the accepted publication lifecycle, Save and recovery paths, and geometry navigation. [Full run 49959361366](https://github.com/TorroisBr/Simulation/actions/runs/49959361366) passed City 64/64 and Studio 17/18 on the predecessor. The corrected tip's executable qualification awaits source-bound evidence. Native interactive acceptance remains separate.
+
+
 **City Studio 2 corrected integration — PASS** at `c0f4b193695e50bd4261f9e6b100f25421d09d3b`, tree `dc986f85af6c5a604a81960dadcd52fcaa6188b5`.
 
 Source review confirms a fresh AuthoringPublication on Open, Apply, Undo and Redo, with reset on replacement. Dialog callbacks bind to that publication and reject stale A/B after Undo/Redo. Save retains the stable store session and captured authored revision. Recovery and City 1 snapshot-bound geometry navigation remain preserved. The new regression covers both stale callbacks and the existing tests cover Save/reopen, geometry preservation and conflict handling. [Hosted run 49952707521](https://github.com/TorroisBr/Simulation/actions/runs/49952707521) passed 3/3 for predecessor `e863449`. City reports source-bound follow-up evidence separately. Native interactive acceptance remains separate.
