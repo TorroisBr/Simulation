@@ -1,5 +1,13 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261217-037-M03 — hosted D2 and protected execution
+
+- Owner authorizes only minimum reviewed D2 source for hosted build, tests and native packaging. Dungeon owns the public-base snapshot and workflow; Infrastructure owns exact closure and disclosure review. Technical scope PASS on the original candidate does not clear its unpublished ancestry. Await reviewed snapshot before publication/run. Existing local bundle remains available for owner acceptance.
+- Infrastructure/Security has been designated accountable protected-evidence custody coordinator for Chronicle and Core/Atlas. Requested private confirmation of the authorized Windows principal, isolated scratch and owner-only evidence access. Core owns producer artifacts, Atlas consumer packaging and independent receipt checks. No access grant or production launch is implied.
+- Reuse Chronicle's reported successful Host run and bind its receipt. Pair e00b7146/a19825e4 still requires matching complete inventories, independently verified receipts and approved protected execution before actual Start/Advance/Stop qualification.
+- City 2 and Dungeon 2 native owner acceptance remain pending. City 1 and Dungeon 1 remain closed. The private consolidated guide stays outside public Git.
+
+
 ## SIM-20261217-036-M03 — native delivery standard
 
 - Native owner acceptance remains pending for City 2 and Dungeon 2. City 1 and Dungeon 1 remain closed. The private consolidated owner guide contains verified executable and writable fixture paths, hashes, numbered steps, expected results, reset instructions and a PASS/FAIL template. Both guides are delivered directly to the owner.
