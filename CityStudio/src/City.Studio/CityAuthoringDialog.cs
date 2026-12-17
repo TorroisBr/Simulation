@@ -32,7 +32,7 @@ internal sealed class CityAuthoringDialog : Window
             panel.Children.Add(button);
         }
 
-        if (selection.Kind == "block")
+        if (selection.Kind == CityEntityKind.Block)
         {
             var classifications = Enum.GetValues<DistrictClassification>().Select(value =>
                 (Value: value, Box: new CheckBox { Content = value.ToString() })).ToArray();
@@ -81,7 +81,7 @@ internal sealed class CityAuthoringDialog : Window
                 return (city, current) => CityAuthoringCommands.UnlinkBlockFromDistrict(city, current, id);
             });
         }
-        else if (selection.Kind == "building")
+        else if (selection.Kind == CityEntityKind.Building)
         {
             name.Text = snapshot.BuildingDetails.FirstOrDefault(b => b.BuildingId == selection.Id)?.Name;
             AddAction("Save building name", () =>
