@@ -44,3 +44,7 @@
 - City native packaging precedent reviewed. D2 `7c6fe53196810d6df621bfc26e04386c1333421a` remains local-only pending disclosure disposition for its ancestry. No hosted run or product publication was initiated.
 - Approved local fallback is ready. Verified 231-file self-contained Windows bundle, source-bound content and writable fixture. SDK 10.0.404, locked audited restore and Release publish passed. Existing 110/110 Headless TRX retained.
 - Private native guide includes exact paths, expected UI results, Save/Reopen, reset and PASS/FAIL template. Release received the handoff; Infrastructure disclosure assessment requested. Native launch and acceptance remain with the owner.
+
+## Disclosure disposition
+
+Infrastructure reports technical metadata and scope PASS for the two D2 commits. D2 source rights/disclosure authorization remains outstanding. D1 clearance does not cover new authored source. Local bundle delivery remains the approved route. No hosted publication or native launch occurred.
