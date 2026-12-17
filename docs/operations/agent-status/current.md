@@ -48,3 +48,8 @@
 ## Disclosure disposition
 
 Infrastructure reports technical metadata and scope PASS for the two D2 commits. D2 source rights/disclosure authorization remains outstanding. D1 clearance does not cover new authored source. Local bundle delivery remains the approved route. No hosted publication or native launch occurred.
+
+## SIM-20261217-037-M01
+
+- Owner authorized minimum D2 disclosure. Prepared isolated public-parent snapshot/workflow `b2f8188aaeb0cc19647cbe2f68366da03d7c908f`, tree `155cd36c6430367e298b30e19fdfdf1f13cf7188`. Dungeon subtree matches accepted D2 source exactly. Infrastructure exact-tip review requested before publication.
+- Workflow binds source, pinned SDK, locked audited restore, Release, full Headless TRX, self-contained Windows package, fixture and inventory. No hosted execution yet. Local 110/110 and native bundle remain available. Release owns execution disposition.
