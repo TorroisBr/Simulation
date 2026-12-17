@@ -7,7 +7,7 @@
 ## Chronicle execution handoff
 
 - The accepted candidate remains frozen. The private SDK handoff was received and its identity verified locally. Exact SDK 10.0.404, audited locked win-x64 restore and no-restore Release build **PASS** with runtime 10.0.15. Both commands exited 0.
-- Authorized real Host execution **PASS**, exit 0. Two directed runs matched the retained escape event at day 1, sequence 1, with resolved actor and location. The completed control returned zero rows; released coverage was unavailable with no authoritative rows. Scratch cleanup passed. Private review index binds the receipt, command logs and complete Host inventory. The read-only evidence verifier passed against all 194 Host files. Review instructions are prepared; independent disposition remains pending.
+- Authorized real Host execution **PASS**, exit 0. Two directed runs matched the retained escape event at day 1, sequence 1, with resolved actor and location. The completed control returned zero rows; released coverage was unavailable with no authoritative rows. Scratch cleanup passed. Private review index binds the receipt, command logs and complete Host inventory. The read-only evidence verifier passed against all 194 Host files. A private source-binding manifest now binds the candidate tree and nine relevant source blobs, including fixture inputs, History capture and Lab execution. Review instructions are prepared; independent disposition remains pending.
 - Completed .NET 9 and focused test evidence was reused. No product source was published.
 ## Separate CW-3 payload handoff to Atlas and Release
 
