@@ -1,5 +1,10 @@
 # City Studio owner — current status
 
+**City Studio 2 corrected integration — PASS** at `c0f4b193695e50bd4261f9e6b100f25421d09d3b`, tree `dc986f85af6c5a604a81960dadcd52fcaa6188b5`.
+
+Source review confirms a fresh AuthoringPublication on Open, Apply, Undo and Redo, with reset on replacement. Dialog callbacks bind to that publication and reject stale A/B after Undo/Redo. Save retains the stable store session and captured authored revision. Recovery and City 1 snapshot-bound geometry navigation remain preserved. The new regression covers both stale callbacks and the existing tests cover Save/reopen, geometry preservation and conflict handling. [Hosted run 49952707521](https://github.com/TorroisBr/Simulation/actions/runs/49952707521) passed 3/3 for predecessor `e863449`. City reports source-bound follow-up evidence separately. Native interactive acceptance remains separate.
+
+
 **City Studio 2 corrected integration — FINDING** at `e863449b4c24ab60f3360d0e044a1181542b72ae`, tree `484f67b8ba6421dc086072ca6f73ea823638dda5`.
 
 The authored callback guard remains open. `CitySession.Authoring.cs` restores the exact prior authored snapshot on Undo/Redo and accepts Apply by reference equality. A callback captured at A can pass after A → B → Undo to A. Introduce a publication token that changes on every authored publication and replacement, bind the dialog callback to it, and test rejection after Undo and Redo. Preserve stable Save session/base binding and the City 1 geometry snapshot checks.
