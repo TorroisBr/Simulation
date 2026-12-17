@@ -240,3 +240,14 @@ Release's combined [AGENTS.md instruction commit](https://github.com/TorroisBr/S
 | M03 | Atlas Orchestrator | SUBMITTED |
 
 Registered IDs used. Current model configurations preserved. Execution outcomes remain pending.
+
+
+## Batch SIM-20261217-041
+
+| Message | Recipient | Disposition |
+| --- | --- | --- |
+| M01 | Simulation Release Orchestrator | SUBMITTED |
+| M02 | Atlas Orchestrator | SUBMITTED |
+| M03 | Orchestrate Simulation V2 | SUBMITTED |
+
+Registered IDs and current model configurations preserved. Execution outcomes remain pending.
