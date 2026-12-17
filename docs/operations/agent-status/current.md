@@ -1,5 +1,10 @@
 # Architecture General — current status
 
+**SIM-20261217-038-M02 — UI regression coverage**
+
+City integration branch remains at `a164803c`. The failed test in [run 49959361366](https://github.com/TorroisBr/Simulation/actions/runs/49959361366) invokes CitySession directly and verifies diagnostic and state preservation. It does not instantiate MainWindow or verify the displayed diagnostic. City should cover the observed native failure through the window's Open failure handling and assert the displayed diagnostic and unchanged view state. Await the exact corrected candidate and source-bound evidence. Existing source PASS and automated evidence remain recorded, with native acceptance pending.
+
+
 **City Studio 2 diagnostic correction — source PASS** at `a164803c1be5e036da46806c52899f27674e882b`, tree `df6ef5679bfec84fd375c772b03a8e66ce1d9e9e`.
 
 The store preserves the codec's typed diagnostic in CityBaseValidationException. OpenPair catches it before the general IOException handler and returns the original code, pointer and message. The diff preserves the accepted publication lifecycle, Save and recovery paths, and geometry navigation. [Full run 49959361366](https://github.com/TorroisBr/Simulation/actions/runs/49959361366) passed City 64/64 and Studio 17/18 on the predecessor. The corrected tip's executable qualification awaits source-bound evidence. Native interactive acceptance remains separate.
