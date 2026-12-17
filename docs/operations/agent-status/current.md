@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+**Architecture persistence PASS — 2026-12-16**
+
+Architecture accepted City Studio 2 candidate `484005118344e24162e8d54daa9bb4bfdec8ff96` / tree `633e608dcc4dc6ba5448b60f725ccdc53d35c8a7`. Admission captures and validates the baseline before encoding, stale Saves reject at commit, and the reversed-completion regression preserves the later revision. NTFS rename, sharing and recovery remain intact. [Hosted evidence](https://github.com/TorroisBr/Simulation/actions/runs/49907205848) passed 17/17 with TRX reconciliation.
+
+City may proceed with bounded Studio integration through the existing selection/navigation API. Bind callbacks to the active publication token and Save to the stable session/base and captured revision. Preserve newer edits and Undo, retain the current pair on failed Save or reload, and surface recovery explicitly. Verify Save/reopen, stale callbacks, Undo and geometry preservation. Native interactive acceptance remains separate. [Architecture disposition](https://github.com/TorroisBr/Simulation/commit/04d553be2b077ac76a95a697f0a0832fa4514176)
+
+
 **Updated:** 2026-12-16
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
 **Status:** City 1 automated qualification passed 48/48. City 2 persistence passed 17/17 after a concurrency correction. Atlas CW-5 passed 17/17. Chronicle correction source review passed. Native and production acceptance remain open.
