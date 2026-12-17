@@ -25,6 +25,12 @@ Infrastructure verified the D1 SDK host identity and installed SDK/runtime inven
 ## SIM-20261216-034-M04 — packaging follow-up
 
 Release requested the same private SDK handoff for D2 7c6fe531, Chronicle 8c798542 and production pair e00b7146/a19825e4. Dungeon received the D2 locator and identity privately. Core reports real Chronicle Host exit 0 with matching directed runs, retained escape event and known-empty control. Receipt binding is in progress. Atlas reports clean candidate and SDK 10.0.404 verification. Protected production evidence custody and candidate-specific receipt verification remain pending. Release was notified. No production pairing or manual acceptance was initiated by Infrastructure.
+
+## D2 disclosure and native delivery — 2026-12-17
+
+Infrastructure completed the private cumulative source and commit-metadata review. Technical scope and project identity passed. Public disclosure of newly authored source requires an owner rights and disclosure decision. Release and Dungeon received the private disposition. The local native bundle and writable fixture support owner acceptance without hosted publication.
+
+Reuse the existing native delivery procedure with pinned SDK selection, audited locked restore, self-contained publish and complete file inventory. Manual acceptance retains its separate authorization. Release and the production owners continue to resolve protected evidence custody and independent receipt verification.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
