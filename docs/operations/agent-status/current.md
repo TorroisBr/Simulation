@@ -37,6 +37,12 @@ Reuse the existing native delivery procedure with pinned SDK selection, audited 
 The owner authorized public disclosure of the minimum reviewed Dungeon Studio 2 source for hosted development build, testing and native packaging. The authorization excludes unrelated history, private data, credentials and protected evidence. Infrastructure confirmed technical source scope and commit identity. Dungeon was asked to prepare a candidate-bound snapshot from the approved public base for independent exact-tip review. Release retains hosted execution authorization. Existing local native delivery remains usable for owner acceptance.
 
 Release and the production owners were asked to identify the protected evidence custodian and confirm candidate-specific receipt access and independent verification. That custody route remains unconfirmed. No protected locator or raw evidence was published.
+
+## D2 workflow and protected custody — 2026-12-17
+
+The corrected D2 workflow received Infrastructure/Security and disclosure PASS within the owner's minimum-source authorization. The isolated exact SDK route, approved project identity, public parent, source subtree bindings and scoped workflow passed static review. Release authorized one dedicated CI run. Results remain pending.
+
+Read-only inspection confirmed the existing Chronicle and producer receipt roots have protected owner-only ACLs and the observed executor principal has access. Release must confirm custodian authority for that principal. Atlas reports no candidate-bound consumer receipt for the requested pair. Independent receipt verification and production pairing remain pending. No ACL changes or production launch occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
