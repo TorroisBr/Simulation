@@ -109,6 +109,22 @@ internal sealed class CityAuthoringDialog : Window
             var establishments = snapshot.Establishments.ToArray();
             var existing = new ComboBox { ItemsSource = establishments.Select(e => $"{e.Name} — {e.Id}").ToArray() };
             panel.Children.Add(existing);
+            existing.SelectionChanged += (_, _) =>
+            {
+                if (existing.SelectedIndex < 0) return;
+                var selected = establishments[existing.SelectedIndex];
+                name.Text = selected.Name;
+                kind.SelectedIndex = (int)selected.Kind;
+            };
+            AddAction("Save selected establishment", () =>
+            {
+                if (existing.SelectedIndex < 0) return null;
+                var selected = establishments[existing.SelectedIndex];
+                var text = name.Text;
+                var selectedKind = (EstablishmentKind)kind.SelectedIndex;
+                return (city, current) => CityAuthoringCommands.EditEstablishment(
+                    city, current, selected.Id, text, selectedKind, selected.Description);
+            });
             AddAction("Link selected establishment", () =>
             {
                 if (existing.SelectedIndex < 0) return null;

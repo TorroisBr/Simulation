@@ -242,7 +242,11 @@ public sealed class MainWindow : Window
         _currentPath = path;
         _recoverButton.IsEnabled = _session.RecoveryRequired;
         PublishCurrentSnapshot();
-        SetStatus($"Opened {_session.Current!.Document.DocumentId} from {Path.GetFileName(path)}.");
+        SetStatus(_session.RecoveryRequired
+            ? "City opened. An interrupted annotation save requires recovery."
+            : _session.CompanionError is { } error
+                ? $"City opened read-only for annotations. {FormatError(error)}"
+                : $"Opened {_session.Current!.Document.DocumentId} from {Path.GetFileName(path)}.");
     }
 
     private async Task SaveAsync()
@@ -252,9 +256,13 @@ public sealed class MainWindow : Window
         {
             var outcome = _session.SaveAuthoring();
             _recoverButton.IsEnabled = _session.RecoveryRequired;
-            SetStatus(outcome == City.ProjectFiles.CityCompanionSaveOutcome.Saved
-                ? "City annotations saved."
-                : $"City annotations could not be fully saved. {outcome}. Your edits remain in the session.");
+            SetStatus(outcome switch
+            {
+                City.ProjectFiles.CityCompanionSaveOutcome.Saved => "City annotations saved.",
+                City.ProjectFiles.CityCompanionSaveOutcome.CleanupPending => "Annotations saved. Recovery cleanup is required.",
+                _ => $"City annotations could not be saved. {outcome}. Your edits remain in the session."
+            });
+            UpdateAuthorControls();
             return;
         }
         IStorageFile? file;
