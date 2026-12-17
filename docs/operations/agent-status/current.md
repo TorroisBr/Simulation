@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261217-038-M04 — protected custody authorized
+
+Owner authorized the existing privately identified owner-only Windows principal for local Chronicle and Core/Atlas receipt retention and independent Atlas verification. Infrastructure, Core and Atlas received the scoped handoff. No ACL changes, public disclosure or production launch are authorized. Chronicle invocation evidence remains UNVERIFIED until Core binds the original record and Lab checks it. Atlas consumer receipt preparation remains open.
+
+City 2 native FAIL was traced to missing UpdateAuthorControls in RefreshSelectionViews. Corrected c721daa3 is with Architecture General V2 for independent review; hosted qualification is underway. Dungeon 2 hosted 110/110 PASS remains preserved.
+
+
 **SIM-20261217-038-M02 — UI regression coverage**
 
 City integration branch remains at `a164803c`. The failed test in [run 49959361366](https://github.com/TorroisBr/Simulation/actions/runs/49959361366) invokes CitySession directly and verifies diagnostic and state preservation. It does not instantiate MainWindow or verify the displayed diagnostic. City should cover the observed native failure through the window's Open failure handling and assert the displayed diagnostic and unchanged view state. Await the exact corrected candidate and source-bound evidence. Existing source PASS and automated evidence remain recorded, with native acceptance pending.
