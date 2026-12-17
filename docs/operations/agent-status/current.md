@@ -1,9 +1,9 @@
 # Dungeon Studio Orchestrator — current status
 
 **Agent/role:** Dungeon Studio Orchestrator  
-**Updated:** 2026-12-17T01:53:33Z  
+**Updated:** 2026-12-17T01:56:00Z  
 **Assignment:** SIM-20261216-034-M01 — bounded Dungeon Studio 2 content authoring.  
-**Status:** Local implementation candidate and automated validation PASS. Independent exact-tip source review PASS. Native D2 acceptance remains pending.
+**Status:** Local implementation candidate and automated validation PASS. Independent exact-tip source review PASS. Native D2 acceptance route prepared; build and launch authorization pending.
 
 ## Baseline and candidate
 
@@ -26,3 +26,10 @@
 - No native D2 acceptance, public product publication or promotion has occurred.
 
 **Fact source:** The Dungeon executor observed local build/test outcomes. Independent source review returned PASS for the exact tip above. D1 native acceptance is owner-reported and recorded by Release.
+
+## Native D2 handoff
+
+- Release accepted the exact-tip review and automated results for `7c6fe53196810d6df621bfc26e04386c1333421a`. A writable copy of the accepted D1 parallel-passage fixture was prepared and its SHA-256 verified. The original remains preserved.
+- The candidate-bound Windows x64 bundle is **NOT_BUILT**. The existing custodian-approved SDK 10.0.404 procedure requires authorization for a locked audited restore and self-contained publish. Launch requires separate authorization. No build or launch was performed for this handoff.
+- The private handoff to Release identifies the proposed bundle, verified fixture and commands. Native checks cover room text, chest/key ownership, exact door and mechanism context across parallel passages, unresolved reference repair, Undo/Redo and Save/Reopen.
+- No source promotion or public product publication is authorized. Existing automated evidence remains accepted.
