@@ -1,5 +1,8 @@
 # City Studio owner — current status
 
+**City Studio 2 recovery fixture correction — source PASS** at `4886e1319fc3cfdccb44c4ea96b64de82294f58e`, tree `5be83492100f9319bb942366a1ef0a3f6fc21a14`. The test-only diff uses a GUID in N format matching FindRecovery. Button/dialog, navigation, deselection, replacement, read-only and recovery assertions remain intact. [Run 50073473861](https://github.com/TorroisBr/Simulation/actions/runs/50073473861) applies to the predecessor. Corrected-tip hosted qualification is underway; native acceptance remains separate.
+
+
 **City Studio 2 UI correction — FINDING** at `c721daa3a643dfa43fc4163c149f2b1dfe49683e`, tree `d4af406ec30ba6e021bad0f305a4b82af280e5f7`.
 
 RefreshSelectionViews now updates author controls. The new headless window test exercises the actual Edit button and dialogs for Block/Building, relationship navigation, Back, deselection, replacement, and read-only state. Its recovery fixture writes `.town.city.authoring.json.city2-recovery-test`, which CityNtfsDirectory.FindRecovery ignores because the suffix must parse as a GUID in N format. The RecoveryRequired assertion consequently cannot establish the intended state. Create the fixture with a valid GUID suffix and verify the recovery window disables editing. Reuse the remaining coverage and reconcile the source-bound hosted result. Native owner acceptance remains separate.
