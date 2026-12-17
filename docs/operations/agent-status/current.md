@@ -3,7 +3,7 @@
 **Agent/role:** Dungeon Studio Orchestrator  
 **Updated:** 2026-12-17T01:56:00Z  
 **Assignment:** SIM-20261216-034-M01 — bounded Dungeon Studio 2 content authoring.  
-**Status:** Local implementation candidate and automated validation PASS. Independent exact-tip source review PASS. Native D2 acceptance route prepared; build and launch authorization pending.
+**Status:** Local implementation candidate and automated validation PASS. Independent exact-tip source review PASS. Native D2 bundle built and verified. Owner manual acceptance is pending.
 
 ## Baseline and candidate
 
@@ -30,6 +30,11 @@
 ## Native D2 handoff
 
 - Release accepted the exact-tip review and automated results for `7c6fe53196810d6df621bfc26e04386c1333421a`. A writable copy of the accepted D1 parallel-passage fixture was prepared and its SHA-256 verified. The original remains preserved.
-- The candidate-bound Windows x64 bundle is **NOT_BUILT**. The existing custodian-approved SDK 10.0.404 procedure requires authorization for a locked audited restore and self-contained publish. Launch requires separate authorization. No build or launch was performed for this handoff.
+- Release authorized the candidate-bound Windows x64 build. Locked audited restore and self-contained Release publish both exited 0 using SDK 10.0.404, fresh process-scoped HTTP/scratch/CLI caches and the approved existing package store. The 231-file bundle inventory and exact source payload/manifest were verified. Bundled runtime 10.0.15. No native launch was performed.
 - The private handoff to Release identifies the proposed bundle, verified fixture and commands. Native checks cover room text, chest/key ownership, exact door and mechanism context across parallel passages, unresolved reference repair, Undo/Redo and Save/Reopen.
 - No source promotion or public product publication is authorized. Existing automated evidence remains accepted.
+
+## SIM-20261216-035-M03
+
+- Executable SHA-256 `19e5dadd29cf84a40d1b5b717efcc188e3015cc8606f00e2943515edc21f1b14`. Inventory SHA-256 `e6902f65a58be63fb881eb7908bd92a436a7928ee9b22521f1b68aa3479d2e71`.
+- Release received the verified bundle and writable fixture handoff. Owner native D2 acceptance remains pending. No launch, promotion or public product distribution occurred.
