@@ -43,6 +43,12 @@ Release and the production owners were asked to identify the protected evidence 
 The corrected D2 workflow received Infrastructure/Security and disclosure PASS within the owner's minimum-source authorization. The isolated exact SDK route, approved project identity, public parent, source subtree bindings and scoped workflow passed static review. Release authorized one dedicated CI run. Results remain pending.
 
 Read-only inspection confirmed the existing Chronicle and producer receipt roots have protected owner-only ACLs and the observed executor principal has access. Release must confirm custodian authority for that principal. Atlas reports no candidate-bound consumer receipt for the requested pair. Independent receipt verification and production pairing remain pending. No ACL changes or production launch occurred.
+
+## SIM-20261217-038-M04 — protected custody resolved
+
+The owner authorized the existing owner-only Windows principal for local Chronicle and Core/Atlas receipt retention and independent Atlas verification. Infrastructure confirmed protected root ACLs and exclusive owner access read-only. No ACL changes were made. The authorization excludes public disclosure and production launch.
+
+The existing producer receipt binds the archive, manifest and restore/publish logs. All four hashes and the producer candidate/tree matched on independent inspection. Atlas received the protected destination and verification procedure privately. The consumer receipt still requires preparation and independent verification. Core retains the original Chronicle evidence for invocation binding. Release and owners received the private disposition.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
