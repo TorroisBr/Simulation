@@ -1,5 +1,14 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261216-036-M02 — current execution disposition
+
+- **Chronicle:** Source review PASS for the retained-escape candidate. Core reports a real Host exit 0, matching directed runs, retained escape and a completed known-empty control. Candidate/build/fixture and same-cut History, EventStore and Lab receipt binding remain to be confirmed with Architecture Lab. The earlier NOT_RUN statements below predate this report. Core has been asked to complete that binding using the existing run, without repeating it.
+- **CW-3/CW-5:** Core producer e00b7146 and Atlas consumer a19825e4 remain the exact requested pair. Standalone [CW-5 run](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) passed 17/17 with inventory reconciliation. This does not establish production pairing. The City-first receipts cannot attest this pair. Core owns Host packaging and capture, Atlas owns consumer packaging, and Infrastructure has delivered the private SDK handoff to both. Both acknowledged receipt.
+- **Pairing handoff:** Core and Atlas have been asked to confirm candidate-specific protected scratch/evidence custody with Infrastructure, bind complete inventories and matching receipts, and arrange independent verification. Use the approved SDK 10.0.404 with isolated process caches and locked audited builds. Confirm custody and receipt verification before a separately authorized paired launch. Capture actual Start/Advance/Stop bodies, matching cut and City-owner population witnesses, paused linked City return and legacy behavior. Production pairing remains UNVERIFIED.
+- **Independent product acceptance:** City 2 and Dungeon 2 native owner acceptance remain pending. Dungeon 2 automated qualification and local bundle are ready; City 2 integration correction and its source-bound validation remain separate from native acceptance. City 1 and Dungeon 1 owner acceptance are closed. No City or Dungeon agent was activated.
+- **CW-2:** Bounded Lab acceptance PASS at [run 49438201927](https://github.com/TorroisBr/Simulation/actions/runs/49438201927). No repeat run is needed. No canonical promotion or commercial release is implied.
+
+
 **City Studio 2 diagnostic correction — source PASS** at `a164803c1be5e036da46806c52899f27674e882b`, tree `df6ef5679bfec84fd375c772b03a8e66ce1d9e9e`.
 
 The store preserves the codec's typed diagnostic in CityBaseValidationException. OpenPair catches it before the general IOException handler and returns the original code, pointer and message. The diff preserves the accepted publication lifecycle, Save and recovery paths, and geometry navigation. [Full run 49959361366](https://github.com/TorroisBr/Simulation/actions/runs/49959361366) passed City 64/64 and Studio 17/18 on the predecessor. The corrected tip's executable qualification awaits source-bound evidence. Native interactive acceptance remains separate.
