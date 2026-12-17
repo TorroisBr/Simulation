@@ -31,3 +31,7 @@
 D1 hosted 101/101 PASS remains accepted. The local Windows bundle and writable parallel-passage fixture are available to the owner. Infrastructure verified the 231-file inventory and executable SHA-256 `0afbdfaefee1989290e53ee87a04cb2cbd63924036e99f40acae064965541a4e`. SDK 10.0.404, bundled runtime 10.0.15.
 
 Manual acceptance remains open for directory keyboard navigation, exact parallel passage selection and Inspector identities, editing, deletion, Undo/Redo and Save/Reopen. Release owns the D1 disposition. D2 content implementation awaits that disposition and the applicable Release handoff. Specialized D2 design PASS remains `3579cb6a031d7f2992b5ca986ebf2ebe970e4190`.
+
+## SIM-20261216-034-M01
+
+Product owner confirms D1 manual native acceptance PASS. Hosted 101/101 PASS and verified Windows bundle remain the supporting evidence. D1 ready for Release closure disposition. D2 design 3579cb6a remains approved for bounded implementation after Release authorization.
