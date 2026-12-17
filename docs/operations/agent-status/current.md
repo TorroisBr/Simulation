@@ -49,6 +49,10 @@ Read-only inspection confirmed the existing Chronicle and producer receipt roots
 The owner authorized the existing owner-only Windows principal for local Chronicle and Core/Atlas receipt retention and independent Atlas verification. Infrastructure confirmed protected root ACLs and exclusive owner access read-only. No ACL changes were made. The authorization excludes public disclosure and production launch.
 
 The existing producer receipt binds the archive, manifest and restore/publish logs. All four hashes and the producer candidate/tree matched on independent inspection. Atlas received the protected destination and verification procedure privately. The consumer receipt still requires preparation and independent verification. Core retains the original Chronicle evidence for invocation binding. Release and owners received the private disposition.
+
+## Production apphost identity mismatch — 2026-12-17
+
+Atlas independently verified protected producer archive and inventory integrity but found the actual apphost digest differs from the frozen consumer pin. Infrastructure confirmed the mismatch. Core is reconciling original build provenance and the pin origin. Atlas is holding consumer packaging. Release will disposition any candidate correction. No pin changes, ACL changes or launch occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
