@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**Custody follow-up:** Infrastructure confirms the authorized principal matches protected root ownership and exclusive ACLs. It independently verified the CW3 producer receipt's archive, manifest, restore and publish log hashes and candidate/tree. Atlas is preparing its candidate-bound consumer receipt under existing custody. Chronicle original is retained; invocation qualification awaits Lab verification. No launch or ACL changes.
+
+
 **City Studio 2 UI correction — FINDING** at `c721daa3a643dfa43fc4163c149f2b1dfe49683e`, tree `d4af406ec30ba6e021bad0f305a4b82af280e5f7`.
 
 RefreshSelectionViews now updates author controls. The new headless window test exercises the actual Edit button and dialogs for Block/Building, relationship navigation, Back, deselection, replacement, and read-only state. Its recovery fixture writes `.town.city.authoring.json.city2-recovery-test`, which CityNtfsDirectory.FindRecovery ignores because the suffix must parse as a GUID in N format. The RecoveryRequired assertion consequently cannot establish the intended state. Create the fixture with a valid GUID suffix and verify the recovery window disables editing. Reuse the remaining coverage and reconcile the source-bound hosted result. Native owner acceptance remains separate.
