@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**City Studio 2 recovery fixture correction — source PASS** at `4886e1319fc3cfdccb44c4ea96b64de82294f58e`, tree `5be83492100f9319bb942366a1ef0a3f6fc21a14`. The test-only diff uses a GUID in N format matching FindRecovery. Button/dialog, navigation, deselection, replacement, read-only and recovery assertions remain intact. [Run 50073473861](https://github.com/TorroisBr/Simulation/actions/runs/50073473861) applies to the predecessor. Corrected-tip hosted qualification is underway; native acceptance remains separate.
+
+
 **Pairing hold:** Infrastructure found the verified Core apphost hash differs from the frozen Atlas executable pin. Core is reconciling build/publish provenance. Atlas holds packaging; no pin change or launch authorized. Producer receipt integrity PASS does not establish compatibility with the Atlas pin.
 
 
