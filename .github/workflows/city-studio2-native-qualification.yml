@@ -1,0 +1,185 @@
+name: City Studio 2 automated qualification
+
+on:
+  push:
+    branches:
+      - codex/ci/city-studio2-native-controls-fix-20261217
+
+permissions:
+  contents: read
+
+jobs:
+  city-studio:
+    name: City Studio Windows integration qualification
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: CityStudio
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Bind source and qualification scope
+        working-directory: .
+        env:
+          CITY_SOURCE_COMMIT: 4886e1319fc3cfdccb44c4ea96b64de82294f58e
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $workflowCommit = $env:GITHUB_SHA
+          $sourceCommit = $env:CITY_SOURCE_COMMIT
+          git fetch --no-tags --depth=1 origin refs/heads/codex/city/studio-2-integration-20261216
+          if ($LASTEXITCODE -ne 0) { throw 'The approved City Studio 2 source ref could not be fetched.' }
+          $fetchedSourceCommit = (git rev-parse FETCH_HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $fetchedSourceCommit -ne $sourceCommit) { throw 'The published City Studio 2 source ref does not match the approved exact commit.' }
+
+          $sourceTree = (git rev-parse "$sourceCommit^{tree}").Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'The approved City Studio 2 source commit could not be resolved.' }
+          Write-Host "Workflow commit: $workflowCommit"
+          Write-Host "City Studio 2 source commit: $sourceCommit"
+          Write-Host "City Studio 2 source tree: $sourceTree"
+
+          @'
+          ## City Studio 2 automated development qualification
+
+          This run is limited to the exact source commit above, its standalone CityStudio restore graph, existing locked dependencies, the Release solution build, the full CityStudio solution test suite, and a self-contained Windows x64 publish. It does not establish native interactive acceptance, product distribution, promotion, or formal release.
+          '@ | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+          $changedPaths = @(git diff --no-renames --name-only $sourceCommit $workflowCommit)
+          if ($LASTEXITCODE -ne 0) { throw 'The workflow commit could not be compared with the approved City Studio 2 source.' }
+          $allowedWorkflowPath = '.github/workflows/city-studio2-native-qualification.yml'
+          $unexpectedPaths = @($changedPaths | Where-Object { -not [System.StringComparer]::Ordinal.Equals($_, $allowedWorkflowPath) })
+          if ($changedPaths.Count -ne 1 -or $unexpectedPaths.Count -ne 0) { throw 'The qualification branch contains changes outside its workflow file.' }
+
+      - name: Select the City Studio SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: CityStudio/global.json
+          architecture: x64
+
+      - name: Verify selected SDK
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $selectedSdk = (& dotnet --version).Trim()
+          $dotnetExit = $LASTEXITCODE
+          Write-Host "Selected .NET SDK: $selectedSdk"
+          if ($dotnetExit -ne 0) { exit $dotnetExit }
+          if ($selectedSdk -ne '10.0.404') { throw "Expected SDK 10.0.404, selected $selectedSdk." }
+
+      - name: Restore locked CityStudio dependencies
+        run: |
+          dotnet restore .\CityStudio.sln --locked-mode -m:1 -p:BuildInParallel=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Release
+        run: |
+          dotnet build .\CityStudio.sln --configuration Release --no-restore --verbosity minimal -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run full CityStudio solution tests
+        id: city_tests
+        run: |
+          $failed = $false
+          foreach ($project in @('City.Tests', 'City.Studio.Tests')) {
+            dotnet test ".\tests\$project\$project.csproj" --configuration Release --no-build --no-restore --verbosity minimal -p:BuildInParallel=false -m:1 --logger "trx;LogFileName=$project.trx" --results-directory ".\TestResults\$project"
+            if ($LASTEXITCODE -ne 0) { $failed = $true }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Reconcile original TRX outcomes
+        if: always() && steps.city_tests.outcome != 'skipped'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $trxRoot = Join-Path $env:GITHUB_WORKSPACE 'CityStudio\TestResults'
+          $files = @(Get-ChildItem -LiteralPath $trxRoot -Filter '*.trx' -File -Recurse -ErrorAction SilentlyContinue)
+          $projects = @('City.Tests', 'City.Studio.Tests')
+          if ($files.Count -ne $projects.Count) { throw 'Expected one original TRX per City test project.' }
+          foreach ($project in $projects) {
+            $expected = Join-Path $trxRoot "$project\$project.trx"
+            if (-not (Test-Path -LiteralPath $expected -PathType Leaf)) { throw "Missing original results for $project." }
+          }
+
+          $grandTotal = 0
+          $grandExecuted = 0
+          $grandPassed = 0
+          $grandFailed = 0
+          $grandNotExecuted = 0
+          foreach ($file in $files) {
+            $trx = [System.Xml.XmlDocument]::new()
+            $trx.Load($file.FullName)
+            $methods = @($trx.SelectNodes("//*[local-name()='TestMethod']"))
+            if ($methods.Count -eq 0) { throw "Missing test identities: $($file.Name)" }
+            foreach ($method in $methods) {
+              if ([IO.Path]::GetFileName($method.GetAttribute('codeBase')) -cne "$($file.BaseName).dll") {
+                throw "Unexpected test assembly in $($file.Name)."
+              }
+            }
+            $summaries = $trx.SelectNodes("//*[local-name()='ResultSummary']")
+            $counterNodes = $trx.SelectNodes("//*[local-name()='Counters']")
+            $rows = @($trx.SelectNodes("//*[local-name()='UnitTestResult']"))
+            if ($summaries.Count -ne 1 -or $counterNodes.Count -ne 1) { throw "TRX summary shape is missing or ambiguous: $($file.Name)" }
+
+            $counters = $counterNodes[0]
+            $total = [int]$counters.GetAttribute('total')
+            $executed = [int]$counters.GetAttribute('executed')
+            $passed = [int]$counters.GetAttribute('passed')
+            $failed = [int]$counters.GetAttribute('failed')
+            $notExecuted = [int]$counters.GetAttribute('notExecuted')
+            if ($summaries[0].GetAttribute('outcome') -ne 'Completed') { throw "TRX did not complete: $($file.Name)" }
+            if ($total -le 0 -or $rows.Count -ne $total) { throw "TRX row count is empty or inconsistent: $($file.Name)" }
+            if ($executed -ne $total -or $passed -ne $total -or $failed -ne 0 -or $notExecuted -ne 0) { throw "TRX contains failed, skipped, or unexecuted cases: $($file.Name)" }
+            foreach ($row in $rows) { if ($row.GetAttribute('outcome') -ne 'Passed') { throw "TRX contains a non-passed result row: $($file.Name)" } }
+
+            $grandTotal += $total
+            $grandExecuted += $executed
+            $grandPassed += $passed
+            $grandFailed += $failed
+            $grandNotExecuted += $notExecuted
+            Write-Host "TRX $($file.Name): total=$total executed=$executed passed=$passed failed=$failed notExecuted=$notExecuted"
+          }
+
+          if ($grandTotal -le 0 -or $grandExecuted -ne $grandTotal -or $grandPassed -ne $grandTotal -or $grandFailed -ne 0 -or $grandNotExecuted -ne 0) { throw 'Aggregate TRX outcomes are not all passed.' }
+          Write-Host "Aggregate TRX outcomes: total=$grandTotal executed=$grandExecuted passed=$grandPassed failed=$grandFailed notExecuted=$grandNotExecuted files=$($files.Count)"
+
+      - name: Publish self-contained Windows x64 app
+        run: |
+          dotnet publish .\src\City.Studio\City.Studio.csproj --configuration Release --runtime win-x64 --self-contained true --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 --output .\native-handoff
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Prepare native acceptance bundle
+        env:
+          CITY_SOURCE_COMMIT: 4886e1319fc3cfdccb44c4ea96b64de82294f58e
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundle = '.\native-handoff'
+          Copy-Item -LiteralPath '.\tests\City.Tests\Golden\seed-0.city.json' -Destination "$bundle\seed-0.city.json"
+          $exeHash = (Get-FileHash -LiteralPath "$bundle\City.Studio.exe" -Algorithm SHA256).Hash
+          $fixtureHash = (Get-FileHash -LiteralPath "$bundle\seed-0.city.json" -Algorithm SHA256).Hash
+          $sourceTree = (git rev-parse "$env:CITY_SOURCE_COMMIT^{tree}")
+          if ($LASTEXITCODE -ne 0) { throw 'Source tree unavailable' }
+          [ordered]@{ source = $env:CITY_SOURCE_COMMIT; tree = $sourceTree; workflow = $env:GITHUB_SHA; run = $env:GITHUB_RUN_ID; sdk = '10.0.404'; executableSha256 = $exeHash; fixtureSha256 = $fixtureHash } |
+            ConvertTo-Json | Set-Content -LiteralPath "$bundle\city-native-manifest.json" -Encoding utf8
+
+      - name: Upload native acceptance bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: city-studio2-native-${{ github.run_id }}
+          path: CityStudio/native-handoff/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload original TRX results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: city-studio2-qualification-trx-${{ github.run_id }}
+          path: CityStudio/TestResults/**/*.trx
+          if-no-files-found: warn
+          retention-days: 7
+
