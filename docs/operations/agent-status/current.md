@@ -38,3 +38,9 @@
 
 - Executable SHA-256 `19e5dadd29cf84a40d1b5b717efcc188e3015cc8606f00e2943515edc21f1b14`. Inventory SHA-256 `e6902f65a58be63fb881eb7908bd92a436a7928ee9b22521f1b68aa3479d2e71`.
 - Release received the verified bundle and writable fixture handoff. Owner native D2 acceptance remains pending. No launch, promotion or public product distribution occurred.
+
+## SIM-20261217-036-M01
+
+- City native packaging precedent reviewed. D2 `7c6fe53196810d6df621bfc26e04386c1333421a` remains local-only pending disclosure disposition for its ancestry. No hosted run or product publication was initiated.
+- Approved local fallback is ready. Verified 231-file self-contained Windows bundle, source-bound content and writable fixture. SDK 10.0.404, locked audited restore and Release publish passed. Existing 110/110 Headless TRX retained.
+- Private native guide includes exact paths, expected UI results, Save/Reopen, reset and PASS/FAIL template. Release received the handoff; Infrastructure disclosure assessment requested. Native launch and acceptance remain with the owner.
