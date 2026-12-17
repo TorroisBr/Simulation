@@ -21,6 +21,7 @@ public sealed class MainWindow : Window
     private readonly Button _openButton = new() { Content = "Open" };
     private readonly Button _saveButton = new() { Content = "Save", IsEnabled = false };
     private readonly Button _recoverButton = new() { Content = "Recover", IsEnabled = false };
+    private readonly Button _authorButton = new() { Content = "Edit annotations", IsEnabled = false };
     private readonly Button _undoButton = new() { Content = "Undo" };
     private readonly Button _redoButton = new() { Content = "Redo" };
     private readonly Button _fitButton = new() { Content = "Fit", IsEnabled = false };
@@ -30,6 +31,7 @@ public sealed class MainWindow : Window
     private readonly CityCanvas _canvas = new();
     private IReadOnlyList<CitySelectionItem> _elementItems = Array.Empty<CitySelectionItem>();
     private string? _currentPath;
+    private bool _closeConfirmed;
 
     internal CitySession Session => _session;
     internal ListBox ElementsList => _elements;
@@ -44,6 +46,16 @@ public sealed class MainWindow : Window
     {
         _session = session;
         Closed += (_, _) => _session.Dispose();
+        Closing += async (_, e) =>
+        {
+            if (_closeConfirmed || !_session.IsDirty) return;
+            e.Cancel = true;
+            if (await ResolveChangesAsync())
+            {
+                _closeConfirmed = true;
+                Close();
+            }
+        };
         Title = "City Studio";
         Width = 1180;
         Height = 760;
@@ -58,14 +70,29 @@ public sealed class MainWindow : Window
         _generateButton.Click += async (_, _) => { if (await ResolveChangesAsync()) Generate(); };
         _openButton.Click += async (_, _) => { if (await ResolveChangesAsync()) await OpenAsync(); };
         _saveButton.Click += async (_, _) => await SaveAsync();
+        _authorButton.Click += async (_, _) =>
+        {
+            var expected = _session.Authoring;
+            var selected = _elements.SelectedItem as CitySelectionItem;
+            if (expected is null || selected is null) return;
+            var dialog = new CityAuthoringDialog(selected, expected);
+            var command = await dialog.ShowDialog<CityAuthoringDialog.Command?>(this);
+            if (command is null) return;
+            var result = _session.Apply(expected, (city, snapshot) => command(city, snapshot));
+            SetStatus(result.Succeeded ? "Annotations updated. Save to persist changes." : FormatError(result.Error!));
+            UpdateInspector();
+            UpdateAuthorControls();
+        };
         _recoverButton.Click += (_, _) =>
         {
             var outcome = _session.RestoreAuthoring();
             SetStatus($"Recovery: {outcome}");
             _recoverButton.IsEnabled = _session.RecoveryRequired;
+            UpdateInspector();
+            UpdateAuthorControls();
         };
-        _undoButton.Click += (_, _) => _session.UndoAuthoring();
-        _redoButton.Click += (_, _) => _session.RedoAuthoring();
+        _undoButton.Click += (_, _) => { _session.UndoAuthoring(); UpdateInspector(); };
+        _redoButton.Click += (_, _) => { _session.RedoAuthoring(); UpdateInspector(); };
         _fitButton.Click += (_, _) =>
         {
             if (!_canvas.Fit()) SetStatus("Fit is waiting for a visible viewport size.");
@@ -77,6 +104,7 @@ public sealed class MainWindow : Window
             _canvas.SelectedId = selected?.Id;
             _canvas.InvalidateVisual();
             UpdateInspector();
+            UpdateAuthorControls();
         };
         _canvas.TransformChanged += _session.SetCamera;
         _canvas.SelectionPicked += SelectById;
@@ -102,6 +130,7 @@ public sealed class MainWindow : Window
         toolbar.Children.Add(_openButton);
         toolbar.Children.Add(_saveButton);
         toolbar.Children.Add(_recoverButton);
+        toolbar.Children.Add(_authorButton);
         toolbar.Children.Add(_undoButton);
         toolbar.Children.Add(_redoButton);
         toolbar.Children.Add(_fitButton);
@@ -257,8 +286,16 @@ public sealed class MainWindow : Window
             SetStatus(FormatError(saved.Error!) + committedText);
             return;
         }
-
-        SetStatus($"Saved {_session.Current.Document.DocumentId} to {Path.GetFileName(path)}.");
+        var opened = _session.Open(path);
+        if (!opened.Succeeded)
+        {
+            SetStatus($"City saved. Could not open its annotation session: {FormatError(opened.Error!)}");
+            return;
+        }
+        PublishCurrentSnapshot();
+        _currentPath = path;
+        _recoverButton.IsEnabled = _session.RecoveryRequired;
+        SetStatus($"Saved {_session.Current!.Document.DocumentId} to {Path.GetFileName(path)}.");
     }
 
     private async Task<bool> ResolveChangesAsync()
@@ -320,6 +357,7 @@ public sealed class MainWindow : Window
         _saveButton.IsEnabled = true;
         _fitButton.IsEnabled = true;
         UpdateInspector();
+        UpdateAuthorControls();
         _canvas.Fit();
     }
 
@@ -332,6 +370,13 @@ public sealed class MainWindow : Window
             : _elementItems.FirstOrDefault(item => StringComparer.Ordinal.Equals(item.Id, _session.SelectionId));
         _canvas.InvalidateVisual();
         UpdateInspector();
+        UpdateAuthorControls();
+    }
+
+    private void UpdateAuthorControls()
+    {
+        _authorButton.IsEnabled = _session.HasAuthoringFile && !_session.RecoveryRequired &&
+            _session.CompanionError is null && _elements.SelectedItem is CitySelectionItem { Kind: "block" or "building" };
     }
 
     private void UpdateInspector()
@@ -343,8 +388,16 @@ public sealed class MainWindow : Window
         }
 
         var snapshot = _session.Current;
+        var authored = _session.Authoring;
         _facts.Text = CitySelection.BuildFacts(snapshot.Document, CitySelection.Find(snapshot.Document, _session.SelectionId ?? string.Empty)) +
-                      Environment.NewLine + Environment.NewLine + $"Result SHA-256: {snapshot.ResultSha256}";
+                      Environment.NewLine + Environment.NewLine + $"Result SHA-256: {snapshot.ResultSha256}" +
+                      (authored is null ? string.Empty : Environment.NewLine + $"Annotations: {(_session.IsDirty ? "unsaved" : "saved")}" +
+                      Environment.NewLine + string.Join(Environment.NewLine,
+                          authored.BuildingDetails.Where(b => b.BuildingId == _session.SelectionId).Select(b => $"Building name: {b.Name}")
+                          .Concat(authored.DistrictMemberships.Where(m => m.BlockId == _session.SelectionId)
+                              .Select(m => $"District: {authored.Districts.First(d => d.Id == m.DistrictId).Name}"))
+                          .Concat(authored.OperatesAt.Where(r => r.BuildingId == _session.SelectionId)
+                              .Select(r => $"Establishment: {authored.Establishments.First(e => e.Id == r.EstablishmentId).Name}"))));
     }
 
     private void SetStatus(string text) => _status.Text = text;

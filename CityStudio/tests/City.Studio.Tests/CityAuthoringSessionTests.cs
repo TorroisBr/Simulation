@@ -38,6 +38,34 @@ public sealed class CityAuthoringSessionTests
     }
 
     [Test]
+    public void District_and_establishment_links_survive_save_and_reopen()
+    {
+        using var scratch = new Scratch();
+        using var session = new CitySession();
+        Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
+        var city = session.Current!.Document;
+        var block = city.Blocks[0].Id;
+        var building = city.Buildings[0].Id;
+        var district = DistrictId.FromGuid(Guid.NewGuid());
+        var membership = DistrictMembershipId.FromGuid(Guid.NewGuid());
+        var establishment = EstablishmentId.FromGuid(Guid.NewGuid());
+        var relation = OperatesAtId.FromGuid(Guid.NewGuid());
+        Assert.That(session.Apply(session.Authoring!, (c, s) => CityAuthoringCommands.CreateDistrict(
+            c, s, district, "Market", null, new[] { new InitialDistrictMembership(membership, block) })).Succeeded, Is.True);
+        Assert.That(session.Apply(session.Authoring!, (c, s) => CityAuthoringCommands.CreateEstablishment(
+            c, s, establishment, "Bakery", EstablishmentKind.Shop)).Succeeded, Is.True);
+        Assert.That(session.Apply(session.Authoring!, (c, s) => CityAuthoringCommands.LinkEstablishmentToBuilding(
+            c, s, relation, establishment, building)).Succeeded, Is.True);
+        Assert.That(session.SaveAuthoring(), Is.EqualTo(CityCompanionSaveOutcome.Saved));
+        Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
+        var reopened = session.Authoring!;
+        Assert.That(reopened.DistrictMemberships.Single().Id, Is.EqualTo(membership));
+        Assert.That(reopened.OperatesAt.Single().Id, Is.EqualTo(relation));
+        Assert.That(reopened.OperatesAt.Single().BuildingId, Is.EqualTo(building));
+        Assert.That(session.IsDirty, Is.False);
+    }
+
+    [Test]
     public void Conflict_and_failed_open_preserve_active_edits()
     {
         using var scratch = new Scratch();

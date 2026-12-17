@@ -91,12 +91,17 @@ public sealed partial class CitySession
     public CityCompanionSaveOutcome RestoreAuthoring()
     {
         if (_store is null) return CityCompanionSaveOutcome.Rejected;
+        var hadUnsavedEdits = IsDirty;
         var result = _store.RestoreInterruptedSave();
         if (result == CityCompanionSaveOutcome.Saved)
         {
-            _authoring = _clean = _store.PersistedRevision;
-            _undo.Clear();
-            _redo.Clear();
+            _clean = _store.PersistedRevision;
+            if (!hadUnsavedEdits)
+            {
+                _authoring = _clean;
+                _undo.Clear();
+                _redo.Clear();
+            }
         }
         return result;
     }
