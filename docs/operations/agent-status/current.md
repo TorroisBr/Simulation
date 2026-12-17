@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261217-038-M03 — acceptance and evidence correction
+
+- City 2 native owner acceptance **FAIL**. The automated 82/82 result remains valid for the tested source. City has been asked to identify the observed failing step and prepare a bounded correction and focused validation. Preserve the existing bundle and guide.
+- Dungeon 2 [run 50070714373](https://github.com/TorroisBr/Simulation/actions/runs/50070714373) remains hosted PASS, 110/110 and native package verified. Native owner acceptance remains pending.
+- Chronicle source review remains PASS. The reported exit 0 conflicts with Core's available NOT_RUN record. Actual candidate-bound invocation, original stdout/exit, build and fixture receipt have not been verified. Host qualification is UNVERIFIED. Core and Lab have been asked to reconcile existing evidence first, without a repeat run.
+- Infrastructure verified owner-only ACLs for existing protected roots, but authorization of the observed Windows principal remains a separate owner decision. Requested scope is retention and read-only independent verification of Chronicle and CW3/CW5 receipts. No ACL grants, public disclosure or production launch. Atlas has no candidate-bound consumer receipt yet. Pairing remains UNVERIFIED.
+
 ## D2 hosted qualification completed
 
 [Run 50070714373](https://github.com/TorroisBr/Simulation/actions/runs/50070714373) passed source binding, exact SDK, locked audited restore, Release build, 110/110 Headless, TRX reconciliation and self-contained publish on reviewed workflow 4f74107b. Dungeon verified the downloaded native package and writable fixture. The private consolidated guide now points to this package. Native owner acceptance remains pending. No repeat automated run is required.
