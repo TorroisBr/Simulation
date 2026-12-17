@@ -7,6 +7,10 @@ Architecture accepted City Studio 2 candidate `484005118344e24162e8d54daa9bb4bfd
 City may proceed with bounded Studio integration through the existing selection/navigation API. Bind callbacks to the active publication token and Save to the stable session/base and captured revision. Preserve newer edits and Undo, retain the current pair on failed Save or reload, and surface recovery explicitly. Verify Save/reopen, stale callbacks, Undo and geometry preservation. Native interactive acceptance remains separate. [Architecture disposition](https://github.com/TorroisBr/Simulation/commit/04d553be2b077ac76a95a697f0a0832fa4514176)
 
 
+## Owner native acceptance
+
+The product owner confirmed City Studio 1 native PASS for navigation, selection and Inspector synchronization, viewport zoom and search. Together with [run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607), this closes City 1 acceptance. Search directory filtering and restoration remain a nonblocking backlog improvement. Save and content editing belong to City 2.
+
 **Updated** — 2026-12-16 (BRT)
 
 ## City Studio 2 persistence
@@ -23,7 +27,7 @@ The concurrency correction captures and validates the disk baseline at Save admi
 
 Corrected source `ac4f55675226013bd5bf88045839a61ffb7e0083` / tree `120ac47c10fd4c436a41d42df7e3031b4e4e42bf` preserves fixture bytes and processes Avalonia events before search assertions. Workflow `5a1a1fc675a7c49031853593a47c93d6b56c93b7` / tree `79d76da19505d5412b57437961dcac3ab40597b6` retains separate original per-project TRX.
 
-[Run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed locked restore, Release build, full tests (City.Tests 34/34, City.Studio.Tests 14/14), TRX reconciliation (48/48) and self-contained win-x64 publish. Original TRX artifact 16961748385 contains both reports. Native interactive acceptance remains outstanding.
+[Run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed locked restore, Release build, full tests (City.Tests 34/34, City.Studio.Tests 14/14), TRX reconciliation (48/48) and self-contained win-x64 publish. Original TRX artifact 16961748385 contains both reports. Native interactive acceptance passed with the product owner.
 
 ## Studio integration preparation
 
