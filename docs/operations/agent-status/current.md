@@ -178,3 +178,17 @@ Current configurations preserved. Native acceptance remains pending for D2 and C
 | `SIM-20261217-037-M06` | Architecture Lab | SUBMITTED |
 
 Owner authorized public disclosure of the minimum reviewed Dungeon Studio 2 source for hosted build, testing and native packaging. Authorization excludes unrelated history, private data, credentials and protected evidence. No source publication or execution is established by these receipts.
+
+
+## Batch SIM-20261217-038
+
+| Message ID | Recipient | Disposition |
+| --- | --- | --- |
+| `SIM-20261217-038-M01` | Simulation UI Orchestrator | SUBMITTED |
+| `SIM-20261217-038-M02` | Architecture General V2 | SUBMITTED |
+| `SIM-20261217-038-M03` | Simulation Release Orchestrator | SUBMITTED |
+| `SIM-20261217-038-M04` | _Garbage | SUBMITTED |
+| `SIM-20261217-038-M05` | Orchestrate Simulation V2 | SUBMITTED |
+| `SIM-20261217-038-M06` | Atlas Orchestrator | SUBMITTED |
+
+City 2 native acceptance failed on annotation control availability. Dungeon 2 hosted qualification PASS, run 50070714373. Architecture Lab remains idle pending actual execution evidence. Current configurations preserved.
