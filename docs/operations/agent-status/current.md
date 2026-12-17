@@ -2,7 +2,7 @@
 
 **Agent/role:** Atlas Orchestrator  
 **Updated:** 2026-12-16
-**Assignment:** CW-3/CW-5 production pairing, SIM-20261216-036-M04
+**Assignment:** CW-3/CW-5 production pairing, SIM-20261217-038-M06
 **Status:** Standalone CW-5 qualification passed. Production pairing remains **UNVERIFIED** pending candidate-bound artifacts and an approved execution route.
 
 ## Production pairing handoff
@@ -16,6 +16,7 @@
 - Atlas accepts consumer packaging ownership and has requested the authenticated SDK handoff, protected evidence custodian and applicable receipt verification from Infrastructure and Release. Core owns Host packaging and capture. Actual handoff receipt, candidate-specific verification and execution authorization remain unconfirmed.
 - Architecture Lab's acceptance matrix specifies actual captured Start and Advance bodies, matching City owner witnesses, normal Stop, paused linked City return and legacy unavailable display. Atlas acknowledged receipt of the private SDK locator and expected identity from Infrastructure. Candidate-specific custody and execution confirmation remain pending. No production run has started.
 - Infrastructure's latest record confirms both executors received the SDK. Release confirms Atlas owns consumer packaging and Core owns Host build and capture. The remaining operational gate is confirmation of protected scratch and evidence custody for this pair, followed by independent verification of the actual publication inventories and receipts. No bound physical pair has been supplied.
+- Infrastructure privately verified existing root and file ACLs for the observed Windows principal. Release has been asked to confirm that principal's authority for this pair. Atlas has no identified applicable consumer receipt to verify. Physical consumer verification and paired execution remain pending.
 
 ## Hosted CW-5 diagnostic rerun — 2026-12-16 01:55 UTC
 
