@@ -229,3 +229,14 @@ The registered IDs above match the observed conversation records. Release was as
 
 
 Release's combined [AGENTS.md instruction commit](https://github.com/TorroisBr/Simulation/commit/bf54b1df6b56205d011b1aeb445d43f365b1eccc) is available remotely. GitHub reports only AGENTS.md changed. Incorporation into active worktrees remains with Release and the owners. Preserve existing local edits and legacy worktrees.
+
+
+## Batch SIM-20261217-040
+
+| Message | Recipient | Disposition |
+| --- | --- | --- |
+| M01 | Simulation Release Orchestrator | SUBMITTED |
+| M02 | Orchestrate Simulation V2 | SUBMITTED |
+| M03 | Atlas Orchestrator | SUBMITTED |
+
+Registered IDs used. Current model configurations preserved. Execution outcomes remain pending.
