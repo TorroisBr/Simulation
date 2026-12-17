@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**SIM-20261217-040-M03 — pairing correction:** Core reports framework-dependent and self-contained builds produced the same apphost, both differing from the frozen Atlas pin. Original pin provenance remains unknown. Atlas has been assigned a candidate-bound correction against the independently verified Core artifact, retaining hash enforcement. Architecture General V2 must review the exact successor before packaging. No launch or promotion authorized.
+
+
 ## City 2 corrected qualification
 
 Architecture General V2 source PASS for 4886e131. [Run 50074177316](https://github.com/TorroisBr/Simulation/actions/runs/50074177316) passed 64/64 City and 19/19 Studio, 83/83 TRX reconciliation. Native artifact 17126666207 verified locally. The private owner guide now references this corrected build. Native owner acceptance remains pending after the prior FAIL.
