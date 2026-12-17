@@ -53,3 +53,10 @@ Infrastructure reports technical metadata and scope PASS for the two D2 commits.
 
 - Owner authorized minimum D2 disclosure. Prepared isolated public-parent snapshot/workflow `b2f8188aaeb0cc19647cbe2f68366da03d7c908f`, tree `155cd36c6430367e298b30e19fdfdf1f13cf7188`. Dungeon subtree matches accepted D2 source exactly. Infrastructure exact-tip review requested before publication.
 - Workflow binds source, pinned SDK, locked audited restore, Release, full Headless TRX, self-contained Windows package, fixture and inventory. No hosted execution yet. Local 110/110 and native bundle remain available. Release owns execution disposition.
+
+## SIM-20261217-037-M01 hosted result
+
+- Owner authorized minimum D2 disclosure; Infrastructure exact-tip scope, security and disclosure PASS. Published isolated snapshot `4f74107b6ff8575364c030791c0845bd0a40a768` with public D1 parent.
+- [Run 50070714373](https://github.com/TorroisBr/Simulation/actions/runs/50070714373) passed source binding, SDK 10.0.404, locked audited restore, Release build, full Headless and TRX reconciliation. **110/110 passed**, 0 failed, 0 skipped.
+- [Windows package](https://github.com/TorroisBr/Simulation/actions/runs/50070714373/artifacts/17122979238) and [original TRX](https://github.com/TorroisBr/Simulation/actions/runs/50070714373/artifacts/17123049232) downloaded and verified against archive digests. All 232 package inventory entries and original TRX counters/hash verified. Writable fixture and private native guide prepared.
+- Release received the handoff. Owner native acceptance remains pending. No application launch or canonical promotion occurred.
