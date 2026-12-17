@@ -46,6 +46,10 @@ public sealed class MainWindow : Window
     internal ListBox ElementsList => _elements;
     internal ListBox PinnedSelectionList => _pinnedSelection;
     internal TextBox SearchInput => _searchInput;
+    internal Button AuthorButton => _authorButton;
+    internal StackPanel RelatedLinks => _relatedLinks;
+    internal Button BackButton => _backButton;
+    internal CityAuthoringDialog? ActiveAuthorDialog { get; private set; }
     internal TextBox SeedInput => _seedInput;
     internal string? CanvasSelectedId => _canvas.SelectedId;
     internal string InspectorText => _facts.Text ?? string.Empty;
@@ -104,7 +108,10 @@ public sealed class MainWindow : Window
             var selected = _session.Selection;
             if (expected is null || selected is null) return;
             var dialog = new CityAuthoringDialog(selected, expected.Snapshot);
-            var command = await dialog.ShowDialog<CityAuthoringDialog.Command?>(this);
+            ActiveAuthorDialog = dialog;
+            CityAuthoringDialog.Command? command;
+            try { command = await dialog.ShowDialog<CityAuthoringDialog.Command?>(this); }
+            finally { ActiveAuthorDialog = null; }
             if (command is null) return;
             var result = _session.Apply(expected, (city, snapshot) => command(city, snapshot));
             SetStatus(result.Succeeded ? "Annotations updated. Save to persist changes." : FormatError(result.Error!));
@@ -525,6 +532,7 @@ public sealed class MainWindow : Window
         _canvas.SelectedId = _session.Selection?.Id;
         RefreshElementLists();
         UpdateInspector();
+        UpdateAuthorControls();
         _canvas.InvalidateVisual();
     }
 
