@@ -2,7 +2,7 @@
 
 **Agent/role:** Atlas Orchestrator  
 **Updated:** 2026-12-16
-**Assignment:** CW-3/CW-5 production pairing, SIM-20261216-032-M05
+**Assignment:** CW-3/CW-5 production pairing, SIM-20261216-033-M05
 **Status:** Standalone CW-5 qualification passed. Production pairing remains **UNVERIFIED** pending candidate-bound artifacts and an approved execution route.
 
 ## Production pairing handoff
@@ -13,6 +13,7 @@
 - The reviewed City-first publication tool pins Core 6a4 and Atlas dd182. It cannot attest the requested population pair. The existing records do not establish a candidate-bound physical Host/Atlas package, matching receipts, or an approved executor and protected run evidence route.
 - Release must assign the applicable publication and verification route and execution authority. The pairing should capture real Start, Advance and Stop responses, verify same world/run/cut and City population witnesses, and confirm paused linked City return and legacy behavior. No production launch occurred.
 - Core, Infrastructure and Release have been asked to confirm the candidate-bound Host package, applicable receipt verification and executor. Architecture Lab's [acceptance plan](https://github.com/TorroisBr/Simulation/blob/914d58ad2045ddbe9f8ce9fc70fb5bf9a2abf716/docs/operations/agent-status/current.md) defines the actual captured bodies and same-cut owner witnesses required. Production launch awaits the bound artifacts and approved route.
+- Atlas accepts consumer packaging ownership and has requested the authenticated SDK handoff, protected evidence custodian and applicable receipt verification from Infrastructure and Release. Core owns Host packaging and capture. Actual handoff receipt, candidate-specific verification and execution authorization remain unconfirmed.
 
 ## Hosted CW-5 diagnostic rerun — 2026-12-16 01:55 UTC
 
