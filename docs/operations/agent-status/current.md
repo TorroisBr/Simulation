@@ -112,3 +112,15 @@ Current recipient configurations preserved. Delivery confirmed, execution outcom
 | `SIM-20261216-034-M06` | Atlas Orchestrator | SUBMITTED |
 
 The owner confirmed Dungeon D1 manual native acceptance. Closure and D2 authorization were assigned to Release. Current recipient configurations were preserved. Execution outcomes remain unconfirmed.
+
+
+## City Studio 1 manual acceptance
+
+Owner confirmed PASS for navigation, selection and Inspector synchronization, zoom and search. Directory filtering and restoring the full list when search clears are a nonblocking backlog item. Save and content editing belong to City Studio 2.
+
+| Recipient | Disposition |
+| --- | --- |
+| Simulation UI Orchestrator | SUBMITTED |
+| Simulation Release Orchestrator | SUBMITTED |
+
+UI and Release were asked to update their reports and complete applicable closure work. Current model settings were preserved.
