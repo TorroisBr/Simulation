@@ -226,3 +226,6 @@ Retired from routing and eligible for archival after preserving conversation his
 - _Garbage_Legacy `01a159d8-ad49-7141-bd94-3b930d5ba5ab`
 
 The registered IDs above match the observed conversation records. Release was assigned the combined canonical AGENTS.md instruction commit to preserve existing edits and avoid competing writers. That commit is pending.
+
+
+Release's combined [AGENTS.md instruction commit](https://github.com/TorroisBr/Simulation/commit/bf54b1df6b56205d011b1aeb445d43f365b1eccc) is available remotely. GitHub reports only AGENTS.md changed. Incorporation into active worktrees remains with Release and the owners. Preserve existing local edits and legacy worktrees.
