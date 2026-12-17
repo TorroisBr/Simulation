@@ -34,3 +34,11 @@ The bounded increment will extend CitySession with a stable document session, ac
 MainWindow will expose Save for the current pair, resolve unsaved work before switching documents, display conflicts and offer explicit recovery. Recovery uses RestoreInterruptedSave and retains edits on failure. Selection callbacks must bind to the active snapshot pair. City v1 geometry and Shared Viewport remain the map authority.
 
 Focused coverage will exercise Save/Open, failed reload, conflict, recovery, revision changes during Save and undo after reopen. Headless interaction and native acceptance follow the existing City Studio route. City 1's completed 48/48 and win-x64 publication remain recorded above.
+
+## City Studio 1 native handoff
+
+[Native package run 49949309118](https://github.com/TorroisBr/Simulation/actions/runs/49949309118) passed for City Studio 1 source `ac4f55675226013bd5bf88045839a61ffb7e0083` and workflow `ed231e363c6c5861c89dc1992f50aa4b3f5d29e0`. The owner package was downloaded and its archive SHA-256 matched the published artifact digest. The executable and writable seed-0 test document were verified locally. Native acceptance is pending owner execution.
+
+## City Studio 2 integration
+
+Architecture published PASS for persistence correction `484005118344e24162e8d54daa9bb4bfdec8ff96`. Its 17/17 hosted result remains accepted. Session and window integration work has started on an isolated branch. Integration validation and independent review remain pending.
