@@ -71,7 +71,7 @@ public sealed class CityAuthoringHeadlessTests
             }
             finally { readOnly.Close(); }
             File.Delete(Path.Combine(root, "town.city.authoring.json"));
-            File.WriteAllText(Path.Combine(root, ".town.city.authoring.json.city2-recovery-test"), "recovery");
+            File.WriteAllText(Path.Combine(root, ".town.city.authoring.json.city2-recovery-" + Guid.NewGuid().ToString("N")), "recovery");
             using var recovering = new CitySession();
             Assert.That(recovering.Open(path).Succeeded, Is.True);
             var recoveryWindow = new MainWindow(recovering);
