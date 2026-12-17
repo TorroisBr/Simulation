@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261217-037-M03 — D2 execution disposition
+
+Infrastructure approved exact workflow 4f74107b for disclosure, source scope and SDK isolation. Dungeon was instructed to publish only the reviewed dedicated CI branch and run one hosted build/test/native package workflow. Results are pending. No canonical promotion is authorized.
+
+Infrastructure verified existing Chronicle/CW3 evidence ACLs are owner-only under the observed process principal. Custodian authority remains unconfirmed. Request explicit owner confirmation for that principal and these roots before protected retention/verification; Core retains receipts and Atlas independently verifies its consumer receipt. No ACL grants or paired launch are authorized by this check.
+
+
 ## SIM-20261217-037-M03 — hosted D2 and protected execution
 
 - Owner authorizes only minimum reviewed D2 source for hosted build, tests and native packaging. Dungeon owns the public-base snapshot and workflow; Infrastructure owns exact closure and disclosure review. Technical scope PASS on the original candidate does not clear its unpublished ancestry. Await reviewed snapshot before publication/run. Existing local bundle remains available for owner acceptance.
