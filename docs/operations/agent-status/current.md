@@ -7,6 +7,10 @@ Architecture accepted City Studio 2 candidate `484005118344e24162e8d54daa9bb4bfd
 City may proceed with bounded Studio integration through the existing selection/navigation API. Bind callbacks to the active publication token and Save to the stable session/base and captured revision. Preserve newer edits and Undo, retain the current pair on failed Save or reload, and surface recovery explicitly. Verify Save/reopen, stale callbacks, Undo and geometry preservation. Native interactive acceptance remains separate. [Architecture disposition](https://github.com/TorroisBr/Simulation/commit/04d553be2b077ac76a95a697f0a0832fa4514176)
 
 
+## City Studio 1 owner acceptance
+
+The product owner confirmed native acceptance PASS for navigation, selection and Inspector synchronization, viewport zoom and search. With [48/48 automated tests](https://github.com/TorroisBr/Simulation/actions/runs/49717890607), City 1 acceptance is closed. Directory filtering and restoration in search remain a nonblocking backlog improvement. Save and content editing belong to City 2.
+
 **Updated:** 2026-12-16
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
 **Status:** City 1 automated qualification passed 48/48. City 2 persistence passed 17/17 after a concurrency correction. Atlas CW-5 passed 17/17. Chronicle correction source review passed. Native and production acceptance remain open.
@@ -20,7 +24,7 @@ City may proceed with bounded Studio integration through the existing selection/
 
 ## December 16 coordination
 
-- City 1 [run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed 48/48, locked restore, Release build, TRX reconciliation and self-contained Windows publish. Native interaction remains outstanding.
+- City 1 [run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed 48/48, locked restore, Release build, TRX reconciliation and self-contained Windows publish. Native interaction passed with the product owner.
 - City 2 persistence [run 49907205848](https://github.com/TorroisBr/Simulation/actions/runs/49907205848) passed 17/17, locked restore, Release build and TRX reconciliation. The correction captures and validates the disk baseline at Save admission, then rechecks at commit. A regression rejects the earlier Save after a later one completes. Architecture review of this successor remains pending. Native Studio integration remains separate.
 - Chronicle correction `8c79854` received Architecture source PASS. The existing reader signature is preserved and rejected captures leave the output null. Core reports a full test project build with one existing warning and three focused tests passed. Real .NET 10 Host execution remains blocked on the approved SDK and runtime pack route.
 - Atlas [run 49696439100](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) passed 17/17, locked and audited restores, Release build, TRX reconciliation, eight asset checks and equality of 284 output files. The earlier inventory failure remains recorded. Production Host/Atlas pairing remains unverified.
