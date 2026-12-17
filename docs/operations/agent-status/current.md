@@ -11,6 +11,12 @@
 - **Production Host/Atlas:** Core `e00b7146a2a158a2a55a4a061f73e14181d78755` and Atlas `a19825e4a36e75ffd768a480afd8dde910453878` require candidate-specific publication and verification. Existing City-first 6a4/dd182 receipts do not bind this pair. Atlas and Release were asked to confirm an authorized executor, protected evidence custodian and exact publication route. Use the same approved SDK for locked audited restore and builds, then bind the actual Host apphost, managed files and complete Host/Atlas inventories to independent receipts. Verify before paired Start/Advance/Stop and same-cut population witnesses. Pairing remains UNVERIFIED.
 - **Hosted alternative:** [CW-5 run](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) passed 17/17 with SDK 10.0.404 and unchanged inventories. Its exact snapshot does not qualify Chronicle or the production pair. Any new public CI route requires eligible source closure, dedicated branch, independent review and Release authorization. Local-only source stays protected.
 
+
+## SIM-20261216-033-M03 — authenticated SDK handoff
+
+Release designated Core as proposed Chronicle executor. Atlas owns consumer packaging and pairing coordination, with Core owning Host build/capture. Infrastructure delivered the process-scoped SDK selection and cache procedure to all three owners and requested authenticated locator delivery through the existing custodian and Dungeon handoff channel. Actual locator receipt and candidate-specific protected scratch/evidence custody remain unconfirmed.
+
+Use the approved absolute SDK host, verify 10.0.404 from the pinned project directory, and use fresh writable process-scoped CLI, NuGet HTTP/package/scratch and TEMP caches. Retain audited locked win-x64 restore and matching build evidence. Core and Atlas must confirm receipt and permitted operations with Release. Production Host launch and paired execution require separate authorization. Candidate-specific inventories and independent receipt verification remain pending for e00b7146/a19825e4.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
