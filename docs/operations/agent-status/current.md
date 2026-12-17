@@ -2,13 +2,13 @@
 
 **Updated:** 2026-12-16
 **Assignment:** Coordinate Chronicle Host qualification and the separate CW-3 producer payload handoff.
-**Status:** Chronicle source review **PASS**. Candidate and completed focused evidence remain frozen. Real .NET 10 Lab Host qualification and CW-3 production pairing remain **UNVERIFIED**.
+**Status:** Chronicle source review **PASS**. Custodian route identified. Real Host execution awaits private SDK handoff receipt and candidate-specific execution confirmation. CW-3 production pairing remains **UNVERIFIED**.
 
 ## Chronicle execution handoff
 
 - Accepted local candidate `8c7985425f66b5b94a692b8e0332e636520adda0`, tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`, branch `codex/core/chronicle-retained-escape-20261215`. No candidate changes or product-source publication.
 - Infrastructure proposed the existing custodian-mediated SDK handoff used for Dungeon. Core confirms `Tools/Simulation.Lab.GenesisNet10/Global.json` pins SDK 10.0.404 with roll-forward disabled, and the Host project pins net10.0, win-x64, self-contained runtime 10.0.15 and locked restore. The project lock-file blob is `fcfe65acb155136a114967bb4d73d99269577af9`.
-- Proposed executor is Core on the local E: worktree using the custodian-supplied exact SDK. Infrastructure should provide its approved executable location and fresh process-local cache arrangement. Release should confirm that executor and the bounded local restore, publish and Host execution scope. No SDK path or executor receipt has yet been supplied in this handoff.
+- Core is the designated proposed local executor. Infrastructure identified the Dungeon custodian-mediated SDK route and offered to coordinate the authenticated absolute host handoff privately. Receipt of that host by Core is still pending. Release should confirm candidate-specific execution and protected evidence custody. The locator remains private.
 - Scope is locked restore and self-contained Release publish of the exact Host project, then the published `chronicle-escape <private-scratch-parent>` command. Verify two matching directed runs, retained EventId and actor/Location/day/sequence, completed zero-row control and unavailable coverage without rows. Retain actual output, exit status and restore/publish evidence locally under the custodian-approved route.
 - Real Host execution remains **NOT_RUN**. The completed .NET 9 build and three focused .NET 8 tests were not repeated. No CW-2, CW-3, Atlas, Unity or production qualification was run.
 
