@@ -1,5 +1,10 @@
 # Simulation Release Orchestrator — current status
 
+## City 2 corrected qualification
+
+Architecture General V2 source PASS for 4886e131. [Run 50074177316](https://github.com/TorroisBr/Simulation/actions/runs/50074177316) passed 64/64 City and 19/19 Studio, 83/83 TRX reconciliation. Native artifact 17126666207 verified locally. The private owner guide now references this corrected build. Native owner acceptance remains pending after the prior FAIL.
+
+
 **City Studio 2 recovery fixture correction — source PASS** at `4886e1319fc3cfdccb44c4ea96b64de82294f58e`, tree `5be83492100f9319bb942366a1ef0a3f6fc21a14`. The test-only diff uses a GUID in N format matching FindRecovery. Button/dialog, navigation, deselection, replacement, read-only and recovery assertions remain intact. [Run 50073473861](https://github.com/TorroisBr/Simulation/actions/runs/50073473861) applies to the predecessor. Corrected-tip hosted qualification is underway; native acceptance remains separate.
 
 
