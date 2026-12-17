@@ -150,3 +150,17 @@ Current configurations preserved. Recipient outcomes remain unconfirmed.
 | `SIM-20261216-036-M04` | Atlas Orchestrator | SUBMITTED |
 
 Current configurations preserved. City 2 and Dungeon 2 owner acceptance remains pending. Recipient execution results remain unconfirmed.
+
+
+## Batch SIM-20261217-036
+
+| Message ID | Recipient | Disposition |
+| --- | --- | --- |
+| `SIM-20261217-036-M01` | Dungeon Studio Orchestrator | SUBMITTED |
+| `SIM-20261217-036-M02` | Simulation UI Orchestrator | SUBMITTED |
+| `SIM-20261217-036-M03` | Simulation Release Orchestrator | SUBMITTED |
+| `SIM-20261217-036-M04` | Architecture Lab | SUBMITTED |
+| `SIM-20261217-036-M05` | Orchestrate Simulation V2 | SUBMITTED |
+| `SIM-20261217-036-M06` | Atlas Orchestrator | SUBMITTED |
+
+Current configurations preserved. Native acceptance remains pending for D2 and City 2. Delivery receipts do not establish execution results.
