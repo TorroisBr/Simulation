@@ -47,6 +47,10 @@ public sealed partial class CitySession
     {
         CityCompanionStore candidate;
         try { candidate = new CityCompanionStore(path); }
+        catch (CityBaseValidationException error)
+        {
+            return CityActionResult.Failure(error.Diagnostic);
+        }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or PlatformNotSupportedException)
         {
             return CityActionResult.Failure(new CityDiagnostic("city.open-failed", "/city", error.Message));

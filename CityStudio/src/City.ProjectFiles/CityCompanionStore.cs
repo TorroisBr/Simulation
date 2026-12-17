@@ -5,6 +5,12 @@ using static City.ProjectFiles.CityNtfsDirectory;
 
 namespace City.ProjectFiles;
 
+public sealed class CityBaseValidationException : IOException
+{
+    public CityBaseValidationException(CityDiagnostic diagnostic) : base(diagnostic.Message) => Diagnostic = diagnostic;
+    public CityDiagnostic Diagnostic { get; }
+}
+
 public enum CityCompanionSaveOutcome
 {
     Saved,
@@ -49,7 +55,8 @@ public sealed class CityCompanionStore : IDisposable
         {
             using var baseFile = directory.Open(baseLeaf, Read, ShareRead) ?? throw new FileNotFoundException();
             var bytes = ReadBytes(baseFile, CityContract.MaximumFileBytes);
-            Base = CityProjectCodec.TryDecode(bytes).Document ?? throw new IOException("The City base could not be validated.");
+            var decodedBase = CityProjectCodec.TryDecode(bytes);
+            Base = decodedBase.Document ?? throw new CityBaseValidationException(decodedBase.Error!);
             baseStamp = StampBytes(baseFile, bytes);
 
             try
