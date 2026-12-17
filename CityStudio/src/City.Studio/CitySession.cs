@@ -34,7 +34,7 @@ public sealed class CityActionResult
 }
 
 /// <summary>Publishes complete immutable City snapshots; failed actions leave the current view state intact.</summary>
-public sealed class CitySession
+public sealed partial class CitySession
 {
     public CitySnapshot? Current { get; private set; }
     public ViewportTransform? Camera { get; private set; }
@@ -59,6 +59,7 @@ public sealed class CitySession
             return CityActionResult.Failure(encoded.Error!);
         }
 
+        ResetAuthoring();
         Publish(new CitySnapshot(generated.Document!, encoded.ResultSha256!));
         return CityActionResult.Success();
     }
@@ -103,14 +104,7 @@ public sealed class CitySession
 
     public CityActionResult Open(string path)
     {
-        var opened = CityProjectCodec.TryRead(path);
-        if (!opened.Succeeded)
-        {
-            return CityActionResult.Failure(opened.Error!);
-        }
-
-        Publish(new CitySnapshot(opened.Document!, opened.ResultSha256!));
-        return CityActionResult.Success();
+        return OpenPair(path);
     }
 
     public CityActionResult Save(string path, bool replaceConfirmed)

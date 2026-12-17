@@ -20,6 +20,9 @@ public sealed class MainWindow : Window
     private readonly Button _generateButton = new() { Content = "Generate" };
     private readonly Button _openButton = new() { Content = "Open" };
     private readonly Button _saveButton = new() { Content = "Save", IsEnabled = false };
+    private readonly Button _recoverButton = new() { Content = "Recover", IsEnabled = false };
+    private readonly Button _undoButton = new() { Content = "Undo" };
+    private readonly Button _redoButton = new() { Content = "Redo" };
     private readonly Button _fitButton = new() { Content = "Fit", IsEnabled = false };
     private readonly TextBlock _status = new() { Text = "Enter a seed and generate a City." };
     private readonly TextBlock _facts = new() { Text = "No City project is open.", TextWrapping = TextWrapping.Wrap };
@@ -47,13 +50,21 @@ public sealed class MainWindow : Window
         MinHeight = 560;
 
         _seedInput.PlaceholderText = "Signed Int64 seed";
-        _seedInput.KeyDown += (_, e) =>
+        _seedInput.KeyDown += async (_, e) =>
         {
-            if (e.Key == Avalonia.Input.Key.Enter) Generate();
+            if (e.Key == Avalonia.Input.Key.Enter && await ResolveChangesAsync()) Generate();
         };
-        _generateButton.Click += (_, _) => Generate();
-        _openButton.Click += async (_, _) => await OpenAsync();
+        _generateButton.Click += async (_, _) => { if (await ResolveChangesAsync()) Generate(); };
+        _openButton.Click += async (_, _) => { if (await ResolveChangesAsync()) await OpenAsync(); };
         _saveButton.Click += async (_, _) => await SaveAsync();
+        _recoverButton.Click += (_, _) =>
+        {
+            var outcome = _session.RestoreAuthoring();
+            SetStatus($"Recovery: {outcome}");
+            _recoverButton.IsEnabled = _session.RecoveryRequired;
+        };
+        _undoButton.Click += (_, _) => _session.UndoAuthoring();
+        _redoButton.Click += (_, _) => _session.RedoAuthoring();
         _fitButton.Click += (_, _) =>
         {
             if (!_canvas.Fit()) SetStatus("Fit is waiting for a visible viewport size.");
@@ -89,6 +100,9 @@ public sealed class MainWindow : Window
         toolbar.Children.Add(_generateButton);
         toolbar.Children.Add(_openButton);
         toolbar.Children.Add(_saveButton);
+        toolbar.Children.Add(_recoverButton);
+        toolbar.Children.Add(_undoButton);
+        toolbar.Children.Add(_redoButton);
         toolbar.Children.Add(_fitButton);
 
         var layout = new Grid();
@@ -196,6 +210,7 @@ public sealed class MainWindow : Window
         }
 
         _currentPath = path;
+        _recoverButton.IsEnabled = _session.RecoveryRequired;
         PublishCurrentSnapshot();
         SetStatus($"Opened {_session.Current!.Document.DocumentId} from {Path.GetFileName(path)}.");
     }
@@ -203,6 +218,15 @@ public sealed class MainWindow : Window
     private async Task SaveAsync()
     {
         if (_session.Current is null) return;
+        if (_session.HasAuthoringFile)
+        {
+            var outcome = _session.SaveAuthoring();
+            _recoverButton.IsEnabled = _session.RecoveryRequired;
+            SetStatus(outcome == City.ProjectFiles.CityCompanionSaveOutcome.Saved
+                ? "City annotations saved."
+                : $"City annotations could not be fully saved. {outcome}. Your edits remain in the session.");
+            return;
+        }
         IStorageFile? file;
         try
         {
@@ -234,6 +258,29 @@ public sealed class MainWindow : Window
         }
 
         SetStatus($"Saved {_session.Current.Document.DocumentId} to {Path.GetFileName(path)}.");
+    }
+
+    private async Task<bool> ResolveChangesAsync()
+    {
+        if (!_session.IsDirty) return true;
+        var dialog = new Window { Title = "Unsaved annotations", Width = 420, Height = 170,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        var panel = new StackPanel { Margin = new Thickness(16), Spacing = 12 };
+        panel.Children.Add(new TextBlock { Text = "Save annotations before leaving this City?" });
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+        foreach (var choice in new[] { "Save", "Discard", "Cancel" })
+        {
+            var button = new Button { Content = choice };
+            button.Click += (_, _) => dialog.Close(choice);
+            buttons.Children.Add(button);
+        }
+        panel.Children.Add(buttons);
+        dialog.Content = panel;
+        var answer = await dialog.ShowDialog<string?>(this);
+        if (answer == "Discard") return true;
+        if (answer != "Save") return false;
+        await SaveAsync();
+        return !_session.IsDirty;
     }
 
     private async Task<bool> ConfirmReplaceAsync(string fileName)
