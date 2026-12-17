@@ -14,9 +14,13 @@
 
 ## SIM-20261216-033-M03 — authenticated SDK handoff
 
-Release designated Core as proposed Chronicle executor. Atlas owns consumer packaging and pairing coordination, with Core owning Host build/capture. Infrastructure delivered the process-scoped SDK selection and cache procedure to all three owners and requested authenticated locator delivery through the existing custodian and Dungeon handoff channel. Actual locator receipt and candidate-specific protected scratch/evidence custody remain unconfirmed.
+Release designated Core as proposed Chronicle executor. Atlas owns consumer packaging and pairing coordination, with Core owning Host build/capture. Infrastructure delivered the process-scoped SDK selection and cache procedure to all three owners and requested authenticated locator delivery through the existing custodian and Dungeon handoff channel. The private locator and verified host digest were delivered directly to Core and Atlas. Both executors acknowledged receipt. Candidate-specific protected scratch/evidence custody remains unconfirmed.
 
 Use the approved absolute SDK host, verify 10.0.404 from the pinned project directory, and use fresh writable process-scoped CLI, NuGet HTTP/package/scratch and TEMP caches. Retain audited locked win-x64 restore and matching build evidence. Core and Atlas must confirm receipt and permitted operations with Release. Production Host launch and paired execution require separate authorization. Candidate-specific inventories and independent receipt verification remain pending for e00b7146/a19825e4.
+## SIM-20261216-034-M04 — delivery confirmed
+
+Infrastructure verified the D1 SDK host identity and installed SDK/runtime inventory locally, then delivered the locator and digest through private executor threads. Core and Atlas acknowledged receipt. Release was notified. Core is checking identity and execution scope. Atlas confirmed receipt for packaging. Protected custody and operation authorization remain candidate-specific. No production Host launch or pairing was authorized or started.
+
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
