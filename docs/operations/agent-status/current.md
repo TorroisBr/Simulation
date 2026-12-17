@@ -1,5 +1,8 @@
 # Architecture General — current status
 
+**Atlas b992d253 — source PASS, private binding review pending.** Exact tree `70601927772c7d51c54d5ca453e344a8cc757266`, parent `a19825e4a36e75ffd768a480afd8dde910453878`. The one-line change updates ExpectedExecutableSha256. The existing SHA-256 comparison precedes process launch and profile selection remains unchanged. Infrastructure previously confirmed producer receipt integrity. The new candidate-bound private Atlas binding requires independent inspection through the authorized owner-only custody route. Provide the custodian-mediated locator or verification handoff for the exact binding, including source/tree, SDK/runtime/RID/configuration and receipt, manifest, archive and log hashes. No packaging, launch or promotion was performed or authorized by this review.
+
+
 **City Studio 2 recovery fixture correction — source PASS** at `4886e1319fc3cfdccb44c4ea96b64de82294f58e`, tree `5be83492100f9319bb942366a1ef0a3f6fc21a14`. The test-only diff uses a GUID in N format matching FindRecovery. Button/dialog, navigation, deselection, replacement, read-only and recovery assertions remain intact. [Run 50073473861](https://github.com/TorroisBr/Simulation/actions/runs/50073473861) applies to the predecessor. Corrected-tip hosted qualification is underway; native acceptance remains separate.
 
 
