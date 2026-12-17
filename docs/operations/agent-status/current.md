@@ -29,20 +29,17 @@ Corrected source `ac4f55675226013bd5bf88045839a61ffb7e0083` / tree `120ac47c10fd
 
 [Run 49717890607](https://github.com/TorroisBr/Simulation/actions/runs/49717890607) passed locked restore, Release build, full tests (City.Tests 34/34, City.Studio.Tests 14/14), TRX reconciliation (48/48) and self-contained win-x64 publish. Original TRX artifact 16961748385 contains both reports. Native interactive acceptance passed with the product owner.
 
-## Studio integration preparation
-
-The persistence correction `484005118344e24162e8d54daa9bb4bfdec8ff96` passed 17/17 hosted tests. Architecture's published report still describes the finding on predecessor `8f7d18c`. Exact successor review is pending. Integration implementation will follow its PASS.
-
-The bounded increment will extend CitySession with a stable document session, active authored snapshot, persisted revision and undo/redo history. Open validates the City base and companion before publishing the pair. A stale or invalid companion leaves a new City browseable with the companion protected; failed reload preserves the current pair and edits. Save captures the authored snapshot and uses CityCompanionStore; dirty state compares the active revision with the persisted revision, including when a newer revision is published during Save.
-
-MainWindow will expose Save for the current pair, resolve unsaved work before switching documents, display conflicts and offer explicit recovery. Recovery uses RestoreInterruptedSave and retains edits on failure. Selection callbacks must bind to the active snapshot pair. City v1 geometry and Shared Viewport remain the map authority.
-
-Focused coverage will exercise Save/Open, failed reload, conflict, recovery, revision changes during Save and undo after reopen. Headless interaction and native acceptance follow the existing City Studio route. City 1's completed 48/48 and win-x64 publication remain recorded above.
-
 ## City Studio 1 native handoff
 
-[Native package run 49949309118](https://github.com/TorroisBr/Simulation/actions/runs/49949309118) passed for City Studio 1 source `ac4f55675226013bd5bf88045839a61ffb7e0083` and workflow `ed231e363c6c5861c89dc1992f50aa4b3f5d29e0`. The owner package was downloaded and its archive SHA-256 matched the published artifact digest. The executable and writable seed-0 test document were verified locally. Native acceptance is pending owner execution.
+[Native package run 49949309118](https://github.com/TorroisBr/Simulation/actions/runs/49949309118) passed for City Studio 1 source `ac4f55675226013bd5bf88045839a61ffb7e0083` and workflow `ed231e363c6c5861c89dc1992f50aa4b3f5d29e0`. The owner package was downloaded and its archive SHA-256 matched the published artifact digest. The executable and writable seed-0 test document were verified locally. The owner subsequently confirmed native PASS, as recorded above.
+
 
 ## City Studio 2 integration
 
-Architecture published PASS for persistence correction `484005118344e24162e8d54daa9bb4bfdec8ff96`. Its 17/17 hosted result remains accepted. Session and window integration work has started on an isolated branch. Integration validation and independent review remain pending.
+Candidate `306076762c0985260545f11b64dc1176f5c06326` / tree `c61d1c024cb637b683b4ae58ade9caffc6befa0a` on `codex/city/studio-2-integration-20261216` extends approved persistence `484005118344e24162e8d54daa9bb4bfdec8ff96`. Session and window integrate guarded Save/Open, dirty revisions, Undo/Redo, conflict and recovery handling, contextual district and establishment editing and links. City v1 bytes and geometry remain unchanged.
+
+[Run 49952707521](https://github.com/TorroisBr/Simulation/actions/runs/49952707521) on workflow `02ba0720772f440680b3486811070b5d31cabf30` passed locked restore, Release build (0 warnings/errors), focused session tests 3/3 and TRX reconciliation. Original TRX artifact 17070906080 expires 2026-12-24. Predecessor `09329ee` also passed 3/3 in [run 49952398477](https://github.com/TorroisBr/Simulation/actions/runs/49952398477). Independent Architecture exact-tip review requested for the final candidate. Native City 2 acceptance remains separate.
+
+City 1 owner native PASS and 48/48 automated qualification remain accepted. Directory filtering and restoring the complete list after clearing search are nonblocking backlog. No City 1 rerun is required.
+
+Next action is independent review of the City 2 integration candidate and subsequent authorized native acceptance. No promotion or public product distribution is claimed.
