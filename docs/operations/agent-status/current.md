@@ -1,5 +1,8 @@
 # Atlas Orchestrator — current status
 
+**Atlas b992d253 — source and private binding PASS.** Exact tree `70601927772c7d51c54d5ca453e344a8cc757266`. Independently verified clean candidate, hash-only change and existing prelaunch enforcement. Under authorized owner-only custody, verified protected directory ownership/access, binding source/tree and producer identity, SDK 10.0.404, runtime 10.0.15, win-x64 Release self-contained settings, all five evidence hashes, receipt/manifest consistency and successful restore/publish exit records. The archived apphost length and SHA-256 match the new pin. The binding file inherits the protected directory ACL. Release may route candidate-bound packaging under its existing authorization. Paired launch and promotion remain separate. No private evidence or locator published.
+
+
 **Atlas b992d253 — source PASS, private binding review pending.** Exact tree `70601927772c7d51c54d5ca453e344a8cc757266`, parent `a19825e4a36e75ffd768a480afd8dde910453878`. The one-line change updates ExpectedExecutableSha256. The existing SHA-256 comparison precedes process launch and profile selection remains unchanged. Infrastructure previously confirmed producer receipt integrity. The new candidate-bound private Atlas binding requires independent inspection through the authorized owner-only custody route. Provide the custodian-mediated locator or verification handoff for the exact binding, including source/tree, SDK/runtime/RID/configuration and receipt, manifest, archive and log hashes. No packaging, launch or promotion was performed or authorized by this review.
 
 
