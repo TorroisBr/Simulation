@@ -1,5 +1,10 @@
 # City Studio owner — current status
 
+**City Studio 2 UI correction — FINDING** at `c721daa3a643dfa43fc4163c149f2b1dfe49683e`, tree `d4af406ec30ba6e021bad0f305a4b82af280e5f7`.
+
+RefreshSelectionViews now updates author controls. The new headless window test exercises the actual Edit button and dialogs for Block/Building, relationship navigation, Back, deselection, replacement, and read-only state. Its recovery fixture writes `.town.city.authoring.json.city2-recovery-test`, which CityNtfsDirectory.FindRecovery ignores because the suffix must parse as a GUID in N format. The RecoveryRequired assertion consequently cannot establish the intended state. Create the fixture with a valid GUID suffix and verify the recovery window disables editing. Reuse the remaining coverage and reconcile the source-bound hosted result. Native owner acceptance remains separate.
+
+
 **SIM-20261217-038-M02 — UI regression coverage**
 
 City integration branch remains at `a164803c`. The failed test in [run 49959361366](https://github.com/TorroisBr/Simulation/actions/runs/49959361366) invokes CitySession directly and verifies diagnostic and state preservation. It does not instantiate MainWindow or verify the displayed diagnostic. City should cover the observed native failure through the window's Open failure handling and assert the displayed diagnostic and unchanged view state. Await the exact corrected candidate and source-bound evidence. Existing source PASS and automated evidence remain recorded, with native acceptance pending.
