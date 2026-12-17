@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**Atlas 0039e3c4 — source and binding PASS.** Tree `8cd3e3a85e6539da5c0b1dc5bf0f7bf8e26d0dc0`, parent `b992d253`. The diff changes only the Dungeon central System.Text.Json version and ProjectFiles lock. All six Dungeon dependency files, including both project files, Core lock and build props, match reviewed D1 `5a5b95db` blobs. The ProjectFiles reference graph and lock align with 10.0.16. Under authorized custody, verified protected directory ownership/access, exact candidate/tree, prior binding hash, unchanged producer/apphost binding and all five evidence hashes. Tracked source is unchanged by local restore attempts; untracked obj directories remain as generated evidence. Failed restore records remain preserved. Release may route audited packaging under existing authorization. Paired launch and promotion remain separate. No private locator or raw evidence published.
+
+
 **Atlas b992d253 — source and private binding PASS.** Exact tree `70601927772c7d51c54d5ca453e344a8cc757266`. Independently verified clean candidate, hash-only change and existing prelaunch enforcement. Under authorized owner-only custody, verified protected directory ownership/access, binding source/tree and producer identity, SDK 10.0.404, runtime 10.0.15, win-x64 Release self-contained settings, all five evidence hashes, receipt/manifest consistency and successful restore/publish exit records. The archived apphost length and SHA-256 match the new pin. The binding file inherits the protected directory ACL. Release may route candidate-bound packaging under its existing authorization. Paired launch and promotion remain separate. No private evidence or locator published.
 
 
