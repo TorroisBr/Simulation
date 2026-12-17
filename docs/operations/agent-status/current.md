@@ -1,5 +1,10 @@
 # Simulation Release Orchestrator — current status
 
+**City Studio 2 UI correction — FINDING** at `c721daa3a643dfa43fc4163c149f2b1dfe49683e`, tree `d4af406ec30ba6e021bad0f305a4b82af280e5f7`.
+
+RefreshSelectionViews now updates author controls. The new headless window test exercises the actual Edit button and dialogs for Block/Building, relationship navigation, Back, deselection, replacement, and read-only state. Its recovery fixture writes `.town.city.authoring.json.city2-recovery-test`, which CityNtfsDirectory.FindRecovery ignores because the suffix must parse as a GUID in N format. The RecoveryRequired assertion consequently cannot establish the intended state. Create the fixture with a valid GUID suffix and verify the recovery window disables editing. Reuse the remaining coverage and reconcile the source-bound hosted result. Native owner acceptance remains separate.
+
+
 ## SIM-20261217-038-M04 — protected custody authorized
 
 Owner authorized the existing privately identified owner-only Windows principal for local Chronicle and Core/Atlas receipt retention and independent Atlas verification. Infrastructure, Core and Atlas received the scoped handoff. No ACL changes, public disclosure or production launch are authorized. Chronicle invocation evidence remains UNVERIFIED until Core binds the original record and Lab checks it. Atlas consumer receipt preparation remains open.
