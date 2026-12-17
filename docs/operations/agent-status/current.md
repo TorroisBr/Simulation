@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**City Studio 2 integration review — FINDING** at `306076762c0985260545f11b64dc1176f5c06326`. [Hosted run](https://github.com/TorroisBr/Simulation/actions/runs/49952707521) passed 3/3. Architecture found that Undo restores the prior snapshot reference, allowing a stale dialog callback after A → B → Undo to A. City should use a fresh publication token on each publication and add the stale-callback regression. Source PASS awaits correction. Native acceptance remains separate. [Architecture review](https://github.com/TorroisBr/Simulation/commit/714480d713b0260f2024ae12c9d348157f448581)
+
+
 **Architecture persistence PASS — 2026-12-16**
 
 Architecture accepted City Studio 2 candidate `484005118344e24162e8d54daa9bb4bfdec8ff96` / tree `633e608dcc4dc6ba5448b60f725ccdc53d35c8a7`. Admission captures and validates the baseline before encoding, stale Saves reject at commit, and the reversed-completion regression preserves the later revision. NTFS rename, sharing and recovery remain intact. [Hosted evidence](https://github.com/TorroisBr/Simulation/actions/runs/49907205848) passed 17/17 with TRX reconciliation.
