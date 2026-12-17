@@ -1,0 +1,44 @@
+name: City Studio 1 native handoff
+on:
+  push:
+    branches:
+      - codex/ci/city-studio1-native-handoff-20261216
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: CityStudio
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify exact source tree
+        working-directory: .
+        run: |
+          $paths = @(git diff --no-renames --name-only ac4f55675226013bd5bf88045839a61ffb7e0083 HEAD)
+          if ($LASTEXITCODE -ne 0 -or $paths.Count -ne 1 -or $paths[0] -cne '.github/workflows/city-studio1-native-handoff.yml') { throw 'Unexpected source changes' }
+          git rev-parse 'ac4f55675226013bd5bf88045839a61ffb7e0083:CityStudio'
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          global-json-file: CityStudio/global.json
+      - name: Restore and publish
+        run: |
+          if ((dotnet --version).Trim() -ne '10.0.404') { throw 'Unexpected SDK' }
+          dotnet restore .\CityStudio.sln --locked-mode -m:1 -p:BuildInParallel=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet publish .\src\City.Studio\City.Studio.csproj -c Release -r win-x64 --self-contained true --no-restore -m:1 -p:BuildInParallel=false -p:UseSharedCompilation=false -o .\native-handoff
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item .\tests\City.Tests\Golden\seed-0.city.json .\native-handoff\seed-0.city.json
+          Get-FileHash .\native-handoff\City.Studio.exe -Algorithm SHA256
+          Get-FileHash .\native-handoff\seed-0.city.json -Algorithm SHA256
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: city-studio1-native-handoff
+          path: CityStudio/native-handoff/
+          retention-days: 7
