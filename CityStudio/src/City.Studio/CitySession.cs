@@ -34,7 +34,7 @@ public sealed class CityActionResult
 }
 
 /// <summary>Publishes complete immutable City snapshots; failed actions leave the current view state intact.</summary>
-public sealed partial class CitySession
+public sealed partial class CitySession : IDisposable
 {
     public CitySnapshot? Current { get; private set; }
     public ViewportTransform? Camera { get; private set; }

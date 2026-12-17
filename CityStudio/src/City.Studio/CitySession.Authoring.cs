@@ -26,6 +26,8 @@ public sealed partial class CitySession
         _redo.Clear();
     }
 
+    public void Dispose() => ResetAuthoring();
+
     private CityActionResult OpenPair(string path)
     {
         CityCompanionStore candidate;

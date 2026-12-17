@@ -11,7 +11,7 @@ public sealed class CityAuthoringSessionTests
     public void Save_reopen_and_undo_preserve_the_base_and_dirty_revision()
     {
         using var scratch = new Scratch();
-        var session = new CitySession();
+        using var session = new CitySession();
         Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
         var initial = session.Authoring!;
         var baseBytes = File.ReadAllBytes(scratch.Path);
@@ -41,7 +41,7 @@ public sealed class CityAuthoringSessionTests
     public void Conflict_and_failed_open_preserve_active_edits()
     {
         using var scratch = new Scratch();
-        var session = new CitySession();
+        using var session = new CitySession();
         Assert.That(session.Open(scratch.Path).Succeeded, Is.True);
         var building = session.Current!.Document.Buildings[0];
         Assert.That(session.Apply(session.Authoring!, (city, snapshot) =>

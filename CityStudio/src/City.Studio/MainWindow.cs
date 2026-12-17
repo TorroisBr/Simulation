@@ -43,6 +43,7 @@ public sealed class MainWindow : Window
     internal MainWindow(CitySession session)
     {
         _session = session;
+        Closed += (_, _) => _session.Dispose();
         Title = "City Studio";
         Width = 1180;
         Height = 760;
