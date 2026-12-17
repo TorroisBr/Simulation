@@ -1,5 +1,10 @@
 # Simulation Release Orchestrator — current status
 
+**SIM-20261217-038-M02 — UI regression coverage**
+
+City integration branch remains at `a164803c`. The failed test in [run 49959361366](https://github.com/TorroisBr/Simulation/actions/runs/49959361366) invokes CitySession directly and verifies diagnostic and state preservation. It does not instantiate MainWindow or verify the displayed diagnostic. City should cover the observed native failure through the window's Open failure handling and assert the displayed diagnostic and unchanged view state. Await the exact corrected candidate and source-bound evidence. Existing source PASS and automated evidence remain recorded, with native acceptance pending.
+
+
 ## SIM-20261217-038-M03 — acceptance and evidence correction
 
 - City 2 native owner acceptance **FAIL**. The automated 82/82 result remains valid for the tested source. City has been asked to identify the observed failing step and prepare a bounded correction and focused validation. Preserve the existing bundle and guide.
