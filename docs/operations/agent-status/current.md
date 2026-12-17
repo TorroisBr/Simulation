@@ -15,7 +15,14 @@ Candidate `7c6fe531` / tree `5ce9791d` passed independent source review against 
 
 The product owner confirmed native acceptance PASS for navigation, selection and Inspector synchronization, viewport zoom and search. With [48/48 automated tests](https://github.com/TorroisBr/Simulation/actions/runs/49717890607), City 1 acceptance is closed. Directory filtering and restoration in search remain a nonblocking backlog improvement. Save and content editing belong to City 2.
 
-**Updated:** 2026-12-16
+## Candidate execution authorizations
+
+- D2 candidate `7c6fe531` passed independent review, 9/9 focused tests, 110/110 Headless tests and deterministic checks. Release authorizes Dungeon’s local locked audited win-x64 restore and self-contained Release bundle using the custodian SDK route. Manual native launch remains with the owner.
+- Chronicle `8c798542` is approved for Core’s local locked audited restore and self-contained Release publish after private SDK and evidence custody confirmation. Host execution requires separate authorization.
+- Core `e00b7146` and Atlas `a19825e4` own their respective candidate packaging. Infrastructure is coordinating SDK receipt and protected evidence custody. Candidate inventories and receipts require independent verification before separately authorized production pairing.
+- City 2 is preparing native acceptance of the reviewed persistence and Studio integration work. D1 and City 1 owner acceptance remain closed.
+
+**Updated** 2026-12-16
 **Direction:** Extended internal development. Product architecture, simulation capability, determinism, interoperability, persistence, and relevant tests take priority. Commercial distribution remains later.
 **Status:** City 1 automated qualification passed 48/48. City 2 persistence passed 17/17 after a concurrency correction. Atlas CW-5 passed 17/17. Chronicle correction source review passed. Native and production acceptance remain open.
 
