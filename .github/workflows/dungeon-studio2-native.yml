@@ -1,0 +1,116 @@
+name: Dungeon Studio 2 native qualification
+
+on:
+  push:
+    branches:
+      - codex/ci/dungeon-studio2-native-20261217
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+    steps:
+      - name: Preserve checkout bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind reviewed source
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $parent = (git rev-parse HEAD^).Trim()
+          if ($LASTEXITCODE -ne 0 -or $parent -ne '3cb7602f27b020174d1f096ff74fa23cb9efb225') { throw 'Unexpected public parent' }
+          $dungeon = (git rev-parse 'HEAD:DungeonStudio').Trim()
+          $viewport = (git rev-parse 'HEAD:SharedDesktopUi').Trim()
+          if ($dungeon -ne '5ed1d220c0d38f18861eed6652f232d83ca95a81' -or $viewport -ne 'ee8abe21ab9ba67b6c119f1338c9dd5f99ca0936') { throw 'Source tree mismatch' }
+          $changes = @(git diff --no-renames --name-only HEAD^ HEAD)
+          if ($LASTEXITCODE -ne 0 -or @($changes | Where-Object { $_ -ne '.github/workflows/dungeon-studio2-native.yml' -and -not $_.StartsWith('DungeonStudio/src/') -and -not $_.StartsWith('DungeonStudio/tests/') }).Count -ne 0) { throw 'Unexpected source scope' }
+          foreach ($file in @('core.json','manifest.json')) {
+            $path = "DungeonStudio/content/core/$file"
+            $expected = (git rev-parse "HEAD:$path").Trim()
+            $actual = (git hash-object --no-filters $path).Trim()
+            if ($LASTEXITCODE -ne 0 -or $expected -ne $actual) { throw "Content bytes differ: $file" }
+          }
+          Write-Host "Source/workflow $env:GITHUB_SHA; Dungeon tree $dungeon; viewport tree $viewport"
+      - name: Prepare isolated SDK root
+        shell: pwsh
+        run: |
+          $sdkRoot = [IO.Path]::GetFullPath((Join-Path $env:RUNNER_TEMP "dungeon-sdk-10.0.404-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT")
+          )
+          if (Test-Path -LiteralPath $sdkRoot) { throw 'SDK root already exists' }
+          New-Item -ItemType Directory -Path $sdkRoot | Out-Null
+          $dotnet = Join-Path $sdkRoot 'dotnet.exe'
+          @("DOTNET_INSTALL_DIR=$sdkRoot","DOTNET_ROOT=$sdkRoot","DOTNET_ROOT_X64=$sdkRoot","DUNGEON_DOTNET=$dotnet") | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+      - name: Select SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.404'
+          architecture: x64
+          skip-lts-prepass: true
+      - name: Restore, build and test
+        shell: pwsh
+        working-directory: DungeonStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((& $env:DUNGEON_DOTNET --version).Trim() -ne '10.0.404') { throw 'SDK mismatch' }
+          & $env:DUNGEON_DOTNET restore .\DungeonStudio.sln --locked-mode --runtime win-x64 -m:1 -p:NuGetAudit=true
+          if ($LASTEXITCODE -ne 0) { throw 'Restore failed' }
+          & $env:DUNGEON_DOTNET build .\DungeonStudio.sln --configuration Release --no-restore --verbosity minimal -m:1 -nr:false
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          New-Item -ItemType Directory -Path TestResults | Out-Null
+          & $env:DUNGEON_DOTNET test .\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false --logger 'trx;LogFileName=Dungeon.Studio.Tests.trx' --results-directory TestResults
+          if ($LASTEXITCODE -ne 0) { throw 'Headless failed' }
+      - name: Reconcile original TRX
+        shell: pwsh
+        working-directory: DungeonStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          [xml]$trx = Get-Content -Raw TestResults/Dungeon.Studio.Tests.trx
+          $c = $trx.SelectSingleNode("//*[local-name()='Counters']")
+          $rows = @($trx.SelectNodes("//*[local-name()='UnitTestResult']"))
+          if (!$c -or [int]$c.total -le 0 -or [int]$c.passed -ne [int]$c.total -or [int]$c.executed -ne [int]$c.total -or [int]$c.failed -ne 0 -or [int]$c.notExecuted -ne 0 -or $rows.Count -ne [int]$c.total -or @($rows | Where-Object outcome -ne 'Passed').Count -ne 0) { throw 'TRX reconciliation failed' }
+          Write-Host "TRX $($c.total) passed"
+      - name: Publish self-contained Windows bundle
+        shell: pwsh
+        working-directory: DungeonStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & $env:DUNGEON_DOTNET restore .\src\Dungeon.Studio\Dungeon.Studio.csproj --locked-mode --runtime win-x64 -p:Configuration=Release -p:SelfContained=true -p:NuGetAudit=true -m:1
+          if ($LASTEXITCODE -ne 0) { throw 'Publish restore failed' }
+          $root = Join-Path $env:RUNNER_TEMP 'dungeon-native'
+          New-Item -ItemType Directory -Path $root | Out-Null
+          & $env:DUNGEON_DOTNET publish .\src\Dungeon.Studio\Dungeon.Studio.csproj -c Release -r win-x64 --self-contained true --no-restore --output "$root/win-x64" -p:BuildInParallel=false -p:UseSharedCompilation=false -m:1
+          if ($LASTEXITCODE -ne 0) { throw 'Publish failed' }
+          New-Item -ItemType Directory -Path "$root/fixtures" | Out-Null
+          Copy-Item tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json "$root/fixtures/orthogonal-parallel-wide.dungeon.json"
+          foreach ($name in @('core.json','manifest.json')) {
+            if ((Get-FileHash "content/core/$name").Hash -ne (Get-FileHash "$root/win-x64/content/core/$name").Hash) { throw "Content mismatch $name" }
+          }
+          $files = @(Get-ChildItem $root -File -Recurse | Sort-Object FullName | ForEach-Object {
+            @{ path = [IO.Path]::GetRelativePath($root,$_.FullName).Replace('\','/'); length = $_.Length; sha256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+          })
+          $trxHash = (Get-FileHash TestResults/Dungeon.Studio.Tests.trx -Algorithm SHA256).Hash.ToLowerInvariant()
+          @{ schema='dungeon-native-package/v1'; workflowCommit=$env:GITHUB_SHA; sourceTree='5ed1d220c0d38f18861eed6652f232d83ca95a81'; runId=$env:GITHUB_RUN_ID; sdk='10.0.404'; trxSha256=$trxHash; files=$files } | ConvertTo-Json -Depth 6 | Set-Content "$root/manifest.json" -Encoding utf8
+          "PACKAGE_ROOT=$root" >> $env:GITHUB_ENV
+      - name: Upload original TRX
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dungeon-studio2-trx-${{ github.run_id }}
+          path: DungeonStudio/TestResults/Dungeon.Studio.Tests.trx
+          if-no-files-found: warn
+      - name: Upload native package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dungeon-studio2-win-x64-${{ github.run_id }}
+          path: ${{ env.PACKAGE_ROOT }}
+          if-no-files-found: error

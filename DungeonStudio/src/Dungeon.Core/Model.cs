@@ -196,6 +196,16 @@ public sealed class MapAppearance
     }
 }
 
+public sealed record RoomAuthoringText(string RoomId, string Description, string Purpose);
+public enum AuthoredContentKind { Object, Container }
+public enum ContentOwnerKind { Room, Container }
+public enum ContentReferenceKind { Door, Mechanism }
+public sealed record ContentOwner(ContentOwnerKind Kind, string Id);
+public sealed record ContentReference(ContentReferenceKind Kind, string Id);
+public sealed record AuthoredContent(string Id, AuthoredContentKind Kind, string Name, string Description,
+    ContentOwner Owner, ContentReference? Reference);
+public sealed record DoorMechanism(string Id, string DoorId, string Name, string Description);
+
 public sealed class DungeonDocument
 {
     public string Format { get; }
@@ -214,34 +224,50 @@ public sealed class DungeonDocument
     public IReadOnlyList<ConnectionModel> Connections { get; }
     public IReadOnlyList<CorridorModel> Corridors { get; }
     public IReadOnlyList<DoorModel> Doors { get; }
+    public IReadOnlyList<RoomAuthoringText> RoomTexts { get; }
+    public IReadOnlyList<AuthoredContent> AuthoredContents { get; }
+    public IReadOnlyList<DoorMechanism> DoorMechanisms { get; }
 
     public DungeonDocument(string projectId, string title, GenerationOrigin origin, IEnumerable<PackLockEntry> packLock,
         MapAppearance appearance, IEnumerable<FloorModel> floors, IEnumerable<RoomModel> rooms, string entryRoomId,
         string exitRoomId, IEnumerable<ConnectionModel> connections, IEnumerable<CorridorModel> corridors,
         IEnumerable<DoorModel> doors, string format = "dungeon.studio.project", int schemaVersion = 1,
-        string geometryProfile = "rectangular-single-floor/v1", DungeonDocumentState documentState = DungeonDocumentState.Validated)
+        string geometryProfile = "rectangular-single-floor/v1", DungeonDocumentState documentState = DungeonDocumentState.Validated,
+        IEnumerable<RoomAuthoringText>? roomTexts = null, IEnumerable<AuthoredContent>? authoredContents = null,
+        IEnumerable<DoorMechanism>? doorMechanisms = null)
     {
         Format = format; SchemaVersion = schemaVersion; GeometryProfile = geometryProfile; ProjectId = projectId;
         Title = title; Origin = origin; PackLock = Array.AsReadOnly(packLock.ToArray()); Appearance = appearance;
         Floors = Array.AsReadOnly(floors.ToArray()); Rooms = Array.AsReadOnly(rooms.ToArray());
         EntryRoomId = entryRoomId; ExitRoomId = exitRoomId; DocumentState = documentState; Connections = Array.AsReadOnly(connections.ToArray());
         Corridors = Array.AsReadOnly(corridors.ToArray()); Doors = Array.AsReadOnly(doors.ToArray());
+        RoomTexts = Array.AsReadOnly((roomTexts ?? Array.Empty<RoomAuthoringText>()).ToArray());
+        AuthoredContents = Array.AsReadOnly((authoredContents ?? Array.Empty<AuthoredContent>()).ToArray());
+        DoorMechanisms = Array.AsReadOnly((doorMechanisms ?? Array.Empty<DoorMechanism>()).ToArray());
     }
 
     public DungeonDocument WithOrigin(GenerationOrigin origin) => new(ProjectId, Title, origin, PackLock, Appearance,
-        Floors, Rooms, EntryRoomId, ExitRoomId, Connections, Corridors, Doors, Format, SchemaVersion, GeometryProfile, DocumentState);
+        Floors, Rooms, EntryRoomId, ExitRoomId, Connections, Corridors, Doors, Format, SchemaVersion, GeometryProfile, DocumentState,
+        RoomTexts, AuthoredContents, DoorMechanisms);
 
     public DungeonDocument WithEditingState(IEnumerable<RoomModel> rooms, string entryRoomId, string exitRoomId,
         IEnumerable<ConnectionModel> connections, IEnumerable<CorridorModel> corridors, IEnumerable<DoorModel> doors,
         int schemaVersion, string geometryProfile, DungeonDocumentState documentState) =>
         new(ProjectId, Title, Origin, PackLock, Appearance, Floors, rooms, entryRoomId, exitRoomId,
-            connections, corridors, doors, Format, schemaVersion, geometryProfile, documentState);
+            connections, corridors, doors, Format, SchemaVersion == 6 ? 6 : schemaVersion, geometryProfile, documentState,
+            RoomTexts, AuthoredContents, DoorMechanisms);
+
+    public DungeonDocument WithAuthoring(IEnumerable<RoomAuthoringText> roomTexts,
+        IEnumerable<AuthoredContent> contents, IEnumerable<DoorMechanism> mechanisms) =>
+        new(ProjectId, Title, Origin, PackLock, Appearance, Floors, Rooms, EntryRoomId, ExitRoomId,
+            Connections, Corridors, Doors, Format, 6, GeometryProfile, DocumentState, roomTexts, contents, mechanisms);
 
     public DungeonDocument WithRoomLabelOverride(string roomId, string? label)
     {
         var next = Rooms.Select(room => room.Id == roomId ? room.WithLabelOverride(label) : room).ToArray();
         return new DungeonDocument(ProjectId, Title, Origin, PackLock, Appearance, Floors, next, EntryRoomId,
-            ExitRoomId, Connections, Corridors, Doors, Format, SchemaVersion, GeometryProfile, DocumentState);
+            ExitRoomId, Connections, Corridors, Doors, Format, SchemaVersion, GeometryProfile, DocumentState,
+            RoomTexts, AuthoredContents, DoorMechanisms);
     }
 }
 

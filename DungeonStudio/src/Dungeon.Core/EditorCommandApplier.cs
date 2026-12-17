@@ -10,6 +10,8 @@ internal static class EditorCommandApplier
 
     public static IReadOnlyList<string> AllocatedIds(EditorCommand command) => command switch
     {
+        CreateAuthoredContentCommand create => new[] { create.Item.Id },
+        CreateDoorMechanismCommand create => new[] { create.Item.Id },
         CreateRoomCommand create => new[] { create.RoomId },
         CreateConnectionCommand create => new[] { create.ConnectionId, create.CorridorId, create.DoorAId, create.DoorBId },
         _ => Array.Empty<string>()
@@ -23,9 +25,9 @@ internal static class EditorCommandApplier
 
         var sourceDiagnostics = document.SchemaVersion < 5
             ? DungeonValidator.Validate(document)
-            : document.SchemaVersion == 5 && document.DocumentState == DungeonDocumentState.Draft
+            : document.SchemaVersion >= 5 && document.DocumentState == DungeonDocumentState.Draft
                 ? DungeonValidator.ValidateForAuthoring(document)
-                : DungeonValidator.ValidateForSimulation(document);
+                : document.SchemaVersion == 6 ? DungeonValidator.Validate(document) : DungeonValidator.ValidateForSimulation(document);
         if (sourceDiagnostics.Count != 0) return OperationResult<DungeonDocument>.Fail(sourceDiagnostics);
 
         var connectionId = command switch
@@ -106,7 +108,7 @@ internal static class EditorCommandApplier
 
     public static OperationResult<DungeonDocument> PromoteAuthoringDraft(DungeonDocument document)
     {
-        if (document.SchemaVersion != 5 || document.DocumentState != DungeonDocumentState.Draft)
+        if (document.SchemaVersion is not (5 or 6) || document.DocumentState != DungeonDocumentState.Draft)
             return Failure("document.authoring-draft-required", "documentState",
                 "Only a schema-5 Draft can be validated and promoted.");
         var structural = DungeonValidator.ValidateForAuthoring(document);
@@ -125,7 +127,8 @@ internal static class EditorCommandApplier
 
         var candidate = document.WithEditingState(document.Rooms, document.EntryRoomId, document.ExitRoomId,
             document.Connections, updatedCorridors, document.Doors, 5, SimplePolygonProfile, DungeonDocumentState.Validated);
-        var diagnostics = DungeonValidator.ValidateForSimulation(candidate);
+        var diagnostics = candidate.SchemaVersion == 6 && candidate.DocumentState == DungeonDocumentState.Draft
+            ? DungeonValidator.ValidateForAuthoring(candidate) : DungeonValidator.Validate(candidate);
         return diagnostics.Count == 0
             ? OperationResult<DungeonDocument>.Ok(candidate)
             : OperationResult<DungeonDocument>.Fail(diagnostics);
@@ -133,6 +136,7 @@ internal static class EditorCommandApplier
 
     public static OperationResult<DungeonDocument> Apply(DungeonDocument document, EditorCommand command)
     {
+        if (ContentCommandApplier.Handles(command)) return ContentCommandApplier.Apply(document, command);
         if (command is EditRoomLabelCommand label) return EditLabel(document, label);
         if (command is CreateRoomCommand createRoom) return CreateRoom(document, createRoom);
         if (command is SetRoomRoleCommand setRole) return SetRoomRole(document, setRole);
@@ -320,6 +324,9 @@ internal static class EditorCommandApplier
 
     private static OperationResult<DungeonDocument> DeleteRoom(DungeonDocument document, DeleteRoomCommand command)
     {
+        if (document.RoomTexts.Any(x => x.RoomId == command.RoomId) ||
+            document.AuthoredContents.Any(x => x.Owner.Kind == ContentOwnerKind.Room && x.Owner.Id == command.RoomId))
+            return Failure("content.room-owned", command.RoomId, "Clear or move authored content before deleting this room.");
         var deleted = document.Rooms.SingleOrDefault(room => room.Id == command.RoomId);
         if (deleted == null) return Failure("room.missing", command.RoomId, "Room to delete no longer exists.");
         if (document.DocumentState == DungeonDocumentState.Validated && document.Rooms.Count <= 2)
@@ -937,7 +944,8 @@ internal static class EditorCommandApplier
     {
         var connected = IsLogicallyConnected(candidate);
         var canUseV1 = connected && IsV1Geometry(candidate);
-        var schema = candidate.SchemaVersion == 1 && canUseV1 ? 1
+        var schema = (candidate.SchemaVersion == 1 || candidate.SchemaVersion == 6 &&
+            candidate.GeometryProfile == RectangleProfile) && canUseV1 ? 1
             : candidate.SchemaVersion >= 4 ? 4
             : candidate.SchemaVersion >= 3 ? 3
             : 2;
@@ -949,7 +957,8 @@ internal static class EditorCommandApplier
 
     private static OperationResult<DungeonDocument> Validate(DungeonDocument candidate)
     {
-        var diagnostics = DungeonValidator.Validate(candidate);
+        var diagnostics = candidate.SchemaVersion == 6 && candidate.DocumentState == DungeonDocumentState.Draft
+            ? DungeonValidator.ValidateForAuthoring(candidate) : DungeonValidator.Validate(candidate);
         return diagnostics.Count == 0 ? OperationResult<DungeonDocument>.Ok(candidate) : OperationResult<DungeonDocument>.Fail(diagnostics);
     }
 

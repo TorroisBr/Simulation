@@ -39,6 +39,8 @@ internal sealed class MainWindow : Window
     private ComboBoxItem[] _generationProfileItems = Array.Empty<ComboBoxItem>();
     private CheckBox? _gridCheckBox;
     private DungeonDocument? _directoryDocument;
+    private RoomContentEditor? _roomContentEditor;
+    internal RoomContentEditor? ContentEditor => _roomContentEditor;
 
     internal StudioViewModel ViewModel { get; }
     internal TextBox SeedBox { get; } = new() { Name = "SeedInput", Text = "42", Width = 135, VerticalContentAlignment = VerticalAlignment.Center, PlaceholderText = "Signed 64-bit seed" };
@@ -461,6 +463,7 @@ internal sealed class MainWindow : Window
         RefreshRecentFilesMenu();
         file.Items.Add(MenuCommand("Save     Ctrl+S", ViewModel.SaveCommand));
         file.Items.Add(MenuCommand("Save As...     Ctrl+Shift+S", ViewModel.SaveAsCommand));
+        file.Items.Add(MenuCommand("Close project", ViewModel.CloseDocumentCommand));
         file.Items.Add(new Separator());
         file.Items.Add(MenuCommand("Generate from seed", ViewModel.GenerateCommand));
         file.Items.Add(MenuCommand("Regenerate", ViewModel.RegenerateCommand));
@@ -929,6 +932,8 @@ internal sealed class MainWindow : Window
             new TextBlock { Text = "Label override", Margin = new Thickness(0, 4, 0, 0) },
             LabelBox, ApplyLabelButton, UseContentLabelButton);
         RoomInspectorSection.Children.Add(RoomPropertiesGroup);
+        _roomContentEditor = new RoomContentEditor(ViewModel);
+        RoomInspectorSection.Children.Add(InspectorCard("RoomAuthoredContentGroup", "AUTHORED CONTENT", _roomContentEditor));
         RoomActionsGroup = InspectorCard("RoomActionsGroup", "ROOM ACTIONS", new TextBlock
         {
             Text = "Replacement entrance (required before deleting the current entrance)",
@@ -1138,6 +1143,7 @@ internal sealed class MainWindow : Window
     {
         if (RoomInspectorSection == null || PassageInspectorSection == null || RoomRectangleEditorPanel == null || RoomConnectionsPanel == null) return;
         SyncInspectorIdentities();
+        _roomContentEditor?.RefreshDocument();
         RoomInspectorSection.IsVisible = ViewModel.HasSelectedRoom;
         PassageInspectorSection.IsVisible = ViewModel.HasSelectedPassage;
         RoomIdentityGroup.IsVisible = ViewModel.HasSelectedRoom;
@@ -1204,6 +1210,7 @@ internal sealed class MainWindow : Window
     private void ViewModelSceneUpdated(MapScene? scene, string? selectedRoomId, string? selectedPassageId, bool fit)
     {
         Canvas.Tool = ViewModel.MapTool;
+        _roomContentEditor?.RefreshDocument();
         Canvas.SetScene(scene, selectedRoomId, selectedPassageId, fit);
         RefreshDirectory();
         SyncInspectorIdentities();
@@ -1213,6 +1220,7 @@ internal sealed class MainWindow : Window
 
     private void ViewModelSelectionUpdated(string? selectedRoomId, string? selectedPassageId, bool reveal)
     {
+        _roomContentEditor?.RefreshDocument();
         Canvas.SetSelectionOnly(selectedRoomId, selectedPassageId, reveal);
         UpdateSplineAnchorInspector(force: true);
     }

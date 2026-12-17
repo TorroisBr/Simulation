@@ -1931,7 +1931,7 @@ public sealed class MainWindowHeadlessTests
         Assert.That(window.ConnectionIdentityGroup.IsVisible, Is.False);
         Assert.That(window.RoomInspectorSection.Children.OfType<Border>().Select(group => group.Name), Is.EqualTo(new[]
         {
-            "RoomGeometryGroup", "RoomConnectionsGroup", "RoomPropertiesGroup", "RoomActionsGroup"
+            "RoomGeometryGroup", "RoomConnectionsGroup", "RoomPropertiesGroup", "RoomAuthoredContentGroup", "RoomActionsGroup"
         }));
         Assert.That(window.RoomInspectorText.Text, Does.Contain("North Hall").And.Contain("Axis-aligned rectangle"));
         Assert.That(window.RoomInspectorText.Text, Does.Not.Contain(rooms[0].Id));

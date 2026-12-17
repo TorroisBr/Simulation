@@ -26,7 +26,7 @@ public sealed class ProjectJsonCodec : IEditorDocumentCanonicalizer
     }
 
     public byte[] WriteForEditor(DungeonDocument document) =>
-        document.SchemaVersion == 5 && document.DocumentState == DungeonDocumentState.Draft
+        document.SchemaVersion >= 5 && document.DocumentState == DungeonDocumentState.Draft
             ? WriteAuthoringDocument(document)
             : WriteCanonical(document);
 
@@ -45,6 +45,8 @@ public sealed class ProjectJsonCodec : IEditorDocumentCanonicalizer
             _ = StrictUtf8.GetString(bytes);
             using var json = JsonDocument.Parse(bytes, JsonOptions);
             var document = ParseDocument(json.RootElement);
+            if (document.SchemaVersion == 6)
+                return OperationResult<DungeonDocument>.Fail(new Diagnostic("version.consumer-unsupported", "schemaVersion", "Schema 6 requires explicit consumer support."));
             var diagnostics = DungeonValidator.Validate(document);
             return diagnostics.Count == 0 ? OperationResult<DungeonDocument>.Ok(document) : OperationResult<DungeonDocument>.Fail(diagnostics);
         }
@@ -97,6 +99,36 @@ public sealed class ProjectJsonCodec : IEditorDocumentCanonicalizer
         Name(b, "corridors"); Array(b, document.Corridors.OrderBy(item => item.Id, StringComparer.Ordinal),
             (builder, item) => WriteCorridor(builder, item, document.SchemaVersion >= 3, document.SchemaVersion)); b.Append(',');
         Name(b, "doors"); Array(b, document.Doors.OrderBy(item => item.Id, StringComparer.Ordinal), WriteDoor);
+        if (document.SchemaVersion >= 6)
+        {
+            b.Append(','); Name(b, "roomTexts");
+            Array(b, document.RoomTexts.OrderBy(item => item.RoomId, StringComparer.Ordinal), (builder, item) =>
+            {
+                builder.Append('{'); Name(builder, "roomId"); String(builder, item.RoomId); builder.Append(',');
+                Name(builder, "description"); String(builder, item.Description); builder.Append(',');
+                Name(builder, "purpose"); String(builder, item.Purpose); builder.Append('}');
+            });
+            b.Append(','); Name(b, "authoredContents");
+            Array(b, document.AuthoredContents.OrderBy(item => item.Id, StringComparer.Ordinal), (builder, item) =>
+            {
+                builder.Append('{'); Name(builder, "id"); String(builder, item.Id); builder.Append(',');
+                Name(builder, "kind"); String(builder, item.Kind == AuthoredContentKind.Object ? "object" : "container"); builder.Append(',');
+                Name(builder, "name"); String(builder, item.Name); builder.Append(',');
+                Name(builder, "description"); String(builder, item.Description); builder.Append(',');
+                Name(builder, "ownerKind"); String(builder, item.Owner.Kind == ContentOwnerKind.Room ? "room" : "container"); builder.Append(',');
+                Name(builder, "ownerId"); String(builder, item.Owner.Id); builder.Append(',');
+                Name(builder, "referenceKind"); NullableString(builder, item.Reference == null ? null : item.Reference.Kind == ContentReferenceKind.Door ? "door" : "mechanism"); builder.Append(',');
+                Name(builder, "referenceId"); NullableString(builder, item.Reference?.Id); builder.Append('}');
+            });
+            b.Append(','); Name(b, "doorMechanisms");
+            Array(b, document.DoorMechanisms.OrderBy(item => item.Id, StringComparer.Ordinal), (builder, item) =>
+            {
+                builder.Append('{'); Name(builder, "id"); String(builder, item.Id); builder.Append(',');
+                Name(builder, "doorId"); String(builder, item.DoorId); builder.Append(',');
+                Name(builder, "name"); String(builder, item.Name); builder.Append(',');
+                Name(builder, "description"); String(builder, item.Description); builder.Append('}');
+            });
+        }
         b.Append('}');
         return b.ToString();
     }
@@ -224,7 +256,9 @@ public sealed class ProjectJsonCodec : IEditorDocumentCanonicalizer
             ? property
             : throw new InvalidDataException("Project is missing property 'schemaVersion'.");
         var schemaVersion = IntValue(schemaVersionElement, "schemaVersion");
-        var r = schemaVersion >= 2
+        var r = schemaVersion == 6
+            ? Props(root, "", "format", "schemaVersion", "geometryProfile", "documentState", "projectId", "title", "origin", "packLock", "appearance", "floors", "rooms", "entryRoomId", "exitRoomId", "connections", "corridors", "doors", "roomTexts", "authoredContents", "doorMechanisms")
+            : schemaVersion >= 2
             ? Props(root, "", "format", "schemaVersion", "geometryProfile", "documentState", "projectId", "title", "origin", "packLock", "appearance", "floors", "rooms", "entryRoomId", "exitRoomId", "connections", "corridors", "doors")
             : Props(root, "", "format", "schemaVersion", "geometryProfile", "projectId", "title", "origin", "packLock", "appearance", "floors", "rooms", "entryRoomId", "exitRoomId", "connections", "corridors", "doors");
         var origin = ParseOrigin(r["origin"]);
@@ -236,6 +270,33 @@ public sealed class ProjectJsonCodec : IEditorDocumentCanonicalizer
             ArrayValue(r["connections"], "connections", ParseConnection), ArrayValue(r["corridors"], "corridors", e => ParseCorridor(e, schemaVersion)),
             ArrayValue(r["doors"], "doors", ParseDoor), StringValue(r["format"], "format"), IntValue(r["schemaVersion"], "schemaVersion"),
             StringValue(r["geometryProfile"], "geometryProfile"), state);
+        if (schemaVersion == 6)
+        {
+            var texts = ArrayValue(r["roomTexts"], "roomTexts", e =>
+            {
+                var p = Props(e, "roomTexts[]", "roomId", "description", "purpose");
+                return new RoomAuthoringText(StringValue(p["roomId"], "roomId"), StringValue(p["description"], "description"), StringValue(p["purpose"], "purpose"));
+            });
+            var contents = ArrayValue(r["authoredContents"], "authoredContents", e =>
+            {
+                var p = Props(e, "authoredContents[]", "id", "kind", "name", "description", "ownerKind", "ownerId", "referenceKind", "referenceId");
+                var kind = StringValue(p["kind"], "kind") switch { "object" => AuthoredContentKind.Object, "container" => AuthoredContentKind.Container, _ => throw new InvalidDataException("Invalid content kind.") };
+                var owner = StringValue(p["ownerKind"], "ownerKind") switch { "room" => ContentOwnerKind.Room, "container" => ContentOwnerKind.Container, _ => throw new InvalidDataException("Invalid owner kind.") };
+                ContentReference? reference = null;
+                if (p["referenceKind"].ValueKind != JsonValueKind.Null || p["referenceId"].ValueKind != JsonValueKind.Null)
+                {
+                    var referenceKind = StringValue(p["referenceKind"], "referenceKind") switch { "door" => ContentReferenceKind.Door, "mechanism" => ContentReferenceKind.Mechanism, _ => throw new InvalidDataException("Invalid reference kind.") };
+                    reference = new ContentReference(referenceKind, StringValue(p["referenceId"], "referenceId"));
+                }
+                return new AuthoredContent(StringValue(p["id"], "id"), kind, StringValue(p["name"], "name"), StringValue(p["description"], "description"), new ContentOwner(owner, StringValue(p["ownerId"], "ownerId")), reference);
+            });
+            var mechanisms = ArrayValue(r["doorMechanisms"], "doorMechanisms", e =>
+            {
+                var p = Props(e, "doorMechanisms[]", "id", "doorId", "name", "description");
+                return new DoorMechanism(StringValue(p["id"], "id"), StringValue(p["doorId"], "doorId"), StringValue(p["name"], "name"), StringValue(p["description"], "description"));
+            });
+            document = document.WithAuthoring(texts, contents, mechanisms);
+        }
         return schemaVersion < 3 ? ClassifyLegacyRoutes(document) : document;
     }
 

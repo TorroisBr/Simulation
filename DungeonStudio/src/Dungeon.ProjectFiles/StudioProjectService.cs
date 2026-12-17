@@ -74,6 +74,9 @@ public sealed class StudioProjectService
 
     public OperationResult<DungeonDocument> Regenerate(DungeonDocument current, LoadedCorePack pack)
     {
+        if (current.SchemaVersion == 6)
+            return OperationResult<DungeonDocument>.Fail(new Diagnostic("generation.authored-project", "schemaVersion",
+                "Save and close this authored project before generating a separate project."));
         var compatibility = AssessCompatibility(current, pack);
         if (!compatibility.CanRegenerate)
             return OperationResult<DungeonDocument>.Fail(new Diagnostic("generation.provenance", "origin", compatibility.Message));

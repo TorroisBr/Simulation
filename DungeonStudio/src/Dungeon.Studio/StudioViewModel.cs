@@ -125,6 +125,7 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
 
         OpenCommand = new AsyncCommand(OpenAsync);
         NewBlankCommand = new AsyncCommand(NewBlankAsync);
+        CloseDocumentCommand = new AsyncCommand(CloseDocumentAsync, () => HasDocument);
         SaveCommand = new AsyncCommand(() => SaveAsync(saveAs: false), () => HasDocument);
         SaveAsCommand = new AsyncCommand(() => SaveAsync(saveAs: true), () => HasDocument);
         GenerateCommand = new AsyncCommand(GenerateAsync, () => CanGenerate);
@@ -159,6 +160,7 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
 
     public ICommand OpenCommand { get; }
     public ICommand NewBlankCommand { get; }
+    public ICommand CloseDocumentCommand { get; }
     public ICommand SaveCommand { get; }
     public ICommand SaveAsCommand { get; }
     public ICommand GenerateCommand { get; }
@@ -275,7 +277,7 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
     public bool IsDirty => _session.Snapshot.IsDirty;
     public bool CanGenerate => _pack != null;
     public bool CanSave => HasDocument;
-    public bool CanRegenerate => HasDocument && _pack != null && _compatibility?.CanRegenerate == true;
+    public bool CanRegenerate => HasDocument && _document?.SchemaVersion != 6 && _pack != null && _compatibility?.CanRegenerate == true;
     public bool CanUndo => _session.Snapshot.CanUndo;
     public bool CanRedo => _session.Snapshot.CanRedo;
     public bool CanEditLabel => _document?.Rooms.Any(room => room.Id == _selectedRoomId) == true;
@@ -422,9 +424,27 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
         ReloadRecentProjects();
     }
 
-    public async Task NewBlankAsync()
+    private bool RequireAuthoredDocumentClose()
+    {
+        if (_document?.SchemaVersion != 6) return false;
+        SetStatus("Save and close this authored project before starting a separate project.", error: true);
+        return true;
+    }
+
+    public async Task CloseDocumentAsync()
     {
         if (!await ConfirmReplaceIfDirtyAsync()) return;
+        var result = _session.Close(_session.Snapshot.Revision);
+        if (!result.Success) return;
+        _projectPath = null; _diskBaselineDigest = null; _compatibility = null;
+        _selectedRoomId = null; _selectedPassageId = null;
+        RefreshState(fit: true);
+        SetStatus("Project closed.");
+    }
+
+    public async Task NewBlankAsync()
+    {
+        if (RequireAuthoredDocumentClose() || !await ConfirmReplaceIfDirtyAsync()) return;
         var document = _projects.CreateBlank();
         var result = _session.Replace(_session.Snapshot.Revision, document, asSaved: false);
         if (!result.Success)
@@ -494,6 +514,7 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
 
     public async Task GenerateAsync()
     {
+        if (RequireAuthoredDocumentClose()) return;
         if (_pack == null)
         {
             SetStatus("The built-in content pack is unavailable.", error: true);
@@ -540,6 +561,11 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
         if (current == null || _pack == null)
         {
             SetStatus("No compatible project is available to regenerate.", error: true);
+            return;
+        }
+        if (current.SchemaVersion == 6)
+        {
+            SetStatus("Save and close this authored project before generating a separate project.", error: true);
             return;
         }
         if (_compatibility?.CanRegenerate != true)
@@ -1150,6 +1176,9 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
         }
     }
 
+    internal bool ApplyContentCommand(EditorCommand command) =>
+        ApplyEditingCommand(command, "Authored content updated. Use Undo or Redo to review the change.");
+
     private bool ApplyEditingCommand(EditorCommand command, string successMessage)
     {
         if (_document == null) return false;
@@ -1416,6 +1445,7 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
 
     private void OnCommandsCanExecuteChanged()
     {
+        ((AsyncCommand)CloseDocumentCommand).RaiseCanExecuteChanged();
         ((Command)UndoCommand).RaiseCanExecuteChanged();
         ((Command)RedoCommand).RaiseCanExecuteChanged();
         ((Command)ApplyLabelCommand).RaiseCanExecuteChanged();

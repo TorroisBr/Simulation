@@ -51,12 +51,20 @@ public sealed class EditorSession
     public EditorSession(IDocumentCanonicalizer canonicalizer) => _canonicalizer = canonicalizer;
     public SessionSnapshot Snapshot => new(_document, _revision, _undo.Count > 0, _redo.Count > 0, IsDirty());
 
+    public OperationResult<SessionSnapshot> Close(long expectedRevision)
+    {
+        if (expectedRevision != _revision) return Stale();
+        _document = null; _savedCanonicalBytes = null; _undo.Clear(); _redo.Clear(); _issuedIds.Clear(); _revision++;
+        return OperationResult<SessionSnapshot>.Ok(Snapshot);
+    }
+
     public OperationResult<SessionSnapshot> Replace(long expectedRevision, DungeonDocument document, bool asSaved)
     {
         if (expectedRevision != _revision) return Stale();
         var errors = DungeonValidator.Validate(document);
         if (errors.Count != 0) return OperationResult<SessionSnapshot>.Fail(errors);
         _document = document; _undo.Clear(); _redo.Clear(); _savedCanonicalBytes = asSaved ? _canonicalizer.WriteCanonical(document) : null;
+        _issuedIds.Clear();
         RememberIds(document);
         _revision++;
         return OperationResult<SessionSnapshot>.Ok(Snapshot);
@@ -68,6 +76,7 @@ public sealed class EditorSession
         var errors = DungeonValidator.Validate(document);
         if (errors.Count != 0) return OperationResult<SessionSnapshot>.Fail(errors);
         _document = document; _undo.Clear(); _redo.Clear(); _revision++;
+        _issuedIds.Clear();
         RememberIds(document);
         return OperationResult<SessionSnapshot>.Ok(Snapshot);
     }
@@ -79,6 +88,7 @@ public sealed class EditorSession
         if (errors.Count != 0) return OperationResult<SessionSnapshot>.Fail(errors);
         _document = document; _undo.Clear(); _redo.Clear();
         _savedCanonicalBytes = asSaved ? WriteForSession(document) : null;
+        _issuedIds.Clear();
         RememberIds(document);
         _revision++;
         return OperationResult<SessionSnapshot>.Ok(Snapshot);
@@ -95,7 +105,10 @@ public sealed class EditorSession
         var applied = EditorCommandApplier.Apply(_document, command);
         if (!applied.Success || applied.Value == null) return OperationResult<SessionSnapshot>.Fail(applied.Diagnostics);
         var candidate = applied.Value;
-        if (_canonicalizer.WriteCanonical(candidate).SequenceEqual(_canonicalizer.WriteCanonical(_document)))
+        var candidateBytes = WriteForSession(candidate);
+        if (candidateBytes.Length > DocumentLimits.MaxProjectBytes)
+            return OperationResult<SessionSnapshot>.Fail(new Diagnostic("project.size", "", "Project exceeds the 4 MiB limit."));
+        if (candidateBytes.SequenceEqual(WriteForSession(_document)))
             return OperationResult<SessionSnapshot>.Ok(Snapshot);
         _undo.Push(_document); _redo.Clear(); _document = candidate; _revision++;
         foreach (var id in allocatedIds) _issuedIds.Add(id);
@@ -109,7 +122,10 @@ public sealed class EditorSession
         var applied = EditorCommandApplier.ApplyForAuthoring(_document, command);
         if (!applied.Success || applied.Value == null) return OperationResult<SessionSnapshot>.Fail(applied.Diagnostics);
         var candidate = applied.Value;
-        if (WriteForSession(candidate).SequenceEqual(WriteForSession(_document)))
+        var candidateBytes = WriteForSession(candidate);
+        if (candidateBytes.Length > DocumentLimits.MaxProjectBytes)
+            return OperationResult<SessionSnapshot>.Fail(new Diagnostic("project.size", "", "Project exceeds the 4 MiB limit."));
+        if (candidateBytes.SequenceEqual(WriteForSession(_document)))
             return OperationResult<SessionSnapshot>.Ok(Snapshot);
         _undo.Push(_document); _redo.Clear(); _document = candidate; _revision++;
         return OperationResult<SessionSnapshot>.Ok(Snapshot);
@@ -163,6 +179,16 @@ public sealed class EditorSession
         foreach (var connection in document.Connections) _issuedIds.Add(connection.Id);
         foreach (var corridor in document.Corridors) _issuedIds.Add(corridor.Id);
         foreach (var door in document.Doors) _issuedIds.Add(door.Id);
+        foreach (var item in document.AuthoredContents)
+        {
+            _issuedIds.Add(item.Id);
+            if (item.Reference != null) _issuedIds.Add(item.Reference.Id);
+        }
+        foreach (var mechanism in document.DoorMechanisms)
+        {
+            _issuedIds.Add(mechanism.Id);
+            _issuedIds.Add(mechanism.DoorId);
+        }
     }
 
     private OperationResult<SessionSnapshot> Stale() => OperationResult<SessionSnapshot>.Fail(

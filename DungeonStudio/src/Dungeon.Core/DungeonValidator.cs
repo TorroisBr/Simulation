@@ -20,6 +20,8 @@ public static class DungeonValidator
 
     public static IReadOnlyList<Diagnostic> Validate(DungeonDocument document, bool allowDraftGenerationDigest = false)
     {
+        if (document.SchemaVersion == 6)
+            return ValidateContentDocument(document, allowDraftGenerationDigest, false);
         if (document.SchemaVersion is 2 or 3 or 4 or 5)
             return AuthoringDocumentValidator.Validate(document, allowDraftGenerationDigest);
 
@@ -221,6 +223,8 @@ public static class DungeonValidator
     public static IReadOnlyList<Diagnostic> ValidateForSimulation(DungeonDocument document)
     {
         var errors = Validate(document).ToList();
+        if (document.SchemaVersion == 6)
+            errors.Add(new Diagnostic("version.consumer-unsupported", "schemaVersion", "Schema 6 requires explicit consumer support."));
         if (document.DocumentState != DungeonDocumentState.Validated
             && !errors.Any(error => error.Code == "document.not-validated"))
             errors.Add(new Diagnostic("document.not-validated", "documentState",
@@ -230,9 +234,81 @@ public static class DungeonValidator
 
     /// <summary>Authoring entry point: only explicit schema-5 Draft documents may bypass physical checks.</summary>
     public static IReadOnlyList<Diagnostic> ValidateForAuthoring(DungeonDocument document) =>
+        document.SchemaVersion == 6 ? ValidateContentDocument(document, false, true) :
         document.SchemaVersion == 5 && document.DocumentState == DungeonDocumentState.Draft
             ? AuthoringDocumentValidator.ValidateDraftForAuthoring(document)
             : Validate(document);
+
+    private static IReadOnlyList<Diagnostic> ValidateContentDocument(DungeonDocument document, bool allowDigest, bool authoring)
+    {
+        var legacy = new DungeonDocument(document.ProjectId, document.Title, document.Origin, document.PackLock,
+            document.Appearance, document.Floors, document.Rooms, document.EntryRoomId, document.ExitRoomId,
+            document.Connections, document.Corridors, document.Doors, document.Format,
+            document.GeometryProfile == "rectangular-single-floor/v1" ? 1 : 5, document.GeometryProfile, document.DocumentState);
+        var errors = (authoring && legacy.SchemaVersion == 5 && legacy.DocumentState == DungeonDocumentState.Draft
+            ? AuthoringDocumentValidator.ValidateDraftForAuthoring(legacy) : Validate(legacy, allowDigest)).ToList();
+        // Rectangular legacy validation does not inspect route controls. Check the schema-5
+        // route contract as well without changing the stored geometry profile or classification.
+        if (document.GeometryProfile == "rectangular-single-floor/v1")
+        {
+            var routeProjection = new DungeonDocument(document.ProjectId, document.Title, document.Origin,
+                document.PackLock, document.Appearance, document.Floors, document.Rooms, document.EntryRoomId,
+                document.ExitRoomId, document.Connections, document.Corridors, document.Doors, document.Format,
+                5, "simple-polygon-single-floor/v1", document.DocumentState);
+            var routeErrors = authoring && document.DocumentState == DungeonDocumentState.Draft
+                ? AuthoringDocumentValidator.ValidateDraftForAuthoring(routeProjection)
+                : AuthoringDocumentValidator.Validate(routeProjection, allowDigest);
+            errors.AddRange(routeErrors.Where(x => x.Code.StartsWith("route.", StringComparison.Ordinal)));
+        }
+        void Add(string code, string path, string message) => errors.Add(new Diagnostic(code, path, message));
+        var rooms = document.Rooms.Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
+        var ids = document.Floors.Select(x => x.Id).Concat(rooms).Concat(document.Connections.Select(x => x.Id))
+            .Concat(document.Corridors.Select(x => x.Id)).Concat(document.Doors.Select(x => x.Id))
+            .Append(document.ProjectId).ToHashSet(StringComparer.Ordinal);
+        bool Text(string? value, int limit) => value != null && value.Length <= limit &&
+            IsValidUnicode(value);
+        static bool IsValidUnicode(string value)
+        {
+            for (var i = 0; i < value.Length; i++)
+            {
+                if (char.IsHighSurrogate(value[i]))
+                {
+                    if (++i >= value.Length || !char.IsLowSurrogate(value[i])) return false;
+                }
+                else if (char.IsLowSurrogate(value[i])) return false;
+            }
+            return true;
+        }
+        var textRooms = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var text in document.RoomTexts)
+            if (!rooms.Contains(text.RoomId) || !textRooms.Add(text.RoomId) || !Text(text.Description, 4096) || !Text(text.Purpose, 256))
+                Add("content.room-text", text.RoomId, "Invalid or duplicate room text.");
+        if (document.AuthoredContents.Count > 4096) Add("content.count", "authoredContents", "Too many authored items.");
+        var containers = document.AuthoredContents.Where(x => x.Kind == AuthoredContentKind.Container)
+            .Select(x => x.Id).ToHashSet(StringComparer.Ordinal);
+        foreach (var item in document.AuthoredContents)
+        {
+            if (string.IsNullOrWhiteSpace(item.Id) || !ids.Add(item.Id) || !Text(item.Id, 256)
+                || string.IsNullOrWhiteSpace(item.Name) || !Text(item.Name, 256) || !Text(item.Description, 4096))
+                Add("content.item", item.Id, "Invalid or duplicate authored item.");
+            if (item.Kind == AuthoredContentKind.Container
+                ? item.Owner.Kind != ContentOwnerKind.Room || !rooms.Contains(item.Owner.Id) || item.Reference != null
+                : item.Kind != AuthoredContentKind.Object ||
+                  !(item.Owner.Kind == ContentOwnerKind.Room && rooms.Contains(item.Owner.Id)
+                    || item.Owner.Kind == ContentOwnerKind.Container && containers.Contains(item.Owner.Id)))
+                Add("content.owner", item.Id, "Invalid content owner or reference.");
+            if (item.Reference != null && (!Enum.IsDefined(typeof(ContentReferenceKind), item.Reference.Kind)
+                || string.IsNullOrWhiteSpace(item.Reference.Id) || !Text(item.Reference.Id, 256)))
+                Add("content.reference", item.Id, "Invalid typed reference.");
+        }
+        var doors = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var mechanism in document.DoorMechanisms)
+            if (string.IsNullOrWhiteSpace(mechanism.Id) || !ids.Add(mechanism.Id) || !Text(mechanism.Id, 256)
+                || string.IsNullOrWhiteSpace(mechanism.DoorId) || !Text(mechanism.DoorId, 256) || !doors.Add(mechanism.DoorId)
+                || string.IsNullOrWhiteSpace(mechanism.Name) || !Text(mechanism.Name, 256) || !Text(mechanism.Description, 4096))
+                Add("content.mechanism", mechanism.Id, "Invalid or duplicate mechanism.");
+        return errors;
+    }
 
     private static bool TryRect(PolygonCm polygon, string path, Action<string, string, string> add, out Rect rect)
     {
