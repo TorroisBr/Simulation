@@ -15,6 +15,10 @@ Candidate `7c6fe531` / tree `5ce9791d` passed independent source review against 
 
 The product owner confirmed native acceptance PASS for navigation, selection and Inspector synchronization, viewport zoom and search. With [48/48 automated tests](https://github.com/TorroisBr/Simulation/actions/runs/49717890607), City 1 acceptance is closed. Directory filtering and restoration in search remain a nonblocking backlog improvement. Save and content editing belong to City 2.
 
+## Execution handoff update
+
+Infrastructure reports private D2 SDK delivery, with Dungeon acknowledgment pending. Core reports Chronicle Host exit 0 with matching directed runs, retained event and known-empty control. Receipt binding is in progress. Atlas verified SDK 10.0.404 and the clean candidate. Protected custody and receipt verification remain pending for the production pair. Chronicle results remain owner reported until the evidence is verified.
+
 ## Candidate execution authorizations
 
 - D2 candidate `7c6fe531` passed independent review, 9/9 focused tests, 110/110 Headless tests and deterministic checks. Release authorizes Dungeon’s local locked audited win-x64 restore and self-contained Release bundle using the custodian SDK route. Manual native launch remains with the owner.
