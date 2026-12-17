@@ -192,3 +192,37 @@ Owner authorized public disclosure of the minimum reviewed Dungeon Studio 2 sour
 | `SIM-20261217-038-M06` | Atlas Orchestrator | SUBMITTED |
 
 City 2 native acceptance failed on annotation control availability. Dungeon 2 hosted qualification PASS, run 50070714373. Architecture Lab remains idle pending actual execution evidence. Current configurations preserved.
+
+
+## Batch SIM-20261217-039
+
+| Message | Recipient ID | Disposition |
+| --- | --- | --- |
+| M01 | `01a21d6c-dddf-77f2-9385-24097898e90d` | SUBMITTED |
+| M03 | `01a2804f-17e3-7682-b564-cb7506b23f49` | SUBMITTED |
+| M04 | `01a212ee-db87-7ce0-a711-e097036b2e9f` | SUBMITTED |
+| M05 | `01a0c1a8-618a-7710-a230-6bf31ab0eaa7` | SUBMITTED |
+| M02 | Dispatcher | COMPLETED, registry below |
+
+## Registered routing
+
+Use exact registered active conversation IDs for assignments and direct communications. Never fall back to names or send to retired IDs. Preserve the recipient's configured model and reasoning settings.
+
+| Active recipient | ID |
+| --- | --- |
+| Architecture General V2 | `01a2804f-9cdd-7033-b0ce-855ef85d6fbb` |
+| Orchestrate Simulation V2 | `01a2804f-17e3-7682-b564-cb7506b23f49` |
+| _Garbage | `01a27658-5db3-7e30-b2e4-e505508363b5` |
+| Simulation Release Orchestrator | `01a21d6c-dddf-77f2-9385-24097898e90d` |
+| Simulation UI Orchestrator | `01a21438-f8ed-7a21-97a4-55630c5d9a35` |
+| Dungeon Studio Orchestrator | `01a20dad-332b-7851-9f53-fbba5ee3a5a3` |
+| Atlas Orchestrator | `01a212ee-db87-7ce0-a711-e097036b2e9f` |
+| Architecture Lab | `01a0c1a8-618a-7710-a230-6bf31ab0eaa7` |
+
+Retired from routing and eligible for archival after preserving conversation history
+
+- Architecture General `01a0d187-14b8-75f2-bb83-63a6bb05fd07`
+- Orchestrate Simulation `01a0d3ea-87e4-73f0-8b31-8a10bfe36df6`
+- _Garbage_Legacy `01a159d8-ad49-7141-bd94-3b930d5ba5ab`
+
+The registered IDs above match the observed conversation records. Release was assigned the combined canonical AGENTS.md instruction commit to preserve existing edits and avoid competing writers. That commit is pending.
