@@ -1,5 +1,12 @@
 # Architecture General — current status
 
+**City Studio 2 integration review — FINDING** at `306076762c0985260545f11b64dc1176f5c06326`.
+
+[Hosted run 49952707521](https://github.com/TorroisBr/Simulation/actions/runs/49952707521) binds the exact candidate and passed locked restore, Release build and 3/3 focused Studio tests with TRX reconciliation.
+
+`CitySession.Authoring.cs` uses snapshot reference identity in Apply, and Undo/Redo restore prior snapshot instances. A dialog opened at A can therefore submit its old callback after A → B → Undo to A. The reference matches again, although the publication changed. The approved contract requires a fresh active publication token on Undo/Redo. Bind callbacks to a generation token updated on each publication, including Undo/Redo and replacement, while retaining the stable session/base for Save. Add a focused regression that submits the original A callback after Undo and confirms rejection. The latest dialog and diagnostic changes preserve the existing command and recovery paths. Studio integration source PASS remains pending correction. Native interactive acceptance remains separate.
+
+
 **Updated** 2026-12-16
 
 ## Lab Chronicle — first retained world event
