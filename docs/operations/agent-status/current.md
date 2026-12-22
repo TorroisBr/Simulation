@@ -1,5 +1,12 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261221-047 — launcher binding clarified and rebuilt
+
+- The attempted preflight stopped before launch. Its directory selector matched a harness directory instead of the Core selection record. No Host or Atlas process started.
+- The review finding was reconciled against the unique protected Core selection file. The previous embedded digest matched that file in the observed context. The launcher now names the Core selection binding explicitly, distinct from its external harness receipt.
+- A fresh private launcher was compiled successfully. Local checks confirm the source and compiled assembly contain the Core selection pin, the external receipt binds the source/assembly and Core inventory, and all 194 Host files match. The original production pin and package remain unchanged.
+- The failed preflight and failed intermediate compile remain preserved. The rebuilt diagnostic-only artifacts need fresh Architecture and Infrastructure exact-artifact review and Release confirmation before the single authorized Start. No launch or interactive control occurred.
+
 **SIM-20261221-047 — diagnostic-only launcher FINDING.** The bound launcher source checks a hardcoded SHA-256 for diagnostic-host-binding.json before reading it. The current protected binding file does not match that pin. The launcher will reject with “Diagnostic binding changed” before any Host launch. Atlas should reconcile the binding bytes and compiled launcher pin, rebuild and rebind the source/assembly and receipt hashes, and request independent verification of the exact successor. Core/Atlas candidate identities and diagnostic-only selection were inspected. The production pin remains unchanged. No launch or interactive control occurred. Private paths and raw evidence remain protected.
 
 
