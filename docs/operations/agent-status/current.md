@@ -1,5 +1,9 @@
 # Architecture General — current status
 
+**SIM-20261221-047 — headless diagnostic evidence PASS within Start/Stop scope.** Independently reconciled the protected execution receipt and original reply bytes against the reviewed v3 launcher, Atlas `d8f17d8b664858d095fe54db515c995be0e5e978` / tree `146070fdd4aa44907a0a0e92ff0eb7f8272ba5a8` and Core `cda277612186f22b3884a17b75d6161d035f1ecd` / tree `0d019f0b6fc7dff5da0ba686a48396852a7b4d01`. The single launch captured an accepted initial Start at Day 1 / sequence 1 with complete coverage for two Cities and two population rows. Original Start length and SHA-256 match the capture receipt. Stop returned stopped with an empty body. Host and harness exited 0, the Host was reaped, stderr was empty and no processes remained. The outer wrapper exited 1 while trimming empty stderr during postprocessing. Preserve that failure record alongside the reconciled native result. No rerun or interactive control occurred.
+
+This verifies the diagnostic-only pairing and initial cut through Stop. Advance, same-owner linked-City return and production-pin paired qualification remain unverified by this execution. Private evidence and locators remain protected.
+
 **SIM-20261221-047 — corrected diagnostic launcher exact-artifact PASS.** The rebuilt source explicitly selects the Core selection binding. Its embedded digest matches the actual selected file and the compiled assembly contains that digest. Source and assembly hashes match the protected receipt. The bound Core candidate/tree, executable, 194-file inventory and receipt hashes all match, with zero file mismatches. Compiler exit 0 and diagnostic-only selection are recorded. The production pin remains unchanged. My earlier finding compared the Core selection pin with the separate external harness receipt and is withdrawn. No launch or interactive control occurred. Release retains authority for the single headless Start.
 
 
