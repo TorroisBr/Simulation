@@ -71,6 +71,12 @@ The repository script/workflow audit found no desktop-control automation entry p
 Independent package integrity PASS. All 301 files matched the inventory and all 194 embedded Host files matched the producer manifest. Receipt links, harness source and assembly digests, compile exit and owner-only custody checks passed. No reparse files were observed.
 
 The Core diagnostic successor changes only scratch failure classification and preserves the five identity predicates. The verified package contains the original Host, so the separately built diagnostic Host requires its own inventory and executable binding before any authorized run. The frozen Atlas pin must remain enforced. Release, Atlas and Core received the private disposition. No launch or interactive control occurred.
+
+## Diagnostic Host and launcher binding — 2026-12-21
+
+Independent protected verification PASS. The diagnostic Host inventory contains 194 files with matching lengths and hashes. Only the five declared Core/Host artifacts differ from the original inventory. Executable, selection, receipt, route and harness digests matched their bindings. The authorized owner-only custody boundary passed read-only checks.
+
+The Core successor preserves the scratch identity checks and changes failure diagnostics only. The production pin remains unchanged. Atlas, Core and Release received the private disposition. Launch remains NOT_RUN pending fresh diagnostic authorization. No interactive control occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
