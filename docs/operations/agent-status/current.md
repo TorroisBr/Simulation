@@ -14,7 +14,7 @@
 ## Producer Start investigation
 
 - Static inspection confirms the Host returns Start rejection after preparation, private scratch acquisition or runtime startup fails. The producer emits stage diagnostics on stderr. The retained Atlas harness record lacks the response body and specific diagnostic, so the actual failing stage remains unverified.
-- No production launch was authorized or performed during this investigation. Capture the response and stderr under a separately authorized headless route before assigning a cause.
+- Atlas confirms the retained run lacks the response body and stderr detail. The producer's preparation, scratch and runtime startup diagnostics can distinguish these stages on a separately authorized headless attempt. No confirmed producer defect or correction is established. No new launch occurred.
 
 ## Separate CW-3 payload handoff to Atlas and Release
 
