@@ -1,5 +1,11 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261222-048 — Core witness handoff pending
+
+- Core reports a new diagnostic successor with opt-in two-cut owner-reference continuity and response digests. Its source is available for static inspection; the diagnostic emits cut-bound witness lines without changing the wire profile.
+- The established protected handoff still binds the previous Core executable. The new successor’s selection, inventory and receipt have not been delivered through that route. The existing harness pins the previous selection and cannot be rebound safely yet.
+- Core must provide the candidate-bound protected selection and complete inventory/receipt through the authorized custodian. Atlas can then rebind the harness, verify the actual per-cut witness against captured body digests and require continuity on Advance. Architecture and Infrastructure review and fresh Release confirmation remain required.
+- No launch or retry occurred. Original evidence and production pin remain unchanged. Manual acceptance is unqualified.
 ## SIM-20261222-048 — diagnostic binding corrections prepared
 
 - Architecture identified missing same-owner evidence, unbound headless runtime inputs and a shared process-start filename. The protected successor packet now binds the complete test runtime inventory and harness runtime configuration, and separates harness and Host start records. Wrapper parsing and local binding checks passed.
