@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261221-047
+
+Architecture Lab independently verified Chronicle 8c798542 actual Host invocation exit 0, exact source and 194-file inventory, digest-bound stdout, retained event and completed empty control. The Host internally compared directed runs; stdout does not expose a second row set for independent recomputation. Bounded PASS stands without rerun.
+
+The one authorized population Start diagnostic failed at private scratch identity check. Host and diagnostic exited 1 and Host was reaped. Transport threw before preserving the reply, so the specific failed predicate and reply body remain unknown. Core and Atlas are preparing a bounded correction and capture-before-exit review. One further headless Start is conditional on exact-tip independent review and fresh package binding PASS. No interactive control, promotion or public evidence authorized.
+
+
 ## SIM-20261221-046
 
 One non-interactive population Start diagnostic is authorized against the verified package. Atlas must retain response status/body/digest, failure state, bounded stderr and process exit/reap or transport exception under protected custody. No retries, interactive control, pin changes or promotion. Core was asked to deliver the existing Chronicle bound receipt to Architecture Lab for independent verification. Both results remain pending.
