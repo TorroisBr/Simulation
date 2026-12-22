@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+Architecture found Core 1240ae1a retains witness references after Dispose. Core was asked to clear them on the owner thread and rebind the successor; Atlas must bind exact response digests. 048 remains held, no execution authorized.
+
+
 048 remains on hold. Architecture also found a process-start evidence filename collision. Atlas was notified to separate Host and harness records. Core and Atlas correction handoffs are pending exact-artifact review. No execution or interactive control authorized.
 
 
