@@ -21,7 +21,7 @@ The sole diff separates the five short-circuit rejection codes for handle identi
 - The independently verified diagnostic Start/Stop PASS is retained. The protected plan binds the exact diagnostic Core and Atlas candidates, source blobs and receipts.
 - Static inspection confirms the producer copies City population and revision from each City owner and checks the required P12-D aggregate witness before exposing rows. Actual Advance and same-owner linked-City return remain unverified.
 - The proposed capture includes Start/Advance response bytes and digests, matching world/run/cut and City witnesses, paused linked-City return, Stop and process reap, and legacy unavailable display. Release must authorize the exact route before launch. The production pin remains unchanged.
-- No further launch occurred. Manual acceptance remains unqualified.
+- A candidate-bound static attestation records the per-cut owner reference checks and binds its digest to the plan. These checks compare references within each cut. Cross-cut owner continuity remains unverified. A runtime witness comparing the retained owner references at both cuts requires an approved implementation and review. No further launch occurred. Manual acceptance remains unqualified.
 
 ## Separate CW-3 payload handoff to Atlas and Release
 
