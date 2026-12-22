@@ -53,6 +53,12 @@ The existing producer receipt binds the archive, manifest and restore/publish lo
 ## Production apphost identity mismatch — 2026-12-17
 
 Atlas independently verified protected producer archive and inventory integrity but found the actual apphost digest differs from the frozen consumer pin. Infrastructure confirmed the mismatch. Core is reconciling original build provenance and the pin origin. Atlas is holding consumer packaging. Release will disposition any candidate correction. No pin changes, ACL changes or launch occurred.
+
+## Protected production package verification — 2026-12-21
+
+Infrastructure independently verified the candidate-bound Atlas package under authorized owner-only custody. All 301 files matched the corrected inventory by length and SHA-256, including 194 embedded Host files matched against the producer manifest. The corrected manifest and producer receipt hashes matched the consumer receipt. No reparse files or additional root allow entries were observed.
+
+Atlas and Release received the private verification disposition. The package is framework-dependent x64 and remains unlaunched. Pair-specific execution authorization is required before production pairing. No ACL changes or product launch occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
