@@ -120,3 +120,21 @@ Keep .NET `bin`/`obj` outputs and each Unity `Library` cache inside its E: workt
 Existing C: checkouts, worktrees, private evidence, and user changes remain preservation-only until a complete destination copy is verified for Git identity, file hashes, ignored/untracked data, and ACL boundaries. Never relax ACLs or guess mappings for unresolved security principals. If ACL-safe migration is unavailable, retain the source and report the exact blocker. The current E: root checkout is not a migration target; use a new child worktree.
 
 The lifecycle and dependency vocabulary is in `docs/EXECUTION_MODEL.md`; it does not grant permission to execute the roadmap.
+
+## Native acceptance delivery
+
+Every native acceptance package must include a Brazilian Portuguese `LEIA-ME.txt` at the package root. Record the exact candidate commit and build/workflow identity, changes and limitations, executable and writable fixture locations, and applicable run and artifact links. Give numbered manual steps using actual UI labels, explicit values and observable expected results. Distinguish mandatory and optional checks. Include Save/reopen verification where applicable, safe fixture reset and a PASS/FAIL template.
+
+Verify executable and fixture existence, identities and write access before delivering the guide. Preserve original fixtures and evidence. Use the approved protected local route when public disclosure is not authorized. Documentation-only guide updates can reuse accepted executable evidence without repeating builds or tests. Native owner acceptance remains separate from automated validation.
+
+## Registered conversation routing
+
+Use registered active conversation IDs for all assignments and direct agent communications; never fall back to names or send to superseded IDs. Architecture General V2, Orchestrate Simulation V2 and _Garbage replace their legacy counterparts. If a registered recipient is unavailable, record the actionable handoff for Dispatcher rather than sending to a legacy conversation.
+
+## Interactive computer control
+
+Before any interactive computer control, explain the application, intended actions and estimated duration, then obtain explicit affirmative owner permission for that specific session. Wait for approval. This includes Computer Use, mouse or keyboard simulation, desktop or window automation, interactive browser automation, native interactive test launches, focus changes, screenshots and screen inspection. Silence, prior approvals, Release authorization and general development autonomy do not count. Apply this rule to direct communications and assignments. Authorized non-interactive builds, Git, headless tests and isolated CI may continue.
+
+## Remote status synchronization
+
+After each completed checkpoint, publish the corresponding sanitized status update to the designated remote status branch and verify the remote content. Explicitly report local-only commits as unpublished and explain the blocker. Preserve protected evidence and unrelated user changes.
