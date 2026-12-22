@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+048 remains on hold. Architecture also found a process-start evidence filename collision. Atlas was notified to separate Host and harness records. Core and Atlas correction handoffs are pending exact-artifact review. No execution or interactive control authorized.
+
+
 **048 review finding:** Infrastructure verified inventories, but Architecture found same-owner instance evidence and actual runtime input bindings insufficient. Core was asked for exact-candidate owner-reference attestation, Atlas for pinned runtime inputs and updated plan. No launch authorized until corrected exact-artifact review passes. Legacy evidence remains separate. Preserve 047 Start/Stop PASS and wrapper failure.
 
 
