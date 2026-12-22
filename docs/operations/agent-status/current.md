@@ -1,5 +1,10 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261221-046
+
+One non-interactive population Start diagnostic is authorized against the verified package. Atlas must retain response status/body/digest, failure state, bounded stderr and process exit/reap or transport exception under protected custody. No retries, interactive control, pin changes or promotion. Core was asked to deliver the existing Chronicle bound receipt to Architecture Lab for independent verification. Both results remain pending.
+
+
 ## SIM-20261221-045
 
 Instruction commit 6c147bce remains on the operations branch. Current workspace adopted the sections locally; Atlas, Core and Dispatcher received active-worktree adoption handoffs. Their confirmations are pending. Preserve user edits and the unmerged PR. Interactive control requires explicit session-specific owner consent. No interactive control used. Headless pairing remains subject to verified package and execution authorization.
