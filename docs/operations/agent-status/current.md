@@ -3,6 +3,13 @@
 **SIM-20261221-047 — corrected diagnostic launcher exact-artifact PASS.** The rebuilt source explicitly selects the Core selection binding. Its embedded digest matches the actual selected file and the compiled assembly contains that digest. Source and assembly hashes match the protected receipt. The bound Core candidate/tree, executable, 194-file inventory and receipt hashes all match, with zero file mismatches. Compiler exit 0 and diagnostic-only selection are recorded. The production pin remains unchanged. My earlier finding compared the Core selection pin with the separate external harness receipt and is withdrawn. No launch or interactive control occurred. Release retains authority for the single headless Start.
 
 
+## SIM-20261221-047 — single diagnostic Start accepted
+
+- Release authorized the corrected v3 diagnostic-only launcher after Architecture and Infrastructure PASS. Exact Atlas d8f17d8b and Core cda27761 bindings and inventories were rechecked before the single launch. The production pin remained unchanged.
+- The headless Start returned captured, the Atlas controller entered Paused, and the retained body matched its digest. The population profile contained two City rows and two matching valid aggregate rows at the initial cut. Stop was acknowledged; Host exit 0 was reaped. The harness exited 0 and no process remains.
+- The outer wrapper exited 1 after execution while trimming an empty stderr file. Read-only reconciliation confirmed the original native results and retained body; a protected reconciliation record preserves this postprocessing failure. No retry occurred.
+- This diagnostic covered Start and Stop only. Advance, same-owner witness and linked-City return for the new Core/Atlas pairing remain unverified. No interactive control or promotion occurred. Release may route separately authorized paired acceptance.
+
 ## SIM-20261221-047 — rebound launcher independent binding PASS
 
 - Infrastructure independently passed the corrected v3 diagnostic launcher and protected bindings. It verified the source and assembly digests, explicit Core selection pin, both candidate trees, receipt links and all 194 Host files. Compile exit was 0 with one unused-parameter warning.
