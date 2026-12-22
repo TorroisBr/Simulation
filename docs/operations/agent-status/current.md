@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**SIM-20261221-047 — corrected diagnostic launcher exact-artifact PASS.** The rebuilt source explicitly selects the Core selection binding. Its embedded digest matches the actual selected file and the compiled assembly contains that digest. Source and assembly hashes match the protected receipt. The bound Core candidate/tree, executable, 194-file inventory and receipt hashes all match, with zero file mismatches. Compiler exit 0 and diagnostic-only selection are recorded. The production pin remains unchanged. My earlier finding compared the Core selection pin with the separate external harness receipt and is withdrawn. No launch or interactive control occurred. Release retains authority for the single headless Start.
+
+
 **Rebuilt launcher:** Infrastructure reports exact-artifact PASS. Architecture's earlier digest finding supersedes the earlier launch confirmation. Architecture V2 has been asked to review the rebuilt artifact. No launch authorized until that fresh PASS and Release confirmation. Original production pin and protected evidence remain unchanged.
 
 
