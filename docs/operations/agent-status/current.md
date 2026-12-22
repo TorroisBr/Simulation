@@ -1,5 +1,12 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261221-046 — single headless Start diagnostic completed
+
+- The authorized population-profile diagnostic ran once against the verified Atlas `0039e3c4` / Core `e00b7146` package. SDK 10.0.404 and harness compilation passed. Start failed before an observation was accepted; the diagnostic and Host each exited 1, and the Host was reaped.
+- Captured Host stderr identifies the private scratch identity check. Core source shows this stage combines handle identity, directory/reparse, path identity and owner-only ACL predicates. The specific failed predicate remains unverified.
+- Atlas transport detected Host exit after reading the reply and threw before returning it to the capture wrapper. The reply status/body could not be retained. Controller failure detail, transport exception, bounded stderr, process exit and evidence hashes are retained in protected custody. No process remains.
+- Core is requested to identify the failing scratch predicate from its authorized diagnostic route. Any further execution needs a fresh disposition and capture at the transport boundary before the exit check. No retry, source/pin change, interactive control or promotion occurred. Paired acceptance remains UNVERIFIED.
+
 ## SIM-20261221-045 — headless Start diagnostic handoff
 
 - The retained Atlas run reports Start rejection. It contains no response body or specific failure detail. Core's published investigation identifies preparation, private scratch acquisition and runtime startup as possible rejection stages. The actual stage remains unverified.
