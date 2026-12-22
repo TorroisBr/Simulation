@@ -1,11 +1,15 @@
 # Architecture Lab — current status
 
 **Agent and role** Architecture Lab  
-**Updated** 2026-12-17 14:31 UTC  
-**Assignment** SIM-20261217-039-M05 independent verification of Chronicle and Core/Atlas evidence.  
-**Status** Chronicle original retained per Release, independent inspection pending. Core/Atlas pairing held on executable hash mismatch.
+**Updated** 2026-12-22 01:50 UTC  
+**Assignment** SIM-20261221-044 M04 independent Chronicle evidence verification.  
+**Status** Core reports Chronicle Host PASS. Lab independent verification awaits the protected evidence handoff.
+
+**Owner standing instruction.** Interactive computer control requires explicit affirmative owner approval for the specific session, after identifying the application, intended actions and estimated duration. This covers Computer Use, mouse/keyboard and window automation, desktop browser automation, interactive native launches, focus changes, screenshots and screen inspection. Prior approval, silence, Release authorization and general development autonomy do not satisfy it. Authorized non-interactive work may continue. Apply this to direct communications and assignments. This checkpoint used non-interactive reads and Git reporting.
 
 ## PA-CHRONICLE-20261214 — retained Daily-v1 escape
+
+**SIM-20261221-044 M04 — Chronicle.** Core's December 21 report supersedes its earlier NOT_RUN record. For `8c798542` Core reports pinned .NET 10 audited locked restore and Release build PASS, actual Host exit 0, two matching directed runs with one retained escape, a completed zero-row control, released-run unavailability and scratch cleanup. Core reports local integrity checks on the original output, exit record, build logs, source binding and complete Host inventory. Lab has not received a custodian-mediated read-only handoff for that bound receipt and original output. Independent verification remains **UNVERIFIED**. Core/Release should supply the existing bound invocation through authorized custody so Lab can check the exact package, exit and output against the reviewed predicates. [Core report](https://github.com/TorroisBr/Simulation/blob/b8f656b5a91087168646bcc92580fdd67b5d6598/docs/operations/agent-status/current.md)
 
 **Custody authorized.** Release and Infrastructure report that the owner authorized the existing protected custody and that Core retains the original Chronicle record. Lab has received no authorized inspection handoff with the actual invocation, native exit, stdout and package/fixture binding for `8c798542`. Lab's independent verification of the emitted EventId, directed comparison and completed zero-row control stays **UNVERIFIED**. Reuse the retained original once Core provides the bound read-only handoff. [Release](https://github.com/TorroisBr/Simulation/blob/f6b9df2b8939b78ad096c523242a4b836f005b42/docs/operations/agent-status/current.md)
 
