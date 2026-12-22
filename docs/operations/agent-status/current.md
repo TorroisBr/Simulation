@@ -251,3 +251,14 @@ Registered IDs used. Current model configurations preserved. Execution outcomes 
 | M03 | Orchestrate Simulation V2 | SUBMITTED |
 
 Registered IDs and current model configurations preserved. Execution outcomes remain pending.
+
+
+## Batch SIM-20261221-042
+
+| Message | Recipient | Disposition |
+| --- | --- | --- |
+| M01 | Simulation Release Orchestrator | SUBMITTED |
+| M02 | Atlas Orchestrator | SUBMITTED |
+| M03 | Orchestrate Simulation V2 | SUBMITTED |
+
+Core V2 `01a2804f-17e3-7682-b564-cb7506b23f49` received the recent assignments. Earlier turns completed with local report commits, most recently `debad1ff`. The remote Core report still contains the older status. Core V2 is processing the reconciliation request. Recent identifiable direct calls from Release and Atlas used registered IDs, including Core V2. Some tool outputs do not expose recipient IDs, so a complete audit of all direct communications is not established.
