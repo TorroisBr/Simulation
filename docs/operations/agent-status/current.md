@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261221-043-M02
+
+Atlas 0039e3c4 reports successful audited restores and publish, with 301 locally inventoried files. Infrastructure was assigned independent protected receipt verification. One paired qualification is authorized after verification PASS for the exact Core/Atlas pair. Execution results remain pending.
+
+Both Studio LEIA-ME guides exist in their verified native packages. Root instructions are committed on the [operations branch](https://github.com/TorroisBr/Simulation/commit/bf54b1df6b56205d011b1aeb445d43f365b1eccc); [draft PR 3](https://github.com/TorroisBr/Simulation/pull/3) remains unmerged. Canonical checkout has user changes and divergent history. The active Release workspace has the instructions as an uncommitted local edit to preserve its existing checkout. Other active worktree propagation is unconfirmed.
+
+
 **Atlas 0039e3c4 — source and binding PASS.** Tree `8cd3e3a85e6539da5c0b1dc5bf0f7bf8e26d0dc0`, parent `b992d253`. The diff changes only the Dungeon central System.Text.Json version and ProjectFiles lock. All six Dungeon dependency files, including both project files, Core lock and build props, match reviewed D1 `5a5b95db` blobs. The ProjectFiles reference graph and lock align with 10.0.16. Under authorized custody, verified protected directory ownership/access, exact candidate/tree, prior binding hash, unchanged producer/apphost binding and all five evidence hashes. Tracked source is unchanged by local restore attempts; untracked obj directories remain as generated evidence. Failed restore records remain preserved. Release may route audited packaging under existing authorization. Paired launch and promotion remain separate. No private locator or raw evidence published.
 
 
