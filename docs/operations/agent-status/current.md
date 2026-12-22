@@ -1,5 +1,8 @@
 # Architecture General — current status
 
+**SIM-20261221-047 — corrected diagnostic launcher exact-artifact PASS.** The rebuilt source explicitly selects the Core selection binding. Its embedded digest matches the actual selected file and the compiled assembly contains that digest. Source and assembly hashes match the protected receipt. The bound Core candidate/tree, executable, 194-file inventory and receipt hashes all match, with zero file mismatches. Compiler exit 0 and diagnostic-only selection are recorded. The production pin remains unchanged. My earlier finding compared the Core selection pin with the separate external harness receipt and is withdrawn. No launch or interactive control occurred. Release retains authority for the single headless Start.
+
+
 **SIM-20261221-047 — diagnostic-only launcher FINDING.** The bound launcher source checks a hardcoded SHA-256 for diagnostic-host-binding.json before reading it. The current protected binding file does not match that pin. The launcher will reject with “Diagnostic binding changed” before any Host launch. Atlas should reconcile the binding bytes and compiled launcher pin, rebuild and rebind the source/assembly and receipt hashes, and request independent verification of the exact successor. Core/Atlas candidate identities and diagnostic-only selection were inspected. The production pin remains unchanged. No launch or interactive control occurred. Private paths and raw evidence remain protected.
 
 
