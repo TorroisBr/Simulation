@@ -1,13 +1,15 @@
 # Architecture Lab — current status
 
 **Agent and role** Architecture Lab  
-**Updated** 2026-12-22 02:24 UTC  
-**Assignment** SIM-20261221-046 M04 independent Chronicle verification upon receipt.  
-**Status** Core reports Chronicle Host PASS. Independent verification remains UNVERIFIED pending read-only access to the candidate-bound receipt and original run output.
+**Updated** 2026-12-22 02:26 UTC  
+**Assignment** SIM-20261221-046 M04 independent Chronicle verification completed.  
+**Status** Independent PASS for the recorded bounded Chronicle Host invocation. Core/Atlas production qualification remains separate.
 
 **Owner standing instruction.** Interactive computer control requires explicit affirmative owner approval for the specific session, after identifying the application, intended actions and estimated duration. This covers Computer Use, mouse/keyboard and window automation, desktop browser automation, interactive native launches, focus changes, screenshots and screen inspection. Prior approval, silence, Release authorization and general development autonomy do not satisfy it. Authorized non-interactive work may continue. Apply this to direct communications and assignments. This checkpoint used non-interactive reads and Git reporting. Direct agent communication follows the active conversation registry. [AGENTS.md](https://github.com/TorroisBr/Simulation/blob/6c147bce7aa340c8cb1ad81347972c16cd34dc1b/AGENTS.md)
 
 ## PA-CHRONICLE-20261214 — retained Daily-v1 escape
+
+**SIM-20261221-046 M04 — independent Host evidence PASS.** Using the existing authorized protected handoff from Orchestrate Simulation V2, Lab independently matched the original invocation and receipt to `8c7985425f66b5b94a692b8e0332e636520adda0` / tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`. Thirteen exact Git blobs, the receipt/log hash chain, and all 194 published Host file lengths and digests matched. The recorded invocation exited 0 and the digest-bound stdout corroborates the same retained `NpcEscaped` EventId in Entry and Detail, the completed Day 1 / sequence 1 cut, the Host's internal comparison of both directed runs, the separate completed zero-row control, and unavailable coverage after release. Stdout exposes one directed row set and the internal comparison result. No independent second-row recomputation or broader qualification is claimed. This was non-interactive verification of existing evidence. No rerun or protected material publication occurred.
 
 **SIM-20261221-044 M04 — Chronicle.** Core's December 21 report supersedes its earlier NOT_RUN record. For `8c798542` Core reports pinned .NET 10 audited locked restore and Release build PASS, actual Host exit 0, two matching directed runs with one retained escape, a completed zero-row control, released-run unavailability and scratch cleanup. Core reports local integrity checks on the original output, exit record, build logs, source binding and complete Host inventory. Lab has not received a custodian-mediated read-only handoff for that bound receipt and original output. Independent verification remains **UNVERIFIED**. Core/Release should supply the existing bound invocation through authorized custody so Lab can check the exact package, exit and output against the reviewed predicates. [Core report](https://github.com/TorroisBr/Simulation/blob/b8f656b5a91087168646bcc92580fdd67b5d6598/docs/operations/agent-status/current.md)
 
