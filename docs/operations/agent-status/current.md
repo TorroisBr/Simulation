@@ -1,5 +1,10 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261222-048 — bounded integration
+
+Start/Stop diagnostic PASS remains scoped to the diagnostic Host and Atlas. Core and Atlas are preparing the exact headless Advance, population owner witness and paused linked-City return integration. Architecture was asked to review the harness and fresh protected bindings. No launch authorized pending review. Production pin remains unchanged. Production readiness and manual acceptance remain unverified.
+
+
 ## SIM-20261221-047 — bounded diagnostic outcome
 
 Atlas reports the single authorized headless diagnostic accepted Start, validated two City population rows and acknowledged Stop. Host and harness exited 0; Host was reaped. The outer wrapper exited 1 on empty stderr after execution. Original evidence was reconciled without retry.
