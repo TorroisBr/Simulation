@@ -16,11 +16,12 @@ The sole diff separates the five short-circuit rejection codes for handle identi
 - Original output, exit, build logs, source bindings and complete Host inventory are retained under authorized local custody. Integrity checks passed. Independent Lab disposition remains pending.
 - Earlier NOT_RUN reports predate the successful invocation. No repeat run or product-source publication was needed.
 
-## Producer Start investigation
+## Producer paired acceptance preparation
 
-- Atlas reports the single authorized headless diagnostic selected the separately bound diagnostic Host. Start was accepted and both population rows validated. Stop was acknowledged; Host and harness exited 0 and the Host was reaped.
-- The outer wrapper failed afterward on empty stderr. No retry occurred. This outcome qualifies the observed diagnostic Start and Stop only. Advance and linked-City return remain unverified.
-- The original production package and pin remain unchanged. Protected diagnostic evidence stays under authorized custody. Paired acceptance remains unverified.
+- The independently verified diagnostic Start/Stop PASS is retained. The protected plan binds the exact diagnostic Core and Atlas candidates, source blobs and receipts.
+- Static inspection confirms the producer copies City population and revision from each City owner and checks the required P12-D aggregate witness before exposing rows. Actual Advance and same-owner linked-City return remain unverified.
+- The proposed capture includes Start/Advance response bytes and digests, matching world/run/cut and City witnesses, paused linked-City return, Stop and process reap, and legacy unavailable display. Release must authorize the exact route before launch. The production pin remains unchanged.
+- No further launch occurred. Manual acceptance remains unqualified.
 
 ## Separate CW-3 payload handoff to Atlas and Release
 
