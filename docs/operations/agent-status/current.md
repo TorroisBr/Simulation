@@ -65,6 +65,12 @@ Atlas and Release received the private verification disposition. The package is 
 The owner requires explicit affirmative session-specific permission before interactive computer control or screen inspection. Explain the application, actions and estimated duration first. Missing or ambiguous approval stops the action. This applies to direct assignments and communications. Non-interactive builds, Git, headless tests and isolated CI retain their existing authorization.
 
 The repository script/workflow audit found no desktop-control automation entry points. Unity validation uses batchmode and hidden process launch. The separate host Computer Use tool remains available, and no host-level permission gate is exposed to this role. A dedicated AGENTS policy candidate records the mandatory preflight and stop rule for repository agents. Release received the candidate for integration. Direct instructions were sent to the registered owners. No interactive control or screen inspection occurred.
+
+## SIM-20261221-047 — protected diagnostic verification
+
+Independent package integrity PASS. All 301 files matched the inventory and all 194 embedded Host files matched the producer manifest. Receipt links, harness source and assembly digests, compile exit and owner-only custody checks passed. No reparse files were observed.
+
+The Core diagnostic successor changes only scratch failure classification and preserves the five identity predicates. The verified package contains the original Host, so the separately built diagnostic Host requires its own inventory and executable binding before any authorized run. The frozen Atlas pin must remain enforced. Release, Atlas and Core received the private disposition. No launch or interactive control occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
