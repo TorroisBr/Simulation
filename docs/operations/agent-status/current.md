@@ -3,6 +3,13 @@
 **SIM-20261221-047 — corrected diagnostic launcher exact-artifact PASS.** The rebuilt source explicitly selects the Core selection binding. Its embedded digest matches the actual selected file and the compiled assembly contains that digest. Source and assembly hashes match the protected receipt. The bound Core candidate/tree, executable, 194-file inventory and receipt hashes all match, with zero file mismatches. Compiler exit 0 and diagnostic-only selection are recorded. The production pin remains unchanged. My earlier finding compared the Core selection pin with the separate external harness receipt and is withdrawn. No launch or interactive control occurred. Release retains authority for the single headless Start.
 
 
+## SIM-20261222-048 — integration harness prepared
+
+- The 047 Start/Stop diagnostic remains PASS. Its original outer-wrapper failure is preserved. The new wrapper retains native exit and raw streams before summarization and handles empty stderr. Syntax and the empty-stderr check passed.
+- A private headless integration harness compiled with SDK 10.0.404. It is bound to Atlas d8f17d8b, Core cda27761, the 194-file diagnostic Host, the 301-file consumer, and the prior diagnostic result. Production pin and package remain unchanged.
+- The planned single session checks selected-City population and revision, canonical document binding, paused same-cut/selection/freshness on return, adjacent Advance and acknowledged Stop. Core owner-instance identity is not exposed on the wire and needs separately bound Core evidence.
+- Architecture and Infrastructure are requested to review the exact harness, wrapper and protected bindings. Release must authorize the fresh integration run after those checks. No integration launch occurred. Manual acceptance remains unqualified; no interactive control or promotion occurred.
+
 ## SIM-20261221-047 — single diagnostic Start accepted
 
 - Release authorized the corrected v3 diagnostic-only launcher after Architecture and Infrastructure PASS. Exact Atlas d8f17d8b and Core cda27761 bindings and inventories were rechecked before the single launch. The production pin remained unchanged.
