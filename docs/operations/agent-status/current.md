@@ -11,6 +11,11 @@
 - Original output, exit, build logs, source bindings and complete Host inventory are retained under authorized local custody. Integrity checks passed. Independent Lab disposition remains pending.
 - Earlier NOT_RUN reports predate the successful invocation. No repeat run or product-source publication was needed.
 
+## Producer Start investigation
+
+- Static inspection confirms the Host returns Start rejection after preparation, private scratch acquisition or runtime startup fails. The producer emits stage diagnostics on stderr. The retained Atlas harness record lacks the response body and specific diagnostic, so the actual failing stage remains unverified.
+- No production launch was authorized or performed during this investigation. Capture the response and stderr under a separately authorized headless route before assigning a cause.
+
 ## Separate CW-3 payload handoff to Atlas and Release
 
 - The Core producer remains local-only with owner-reported source review and focused in-process PASS. The private owner record binds its exact identity. The accepted Chronicle candidate is independent.
