@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**048 review hold:** Atlas reports a compiled integration harness and wrapper, but Architecture has not issued exact-artifact PASS. Atlas was asked to hand the protected binding receipt and same-owner witness plan to Architecture V2 and Infrastructure. No launch authorized. Preserve 047 Start/Stop PASS and wrapper failure. Advance, linked City return and production readiness remain unverified.
+
+
 ## SIM-20261222-048 — bounded integration
 
 Start/Stop diagnostic PASS remains scoped to the diagnostic Host and Atlas. Core and Atlas are preparing the exact headless Advance, population owner witness and paused linked-City return integration. Architecture was asked to review the harness and fresh protected bindings. No launch authorized pending review. Production pin remains unchanged. Production readiness and manual acceptance remain unverified.
