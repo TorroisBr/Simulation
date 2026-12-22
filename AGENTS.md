@@ -1,3 +1,10 @@
+## Interactive computer control
+
+Before any interactive computer control or screen observation, obtain explicit affirmative owner permission for that specific session. Explain the application, intended actions and estimated duration before requesting permission. This includes Computer Use, mouse or keyboard simulation, desktop and window automation, interactive browser automation on the owner's desktop, native app launches for interactive testing, focus changes, screenshots and screen inspection.
+
+Treat missing, ambiguous or stale approval as a stop condition. Silence, previous approvals, Release authorization and general development autonomy do not authorize a session. Apply this rule when assigning work or communicating directly with other agents. Preserve their model settings.
+
+Non-interactive builds, Git, headless tests and isolated CI may proceed within their existing authorization. Check actual command arguments before launching a process and stop if they would open an interactive application. Tool access alone does not authorize interactive use.
 # Simulation
 
 Projeto Unity/C# de simulação de mundo inspirada em Dwarf Fortress.
