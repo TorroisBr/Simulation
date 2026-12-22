@@ -13,8 +13,9 @@
 
 ## Producer Start investigation
 
-- Static inspection confirms the Host returns Start rejection after preparation, private scratch acquisition or runtime startup fails. The producer emits stage diagnostics on stderr. The retained Atlas harness record lacks the response body and specific diagnostic, so the actual failing stage remains unverified.
-- Atlas confirms the retained run lacks the response body and stderr detail. The producer's preparation, scratch and runtime startup diagnostics can distinguish these stages on a separately authorized headless attempt. No confirmed producer defect or correction is established. No new launch occurred.
+- The retained headless diagnostic identifies private scratch identity rejection. The original combined predicate cannot identify which check failed.
+- A diagnostic-only successor separates handle identity, directory, reparse, path identity and owner-only ACL rejection codes. Checks and short-circuit order are preserved. Locked audited restore and Release build passed. The complete build inventory and logs are retained under protected custody.
+- Exact-candidate review is pending. No new Host launch occurred. A single headless diagnostic requires fresh authorization after review. Manual acceptance remains unqualified.
 
 ## Separate CW-3 payload handoff to Atlas and Release
 
