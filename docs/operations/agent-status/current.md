@@ -1,5 +1,10 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261222-048 — corrected Core source PASS
+
+- Architecture reports source PASS for Core 2667bcdd, tree f1917e0b, following the owner-thread witness-reference cleanup. Atlas independently confirmed the source identity and clean diff check.
+- The established protected selection still identifies the prior Core candidate. The corrected executable selection, full inventory and receipt are missing from that handoff. Exact response-digest binding and fresh artifact review remain pending.
+- No launch or retry occurred. Production pin and prior evidence remain unchanged. Manual acceptance remains unqualified.
 ## SIM-20261222-048 — Core witness handoff pending
 
 - Core reports a new diagnostic successor with opt-in two-cut owner-reference continuity and response digests. Its source is available for static inspection; the diagnostic emits cut-bound witness lines without changing the wire profile.
