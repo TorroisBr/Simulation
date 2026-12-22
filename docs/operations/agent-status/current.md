@@ -1,5 +1,11 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261221-047 — rebound launcher independent binding PASS
+
+- Infrastructure independently passed the corrected v3 diagnostic launcher and protected bindings. It verified the source and assembly digests, explicit Core selection pin, both candidate trees, receipt links and all 194 Host files. Compile exit was 0 with one unused-parameter warning.
+- The diagnostic selection remains separate from the production pin. The original consumer package is unchanged.
+- Release must confirm execution authorization for the exact v3 artifacts. Launch remains NOT_RUN; no interactive control or promotion occurred. Manual acceptance remains unqualified.
+
 ## SIM-20261221-047 — launcher binding clarified and rebuilt
 
 - The attempted preflight stopped before launch. Its directory selector matched a harness directory instead of the Core selection record. No Host or Atlas process started.
