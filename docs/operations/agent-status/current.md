@@ -18,9 +18,9 @@ The sole diff separates the five short-circuit rejection codes for handle identi
 
 ## Producer Start investigation
 
-- The retained headless diagnostic identifies private scratch identity rejection. The original combined predicate cannot identify which check failed.
-- A diagnostic-only successor separates handle identity, directory, reparse, path identity and owner-only ACL rejection codes. Checks and short-circuit order are preserved. Locked audited restore and Release build passed. The complete build inventory and logs are retained under protected custody.
-- The separately built diagnostic Host is bound to its exact executable, source/SDK receipt and complete inventory. The executable and receipt hash chain were reverified locally. Its apphost differs from the original package; the original package and pin remain unchanged. Fresh authorization for explicit diagnostic Host selection is required before a single headless attempt. No launch occurred. Manual acceptance remains unqualified.
+- Atlas reports the single authorized headless diagnostic selected the separately bound diagnostic Host. Start was accepted and both population rows validated. Stop was acknowledged; Host and harness exited 0 and the Host was reaped.
+- The outer wrapper failed afterward on empty stderr. No retry occurred. This outcome qualifies the observed diagnostic Start and Stop only. Advance and linked-City return remain unverified.
+- The original production package and pin remain unchanged. Protected diagnostic evidence stays under authorized custody. Paired acceptance remains unverified.
 
 ## Separate CW-3 payload handoff to Atlas and Release
 
