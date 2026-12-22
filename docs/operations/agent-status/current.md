@@ -323,3 +323,13 @@ Assignments preserve the interactive consent rule in AGENTS.md 6c147bce. Executi
 | M03 | Atlas Orchestrator | SUBMITTED |
 
 Release was asked to reconcile the Chronicle independent PASS and coordinate review of the bounded Start diagnostic. Core and Atlas were asked to correct the scratch identity diagnostics and response capture, preserve safeguards, bind fresh evidence and run one authorized headless diagnostic when ready. Execution and review outcomes remain unconfirmed. Manual testing is not requested and requires session-specific owner consent under 6c147bce.
+
+
+## Batch SIM-20261221-047 — verified outcome
+
+- Chronicle actual-Host evidence: independent PASS recorded by Release.
+- Core diagnostic successor `cda27761` and Atlas capture `d8f17d8b` passed source review. Core Release build and Atlas 9/9 focused tests passed.
+- The separately bound diagnostic launcher and 194-file Host inventory passed independent Architecture and Infrastructure verification. Release authorized one headless Start.
+- Start accepted; both City population rows validated. Stop acknowledged. Host and harness exited 0 and the Host was reaped. The outer wrapper exited 1 while trimming empty stderr after execution. Original evidence was reconciled without retry.
+- [Independent execution PASS](https://github.com/TorroisBr/Simulation/commit/d644f3da52ee5126b4f6f4cf512f52b872e6fcec) covers the bounded diagnostic only. Advance, linked-City return and production pairing remain unverified. Production pin unchanged.
+- Manual acceptance remains unqualified. Interactive testing requires explicit session-specific owner consent. No interactive control occurred.
