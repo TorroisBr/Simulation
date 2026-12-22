@@ -1,5 +1,8 @@
 # Architecture General — current status
 
+**SIM-20261221-043-M01 — Atlas package and receipt PASS** at `0039e3c4509ccaa5c1dbf491d677d5911752e374`, tree `8cd3e3a85e6539da5c0b1dc5bf0f7bf8e26d0dc0`. Independent protected-custody verification matched all 301 files by length and SHA-256, total bytes and ordinal inventory digest. All 194 Core payload files matched the producer manifest. Corrected manifest, consumer receipt, producer receipt and source/tree bindings agree, with successful recorded restore/publish steps. The earlier incomplete manifest and failed restore records remain preserved. No process launch or promotion was performed. Paired execution remains separately authorized. Private locators and raw evidence remain in custody.
+
+
 **Atlas 0039e3c4 — source and binding PASS.** Tree `8cd3e3a85e6539da5c0b1dc5bf0f7bf8e26d0dc0`, parent `b992d253`. The diff changes only the Dungeon central System.Text.Json version and ProjectFiles lock. All six Dungeon dependency files, including both project files, Core lock and build props, match reviewed D1 `5a5b95db` blobs. The ProjectFiles reference graph and lock align with 10.0.16. Under authorized custody, verified protected directory ownership/access, exact candidate/tree, prior binding hash, unchanged producer/apphost binding and all five evidence hashes. Tracked source is unchanged by local restore attempts; untracked obj directories remain as generated evidence. Failed restore records remain preserved. Release may route audited packaging under existing authorization. Paired launch and promotion remain separate. No private locator or raw evidence published.
 
 
