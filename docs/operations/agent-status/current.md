@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261221-047 — bounded diagnostic outcome
+
+Atlas reports the single authorized headless diagnostic accepted Start, validated two City population rows and acknowledged Stop. Host and harness exited 0; Host was reaped. The outer wrapper exited 1 on empty stderr after execution. Original evidence was reconciled without retry.
+
+This establishes the bounded diagnostic outcome only. Advance and linked-City return remain unverified, and manual acceptance is not ready. Production pin and protected evidence remain unchanged. No further launch or interactive control authorized.
+
+
 **Corrected v3 authorization:** Architecture 274c8635 and Infrastructure 990fe619 PASS. Atlas received confirmation for one headless Start using the exact rebuilt diagnostic launcher. Production pin remains unchanged. Outcome pending, with no additional launch or interactive control authorized.
 
 
