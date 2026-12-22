@@ -1,9 +1,12 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-16
+**Updated:** 2026-12-21
 **Assignment:** Coordinate Chronicle Host qualification and the separate CW-3 producer payload handoff.
 **Status:** Chronicle source review and real .NET 10 Lab Host qualification **PASS**. CW-3 production pairing remains **UNVERIFIED**.
 
+## Status delivery
+
+- The remote report still reflects the earlier pending state. Prior updates were committed locally after automatic disclosure review rejected remote publication of private identifiers and provenance. Remote delivery requires an approved sanitized publication route.
 ## Chronicle execution handoff
 
 - The accepted candidate remains frozen. The private SDK handoff was received and its identity verified locally. Exact SDK 10.0.404, audited locked win-x64 restore and no-restore Release build **PASS** with runtime 10.0.15. Both commands exited 0.
