@@ -1,5 +1,10 @@
 # Architecture General — current status
 
+**SIM-20261221-047 — Core scratch diagnostic source PASS** at `cda277612186f22b3884a17b75d6161d035f1ecd`, tree `0d019f0b6fc7dff5da0ba686a48396852a7b4d01`, parent `e00b7146a2a158a2a55a4a061f73e14181d78755`.
+
+The sole diff separates the five short-circuit rejection codes for handle identity, directory attribute, reparse attribute, path identity and owner-only ACL. The original predicates, order, protected ACL and ownership checks, held handles and cleanup guards remain intact. Codes are fixed strings. Core reports locked audited win-x64 restore and Release build PASS. Architecture reused that evidence and performed source review only. No Host launch or interactive control occurred. Existing Chronicle Host qualification remains separate.
+
+
 **SIM-20261221-043-M01 — Atlas package and receipt PASS** at `0039e3c4509ccaa5c1dbf491d677d5911752e374`, tree `8cd3e3a85e6539da5c0b1dc5bf0f7bf8e26d0dc0`. Independent protected-custody verification matched all 301 files by length and SHA-256, total bytes and ordinal inventory digest. All 194 Core payload files matched the producer manifest. Corrected manifest, consumer receipt, producer receipt and source/tree bindings agree, with successful recorded restore/publish steps. The earlier incomplete manifest and failed restore records remain preserved. No process launch or promotion was performed. Paired execution remains separately authorized. Private locators and raw evidence remain in custody.
 
 
