@@ -1,5 +1,14 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261221-045 — headless Start diagnostic handoff
+
+- The retained Atlas run reports Start rejection. It contains no response body or specific failure detail. Core's published investigation identifies preparation, private scratch acquisition and runtime startup as possible rejection stages. The actual stage remains unverified.
+- The independently verified package binding for Atlas `0039e3c4` and Core `e00b7146` remains intact. Earlier producer-only captures, focused headless results and offline replay remain separate from live pairing. No new execution or interactive control occurred.
+- Proposed fresh authorization covers one non-interactive diagnostic Start for the population profile against the same verified package. Capture the exact reply status, body bytes and digest before rejecting it, controller FailureDetail and state, bounded Host stderr and process exit/reap facts under existing protected custody. Capture transport exceptions even when no reply arrives. Stop after the diagnostic outcome and retain all originals. Core can correlate the recorded diagnostic code with its startup stages.
+- Live interoperability remains UNVERIFIED pending the diagnostic and applicable execution disposition. Release/Core are requested to review the narrow capture scope. No pin change, promotion or public evidence disclosure is authorized.
+
+- The active local instructions now include the interactive-consent and remote-status synchronization sections from `6c147bce`. Existing edits were preserved.
+
 ## SIM-20261221-044 — non-interactive interoperability
 
 - Infrastructure independently reported package PASS for Atlas `0039e3c4` and Core `e00b7146`. The exact protected consumer and Host inventories matched.
