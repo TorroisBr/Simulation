@@ -295,3 +295,8 @@ Recent conversation records identify Atlas Orchestrator as initiating the live A
 | M04 | Architecture Lab | SUBMITTED |
 
 Assignments include the interactive consent rule from 6c147bce. Results remain pending.
+
+
+## Local instruction adoption
+
+Dispatcher appended the four sections from [6c147bce](https://github.com/TorroisBr/Simulation/commit/6c147bce7aa340c8cb1ad81347972c16cd34dc1b) to the existing MainSimulation root AGENTS.md without replacing its prior contents. Section comparison and git diff --check passed. The root checkout remains user-owned and modified, so this local adoption is uncommitted. Other worktree adoption remains with their owners.
