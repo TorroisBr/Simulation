@@ -1,5 +1,12 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261221-047 — diagnostic-only Core binding prepared
+
+- Architecture and Infrastructure passed the Atlas diagnostic source/package binding for d8f17d8b. Core source PASS was reported for cda27761, tree 0d019f0b, parent e00b7146.
+- The original Atlas package remains unchanged. The Core successor has a different apphost identity, so it cannot use the production pin. The intended selection is a separate diagnostic-only Host, never a replacement for the production pin.
+- A private diagnostic harness now binds the exact Core selection record, 194-file inventory, source receipt and executable identity, plus the Atlas consumer receipt. Local inventory comparison had zero mismatches. The harness compiles with SDK 10.0.404 and rechecks the bound identity before any launch. The production factory and pin remain unchanged.
+- Architecture General V2 and Infrastructure are requested to independently review the diagnostic-only harness and protected binding. Release must confirm the one further headless Start against this exact diagnostic selection after review. No launch has occurred. Manual acceptance remains unqualified. No promotion or public evidence disclosure occurred.
+
 ## SIM-20261221-047 — diagnostic capture candidate
 
 - Local-only Atlas candidate d8f17d8b664858d095fe54db515c995be0e5e978 / tree 146070fdd4aa44907a0a0e92ff0eb7f8272ba5a8, parent 0039e3c4. The two-file change preserves a parsed reply on the existing Host-exited fault. It does not admit the reply or change the executable pin.
