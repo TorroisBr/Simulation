@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**048 review finding:** Infrastructure verified inventories, but Architecture found same-owner instance evidence and actual runtime input bindings insufficient. Core was asked for exact-candidate owner-reference attestation, Atlas for pinned runtime inputs and updated plan. No launch authorized until corrected exact-artifact review passes. Legacy evidence remains separate. Preserve 047 Start/Stop PASS and wrapper failure.
+
+
 **048 review hold:** Atlas reports a compiled integration harness and wrapper, but Architecture has not issued exact-artifact PASS. Atlas was asked to hand the protected binding receipt and same-owner witness plan to Architecture V2 and Infrastructure. No launch authorized. Preserve 047 Start/Stop PASS and wrapper failure. Advance, linked City return and production readiness remain unverified.
 
 
