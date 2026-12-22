@@ -1,5 +1,13 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261221-047 — diagnostic capture candidate
+
+- Local-only Atlas candidate d8f17d8b664858d095fe54db515c995be0e5e978 / tree 146070fdd4aa44907a0a0e92ff0eb7f8272ba5a8, parent 0039e3c4. The two-file change preserves a parsed reply on the existing Host-exited fault. It does not admit the reply or change the executable pin.
+- Locked audited solution restore, Release test build and focused tests exited 0. The original TRX contains 9 Passed, 0 other. Locks are unchanged. A separate private harness compile passed and binds the retained reply on the fault path.
+- A new protected consumer package was locally verified: 301 files, including the unchanged 194-file Host payload, nine locks and eight assets. Receipt and inventory bindings passed local verification. Independent package verification remains pending.
+- Architecture General V2 is requested to review the exact local candidate, including unchanged rejection semantics and the new regression coverage. Release/Infrastructure are requested to verify the fresh package and harness binding through existing protected custody. Source and package remain local-only because publication is outside this assignment.
+- One headless population Start diagnostic remains pending those independent passes. No additional Host or Atlas launch occurred. Native manual acceptance is not ready or authorized. No interactive control, promotion or public evidence disclosure occurred.
+
 ## SIM-20261221-046 — single headless Start diagnostic completed
 
 - The authorized population-profile diagnostic ran once against the verified Atlas `0039e3c4` / Core `e00b7146` package. SDK 10.0.404 and harness compilation passed. Start failed before an observation was accepted; the diagnostic and Host each exited 1, and the Host was reaped.
