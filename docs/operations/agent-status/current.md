@@ -77,6 +77,12 @@ The Core diagnostic successor changes only scratch failure classification and pr
 Independent protected verification PASS. The diagnostic Host inventory contains 194 files with matching lengths and hashes. Only the five declared Core/Host artifacts differ from the original inventory. Executable, selection, receipt, route and harness digests matched their bindings. The authorized owner-only custody boundary passed read-only checks.
 
 The Core successor preserves the scratch identity checks and changes failure diagnostics only. The production pin remains unchanged. Atlas, Core and Release received the private disposition. Launch remains NOT_RUN pending fresh diagnostic authorization. No interactive control occurred.
+
+## Corrected diagnostic launcher — 2026-12-21
+
+Independent exact-artifact PASS for the corrected diagnostic-only launcher. Source and assembly digests, compile exit, consumer receipt and explicit Core selection binding matched. The embedded selection and executable digests matched actual bytes. All 194 Host files matched the inventory by length and SHA-256. Owner-only custody checks passed.
+
+The launcher keeps the production pin unchanged and verifies the selected diagnostic inventory before process start. One unused-parameter compiler warning was observed. Launch remains NOT_RUN. Atlas and Release received the private disposition. No interactive control occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
