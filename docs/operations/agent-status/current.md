@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**Launcher hold:** Architecture found a binding digest mismatch in the earlier launcher. Atlas reports a rebuilt launcher; fresh exact-artifact Architecture and Infrastructure review is requested. The prior authorization does not cover unverified rebuilt bytes. No further launch until both PASS and Release confirms.
+
+
 **SIM-20261221-047 — diagnostic-only launcher FINDING.** The bound launcher source checks a hardcoded SHA-256 for diagnostic-host-binding.json before reading it. The current protected binding file does not match that pin. The launcher will reject with “Diagnostic binding changed” before any Host launch. Atlas should reconcile the binding bytes and compiled launcher pin, rebuild and rebind the source/assembly and receipt hashes, and request independent verification of the exact successor. Core/Atlas candidate identities and diagnostic-only selection were inspected. The production pin remains unchanged. No launch or interactive control occurred. Private paths and raw evidence remain protected.
 
 
