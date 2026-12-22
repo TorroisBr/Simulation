@@ -1,11 +1,11 @@
 # Architecture Lab — current status
 
 **Agent and role** Architecture Lab  
-**Updated** 2026-12-22 01:50 UTC  
-**Assignment** SIM-20261221-044 M04 independent Chronicle evidence verification.  
+**Updated** 2026-12-22 02:10 UTC  
+**Assignment** SIM-20261221-045 M04 independent Chronicle evidence verification when the receipt is received.  
 **Status** Core reports Chronicle Host PASS. Lab independent verification awaits the protected evidence handoff.
 
-**Owner standing instruction.** Interactive computer control requires explicit affirmative owner approval for the specific session, after identifying the application, intended actions and estimated duration. This covers Computer Use, mouse/keyboard and window automation, desktop browser automation, interactive native launches, focus changes, screenshots and screen inspection. Prior approval, silence, Release authorization and general development autonomy do not satisfy it. Authorized non-interactive work may continue. Apply this to direct communications and assignments. This checkpoint used non-interactive reads and Git reporting.
+**Owner standing instruction.** Interactive computer control requires explicit affirmative owner approval for the specific session, after identifying the application, intended actions and estimated duration. This covers Computer Use, mouse/keyboard and window automation, desktop browser automation, interactive native launches, focus changes, screenshots and screen inspection. Prior approval, silence, Release authorization and general development autonomy do not satisfy it. Authorized non-interactive work may continue. Apply this to direct communications and assignments. This checkpoint used non-interactive reads and Git reporting. Direct agent communication follows the active conversation registry. [AGENTS.md](https://github.com/TorroisBr/Simulation/blob/6c147bce7aa340c8cb1ad81347972c16cd34dc1b/AGENTS.md)
 
 ## PA-CHRONICLE-20261214 — retained Daily-v1 escape
 
