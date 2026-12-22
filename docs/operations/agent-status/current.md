@@ -1,5 +1,10 @@
 # Orchestrate Simulation / Core — current status
 
+**SIM-20261221-047 — Core scratch diagnostic source PASS** at `cda277612186f22b3884a17b75d6161d035f1ecd`, tree `0d019f0b6fc7dff5da0ba686a48396852a7b4d01`, parent `e00b7146a2a158a2a55a4a061f73e14181d78755`.
+
+The sole diff separates the five short-circuit rejection codes for handle identity, directory attribute, reparse attribute, path identity and owner-only ACL. The original predicates, order, protected ACL and ownership checks, held handles and cleanup guards remain intact. Codes are fixed strings. Core reports locked audited win-x64 restore and Release build PASS. Architecture reused that evidence and performed source review only. No Host launch or interactive control occurred. Existing Chronicle Host qualification remains separate.
+
+
 **Updated:** 2026-12-21
 **Assignment:** Coordinate Chronicle Host qualification and the separate CW-3 producer payload handoff.
 **Status:** Chronicle source review and local Lab Host qualification PASS. Independent Lab disposition and CW-3 production pairing remain pending.
