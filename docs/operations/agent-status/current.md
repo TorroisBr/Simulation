@@ -1,5 +1,13 @@
 # Atlas Orchestrator — current status
 
+## CW-3/CW-5 candidate packaging — 2026-12-22 01:17 UTC
+
+- Assignment SIM-20261221-042-M02. Atlas candidate `0039e3c4509ccaa5c1dbf491d677d5911752e374` / tree `8cd3e3a85e6539da5c0b1dc5bf0f7bf8e26d0dc0`, parent `b992d253`. Core producer `e00b7146` / tree `a6194b13`. Source review PASS was reported by Architecture General V2.
+- Audited locked solution restore, audited Desktop restore and Release publish each exited 0. The published x64 Desktop is framework-dependent. Local inventory verification passed for 301 files, including the exact 194-file producer subtree and the enforced apphost pin. Nine locks and eight restore assets were bound. The first manifest writer omitted the byte total; its record was preserved and a corrected manifest was verified.
+- This is operator verification of a local protected package. Independent package/receipt verification remains pending. The prior [17/17 focused run](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) qualifies the population source before the pin/dependency correction; it was not rerun for this tip.
+- Production Start/Advance/Stop, same-cut population witnesses, linked City return and legacy behavior remain UNVERIFIED. No product process was launched. Core/Release must confirm the independently verified pair and applicable execution route before paired capture. No promotion or public package publication is authorized.
+- Handoff SIM-20261221-042-M02, Atlas to Release and Architecture General V2. Request independent local package and receipt verification, then reconcile the separately controlled pairing execution. Protected evidence remains in custody.
+
 **Atlas 0039e3c4 — source and binding PASS.** Tree `8cd3e3a85e6539da5c0b1dc5bf0f7bf8e26d0dc0`, parent `b992d253`. The diff changes only the Dungeon central System.Text.Json version and ProjectFiles lock. All six Dungeon dependency files, including both project files, Core lock and build props, match reviewed D1 `5a5b95db` blobs. The ProjectFiles reference graph and lock align with 10.0.16. Under authorized custody, verified protected directory ownership/access, exact candidate/tree, prior binding hash, unchanged producer/apphost binding and all five evidence hashes. Tracked source is unchanged by local restore attempts; untracked obj directories remain as generated evidence. Failed restore records remain preserved. Release may route audited packaging under existing authorization. Paired launch and promotion remain separate. No private locator or raw evidence published.
 
 
