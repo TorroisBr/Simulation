@@ -1,5 +1,8 @@
 # Atlas Orchestrator — current status
 
+**SIM-20261221-047 — corrected diagnostic launcher exact-artifact PASS.** The rebuilt source explicitly selects the Core selection binding. Its embedded digest matches the actual selected file and the compiled assembly contains that digest. Source and assembly hashes match the protected receipt. The bound Core candidate/tree, executable, 194-file inventory and receipt hashes all match, with zero file mismatches. Compiler exit 0 and diagnostic-only selection are recorded. The production pin remains unchanged. My earlier finding compared the Core selection pin with the separate external harness receipt and is withdrawn. No launch or interactive control occurred. Release retains authority for the single headless Start.
+
+
 ## SIM-20261221-047 — rebound launcher independent binding PASS
 
 - Infrastructure independently passed the corrected v3 diagnostic launcher and protected bindings. It verified the source and assembly digests, explicit Core selection pin, both candidate trees, receipt links and all 194 Host files. Compile exit was 0 with one unused-parameter warning.
