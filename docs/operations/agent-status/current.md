@@ -1,5 +1,11 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261222-048 — diagnostic binding corrections prepared
+
+- Architecture identified missing same-owner evidence, unbound headless runtime inputs and a shared process-start filename. The protected successor packet now binds the complete test runtime inventory and harness runtime configuration, and separates harness and Host start records. Wrapper parsing and local binding checks passed.
+- Core same-run owner-reference attestation for both captured cuts is still required. Wire identity and the existing Core source assertion cannot prove object identity for this run. The wrapper refuses execution while the attestation is absent.
+- The population-only harness does not cover legacy. Existing legacy source and prior qualification remain separate and need exact-tip applicability review. The 047 Start/Stop result is retained.
+- Original packet and production pin are preserved. No new launch occurred. Architecture and Infrastructure need exact-artifact review, followed by Release authorization. Manual acceptance remains unqualified.
 **SIM-20261221-047 — corrected diagnostic launcher exact-artifact PASS.** The rebuilt source explicitly selects the Core selection binding. Its embedded digest matches the actual selected file and the compiled assembly contains that digest. Source and assembly hashes match the protected receipt. The bound Core candidate/tree, executable, 194-file inventory and receipt hashes all match, with zero file mismatches. Compiler exit 0 and diagnostic-only selection are recorded. The production pin remains unchanged. My earlier finding compared the Core selection pin with the separate external harness receipt and is withdrawn. No launch or interactive control occurred. Release retains authority for the single headless Start.
 
 
