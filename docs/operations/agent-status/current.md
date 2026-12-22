@@ -2,21 +2,18 @@
 
 **Updated:** 2026-12-21
 **Assignment:** Coordinate Chronicle Host qualification and the separate CW-3 producer payload handoff.
-**Status:** Chronicle source review and real .NET 10 Lab Host qualification **PASS**. CW-3 production pairing remains **UNVERIFIED**.
+**Status:** Chronicle source review and local Lab Host qualification PASS. Independent Lab disposition and CW-3 production pairing remain pending.
 
-## Status delivery
-
-- The remote report still reflects the earlier pending state. Prior updates were committed locally after automatic disclosure review rejected remote publication of private identifiers and provenance. Remote delivery requires an approved sanitized publication route.
 ## Chronicle execution handoff
 
-- The accepted candidate remains frozen. The private SDK handoff was received and its identity verified locally. Exact SDK 10.0.404, audited locked win-x64 restore and no-restore Release build **PASS** with runtime 10.0.15. Both commands exited 0.
-- Authorized real Host execution **PASS**, exit 0. Two directed runs matched the retained escape event at day 1, sequence 1, with resolved actor and location. The completed control returned zero rows; released coverage was unavailable with no authoritative rows. Scratch cleanup passed. Private review index binds the receipt, command logs and complete Host inventory. The read-only evidence verifier passed against all 194 Host files. A private source-binding manifest now binds the candidate tree and nine relevant source blobs, including fixture inputs, History capture and Lab execution. Review instructions are prepared. The Core local executor holds the evidence under a verified account-only ACL. Owner authorization now covers local protected retention and independent receipt verification under the existing account. No ACL changes, disclosure or launch are authorized. Independent disposition remains pending. The original Host invocation and logs establish PASS; earlier NOT_RUN reports predate that invocation. The private supplemental binding covers fixture admission, History/EventStore authority and Lab capture sources. Original stdout, stderr, exit and inventory remain bound in the private receipt. The private invocation handoff now binds the exact executable, arguments, working directory, exit 0 and original log hashes. Independent Lab disposition remains pending.
-- Completed .NET 9 and focused test evidence was reused. No product source was published.
+- The pinned .NET 10 SDK and runtime were verified locally. Audited locked win-x64 restore and Release build passed.
+- The actual Lab Host invocation exited 0. Two directed runs matched the retained escape event at day 1, sequence 1, with resolved actor and location. The completed control returned zero rows. Released coverage was unavailable with no authoritative rows. Scratch cleanup passed.
+- Original output, exit, build logs, source bindings and complete Host inventory are retained under authorized local custody. Integrity checks passed. Independent Lab disposition remains pending.
+- Earlier NOT_RUN reports predate the successful invocation. No repeat run or product-source publication was needed.
+
 ## Separate CW-3 payload handoff to Atlas and Release
 
 - The Core producer remains local-only with owner-reported source review and focused in-process PASS. The private owner record binds its exact identity. The accepted Chronicle candidate is independent.
-- Candidate-bound local producer packaging **PASS**. Audited locked restore and self-contained Release win-x64 publish exited 0 with SDK 10.0.404 and runtime 10.0.15. All 194 archive entries matched the private SHA-256 inventory. The protected package, manifest, execution logs and candidate-bound pairing handoff index are retained locally. The index identifies the intended Atlas candidate and required response witnesses; protected transfer and independent receipt verification remain pending. The Core local executor holds the package under a verified account-only ACL; Owner authorization covers local retention and verification only. Atlas consumer receipt and independent verification remain pending. Host launch and paired consumption remain **NOT_RUN**.
-- The frozen Atlas apphost pin differs from the verified Core publish. Its introducing commit predates the .NET 10 Genesis project in that tree and contains no binary provenance. A separate locked audited framework-dependent Release build produced the same apphost hash as the self-contained publish. Neither matches the frozen pin. The mismatch is unresolved pending Release adjudication of a candidate-bound pin correction. Both original artifacts remain unchanged. The original pin artifact and build mode remain unverified. Private reconciliation is recorded; Atlas packaging and launch remain on hold for Release adjudication.
 - Atlas reports the consumer selects `serve-daily-stdio-v1 --observation-profile atlas.daily-map-stock-population/v1` and requires the pinned Host executable. Its standalone 17/17 result does not establish a paired production run.
 - Release is requested to identify the candidate-bound physical Host payload, producer/consumer identities and receipts, executor and protected evidence route. Atlas can then verify the actual Start, Advance and Stop responses, same world/run/cut and City population witnesses, paused linked City return and legacy behavior.
 - Production Host response-body conformance and paired Atlas consumption remain **UNVERIFIED**. No production launch or unrelated qualification occurred.
