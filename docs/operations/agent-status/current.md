@@ -274,3 +274,12 @@ Core V2 `01a2804f-17e3-7682-b564-cb7506b23f49` received the recent assignments. 
 | M04 | Atlas Orchestrator | SUBMITTED |
 
 Recipients were instructed to verify their designated remote status branches and explicitly report unpublished local commits and reasons. Execution outcomes remain pending.
+
+
+## Batch SIM-20261221-044
+
+Consent rule submitted to all eight registered active agents. Release, Infrastructure, Lab and Atlas also received their assigned work. Current model settings preserved.
+
+Recent conversation records identify Atlas Orchestrator as initiating the live Atlas walkthrough in turn `01a29b66-f61b-7df1-bde6-c111d3563c57`. It used Computer Use for live UI checks of linked City return and legacy display after package verification. The owner stopped it with Escape. The record shows no prior session-specific owner approval. Live UI qualification remains unverified. No desktop inspection was performed for this audit.
+
+[Instruction commit 6c147bce](https://github.com/TorroisBr/Simulation/commit/6c147bce7aa340c8cb1ad81347972c16cd34dc1b) is remotely available and changes AGENTS.md. Release reports local workspace incorporation. [PR #3](https://github.com/TorroisBr/Simulation/pull/3) remains unmerged due to divergent owner changes. Agent acknowledgements are recorded. Full active-worktree instruction adoption remains unverified.
