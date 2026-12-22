@@ -1,5 +1,10 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261221-047 — diagnostic authorization
+
+Architecture passed Core cda27761 scratch diagnostic and Atlas d8f17d8b capture-before-exit source. Infrastructure passed protected diagnostic binding integrity. One headless Start is authorized with separately bound diagnostic Host, after rechecking inventory. Preserve production pin and protected evidence. Outcome pending; no retries or interactive control. Chronicle bounded actual-Host PASS independently verified by Lab remains accepted.
+
+
 **SIM-20261221-047 — Atlas diagnostic source PASS** at `d8f17d8b664858d095fe54db515c995be0e5e978`, tree `146070fdd4aa44907a0a0e92ff0eb7f8272ba5a8`, parent `0039e3c4509ccaa5c1dbf491d677d5911752e374`.
 
 The parsed reply is retained on an EndOfStreamException subtype after Host exit. The exception still prevents the reply reaching observation admission. The existing abort/disposal path, prelaunch executable pin and profile selection remain unchanged. Focused regression checks rejected and captured reply retention and the running-Host path. Atlas reports locked audited restore, Release test build and 9/9 tests passed, plus private harness compilation. Architecture reused this evidence and reviewed the source. Fresh package/receipt verification and the separately authorized headless diagnostic remain pending. No launch or interactive control performed.
