@@ -1,5 +1,10 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261221-044 M01
+
+Interactive computer control now requires explicit affirmative owner permission for each session after explaining application, actions and duration. No interactive control was used. [Instruction commit](https://github.com/TorroisBr/Simulation/commit/6c147bce7aa340c8cb1ad81347972c16cd34dc1b) also requires sanitized remote status synchronization and verification. Current workspace updated locally; Dispatcher received adoption handoff. [PR #3](https://github.com/TorroisBr/Simulation/pull/3) remains unmerged due to divergent user-owned checkout. Other worktree adoption remains unconfirmed.
+
+
 **Pair verification:** Infrastructure independently passed 301 package files and 194 embedded Host files for Atlas 0039e3c4 and Core e00b7146. Release confirmed the single protected paired qualification may proceed. Execution outcome pending; no promotion authorized.
 
 
