@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+**Rebuilt launcher:** Infrastructure reports exact-artifact PASS. Architecture's earlier digest finding supersedes the earlier launch confirmation. Architecture V2 has been asked to review the rebuilt artifact. No launch authorized until that fresh PASS and Release confirmation. Original production pin and protected evidence remain unchanged.
+
+
 **Launcher hold:** Architecture found a binding digest mismatch in the earlier launcher. Atlas reports a rebuilt launcher; fresh exact-artifact Architecture and Infrastructure review is requested. The prior authorization does not cover unverified rebuilt bytes. No further launch until both PASS and Release confirms.
 
 
