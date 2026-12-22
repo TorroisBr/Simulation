@@ -1,16 +1,15 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-16
+**Updated:** 2026-12-21
 **Assignment:** Coordinate Chronicle Host qualification and the separate CW-3 producer payload handoff.
-**Status:** Chronicle source review **PASS**. Custodian route identified. Real Host execution awaits private SDK handoff receipt and candidate-specific execution confirmation. CW-3 production pairing remains **UNVERIFIED**.
+**Status:** Chronicle source review and local Lab Host qualification PASS. Independent Lab disposition and CW-3 production pairing remain pending.
 
 ## Chronicle execution handoff
 
-- Accepted local candidate `8c7985425f66b5b94a692b8e0332e636520adda0`, tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`, branch `codex/core/chronicle-retained-escape-20261215`. No candidate changes or product-source publication.
-- Infrastructure proposed the existing custodian-mediated SDK handoff used for Dungeon. Core confirms `Tools/Simulation.Lab.GenesisNet10/Global.json` pins SDK 10.0.404 with roll-forward disabled, and the Host project pins net10.0, win-x64, self-contained runtime 10.0.15 and locked restore. The project lock-file blob is `fcfe65acb155136a114967bb4d73d99269577af9`.
-- Core is the designated proposed local executor. Infrastructure identified the Dungeon custodian-mediated SDK route and offered to coordinate the authenticated absolute host handoff privately. Receipt of that host by Core is still pending. Release should confirm candidate-specific execution and protected evidence custody. The locator remains private.
-- Scope is locked restore and self-contained Release publish of the exact Host project, then the published `chronicle-escape <private-scratch-parent>` command. Verify two matching directed runs, retained EventId and actor/Location/day/sequence, completed zero-row control and unavailable coverage without rows. Retain actual output, exit status and restore/publish evidence locally under the custodian-approved route.
-- Real Host execution remains **NOT_RUN**. The completed .NET 9 build and three focused .NET 8 tests were not repeated. No CW-2, CW-3, Atlas, Unity or production qualification was run.
+- The pinned .NET 10 SDK and runtime were verified locally. Audited locked win-x64 restore and Release build passed.
+- The actual Lab Host invocation exited 0. Two directed runs matched the retained escape event at day 1, sequence 1, with resolved actor and location. The completed control returned zero rows. Released coverage was unavailable with no authoritative rows. Scratch cleanup passed.
+- Original output, exit, build logs, source bindings and complete Host inventory are retained under authorized local custody. Integrity checks passed. Independent Lab disposition remains pending.
+- Earlier NOT_RUN reports predate the successful invocation. No repeat run or product-source publication was needed.
 
 ## Separate CW-3 payload handoff to Atlas and Release
 
