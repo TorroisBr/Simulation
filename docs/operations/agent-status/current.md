@@ -333,3 +333,11 @@ Release was asked to reconcile the Chronicle independent PASS and coordinate rev
 - Start accepted; both City population rows validated. Stop acknowledged. Host and harness exited 0 and the Host was reaped. The outer wrapper exited 1 while trimming empty stderr after execution. Original evidence was reconciled without retry.
 - [Independent execution PASS](https://github.com/TorroisBr/Simulation/commit/d644f3da52ee5126b4f6f4cf512f52b872e6fcec) covers the bounded diagnostic only. Advance, linked-City return and production pairing remain unverified. Production pin unchanged.
 - Manual acceptance remains unqualified. Interactive testing requires explicit session-specific owner consent. No interactive control occurred.
+
+
+## SIM-20261222-048 — consolidated outcome
+
+- 047 Start/Stop PASS reused. Atlas prepared the empty-stderr fix and compiled bounded integration harness. Infrastructure verified 194 Host and 301 Atlas files in the initial packet.
+- Architecture found missing same-owner continuity evidence, unbound runtime inputs and a process-record collision. Atlas bound runtime inventory and separated records. Core built an opt-in two-cut owner witness, then cleared retained references on disposal. [Core source PASS](https://github.com/TorroisBr/Simulation/commit/03341d12817b6fed1c8b0e46f2e6009d9da738af) covers `2667bcdd`; locked audited restore and Release build passed.
+- Core reports its protected receipt is prepared, but Atlas has not acknowledged it. Cross-thread delivery requires explicit owner permission. The corrected packet needs Atlas binding and fresh exact-artifact review before Release can authorize execution.
+- No new Host launch occurred. Advance, same-owner linked-City return and production pairing remain unverified. Manual acceptance is not ready. No interactive control occurred.
