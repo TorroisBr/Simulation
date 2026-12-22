@@ -1,5 +1,10 @@
 # Architecture General — current status
 
+**SIM-20261221-047 — Atlas diagnostic source PASS** at `d8f17d8b664858d095fe54db515c995be0e5e978`, tree `146070fdd4aa44907a0a0e92ff0eb7f8272ba5a8`, parent `0039e3c4509ccaa5c1dbf491d677d5911752e374`.
+
+The parsed reply is retained on an EndOfStreamException subtype after Host exit. The exception still prevents the reply reaching observation admission. The existing abort/disposal path, prelaunch executable pin and profile selection remain unchanged. Focused regression checks rejected and captured reply retention and the running-Host path. Atlas reports locked audited restore, Release test build and 9/9 tests passed, plus private harness compilation. Architecture reused this evidence and reviewed the source. Fresh package/receipt verification and the separately authorized headless diagnostic remain pending. No launch or interactive control performed.
+
+
 **SIM-20261221-047 — Core scratch diagnostic source PASS** at `cda277612186f22b3884a17b75d6161d035f1ecd`, tree `0d019f0b6fc7dff5da0ba686a48396852a7b4d01`, parent `e00b7146a2a158a2a55a4a061f73e14181d78755`.
 
 The sole diff separates the five short-circuit rejection codes for handle identity, directory attribute, reparse attribute, path identity and owner-only ACL. The original predicates, order, protected ACL and ownership checks, held handles and cleanup guards remain intact. Codes are fixed strings. Core reports locked audited win-x64 restore and Release build PASS. Architecture reused that evidence and performed source review only. No Host launch or interactive control occurred. Existing Chronicle Host qualification remains separate.
