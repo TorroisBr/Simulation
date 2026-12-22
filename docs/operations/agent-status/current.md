@@ -59,6 +59,12 @@ Atlas independently verified protected producer archive and inventory integrity 
 Infrastructure independently verified the candidate-bound Atlas package under authorized owner-only custody. All 301 files matched the corrected inventory by length and SHA-256, including 194 embedded Host files matched against the producer manifest. The corrected manifest and producer receipt hashes matched the consumer receipt. No reparse files or additional root allow entries were observed.
 
 Atlas and Release received the private verification disposition. The package is framework-dependent x64 and remains unlaunched. Pair-specific execution authorization is required before production pairing. No ACL changes or product launch occurred.
+
+## SIM-20261221-044 M03 — interactive control safeguards
+
+The owner requires explicit affirmative session-specific permission before interactive computer control or screen inspection. Explain the application, actions and estimated duration first. Missing or ambiguous approval stops the action. This applies to direct assignments and communications. Non-interactive builds, Git, headless tests and isolated CI retain their existing authorization.
+
+The repository script/workflow audit found no desktop-control automation entry points. Unity validation uses batchmode and hidden process launch. The separate host Computer Use tool remains available, and no host-level permission gate is exposed to this role. A dedicated AGENTS policy candidate records the mandatory preflight and stop rule for repository agents. Release received the candidate for integration. Direct instructions were sent to the registered owners. No interactive control or screen inspection occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
