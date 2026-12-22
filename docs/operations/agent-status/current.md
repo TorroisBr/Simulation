@@ -1,5 +1,14 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261221-044 — non-interactive interoperability
+
+- Infrastructure independently reported package PASS for Atlas `0039e3c4` and Core `e00b7146`. The exact protected consumer and Host inventories matched.
+- Producer-only real Host captures passed Start/Advance/Stop for both profiles, with adjacent cuts, matching predecessor digests and complete City rosters. The legacy profile omitted population.
+- Focused headless tests passed 3/3 for population and 1/1 for legacy, including the actual captured-body parser check. A separate offline headless replay through the published Atlas controller and City pane passed both profiles. It preserved the same paused cut, selection and inspector facts through linked City return, then advanced and stopped.
+- Live headless pairing stopped at Start rejection. The harness retained no response body or specific failure detail, so the cause and live same-session qualification remain UNVERIFIED. Earlier harness setup failures and all original evidence remain preserved. Offline replay does not establish live pairing or same-owner P12-D instance identity.
+- No further live attempts were made. Interactive desktop access now requires explicit owner approval for the specific session. No promotion or protected evidence publication occurred.
+- Atlas and Core should reconcile the missing live-start diagnostic with Release before any separately authorized attempt. The designated Atlas status branch contains this sanitized checkpoint.
+
 ## CW-3/CW-5 candidate packaging — 2026-12-22 01:17 UTC
 
 - Assignment SIM-20261221-042-M02. Atlas candidate `0039e3c4509ccaa5c1dbf491d677d5911752e374` / tree `8cd3e3a85e6539da5c0b1dc5bf0f7bf8e26d0dc0`, parent `b992d253`. Core producer `e00b7146` / tree `a6194b13`. Source review PASS was reported by Architecture General V2.
