@@ -449,3 +449,5 @@ Infrastructure independently passed City 3 corrected Windows package, inventory,
 ### Dungeon next scope
 
 Dungeon was asked to confirm reusable rendering and prepare the bounded single-floor PNG design and manual fixture checks. Implementation awaits technical disposition. Compact manual fixture guidance is present in local AGENTS.md; existing owner edits remain preserved and uncommitted.
+
+Dungeon PNG design review returned findings on safe publication, identity/race protection, cleanup errors and physical pixel bounds. Dungeon was asked to correct the design and focused test plan. Implementation remains on hold.
