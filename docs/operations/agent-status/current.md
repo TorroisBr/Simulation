@@ -361,3 +361,9 @@ Architecture passed the bounded read-only route-query design. Release authorized
 ### City 3 source review
 
 Architecture PASS for the test-only successor 20571fd3. Shared scene geometry/order and production safeguards remain intact. Reuse accepted hosted validation [51243776001](https://github.com/TorroisBr/Simulation/actions/runs/51243776001) (89/89) and Windows publish evidence as applicable; native owner acceptance remains separate. No interactive launch authorized.
+
+### 049 production pairing readiness
+
+The independently verified headless population run is diagnostic-only. The Atlas production factory checks the fixed executable digest before launching its packaged LabHost and selects explicit population or legacy arguments. The frozen pin was bound to the earlier reviewed production Host; the clean diagnostic packet selects a separately bound Core successor and does not exercise the production factory/pin. Therefore the diagnostic PASS does not qualify the production package.
+
+The concrete remaining work is to bind the intended production Core/Atlas source and actual packaged Host inventory to that factory's fixed pin, or review a narrowly scoped pin successor if the actual production executable differs. Independently verify the candidate-bound package and receipts before any separately authorized production-pair execution. Existing legacy producer capture, focused legacy test and offline linked-City replay remain evidence for their original candidates; the bounded diagnostic did not run legacy. Establish applicability to the final production pair and qualify any remaining legacy gap under the approved route. No launch, promotion or new approval is implied by this disposition.
