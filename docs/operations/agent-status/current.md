@@ -123,6 +123,12 @@ Production Host archive and receipt verification PASS. All inventoried files mat
 **Exact-artifact PASS for preparation.** Protected Host, consumer and runtime inventories matched physical lengths and SHA-256 hashes. The factory source identity and fixed apphost pin matched. Packet, receipt and plan bindings passed, with owner-only custody intact.
 
 The headless plan covers separate population and legacy profiles with bounded start, advance and stop operations. Production execution remains unqualified pending fresh Release authorization. The prior diagnostic result remains separate. Release, Atlas, Core and Architecture received the private disposition. No launch or ACL change occurred.
+
+## Production packet review correction — 2026-12-23
+
+The corrected eleven-input review receipt includes the execution wrapper. All eleven hashes matched, wrapper parsing passed and protected custody remained intact. Infrastructure PASS applies to the corrected packet. The original ten-input review excluded the wrapper and remains preserved.
+
+Fresh Release authorization must bind the corrected receipt and wrapper before any execution. No launch or interactive control occurred. Release and Atlas received the private disposition.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
