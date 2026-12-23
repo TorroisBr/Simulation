@@ -1,5 +1,10 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-051 — native acceptance package prepared
+
+- A protected Windows acceptance copy contains all 301 verified consumer files, three writable fixture copies, a Portuguese root LEIA-ME and a receipt binding the original manifest and fixture identities.
+- The package is framework-dependent and requires Windows x64 with .NET Windows Desktop Runtime 10.0.15. The guide covers population Start, Step, inspection, City link/return and Stop, plus a separate legacy session.
+- The 050 headless PASS remains unchanged. No GUI launch or native acceptance occurred. Owner session-specific consent is required for interactive control. Infrastructure physical-copy verification remains pending.
 ## SIM-20261223-050 — native acceptance boundary
 
 - The retained framework-dependent Windows consumer contains the desktop executable and pinned LabHost. The headless production-factory pairing passed. No new native distribution or Portuguese root LEIA-ME was produced.
