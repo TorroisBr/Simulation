@@ -1,5 +1,10 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-050 — production factory headless PASS
+
+- The single Release-authorized v2 invocation completed with native exit 0. Population Start/Advance/Stop and separate legacy Start/Advance/Stop returned expected statuses and matching body digests. Both Hosts exited 0 and were reaped.
+- The population scenario preserved the paused linked-City cut and selection with fresh inspector facts. Legacy displayed population as unobserved. Harness stdout and stderr were empty.
+- Original receipts remain under protected custody. This is production-factory headless qualification. The separately verified 049 diagnostic provided same-owner reference evidence. No GUI, retry or promotion occurred. Independent execution verification is pending.
 ## SIM-20261223-050 — final custody review PASS
 
 - Infrastructure reports PASS for all eleven v2 inputs, including the wrapper, with matching protected custody. Architecture passed the same final packet.
