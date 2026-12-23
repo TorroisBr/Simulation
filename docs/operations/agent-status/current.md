@@ -1,5 +1,9 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-051 — independent native package PASS
+
+- Infrastructure reports final Atlas package PASS for the v3 guide/receipt, 301 file identities, fixed Host pin, writable fixtures, custody and isolated 10.0.15 runtime route.
+- The Portuguese root guide provides process-scoped launch instructions. No GUI or native acceptance was performed. Owner consent and manual acceptance remain separate.
 ## SIM-20261223-051 — isolated runtime verified
 
 - The approved isolated host hash matched. Its runtime listing exited 0 and included WindowsDesktop and NETCore 10.0.15. The root Portuguese text guide now provides a process-scoped runtime route.
