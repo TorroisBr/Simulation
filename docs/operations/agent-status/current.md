@@ -98,3 +98,7 @@ Owner reported Edit annotations disabled for Block and Building. Corrected selec
 Owner reported native PASS for City Studio 2 corrected source 4886e1319fc3cfdccb44c4ea96b64de82294f58e / tree 5be83492100f9319bb942366a1ef0a3f6fc21a14. [Run 50074177316](https://github.com/TorroisBr/Simulation/actions/runs/50074177316) passed 83/83 and Windows publication. Native acceptance is owner-reported. Poor UX remains nonblocking backlog; no redesign authorized. No new interactive session or validation performed.
 
 Next functional scope awaits Release and Product Architecture routing. New testable packages require a root-level Brazilian Portuguese LEIA-ME.txt with verified paths, identities, steps, expected results, reset and PASS/FAIL. No desktop control or observation without explicit session-specific owner consent.
+
+## City 3 design handoff
+
+Product Architecture recommended standalone map image export. Design proposal [cd8d2ca](https://github.com/TorroisBr/Simulation/commit/cd8d2ca175e0efa2b62839feca5c61b43816400f) on codex/city/studio-3-image-export-design, tree 9e959f70a6baa34a29430cdaf988cdea78ce4f65, is based on accepted 4886e131. It proposes PNG, shared drawing operations and viewport, visible layers, scale and provenance, immutable source protection and focused validation. Independent review and Release authorization remain pending. Implementation and execution NOT_ATTEMPTED. No interactive control. No local-only commits created.
