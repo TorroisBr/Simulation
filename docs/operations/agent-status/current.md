@@ -1,5 +1,11 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-049 — production pin reconciliation
+
+- Atlas independently checked the production consumer pin against the retained Core e00b7146 Host manifest, receipt and physical apphost. All match. No production pin correction is needed.
+- The 2667bcdd Host is a separate diagnostic-only successor. Its successful headless pairing does not replace production pin enforcement.
+- Legacy selection still maps to the bare daily verb; the legacy inspector and linked-City tests remain present. Historical standalone qualification stays scoped to its original candidate. The 049 run did not execute legacy.
+- No source change, launch or promotion occurred.
 ## SIM-20261223-049 — independent execution verification PASS
 
 - Infrastructure independently verified the retained invocation, native exit 0, Host exit 0, response hashes and two ordered owner-reference witnesses. Run files passed owner-only custody and reparse checks.
