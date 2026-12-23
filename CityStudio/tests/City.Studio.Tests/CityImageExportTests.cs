@@ -80,6 +80,30 @@ public sealed class CityImageExportTests
         }
         finally { Directory.Delete(root, recursive: true); }
     }
+    [AvaloniaTest]
+    public void Shared_scene_projects_geometry_in_layer_order()
+    {
+        using var session = new CitySession();
+        Assert.That(session.Generate("0").Succeeded, Is.True);
+        var snapshot = session.Current!;
+        Assert.That(CityViewport.TryFit(snapshot.Document, 1000, 700, out var transform), Is.True);
+        using var bitmap = new Avalonia.Media.Imaging.RenderTargetBitmap(new PixelSize(1000, 700));
+        using var context = bitmap.CreateDrawingContext();
+        var rows = new List<(string Layer, CityRect World, Rect Screen)>();
+        CityCanvas.DrawScene(context, snapshot.Document, transform, null, CityMapLayers.All,
+            (layer, world, screen) => rows.Add((layer, world, screen)));
+        var city = snapshot.Document;
+        Assert.That(rows.Select(r => r.Layer).Distinct(), Is.EqualTo(new[] { "Blocks", "Lots", "Streets", "Buildings" }));
+        Assert.That(rows.First().World, Is.EqualTo(city.Blocks[0].Rect));
+        Assert.That(rows.Last().World, Is.EqualTo(city.Buildings[^1].Rect));
+        foreach (var row in rows)
+        {
+            Assert.That(transform.TryProject(new Simulation.Ui.Viewport.ViewportPoint(row.World.XMin, row.World.YMax), out var a), Is.True);
+            Assert.That(transform.TryProject(new Simulation.Ui.Viewport.ViewportPoint(row.World.XMax, row.World.YMin), out var b), Is.True);
+            Assert.That(row.Screen, Is.EqualTo(new Rect(a.X, a.Y, b.X - a.X, b.Y - a.Y)));
+        }
+    }
+
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern bool CreateHardLink(string newName, string existingName, IntPtr security);
 

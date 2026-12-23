@@ -83,8 +83,21 @@ public sealed class CityCanvas : Control
         DrawScene(context, document, transform, SelectedId, CityMapLayers.All);
     }
 
-    internal static void DrawScene(DrawingContext context, CityDocument document, ViewportTransform transform, string? selectedId, CityMapLayers layers)
+    internal static void DrawScene(DrawingContext context, CityDocument document, ViewportTransform transform, string? selectedId, CityMapLayers layers, Action<string, CityRect, Rect>? observe = null)
     {
+        void DrawRect(DrawingContext dc, ViewportTransform view, CityRect world, IBrush? brush, IPen? pen)
+        {
+            if (observe is not null && view.TryProject(new ViewportPoint(world.XMin, world.YMax), out var a) &&
+                view.TryProject(new ViewportPoint(world.XMax, world.YMin), out var b))
+            {
+                var layer = ReferenceEquals(brush, BlockBrush) ? "Blocks" :
+                    ReferenceEquals(brush, LotBrush) ? "Lots" :
+                    ReferenceEquals(brush, StreetBrush) ? "Streets" :
+                    ReferenceEquals(brush, BuildingBrush) ? "Buildings" : "Selection";
+                observe(layer, world, new Rect(a.X, a.Y, b.X - a.X, b.Y - a.Y));
+            }
+            CityCanvas.DrawRect(dc, view, world, brush, pen);
+        }
         foreach (var block in layers.HasFlag(CityMapLayers.Blocks) ? document.Blocks : Array.Empty<CityBlock>())
         {
             DrawRect(context, transform, block.Rect, BlockBrush, BlockPen);
