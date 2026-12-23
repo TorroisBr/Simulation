@@ -1,5 +1,12 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261223-049
+
+City Studio 2 corrected build owner native PASS. Dungeon 2 owner PASS for exercised functionality; item-to-container assignment remains manually unverified. Product Architecture has the milestone and roadmap reconciliation handoff.
+
+Core 2667bcdd source PASS is preserved. Atlas and Core were asked to bind the corrected protected selection, inventory, receipt and response digests into the bounded integration harness. Exact-artifact reviews and fresh Release execution authorization remain pending. No launch or production readiness claim. Preserve 047 evidence and protected custody. No interactive control authorized.
+
+
 Architecture found Core 1240ae1a retains witness references after Dispose. Core was asked to clear them on the owner thread and rebind the successor; Atlas must bind exact response digests. 048 remains held, no execution authorized.
 
 
