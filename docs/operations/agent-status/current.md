@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+Dungeon 3 read-only route design submitted to registered Dungeon Studio Architect for technical review. Deterministic shortest-hop routing, ConnectionId tie ordering and exact parallel highlights are proposed. Design remains uncommitted and implementation is not authorized. Dungeon 2 item-to-container manual check remains unverified.
+
+
 Dungeon 3 read-only route-query design is eligible for technical review once the owner submits the isolated design. No implementation or execution authorized. Dungeon 2 owner PASS remains limited to exercised functionality; item-to-container assignment remains manually unverified. City 3 implementation is addressing source-protection and regression findings.
 
 
