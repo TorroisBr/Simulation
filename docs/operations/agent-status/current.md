@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+City 3 design cd8d2ca1 is routed to Architecture General V2 and Product Architecture for bounded review. Implementation authorization awaits dispositions. City 2 acceptance remains closed.
+
+
 Product Architecture recommends City 3 standalone map image export. City received the design-only handoff for visible layers, scale/units and provenance while preserving the source pair. Dungeon read-only route/connectivity remains a later design slice. No implementation or interactive authorization granted. 049 remains held for corrected exact binding review.
 
 
