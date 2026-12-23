@@ -146,7 +146,7 @@ City, Architecture and Release retain the accepted source and CI results. Atlas 
 
 - City candidate 7f2d178d: PASS. All 231 archive files match the extracted package, the 232-file app inventory includes its manifest, and source, workflow, runtime, executable, writable fixture and Portuguese root guide bindings match the accepted build.
 - Atlas candidate d8f17d8b: PASS for physical inventory and custody. All 301 files match the original manifest, the fixed Host apphost pin matches, and all three writable fixtures match their Git blobs. No extra or reparse files were found. The package is framework-dependent and records runtime 10.0.15.
-- Atlas root Portuguese guide is currently Markdown. A matching LEIA-ME.txt and receipt binding were requested. The global runtime lists 10.0.5, so the approved isolated 10.0.15 runtime route needs confirmation before manual use. No application launch or interactive control occurred.
+- Atlas supplied the root UTF-8 Portuguese LEIA-ME.txt and v3 receipt. The guide and prior receipts match their hashes. The isolated host independently lists both .NET Core and Windows Desktop 10.0.15. Required paths and the process-scoped runtime route were verified. No application launch or interactive control occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
