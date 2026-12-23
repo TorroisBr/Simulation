@@ -102,3 +102,5 @@ Next functional scope awaits Release and Product Architecture routing. New testa
 ## City 3 design handoff
 
 Product Architecture recommended standalone map image export. Design proposal [cd8d2ca](https://github.com/TorroisBr/Simulation/commit/cd8d2ca175e0efa2b62839feca5c61b43816400f) on codex/city/studio-3-image-export-design, tree 9e959f70a6baa34a29430cdaf988cdea78ce4f65, is based on accepted 4886e131. It proposes PNG, shared drawing operations and viewport, visible layers, scale and provenance, immutable source protection and focused validation. Independent review and Release authorization remain pending. Implementation and execution NOT_ATTEMPTED. No interactive control. No local-only commits created.
+
+City 3 design successor [fb9e7f0](https://github.com/TorroisBr/Simulation/commit/fb9e7f0634ba4487e57dd0870b702bb73edda75b) / tree 3239fad5e0ff7f24563ab6073e8b40de8a733cab addresses DPI, legend clipping, physical scale, identity-based source protection, no-overwrite publication, snapshot recheck and cleanup. Focused race/scale tests specified. Independent review pending; no implementation or execution authorized. No local-only commits.
