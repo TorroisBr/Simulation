@@ -135,6 +135,12 @@ Fresh Release authorization must bind the corrected receipt and wrapper before a
 **Bounded headless pairing evidence PASS.** The reviewed packet and invocation bindings matched. Harness and both Host exits were zero, with Host exit recorded. All Start, Advance and Stop body hashes and lengths matched their receipts. Population records confirm the paused linked City return and unchanged cut/selection. Legacy records report PASS.
 
 Run-file custody checks passed and harness streams were empty. Release and Atlas received the private disposition. Manual acceptance and promotion remain separate. No rerun or interactive control occurred.
+
+## SIM-20261223-051 — Windows native delivery
+
+City package verification PASS. The archive digest matched and all 231 archive entries matched extracted bytes. The executable and fixture digests matched the handoff. The self-contained runtime, guide and writable fixture are present. No reparse files were observed.
+
+City, Architecture and Release retain the accepted source and CI results. Atlas native package verification awaits its protected handoff. No GUI or repeat tests occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
