@@ -67,6 +67,38 @@ public sealed class CityImageExportTests
         }
     }
 
+    [AvaloniaTest]
+    public async Task Dialog_exclusions_reach_png_and_do_not_leave_street_or_lot_pixels()
+    {
+        using var session = new CitySession();
+        Assert.That(session.Generate("0").Succeeded, Is.True);
+        var snapshot = session.Current!;
+        Assert.That(CityViewport.TryFit(snapshot.Document, 1000, 700, out var transform), Is.True);
+        var owner = new Avalonia.Controls.Window();
+        owner.Show();
+        try
+        {
+            var dialog = new CityLayerDialog();
+            var result = dialog.ShowDialog<CityMapLayers?>(owner);
+            var panel = (Avalonia.Controls.StackPanel)dialog.Content!;
+            var boxes = panel.Children.OfType<Avalonia.Controls.CheckBox>().ToArray();
+            foreach (var box in boxes)
+                if (Equals(box.Content, "Streets") || Equals(box.Content, "Lots")) box.IsChecked = false;
+            var export = panel.Children.OfType<Avalonia.Controls.Button>().Single(b => Equals(b.Content, "Export"));
+            export.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+            var selected = await result;
+            Assert.That(selected, Is.EqualTo(CityMapLayers.Blocks | CityMapLayers.Buildings));
+            using var excluded = SkiaSharp.SKBitmap.Decode(CityImageExport.Render(snapshot, transform, new Size(1000, 700), 1, selected!.Value));
+            using var included = SkiaSharp.SKBitmap.Decode(CityImageExport.Render(snapshot, transform, new Size(1000, 700), 1, CityMapLayers.All));
+            foreach (var color in new[] { new SkiaSharp.SKColor(0x52, 0x65, 0x75), new SkiaSharp.SKColor(0xA9, 0xC8, 0x9A) })
+            {
+                Assert.That(ContainsColor(included!, color, 700), Is.True);
+                Assert.That(ContainsColor(excluded!, color, 700), Is.False);
+            }
+        }
+        finally { owner.Close(); }
+    }
+
     private static bool ContainsColor(SkiaSharp.SKBitmap image, SkiaSharp.SKColor color, int height)
     {
         for (int y = 0; y < height; y++)
