@@ -341,3 +341,10 @@ Release was asked to reconcile the Chronicle independent PASS and coordinate rev
 - Architecture found missing same-owner continuity evidence, unbound runtime inputs and a process-record collision. Atlas bound runtime inventory and separated records. Core built an opt-in two-cut owner witness, then cleared retained references on disposal. [Core source PASS](https://github.com/TorroisBr/Simulation/commit/03341d12817b6fed1c8b0e46f2e6009d9da738af) covers `2667bcdd`; locked audited restore and Release build passed.
 - Core reports its protected receipt is prepared, but Atlas has not acknowledged it. Cross-thread delivery requires explicit owner permission. The corrected packet needs Atlas binding and fresh exact-artifact review before Release can authorize execution.
 - No new Host launch occurred. Advance, same-owner linked-City return and production pairing remain unverified. Manual acceptance is not ready. No interactive control occurred.
+
+
+## SIM-20261223-049
+
+Owner confirmed City Studio 2 corrected build native acceptance PASS. Dungeon Studio 2 passed exercised functionality; item-to-container assignment remains manually unverified. Dungeon was asked to confirm automated coverage and document the Owner dropdown procedure. UX improvements go to the backlog.
+
+Eight active recipients received the batch. The owner authorized protected internal handoffs through existing approved channels for Core, Atlas, Architecture, Infrastructure and Release. Exact receipt, artifact review, Release authorization and bounded integration results remain pending. No interactive control was requested.
