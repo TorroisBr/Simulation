@@ -80,36 +80,41 @@ public sealed class CityCanvas : Control
         if (_transform is null && !Fit()) return;
 
         var transform = _transform!.Value;
-        foreach (var block in document.Blocks)
+        DrawScene(context, document, transform, SelectedId, CityMapLayers.All);
+    }
+
+    internal static void DrawScene(DrawingContext context, CityDocument document, ViewportTransform transform, string? selectedId, CityMapLayers layers)
+    {
+        foreach (var block in layers.HasFlag(CityMapLayers.Blocks) ? document.Blocks : Array.Empty<CityBlock>())
         {
             DrawRect(context, transform, block.Rect, BlockBrush, BlockPen);
         }
-        foreach (var lot in document.Lots)
+        foreach (var lot in layers.HasFlag(CityMapLayers.Lots) ? document.Lots : Array.Empty<CityLot>())
         {
             DrawRect(context, transform, lot.Rect, LotBrush, LotPen);
         }
-        foreach (var street in document.Streets)
+        foreach (var street in layers.HasFlag(CityMapLayers.Streets) ? document.Streets : Array.Empty<CityStreet>())
         {
             DrawRect(context, transform, GetStreetSurface(document, street), StreetBrush, null);
         }
-        foreach (var intersection in document.Intersections)
+        foreach (var intersection in layers.HasFlag(CityMapLayers.Streets) ? document.Intersections : Array.Empty<CityIntersection>())
         {
             DrawRect(context, transform,
                 new CityRect(intersection.X - 400, intersection.Y - 400, intersection.X + 400, intersection.Y + 400),
                 StreetBrush, null);
         }
-        foreach (var building in document.Buildings)
+        foreach (var building in layers.HasFlag(CityMapLayers.Buildings) ? document.Buildings : Array.Empty<CityBuilding>())
         {
             DrawRect(context, transform, building.Rect, BuildingBrush, BuildingPen);
-            if (StringComparer.Ordinal.Equals(SelectedId, building.Id)) DrawRect(context, transform, building.Rect, null, SelectedPen);
+            if (StringComparer.Ordinal.Equals(selectedId, building.Id)) DrawRect(context, transform, building.Rect, null, SelectedPen);
         }
 
-        var selectedStreet = document.Streets.FirstOrDefault(item => item.Id == SelectedId);
+        var selectedStreet = document.Streets.FirstOrDefault(item => item.Id == selectedId);
         if (selectedStreet is not null)
         {
             DrawRect(context, transform, GetStreetSurface(document, selectedStreet), null, SelectedPen);
         }
-        var selectedIntersection = document.Intersections.FirstOrDefault(item => item.Id == SelectedId);
+        var selectedIntersection = document.Intersections.FirstOrDefault(item => item.Id == selectedId);
         if (selectedIntersection is not null)
         {
             DrawRect(context, transform,
@@ -117,10 +122,10 @@ public sealed class CityCanvas : Control
                 null, SelectedPen);
         }
 
-        if (SelectedId is not null)
+        if (selectedId is not null)
         {
-            var selected = document.Blocks.FirstOrDefault(item => item.Id == SelectedId)?.Rect ??
-                           document.Lots.FirstOrDefault(item => item.Id == SelectedId)?.Rect;
+            var selected = document.Blocks.FirstOrDefault(item => item.Id == selectedId)?.Rect ??
+                           document.Lots.FirstOrDefault(item => item.Id == selectedId)?.Rect;
             if (selected is { } rect) DrawRect(context, transform, rect, null, SelectedPen);
         }
     }
