@@ -415,3 +415,7 @@ Infrastructure independently verified the 232-file Windows package, executable, 
 ### 050 authorization hold
 
 The earlier review covered ten files; the current eleven-file packet includes the execution wrapper. Release withdrew the prior authorization and requested exact-current-artifact review from Architecture and Infrastructure. Atlas was instructed not to launch. Fresh authorization is required after both reviews pass; confirm actual execution state before any decision. No GUI or promotion authorized.
+
+### 050 exact v2 authorization
+
+Architecture and Infrastructure passed the corrected eleven-input v2 receipt, including the execution wrapper and protected bindings. Release freshly authorized exactly one bounded headless production-factory population and separate legacy run using that v2 packet. The old ten-file authorization remains withdrawn. Execution and independent receipt verification are pending; stop on mismatch. No retry, GUI or promotion authorized.
