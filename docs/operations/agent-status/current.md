@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+City 3 implementation 0f21f2f9 submitted for independent technical review. Hosted Windows workflow 5e72e7e4 started. No interactive control or native acceptance claimed. Core/Atlas 049 remains held pending corrected protected binding.
+
+
 City 3 bounded implementation authorized at fb9e7f06 / tree 3239fad5. Product PASS on the unchanged export intent remains applicable; technical PASS covers corrected safeguards. City received the implementation handoff. No interactive launch authorized.
 
 
