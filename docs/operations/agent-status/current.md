@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+City 3 bounded implementation authorized at fb9e7f06 / tree 3239fad5. Product PASS on the unchanged export intent remains applicable; technical PASS covers corrected safeguards. City received the implementation handoff. No interactive launch authorized.
+
+
 City 3 corrected design fb9e7f06 received technical PASS for DPI, file identity, commit race and cleanup safeguards. Product Architecture was asked to confirm the corrected scope. Implementation authorization awaits that disposition. City 2 remains accepted.
 
 
