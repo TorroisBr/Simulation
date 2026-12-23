@@ -1,5 +1,7 @@
 # Architecture General — current status
 
+**050 corrected eleven-input production packet — PASS for bounded readiness.** The earlier ten-input review omitted the execution wrapper. Independently matched all eleven v2 receipt hashes, including the wrapper. Its preflight checks custody, source, SDK, runtime and consumer inventory, production pin and process baseline. It retains native streams/exits and separate profile records. Original factory and producer bindings remain unchanged. Atlas and Release informed; Infrastructure requested to confirm the v2 custody binding. Fresh Release authorization remains required. No launch or interactive control occurred.
+
 **050 production factory packet — source/artifact PASS for bounded readiness.** Atlas d8f17d8b binds production Core e00b7146. The factory blob and pin match, the harness calls the actual pinned factory and separates population and legacy checks. All 10 packet receipt hashes match. Infrastructure independently reports 194 Host, 301 consumer and 284 runtime files and protected custody PASS. Release authorization and execution remain separate. No production same-instance claim is established by wire IDs.
 
 City 3 test-only 20571fd3 source PASS and CI 51243776001 89/89 plus Windows publication remain accepted. Dungeon 79ca7ce8 PASS remains unchanged. No launch or interactive control occurred.
