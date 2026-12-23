@@ -453,3 +453,5 @@ Dungeon was asked to confirm reusable rendering and prepare the bounded single-f
 Dungeon PNG design review returned findings on safe publication, identity/race protection, cleanup errors and physical pixel bounds. Dungeon was asked to correct the design and focused test plan. Implementation remains on hold.
 
 Architecture passed the corrected Dungeon single-floor PNG design. Release authorized bounded implementation with safe publication, physical DPI bounds and focused regressions. Independent candidate review remains required. No interactive launch authorized.
+
+Atlas native package inventory and fixtures passed Infrastructure verification. Root Portuguese LEIA-ME.txt and verified isolated runtime route remain pending. No native launch authorized.
