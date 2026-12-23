@@ -92,3 +92,9 @@ Reusable procedure shared directly with Dungeon and Release. [Workflow](https://
 ## Native control correction
 
 Owner reported Edit annotations disabled for Block and Building. Corrected selection refresh and added actual Headless button/dialog, navigation, Back, deselection, replacement, read-only and recovery coverage. Source `4886e1319fc3cfdccb44c4ea96b64de82294f58e` / tree `5be83492100f9319bb942366a1ef0a3f6fc21a14` has Architecture source PASS. [Run 50074177316](https://github.com/TorroisBr/Simulation/actions/runs/50074177316), workflow `a599b254b0828a244ceb449cd1007efd3d158ccc`, passed 64/64 City and 19/19 Studio, with both TRX reconciled. Native artifact 17126666207 archive SHA256 70dd9842129970fc4fafaaf85696dd6617466fe5d7c901b96cd92d2b97ff9689 verified locally with manifest and file hashes. Updated private owner guide and writable fixture prepared. Native owner acceptance pending. Earlier 82/82 and bundle remain historical evidence.
+
+## SIM-20261223-049 — owner acceptance
+
+Owner reported native PASS for City Studio 2 corrected source 4886e1319fc3cfdccb44c4ea96b64de82294f58e / tree 5be83492100f9319bb942366a1ef0a3f6fc21a14. [Run 50074177316](https://github.com/TorroisBr/Simulation/actions/runs/50074177316) passed 83/83 and Windows publication. Native acceptance is owner-reported. Poor UX remains nonblocking backlog; no redesign authorized. No new interactive session or validation performed.
+
+Next functional scope awaits Release and Product Architecture routing. New testable packages require a root-level Brazilian Portuguese LEIA-ME.txt with verified paths, identities, steps, expected results, reset and PASS/FAIL. No desktop control or observation without explicit session-specific owner consent.
