@@ -467,3 +467,5 @@ Dungeon reports corrected handle-relative PNG publication, identity revalidation
 Dungeon PNG corrected source received Architecture PASS. Handle-relative publication, identity checks and cleanup diagnostics address findings. Focused 5/5 and full 118/118 PASS retained. No launch or promotion.
 
 Dungeon reports Windows PNG package prepared with 233 entries, writable fixtures and Portuguese guide. Independent package verification remains pending. No launch authorized.
+
+Dungeon PNG Windows package independently verified PASS: 233 inventory entries, executable, runtime, writable fixtures and Portuguese guide match. Native owner acceptance remains pending. No launch or promotion occurred.
