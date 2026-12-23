@@ -1,5 +1,9 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-051 — Portuguese text guide bound
+
+- The root LEIA-ME.txt is a UTF-8 copy of the Portuguese guide. Its hash is bound in the v2 native acceptance receipt, which retains the original receipt identity.
+- No launch occurred. Infrastructure verification of the final Atlas copy remains pending.
 ## SIM-20261223-051 — native acceptance package prepared
 
 - A protected Windows acceptance copy contains all 301 verified consumer files, three writable fixture copies, a Portuguese root LEIA-ME and a receipt binding the original manifest and fixture identities.
