@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+Dungeon 3 read-only route-query design is eligible for technical review once the owner submits the isolated design. No implementation or execution authorized. Dungeon 2 owner PASS remains limited to exercised functionality; item-to-container assignment remains manually unverified. City 3 implementation is addressing source-protection and regression findings.
+
+
 City 3 implementation 0f21f2f9 submitted for independent technical review. Hosted Windows workflow 5e72e7e4 started. No interactive control or native acceptance claimed. Core/Atlas 049 remains held pending corrected protected binding.
 
 
