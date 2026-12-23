@@ -437,3 +437,9 @@ Bounded headless production-factory pairing is PASS. Same-owner key continuity i
 ### 051 City 3 source review
 
 Architecture PASS for the test-only layer-color correction. The headless export test checks actual PNG inclusion/exclusion for both layers. Reuse [CI 51462058335](https://github.com/TorroisBr/Simulation/actions/runs/51462058335) 91/91. Windows package inventory, guide and writable fixture await Infrastructure verification. Native acceptance remains pending. No GUI or repeat execution authorized.
+
+### 051 coordination
+
+D3 owner PASS recorded. City 3 owner acceptance was partial due to PNG layer visibility; corrected source passed review and 91/91 CI. City and Infrastructure are coordinating corrected native package verification. Atlas was asked to prepare a protected native package and Portuguese guide. No interactive control authorized.
+
+Compact manual fixture guidance was added to the local AGENTS.md alongside existing owner edits. It remains uncommitted to preserve those edits. No unrelated instructions were overwritten.
