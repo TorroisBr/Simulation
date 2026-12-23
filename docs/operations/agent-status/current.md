@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+049 exact packet review remains blocked. Current packet binds cda27761 and lacks ownerAttestationSha256. Atlas has the corrected binding handoff for Core 2667bcdd. No launch authorized.
+
+
 ## SIM-20261223-049
 
 City Studio 2 corrected build owner native PASS. Dungeon 2 owner PASS for exercised functionality; item-to-container assignment remains manually unverified. Product Architecture has the milestone and roadmap reconciliation handoff.
