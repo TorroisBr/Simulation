@@ -1,5 +1,10 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-050 — native acceptance boundary
+
+- The retained framework-dependent Windows consumer contains the desktop executable and pinned LabHost. The headless production-factory pairing passed. No new native distribution or Portuguese root LEIA-ME was produced.
+- Native acceptance still requires a Windows x64 desktop with .NET Windows Desktop runtime 10.0.15, the complete unchanged consumer/Host package and bundled fixtures, and explicit owner consent for any interactive session. Manual smoke and user acceptance remain unrun.
+- Wire identities do not expose object references. Same-owner continuity was verified in the separate diagnostic run and cannot be inferred from production wire keys. No GUI launch or promotion occurred.
 ## SIM-20261223-050 — independent execution PASS
 
 - Infrastructure independently verified the v2 packet and invocation binding, native exit 0, both Host exits, all six response lengths and hashes, linked-City return and legacy result. All 34 run files passed custody checks.
