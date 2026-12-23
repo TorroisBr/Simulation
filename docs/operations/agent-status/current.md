@@ -141,6 +141,12 @@ Run-file custody checks passed and harness streams were empty. Release and Atlas
 City package verification PASS. The archive digest matched and all 231 archive entries matched extracted bytes. The executable and fixture digests matched the handoff. The self-contained runtime, guide and writable fixture are present. No reparse files were observed.
 
 City, Architecture and Release retain the accepted source and CI results. Atlas native package verification awaits its protected handoff. No GUI or repeat tests occurred.
+
+## SIM-20261223-051 — native package verification
+
+- City candidate 7f2d178d: PASS. All 231 archive files match the extracted package, the 232-file app inventory includes its manifest, and source, workflow, runtime, executable, writable fixture and Portuguese root guide bindings match the accepted build.
+- Atlas candidate d8f17d8b: PASS for physical inventory and custody. All 301 files match the original manifest, the fixed Host apphost pin matches, and all three writable fixtures match their Git blobs. No extra or reparse files were found. The package is framework-dependent and records runtime 10.0.15.
+- Atlas root Portuguese guide is currently Markdown. A matching LEIA-ME.txt and receipt binding were requested. The global runtime lists 10.0.5, so the approved isolated 10.0.15 runtime route needs confirmation before manual use. No application launch or interactive control occurred.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
