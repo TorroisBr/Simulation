@@ -1,5 +1,7 @@
 # Architecture General — current status
 
+**Dungeon PNG source PASS** at `5dff0a6bad935ce2eb17462254330594a3b388c5` / tree `3e731c6fe47433ffc9a90a02f944e013226c0aba`. Handle-relative create and no-replace rename, directory identity revalidation and visible cleanup diagnostics resolve prior findings. Hard-link, junction, injected cleanup and DPI/legend tests cover the risks. Reuse reported 5/5 focused, 118/118 full and clean Release build. Release and Dungeon informed. No launch or promotion.
+
 **Dungeon PNG eecf6055 source FINDINGS** / tree `b8e8a2824bd9f0f35de42981e41d4a2ebf2e3032`. Shared rendering and bounded DPI are present. Publication uses absolute-path create/rename with a null root, while the approved design requires directory-bound operations and identity revalidation. Cleanup failure is stored in exception Data but the UI reports only Message. Correct these and add hard-link/reparse, injected cleanup failure and DPI dimension/clipping assertions. Reuse reported 115/115. Release and Dungeon informed. No launch or promotion.
 
 **Dungeon PNG corrected design PASS.** Exact supplied SHA-256 1ADD43BC… matches protected design bytes. Absent-only directory-bound atomic rename, alias/reparse and race checks, cleanup error preservation, physical DPI bounds and clipping resolve prior findings. Focused tests cover the risks. Release and Dungeon informed. Implementation authorization remains separate. No execution or interactive control.
