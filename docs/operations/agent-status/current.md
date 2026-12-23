@@ -106,3 +106,14 @@ Product Architecture recommended standalone map image export. Design proposal [c
 City 3 design successor [fb9e7f0](https://github.com/TorroisBr/Simulation/commit/fb9e7f0634ba4487e57dd0870b702bb73edda75b) / tree 3239fad5e0ff7f24563ab6073e8b40de8a733cab addresses DPI, legend clipping, physical scale, identity-based source protection, no-overwrite publication, snapshot recheck and cleanup. Focused race/scale tests specified. Independent review pending; no implementation or execution authorized. No local-only commits.
 
 Architecture technical PASS for City 3 design fb9e7f0634ba4487e57dd0870b702bb73edda75b / tree 3239fad5e0ff7f24563ab6073e8b40de8a733cab is Release-reported. Implementation and execution remain unauthorized pending Release. No local-only commits or interactive actions.
+
+
+## City 3 implementation and qualification
+
+City 3 implementation b16f793eb38be583d52a5be9a008ec5971b9ad46 / tree c89cad533488b8f0f87729eef2a883437ba0efd2 received Architecture source PASS, as reported by Release. Shared scene geometry and layer order, source protection, DPI/legend and cleanup review findings were closed.
+
+The first hosted qualification failed source binding before SDK execution. Correcting the binding exposed one headless PNG test failure (64/64 City, 24/25 Studio). The headless test backend produced no PNG bytes. Test-only successor 20571fd3440c0066ea1e76514069222e9b326ed2 / tree f60ca16c6171add87e87ffc550839be6d5fc41c9 enables Skia in the headless test app and checks PNG signature before dimensions. No product behavior changed. Independent exact-tip review of this test-only successor remains pending.
+
+[Run 51243776001](https://github.com/TorroisBr/Simulation/actions/runs/51243776001), workflow b04ec2ebca10f6f924fc1d5e46311a186422132a, passed source binding, SDK 10.0.404 selection, locked restore, Release build, 64/64 City and 25/25 Studio tests. Both original TRX files reconcile to 89/89. Self-contained win-x64 publish succeeded. Native artifact 17624892574 SHA256 5b21bac3d6f877e53c86a661c57a6847b39a58e702b83cba01884e665bb67ac0 verified after download; executable and writable seed-0 fixture matched manifest. Private local package includes root LEIA-ME.txt in Brazilian Portuguese with verified paths and steps. No interactive launch or observation occurred. Owner native acceptance pending. Earlier runs remain historical; no promotion or public distribution claimed.
+
+Next action: independent review of the test-only successor and owner native acceptance using the prepared guide. Preserve City 2 accepted behavior and nonblocking UX backlog.
