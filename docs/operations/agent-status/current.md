@@ -331,3 +331,11 @@ The product owner approved standard GitHub-hosted Windows runners for eligible p
 5. Release: refresh this report after meaningful runs and reviews. No additional product-owner decision or execution authorization is requested here.
 
 No candidate is promoted. No product acceptance, native UI acceptance, production interoperability, formal qualification, or commercial release is implied by these development CI results.
+
+## SIM-20261223-049 — current disposition (supersedes earlier next actions)
+
+- City Studio 2 corrected build: owner native PASS. Dungeon Studio 2: hosted qualification PASS [50070714373](https://github.com/TorroisBr/Simulation/actions/runs/50070714373); owner PASS for exercised functionality, item-to-container assignment manually unverified.
+- City Studio 3 image export: Architecture source PASS; hosted and native results remain separate. Dungeon 3 remains design-only pending technical disposition.
+- Chronicle actual-Host independent PASS remains accepted. CW-2 Lab PASS [49438201927](https://github.com/TorroisBr/Simulation/actions/runs/49438201927) and Atlas CW-5 automated PASS [49696439100](https://github.com/TorroisBr/Simulation/actions/runs/49696439100) are preserved.
+- Core/Atlas protected integration: corrected clean runtime packet received exact-artifact Architecture and Infrastructure PASS. Release authorized one bounded headless Start/Advance/population/same-owner linked-City/Stop attempt. Actual same-run witness, process exit and cleanup results remain pending. Earlier incident evidence is preserved. No GUI, additional launch, promotion or production-pair PASS is authorized or claimed.
+- Next: Atlas reports the actual bounded outcome; independent verification determines production pairing readiness. Protected evidence remains private. No commercial release is implied.
