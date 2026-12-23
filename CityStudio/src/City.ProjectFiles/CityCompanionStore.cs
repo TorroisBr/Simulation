@@ -309,7 +309,9 @@ public sealed class CityCompanionStore : IDisposable
         return bytes;
     }
 
-    public void PublishImage(string path, byte[] png, Func<bool> isCurrent)
+    public void PublishImage(string path, byte[] png, Func<bool> isCurrent) => PublishImage(path, png, isCurrent, null);
+
+    internal void PublishImage(string path, byte[] png, Func<bool> isCurrent, Action<SafeFileHandle>? remove)
     {
         lock (gate)
         {
@@ -322,7 +324,7 @@ public sealed class CityCompanionStore : IDisposable
             if (companion is null ? baseline is not null : ReadStamp(companion) != baseline)
                 throw new IOException("The City companion changed.");
             directory.VerifyIdentity();
-            CityImagePublisher.Publish(path, png, isCurrent, directory, baseLeaf, companionLeaf);
+            CityImagePublisher.Publish(path, png, isCurrent, directory, baseLeaf, companionLeaf, remove);
         }
     }
 

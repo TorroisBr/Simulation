@@ -2,7 +2,7 @@ namespace City.ProjectFiles;
 
 internal static class CityImagePublisher
 {
-    public static void Publish(string path, byte[] png, Func<bool> isCurrent, CityNtfsDirectory source, string baseLeaf, string companionLeaf)
+    public static void Publish(string path, byte[] png, Func<bool> isCurrent, CityNtfsDirectory source, string baseLeaf, string companionLeaf, Action<Microsoft.Win32.SafeHandles.SafeFileHandle>? remove = null)
     {
         if (!StringComparer.OrdinalIgnoreCase.Equals(Path.GetExtension(path), ".png"))
             throw new IOException("Choose a new PNG file.");
@@ -32,7 +32,7 @@ internal static class CityImagePublisher
         catch (Exception original)
         {
             // The handle identifies only our staged file, including after a rename.
-            try { CityNtfsDirectory.Remove(staged); }
+            try { (remove ?? CityNtfsDirectory.Remove)(staged); }
             catch (IOException cleanup) { throw new IOException($"{original.Message} Temporary cleanup failed: {cleanup.Message}", new AggregateException(original, cleanup)); }
             throw;
         }
