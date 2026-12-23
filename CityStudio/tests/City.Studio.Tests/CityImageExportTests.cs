@@ -54,6 +54,20 @@ public sealed class CityImageExportTests
             Assert.Throws<IOException>(() => store.PublishImage(absent, new byte[] { 3 }, () => false));
             Assert.That(File.Exists(absent), Is.False);
             Assert.That(Directory.GetFiles(root), Has.Length.EqualTo(2));
+            var raced = Path.Combine(root, "race.png");
+            Assert.Throws<IOException>(() => store.PublishImage(raced, new byte[] { 3 }, () =>
+            {
+                File.WriteAllBytes(raced, new byte[] { 9 });
+                return true;
+            }));
+            Assert.That(File.ReadAllBytes(raced), Is.EqualTo(new byte[] { 9 }));
+            var cancelled = Path.Combine(root, "cancelled.png");
+            Assert.Throws<IOException>(() => store.PublishImage(cancelled, new byte[] { 3 },
+                () => throw new IOException("Injected failure")));
+            Assert.That(File.Exists(cancelled), Is.False);
+            Assert.That(Directory.GetFiles(root, ".city-image-*"), Is.Empty);
+            Assert.Throws<IOException>(() => store.PublishImage(city, new byte[] { 3 }, () => true));
+            Assert.Throws<IOException>(() => store.PublishImage(Path.Combine(root, "town.city.authoring.json"), new byte[] { 3 }, () => true));
             store.PublishImage(absent, new byte[] { 3 }, () => true);
             Assert.That(File.ReadAllBytes(absent), Is.EqualTo(new byte[] { 3 }));
         }
