@@ -1,5 +1,7 @@
 # Architecture General — current status
 
+**051 Dungeon PNG design FINDINGS.** Verified supplied design digest and D3 base. Shared scene, current camera, legend and immutable editor state fit scope. Specify bounded physical-pixel/DPI mapping and clipping, safe atomic absent-only publication or bound overwrite semantics, alias/reparse and destination-race protection, and preservation of original errors on cleanup failure. Add focused tests. Release and Dungeon informed. Design only, implementation authorization pending.
+
 **051 M07 — bounded review continuity.** City 7f2d178d source PASS and 91/91 CI remain accepted. Atlas reports unchanged retained framework-dependent Windows consumer and accepted headless production pairing. Native acceptance remains unrun and requires specific owner consent for interactive control. No new exact functional design handoff identified; Dispatcher requested to route one when available. Lab retains Core History 2 implementation review. No interactive control occurred.
 
 **051 City 3 source PASS** at `7f2d178d51a8735b72f775e92dbd807d849e0f67`. The street/lot brush changes preserve shared drawing and distinguish the layers. The headless test toggles the actual dialog checkboxes, exports and decodes PNGs, and checks included/excluded colors. Reuse [CI 51462058335](https://github.com/TorroisBr/Simulation/actions/runs/51462058335) 91/91. Infrastructure owns Windows package, guide and writable-fixture verification. City and Release informed. No GUI or repeat tests.
