@@ -461,3 +461,5 @@ Infrastructure final PASS for Atlas native package, root Portuguese LEIA-ME.txt,
 Dungeon PNG implementation reports focused 2/2 and full 115/115 PASS after correcting atomic rename path handling. Independent security/DPI review requested, including hard-link/reparse and cleanup failure coverage. Candidate remains local-only; no launch or promotion.
 
 Dungeon PNG source review returned findings on handle-relative publication and cleanup error visibility, with additional identity and DPI tests required. Corrections routed to Dungeon. Earlier 115/115 applies to the original candidate only.
+
+Dungeon reports corrected handle-relative PNG publication, identity revalidation and visible cleanup errors. Focused 5/5 and full 118/118 PASS; fresh independent exact-tip review requested. No launch or promotion.
