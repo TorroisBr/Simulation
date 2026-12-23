@@ -393,3 +393,9 @@ Dungeon reports the navigation, logical-edge and editor-state findings corrected
 Dungeon 3 corrected source received Architecture PASS; reuse reported focused 3/3 and full 113/113. No native launch or promotion.
 
 Infrastructure independently passed the retained production Host inventory and fixed-pin binding. Production pairing remains on hold: the candidate-bound production factory/consumer inventory and population/legacy execution plan are still needed. Atlas was asked to supply them for independent review. No launch authorized.
+
+### SIM-20261223-050
+
+Production factory population and legacy pairing awaits the exact candidate-bound consumer package, plan and independent Architecture/Infrastructure verification. Host fixed-pin verification is accepted. Release will authorize one bounded headless execution only after both reviews pass. The 049 diagnostic PASS remains separate.
+
+Dungeon 3 corrected source received Architecture PASS with 113/113 automated tests reported. Dungeon was asked to prepare a protected Windows package, writable fixture and Portuguese guide for independent verification. City 3 test-only source PASS and 89/89 hosted qualification remain accepted; private owner handoff requested. No interactive control or promotion authorized.
