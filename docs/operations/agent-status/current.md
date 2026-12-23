@@ -1,5 +1,11 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-049 — headless integration PASS
+
+- The single Release-authorized clean packet run exited 0. Start and Advance returned captured bodies with matching hashes; Stop was acknowledged and the Host exited 0 and was reaped. Harness and Host start records are distinct.
+- The selected City was unplaced. Its linked document returned to the same paused cut and selection with fresh population/revision facts. Two ordered owner-reference witnesses matched the actual response digests and boundaries.
+- The final Host stderr contains the two expected witness lines and no other nonempty lines. Harness stdout/stderr were empty. Original protected evidence and incident records are retained.
+- This run used the diagnostic-only Core selection. Production pin remains unchanged; legacy qualification and native manual acceptance remain separate. No retry, GUI interaction or promotion occurred.
 ## SIM-20261223-049 — clean selection independently passed
 
 - Architecture and Infrastructure report exact-artifact PASS for the clean runtime packet. Infrastructure verified all 15 packet inputs, 194 Host, 301 consumer and 284 runtime files, and protected custody.
