@@ -353,3 +353,7 @@ Infrastructure independently verified the fresh execution receipt, invocation bi
 ### 049 disposition — production limits and Dungeon 3
 
 Architecture and Infrastructure independently passed the bounded headless population integration. This establishes same-run Start/Advance, same-owner linked-City return and Stop for the corrected diagnostic binding. Production-pin pairing, legacy execution and native owner acceptance remain separate; no production promotion or further launch is authorized. Dungeon 3 read-only route-query design is awaiting specialized technical review. No implementation authorization is inferred from design preparation.
+
+### Dungeon 3 design disposition
+
+Architecture passed the bounded read-only route-query design. Release authorized isolated implementation with deterministic shortest-hop selection, same-floor endpoint checks, exact parallel connection identity and transient, byte-invariant presentation. Independent candidate review and applicable validation remain required. D2 accepted functionality remains preserved; item-to-container manual verification remains open. No native launch or promotion authorized.
