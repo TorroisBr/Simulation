@@ -1,5 +1,9 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-051 — isolated runtime verified
+
+- The approved isolated host hash matched. Its runtime listing exited 0 and included WindowsDesktop and NETCore 10.0.15. The root Portuguese text guide now provides a process-scoped runtime route.
+- The v3 receipt binds the updated guide and prior receipt. Prior guide bytes are retained. No native launch occurred. Infrastructure confirmation of the final guide and receipt remains pending.
 ## SIM-20261223-051 — Portuguese text guide bound
 
 - The root LEIA-ME.txt is a UTF-8 copy of the Portuguese guide. Its hash is bound in the v2 native acceptance receipt, which retains the original receipt identity.
