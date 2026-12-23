@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+City 3 corrected design fb9e7f06 received technical PASS for DPI, file identity, commit race and cleanup safeguards. Product Architecture was asked to confirm the corrected scope. Implementation authorization awaits that disposition. City 2 remains accepted.
+
+
 City 3 design cd8d2ca1 is routed to Architecture General V2 and Product Architecture for bounded review. Implementation authorization awaits dispositions. City 2 acceptance remains closed.
 
 
