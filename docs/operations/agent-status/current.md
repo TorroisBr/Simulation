@@ -3,7 +3,7 @@
 **Agent/role:** Dungeon Studio Orchestrator  
 **Updated:** 2026-12-17T01:56:00Z  
 **Assignment:** SIM-20261216-034-M01 — bounded Dungeon Studio 2 content authoring.  
-**Status:** Local implementation candidate and automated validation PASS. Independent exact-tip source review PASS. Native D2 bundle built and verified. Owner manual acceptance is pending.
+**Status:** Local implementation candidate and automated validation PASS. Independent exact-tip source review PASS. Native D2 bundle built and verified. Owner accepted exercised functionality; item-to-container assignment remains manually unverified (see latest update).
 
 ## Baseline and candidate
 
@@ -60,3 +60,11 @@ Infrastructure reports technical metadata and scope PASS for the two D2 commits.
 - [Run 50070714373](https://github.com/TorroisBr/Simulation/actions/runs/50070714373) passed source binding, SDK 10.0.404, locked audited restore, Release build, full Headless and TRX reconciliation. **110/110 passed**, 0 failed, 0 skipped.
 - [Windows package](https://github.com/TorroisBr/Simulation/actions/runs/50070714373/artifacts/17122979238) and [original TRX](https://github.com/TorroisBr/Simulation/actions/runs/50070714373/artifacts/17123049232) downloaded and verified against archive digests. All 232 package inventory entries and original TRX counters/hash verified. Writable fixture and private native guide prepared.
 - Release received the handoff. Owner native acceptance remains pending. No application launch or canonical promotion occurred.
+
+## SIM-20261223-049 — owner acceptance
+
+- Owner reports PASS for exercised D2 functionality. Item-to-container assignment remains manually unverified. No unrelated acceptance is reopened.
+- Existing automated 110/110 PASS and exact-tip review remain applicable. ContentAuthoringTests.AuthoredChain_RoundTripsWithoutChangingTopology_AndRepairsOnlyExplicitly covers a key owned by a chest, persistence and explicit reference repair. This is domain coverage; it does not establish manual dropdown usability.
+- Remaining UI check: select parallel-west in Rooms. In AUTHORED CONTENT enter Name Chest, choose Owner Room · parallel-west and click Add container. Enter Name Key and Description Brass key, choose Owner Container · Chest · [the created ID], then Add object. Select Key in Contents in this room and confirm the same Owner. Apply selected item, Save As a copy, close and reopen, and verify Owner persists.
+- Usability backlog: make the item ownership assignment easier to discover and verify. No redesign authorized.
+- Root-level Brazilian Portuguese LEIA-ME.txt is present in the verified native package. No interactive observation or launch performed. No new product build or unpublished product commit created in this update.
