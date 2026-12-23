@@ -73,3 +73,9 @@ Owner-reported versus independently verified: CW-2 run/review facts were cross-c
 - Core's isolated candidate adds read-only, cut-bound Location detail and return to the exact retained event. Resolution exposes an ID only. Missing references retain the recorded ID without a navigation target.
 - Focused Chronicle tests passed 3/3 on .NET 8. Initial restore attempts failed and a testhost attempt lacked the .NET 8 runtime. The successful run used the installed runtime with the existing build.
 - Candidate-bound evidence is retained privately for Lab review. Independent review, actor-movement scenario coverage and interactive acceptance remain pending. No Host or GUI launch occurred.
+
+## History 2 successor review
+
+- The successor wires the actual Lab command through Location detail and return to the retained event. The focused regression changes the actor's current location after capture and verifies the recorded relation remains intact.
+- Focused tests passed 4/4. The pinned .NET 10 Host build and headless Chronicle invocation passed with Location return and clean scratch release. Candidate-bound logs and the Host inventory are retained under protected custody.
+- Lab independent review remains pending. This is ID-level resolution only; historical coordinates and labels are unavailable. Native manual acceptance remains unqualified.
