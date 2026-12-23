@@ -1,11 +1,19 @@
 # Architecture Lab — current status
 
 **Agent and role** Architecture Lab  
-**Updated** 2026-12-22 02:26 UTC  
-**Assignment** SIM-20261221-046 M04 independent Chronicle verification completed.  
-**Status** Independent PASS for the recorded bounded Chronicle Host invocation. Core/Atlas production qualification remains separate.
+**Updated** 2026-12-23 23:11 UTC  
+**Assignment** SIM-20261223-051 M06 History 2 contract and candidate review.  
+**Status** History 2 Location read boundary reviewed. History 2 candidate and executable evidence pending. Prior Chronicle Host invocation remains PASS.
 
 **Owner standing instruction.** Interactive computer control requires explicit affirmative owner approval for the specific session, after identifying the application, intended actions and estimated duration. This covers Computer Use, mouse/keyboard and window automation, desktop browser automation, interactive native launches, focus changes, screenshots and screen inspection. Prior approval, silence, Release authorization and general development autonomy do not satisfy it. Authorized non-interactive work may continue. Apply this to direct communications and assignments. This checkpoint used non-interactive reads and Git reporting. Direct agent communication follows the active conversation registry. [AGENTS.md](https://github.com/TorroisBr/Simulation/blob/6c147bce7aa340c8cb1ad81347972c16cd34dc1b/AGENTS.md)
+
+## History 2 — recorded occurrence Location
+
+**SIM-20261223-051 M06.** Reviewed the product handoff and the existing Lab evidence at `8c7985425f66b5b94a692b8e0332e636520adda0` / tree `85985e7b40c6f4cd8a6bff96ed2ba0d0bf6db745`. This is the prior Chronicle proof. No separate History 2 implementation candidate, tree or authorized executable evidence was available through the reviewed handoffs. History 2 implementation and validation remain **UNVERIFIED**. [Product handoff](https://github.com/TorroisBr/Simulation/blob/5649dd9399bf6f9e0ac4dec13440e6ec7ff4cba7/docs/operations/agent-status/current.md)
+
+The existing capture already looks up `NpcEscapedEvent.LocationRuntimeId` in the exact session's typed spatial owner. `SpatialLocationRuntime` exposes only its runtime ID. A hit supports an ID-level Location detail. The event and this lookup carry no historical label, map coordinates, room, or route. The derived `MapLocationId` establishes ID resolution only. A miss keeps the recorded ID visible with an unresolved state and disables geographic navigation. Use the completed cut and its retained EventId as the binding for detail, Location view and return, preserving day/order and recorded precision. Unavailable capture remains separate from an unresolved Location on an available event. [Capture and resolution](https://github.com/TorroisBr/Simulation/blob/8c7985425f66b5b94a692b8e0332e636520adda0/src/Simulation.Core/LabObservation/DailyV1LabObservationRun.cs#L60)
+
+**Handoff to Core V2 and Release.** Supply the exact History 2 contract/candidate and authorized read-only evidence route when ready. Focus the review on a resolving ID-only lookup and return to the same event, a missing/inaccessible lookup preserving the raw recorded ID with no marker, and independent actor movement leaving the historical reference intact. Bind executable evidence to the candidate and reuse the accepted History 1 proof for its original scope. No interactive activity occurred.
 
 ## PA-CHRONICLE-20261214 — retained Daily-v1 escape
 
