@@ -1,5 +1,10 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-049 — corrected diagnostic packet prepared
+
+- The protected Core handoff for 2667bcdd was received and all 194 Host files matched. The diagnostic harness compiled with exit 0; wrapper parsing and plan binding checks passed. The packet binds runtime inputs, distinct process records and the Core witness verifier.
+- A misdirected compiler output temporarily replaced the earlier assembly. The exact original bytes were restored from the independently hash-matching review copy, and the misdirected output was retained separately.
+- Same-run witness verification remains unexecuted. Architecture and Infrastructure must review the exact corrected artifacts before Release authorizes a single headless run. No Host launch occurred; manual acceptance remains unqualified.
 ## SIM-20261222-048 — corrected Core source PASS
 
 - Architecture reports source PASS for Core 2667bcdd, tree f1917e0b, following the owner-thread witness-reference cleanup. Atlas independently confirmed the source identity and clean diff check.
