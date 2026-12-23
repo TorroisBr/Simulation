@@ -1,5 +1,7 @@
 # Simulation Release Orchestrator — current status
 
+Architecture and Infrastructure passed the corrected bounded integration artifact. Release authorized one headless run after fresh preflight. Actual same-run continuity remains unverified until execution. No interactive control authorized.
+
 Architecture passed the corrected bounded integration artifact for execution readiness. Infrastructure’s exact-artifact verification is requested. Execution remains on hold pending that disposition and Release confirmation. No launch occurred.
 
 City 3 source b16f793e received Architecture PASS for shared-scene geometry and layer ordering. Hosted qualification and native acceptance remain separate. No launch authorized.
