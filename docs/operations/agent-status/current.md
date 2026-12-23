@@ -119,3 +119,9 @@ The first hosted qualification failed source binding before SDK execution. Corre
 Next action: independent review of the test-only successor and owner native acceptance using the prepared guide. Preserve City 2 accepted behavior and nonblocking UX backlog.
 
 Architecture source PASS for City 3 b16f793eb38be583d52a5be9a008ec5971b9ad46 / tree c89cad533488b8f0f87729eef2a883437ba0efd2 confirmed by Release coordination. Shared DrawScene layer order, bounds and projected rectangles verified; prior findings closed. The later 20571fd3 successor changes only headless test rendering configuration and PNG assertions. Hosted 89/89 and Windows publish remain separate from native acceptance. Private owner guide and paths supplied in the current conversation after rechecking file hashes and fixture read/write access. No interactive launch. Native owner result pending.
+
+## SIM-20261223-050 — exact-tip review handoff closed
+
+Architecture status independently records source PASS for 20571fd3440c0066ea1e76514069222e9b326ed2 / tree f60ca16c6171add87e87ffc550839be6d5fc41c9. The successor changes only headless Skia configuration and PNG signature/length assertions. Production source PASS at b16f793e remains applicable. [Architecture disposition](https://github.com/TorroisBr/Simulation/blob/codex/status/architecture/docs/operations/agent-status/current.md).
+
+[Hosted run 51243776001](https://github.com/TorroisBr/Simulation/actions/runs/51243776001) remains 89/89 PASS with Windows publication. Native package and Portuguese guide preserved; executable and fixture availability, manifest hashes and fixture read/write access rechecked. Guide delivered in owner conversation. Native owner acceptance remains pending. No repeated tests, interactive launch or desktop observation. No unpublished local source commits. No remaining source-review blocker.
