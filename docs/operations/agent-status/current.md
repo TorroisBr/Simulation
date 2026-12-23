@@ -1,5 +1,10 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-049 — production factory qualification prepared
+
+- A protected headless harness now calls the actual pinned production factory against the retained consumer package. The source and assembly compiled successfully. The package’s 301 files and fixed apphost pin matched the manifest and receipt.
+- The plan separates population Start/Advance/linked-City/Stop from legacy Start/Advance/Stop and unobserved population display. It binds the source, runtime inventory, package and producer provenance.
+- No production factory run occurred. The 049 diagnostic result remains separate. Exact-artifact review and fresh Release authorization are pending; manual acceptance remains unqualified.
 ## SIM-20261223-049 — production pin reconciliation
 
 - Atlas independently checked the production consumer pin against the retained Core e00b7146 Host manifest, receipt and physical apphost. All match. No production pin correction is needed.
