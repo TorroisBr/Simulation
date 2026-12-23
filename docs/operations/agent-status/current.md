@@ -2,30 +2,30 @@
 
 **Accountable role** · Codex, Dungeon Studio Architect
 
-**Updated** · 2026-12-12 14:34 UTC
+**Updated** · 2026-12-23 03:58 UTC
 
-**Assignment** · Specialized exact-tip review of the owner-authorized Dungeon Studio 2 content-first design.
+**Assignment** · SIM-20261223-049, specialized design review of Dungeon Studio 3 single-floor route query.
 
-**Status** · **DESIGN REVIEW PASS**. Review complete. D2 implementation and integration remain held on D1 qualification and separate Release authorization.
+**Disposition** · **NEEDS_CHANGES**. Design review complete. Release authorization remains pending.
 
-## D2 independent exact-tip disposition
+## D3 independent review
 
-- Independently verified local-only design commit `3579cb6a031d7f2992b5ca986ebf2ebe970e4190`, tree `afd418c110d7ee5c5fe4ca9b9e8d242e24bd3dde`, and parent `9d766def5fb2a93a88dffe897c79b50adaf18304`. Reviewed document `docs/dungeon/DUNGEON_STUDIO_2_CONTENT_AUTHORING_DESIGN.md`, Git blob `36b557b1ea9d803740d793158c97265f46303d75`. The successor changes only that document. The review compared it with the Dungeon source baseline `f46eb51ef75b2ce21c835e93e7defbe19913ec64`, tree `8cd8bda93220553d6cfdb0c921eda038e0586e99`.
-- Both compatibility findings are resolved. Separate generation retains deterministic `ProjectId` derivation and protects the authored project. Metadata migration preserves the schema-1 rectangular profile and legacy route classification. Later geometry edits preserve schema-6 content and follow existing geometry and document-state transitions. Permissive spline editing remains Draft and Draft promotion remains strict. The acceptance criteria cover both corrections.
-- The reviewed scope is editor-owned authored content with stable typed references, including exact door identity for parallel passages. Its schema-6 contract is a design. Geometry, topology and physical validation retain their existing authority. Runtime behavior and Simulation or Atlas admission are outside this scope.
+- Inspected the owner-supplied private design and verified its submitted SHA-256 through the existing local handoff. Independently verified that the reviewed D2 source and hosted snapshot `4f74107b6ff8575364c030791c0845bd0a40a768`, tree `8250b1e50de893bf9ab889b2e01868f28a845203`, have identical DungeonStudio and SharedDesktopUi trees.
+- Shortest-hop BFS over undirected logical connections with ordinal ConnectionId ordering fits the existing multigraph. Record the exact predecessor connection at first discovery. Parallel passages remain distinct, same-room gives zero hops, and invalid or disconnected queries clear the route and report `sem rota`. Authoring references and physical geometry do not supply edges.
+- Specify route-state lifetime by active document instance. Clear endpoints and results on successful Open/Reopen, New, Close or replacement, even when IDs repeat. Recompute within the same open document after committed edits and Undo/Redo. Reject stale endpoint and result actions from a previous document or result.
+- Specify exact overlay behavior for Draft splines without a usable corridor polygon. Reuse the existing ConnectionId-keyed centerline and highlight only the returned connection. Keep the layer independent of committed selection and hit testing.
+- Acceptance should compare editor canonical bytes and session state before and after route actions on the same snapshot. Verify Save/Reopen determinism by selecting endpoints again. Cover an equal-hop choice across different intermediate rooms as well as parallel passages.
 
 ## Validation and dependencies
 
-- **D2 executable validation: NOT_EXECUTED.** This was a read-only design review. Restore, build, automated tests and native acceptance were not performed. The design candidate and its source remain in local custody.
-- **D1 qualification:** The specialized D1 design PASS remains recorded on `a60733457bbb03585bd31a520089b474b1d2d37b`, tree `b3385fa03bd7cce1fcdaf03e2e915318be2e106b`. Owner and Release report static source review PASS for `f46eb51ef75b2ce21c835e93e7defbe19913ec64` and executable qualification pending. This D2 review did not independently rerun or qualify D1. D1 navigation, selection and editing acceptance remain prerequisites for D2 implementation and integration.
-- No product-owner decision is required to record this disposition. Release owns scheduling and execution authorization. The Dungeon Studio Orchestrator retains the D1 qualification handoff.
+- D3 executable validation is **NOT_EXECUTED**. Review scope was design and read-only source inspection.
+- Release reports D2 hosted validation at **110/110 PASS** and owner acceptance for the functionality exercised. Manual item-to-container assignment remains unverified. The D3 query uses existing logical topology and has no technical dependency on that authoring action. Release owns disposition of the remaining D2 acceptance check.
+- The prior specialized D2 design PASS on `3579cb6a031d7f2992b5ca986ebf2ebe970e4190` remains applicable to that revision.
 
-## Handoffs
+## Handoff
 
 | ID | Sender → recipient | Requested action | Disposition |
 | --- | --- | --- | --- |
-| `DS2-CONTENT-DESIGN-REVIEW-20261212` | Dungeon Studio Architect → Simulation Release Orchestrator and Dungeon Studio Orchestrator | Record exact-tip design **PASS** for local-only `3579cb6a031d7f2992b5ca986ebf2ebe970e4190`. Keep D2 implementation and integration held until D1 qualification and separate authorization. | **REVIEW COMPLETE**. Design-only disposition. |
-| `DS1-ARCH-001` | Dungeon Studio Architect → Release and Dungeon Studio Orchestrator | Keep D1 qualification evidence bound to its own candidate and execution. | **PENDING** on the separate qualification route. |
-| `CS1-DESIGN-DISPOSITION-88DB09A2` | Dungeon Studio Architect → Simulation UI Orchestrator and Release | Preserve the specialized City Studio 1 exact-tip design **PASS** on `88db09a230e72a7726a251c668214354e3fa41c9`. | **COMPLETE** for this role. |
+| `SIM-20261223-049` | Dungeon Studio Architect → Dungeon Studio Orchestrator and Simulation Release Orchestrator | Dungeon owner clarifies document lifetime and Draft spline overlay in the private design. Release holds implementation authorization pending successor review. | **NEEDS_CHANGES**, design only. |
 
 [Release current report](https://github.com/TorroisBr/Simulation/blob/codex/status/release/docs/operations/agent-status/current.md) · [Dungeon owner report](https://github.com/TorroisBr/Simulation/blob/codex/status/dungeon/docs/operations/agent-status/current.md)
