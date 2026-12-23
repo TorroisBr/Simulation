@@ -411,3 +411,7 @@ Architecture and Infrastructure independently passed the exact production-factor
 ### 050 Dungeon native readiness
 
 Infrastructure independently verified the 232-file Windows package, executable, writable fixture and root Portuguese guide. Dungeon was asked to deliver the verified paths and guide privately to the owner. Native acceptance remains pending. No launch or public source disclosure occurred.
+
+### 050 authorization hold
+
+The earlier review covered ten files; the current eleven-file packet includes the execution wrapper. Release withdrew the prior authorization and requested exact-current-artifact review from Architecture and Infrastructure. Atlas was instructed not to launch. Fresh authorization is required after both reviews pass; confirm actual execution state before any decision. No GUI or promotion authorized.
