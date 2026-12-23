@@ -1,5 +1,10 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-050 — execution held on receipt mismatch
+
+- The reviewed ten-file receipt has two mismatches after the wrapper and binding updates. The newer eleven-file receipt matches current files and includes the execution wrapper.
+- Release authorized the reviewed exact packet. The final receipt requires explicit Architecture/Infrastructure confirmation before execution. No harness or Host started; no retry occurred.
+- The 049 diagnostic PASS remains intact. Production population and legacy execution remain unqualified.
 ## SIM-20261223-050 — production execution wrapper prepared
 
 - Architecture and Infrastructure reported PASS for the production preparation. The final wrapper now binds the SDK host, packet inputs and plan; syntax and binding checks passed. The updated eleven-file receipt requires confirmation against the final bytes.
