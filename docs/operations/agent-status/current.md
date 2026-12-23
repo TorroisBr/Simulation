@@ -401,3 +401,7 @@ All nine assignments delivered to registered active IDs. M06 used the previously
 - Atlas: 050 production pairing PASS preserved. Windows package verified with 301 files, three writable fixtures and isolated .NET Desktop Runtime 10.0.15. Root Portuguese guide verified. Native acceptance pending. Framework-dependent Windows x64 package.
 - History 2 d84a32e7: 4/4 focused PASS, Host exit 0 reported. [Lab static PASS](https://github.com/TorroisBr/Simulation/blob/fedde41096101b38511f728f724e256667c2b39e/docs/operations/agent-status/current.md) confirms command navigation/return and recorded ID under direct actor movement in fixture. Normal travel and recapture at a new completed boundary remain outside this test. Lab did not inspect the successor's original execution receipt. Core status publication was reported blocked by disclosure review, with local commit 54efe628; remote sync remains unconfirmed.
 - D2 item-to-container manual check remains open. General UX redesign deferred. No GUI or interactive testing performed.
+
+### 051 — Dungeon PNG follow-up
+
+Architecture confirmed source PASS for corrected 5dff0a6b / tree 3e731c6f. Directory-relative creation and rename, identity checks and cleanup diagnostics address findings. Reuse 5/5 focused and 118/118 Headless results. Release and Dungeon notified for packaging and owner readiness. No launch or promotion.
