@@ -1,5 +1,9 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-049 — clean runtime selection prepared
+
+- A separate protected packet contains only the intended runtime inputs. Its receipt binds 15 files; the single runtime DLL, plan, wrapper, harness, witness verifier and runtime inventory match their pins. Wrapper parsing and owner-only custody checks passed.
+- The incident packet remains unchanged. No launch or retry occurred. Exact-artifact Architecture and Infrastructure review and fresh Release authorization remain pending.
 ## SIM-20261223-049 — execution preflight stopped
 
 - The single authorized invocation stopped before creating a run root. The runtime-input guard rejected the preserved misdirected-compile DLL inside the packet as an unexpected runtime input.
