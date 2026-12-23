@@ -35,6 +35,8 @@ public sealed class CityImageExportTests
             Assert.That(legend[1], Does.Contain($"{1 / (transform.Scale * dpi):G8} cm/pixel"));
             Assert.That(legend[2], Does.Contain(snapshot.ResultSha256));
             var png = CityImageExport.Render(snapshot, transform, new Size(1000, 700), dpi, CityMapLayers.All);
+            Assert.That(png.Length, Is.GreaterThanOrEqualTo(24), "Renderer must produce a PNG with an IHDR.");
+            Assert.That(png.Take(8), Is.EqualTo(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }));
             int Width(int offset) => System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(offset, 4));
             Assert.That(Width(16), Is.EqualTo((int)(1000 * dpi)));
             Assert.That(Width(20), Is.EqualTo((int)(776 * dpi)));
