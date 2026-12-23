@@ -1,14 +1,17 @@
 namespace City.ProjectFiles;
 
-public static class CityImagePublisher
+internal static class CityImagePublisher
 {
-    public static void Publish(string path, byte[] png, Func<bool> isCurrent)
+    public static void Publish(string path, byte[] png, Func<bool> isCurrent, CityNtfsDirectory source, string baseLeaf, string companionLeaf)
     {
         if (!StringComparer.OrdinalIgnoreCase.Equals(Path.GetExtension(path), ".png"))
             throw new IOException("Choose a new PNG file.");
         var full = Path.GetFullPath(path);
         var leaf = Path.GetFileName(full);
         using var directory = new CityNtfsDirectory(Path.GetDirectoryName(full)!);
+        if (directory.Identity == source.Identity &&
+            (StringComparer.OrdinalIgnoreCase.Equals(leaf, baseLeaf) || StringComparer.OrdinalIgnoreCase.Equals(leaf, companionLeaf)))
+            throw new IOException("The City source cannot be an export destination.");
         using (var existing = directory.Open(leaf, CityNtfsDirectory.Read, CityNtfsDirectory.ShareRead))
             if (existing is not null) throw new IOException("The destination exists. Choose a new file.");
         using var staged = directory.Open(".city-image-" + Guid.NewGuid().ToString("N"),
@@ -26,10 +29,11 @@ public static class CityImagePublisher
             if (named is null || CityNtfsDirectory.Identify(named) != identity)
                 throw new IOException("The published image identity could not be verified.");
         }
-        catch
+        catch (Exception original)
         {
             // The handle identifies only our staged file, including after a rename.
-            CityNtfsDirectory.Remove(staged);
+            try { CityNtfsDirectory.Remove(staged); }
+            catch (IOException cleanup) { throw new IOException($"{original.Message} Temporary cleanup failed: {cleanup.Message}", new AggregateException(original, cleanup)); }
             throw;
         }
     }

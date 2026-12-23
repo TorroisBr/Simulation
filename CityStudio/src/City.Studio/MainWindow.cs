@@ -386,7 +386,7 @@ public sealed class MainWindow : Window
             if (file is null) return;
             if (!ReferenceEquals(snapshot, _session.Current)) { SetStatus("City changed. Export cancelled."); return; }
             var png = CityImageExport.Render(snapshot, transform, size, scaling, layers.Value);
-            City.ProjectFiles.CityImagePublisher.Publish(file.Path.LocalPath, png, () => ReferenceEquals(snapshot, _session.Current));
+            _session.PublishImage(snapshot, file.Path.LocalPath, png);
             SetStatus("City image exported.");
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
@@ -459,7 +459,7 @@ public sealed class MainWindow : Window
         _canvas.Snapshot = snapshot;
         _canvas.SelectedId = null;
         _saveButton.IsEnabled = true;
-        _exportButton.IsEnabled = true;
+        _exportButton.IsEnabled = _session.HasAuthoringFile && !_session.RecoveryRequired && _session.CompanionError is null;
         _fitButton.IsEnabled = true;
         RefreshSelectionViews();
         UpdateAuthorControls();

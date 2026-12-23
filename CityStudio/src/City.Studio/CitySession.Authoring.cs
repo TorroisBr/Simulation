@@ -35,6 +35,13 @@ public sealed partial class CitySession
         _redo.Clear();
     }
 
+    internal void PublishImage(CitySnapshot expected, string path, byte[] png)
+    {
+        if (_store is null || !ReferenceEquals(Current, expected))
+            throw new IOException("Open a saved City before exporting.");
+        _store.PublishImage(path, png, () => ReferenceEquals(Current, expected));
+    }
+
     public void Dispose() => ResetAuthoring();
 
     private void PublishAuthoring(AuthoringSnapshot snapshot)

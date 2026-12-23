@@ -309,6 +309,23 @@ public sealed class CityCompanionStore : IDisposable
         return bytes;
     }
 
+    public void PublishImage(string path, byte[] png, Func<bool> isCurrent)
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(disposed, this);
+            if (blocked || recoveryRequired) throw new IOException("Resolve the City companion before exporting.");
+            using var baseFile = directory.Open(baseLeaf, Read, ShareRead);
+            if (baseFile is null || ReadStamp(baseFile, CityContract.MaximumFileBytes) != baseStamp)
+                throw new IOException("The City base changed.");
+            using var companion = directory.Open(companionLeaf, Read, ShareRead);
+            if (companion is null ? baseline is not null : ReadStamp(companion) != baseline)
+                throw new IOException("The City companion changed.");
+            directory.VerifyIdentity();
+            CityImagePublisher.Publish(path, png, isCurrent, directory, baseLeaf, companionLeaf);
+        }
+    }
+
     public void Dispose()
     {
         lock (gate)
