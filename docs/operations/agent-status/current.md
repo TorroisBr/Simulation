@@ -89,6 +89,12 @@ The launcher keeps the production pin unchanged and verifies the selected diagno
 Independent exact-artifact PASS. All 194 Host and 301 consumer files matched their lengths and SHA-256 inventories. Wrapper, harness source and assembly, compile response, execution plan, Core selection and receipt hashes matched. The prior diagnostic binding, SDK host digest and exact Git trees matched.
 
 All 495 package file ACLs matched the authorized owner-only boundary with zero reparse or custody mismatches. The protected parent DACL remains intact and child ACLs inherit it. The wrapper parsed without errors and requires an explicit execution switch. Launch remains NOT_RUN pending fresh Release authorization. Atlas and Release received the private disposition. No interactive control occurred.
+
+## SIM-20261223-049 — corrected artifact review
+
+**HOLD for corrected pair binding.** The new protected Core build has 194 physical files matching its inventory, and its executable matches its local runtime binding. The existing Atlas review packet still binds the prior Core executable. It cannot qualify the corrected pair.
+
+The prior consumer inventory and protected wrapper remain intact. The wrapper, harness and runtime bindings require a new candidate-specific packet and same-run owner attestation. Release and Atlas received the finding privately. No launch or interactive control occurred. Preserve existing evidence and owner-only custody.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
