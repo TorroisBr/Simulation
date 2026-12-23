@@ -445,3 +445,7 @@ D3 owner PASS recorded. City 3 owner acceptance was partial due to PNG layer vis
 Compact manual fixture guidance was added to the local AGENTS.md alongside existing owner edits. It remains uncommitted to preserve those edits. No unrelated instructions were overwritten.
 
 Infrastructure independently passed City 3 corrected Windows package, inventory, guide and writable fixture. Native acceptance remains pending. Dungeon prepared an additional writable manual fixture; Atlas package verification remains pending protected handoff.
+
+### Dungeon next scope
+
+Dungeon was asked to confirm reusable rendering and prepare the bounded single-floor PNG design and manual fixture checks. Implementation awaits technical disposition. Compact manual fixture guidance is present in local AGENTS.md; existing owner edits remain preserved and uncommitted.
