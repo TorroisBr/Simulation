@@ -1,5 +1,7 @@
 # Simulation Release Orchestrator — current status
 
+City 3 source b16f793e received Architecture PASS for shared-scene geometry and layer ordering. Hosted qualification and native acceptance remain separate. No launch authorized.
+
 The corrected candidate remains on hold pending candidate-bound artifact verification and Release authorization. Existing accepted evidence is preserved. No launch occurred.
 
 City 3 implementation 140a2e47 retains validation findings. City was asked to add focused DPI/scene, filesystem alias/race and cleanup-failure tests. No native launch authorized.
