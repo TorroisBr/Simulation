@@ -45,6 +45,36 @@ public sealed class CityImageExportTests
         }
     }
 
+    [AvaloniaTest]
+    public void Exported_png_contains_selected_street_and_lot_pixels()
+    {
+        using var session = new CitySession();
+        Assert.That(session.Generate("0").Succeeded, Is.True);
+        var snapshot = session.Current!;
+        Assert.That(CityViewport.TryFit(snapshot.Document, 1000, 700, out var transform), Is.True);
+        foreach (var layer in new[] { CityMapLayers.Streets, CityMapLayers.Lots })
+        {
+            var png = CityImageExport.Render(snapshot, transform, new Size(1000, 700), 1, layer);
+            using var image = SkiaSharp.SKBitmap.Decode(png);
+            Assert.That(image, Is.Not.Null);
+            var color = layer == CityMapLayers.Streets
+                ? new SkiaSharp.SKColor(0x52, 0x65, 0x75)
+                : new SkiaSharp.SKColor(0xA9, 0xC8, 0x9A);
+            Assert.That(ContainsColor(image!, color, 700), Is.True, $"Missing {layer} pixels");
+            var excluded = CityImageExport.Render(snapshot, transform, new Size(1000, 700), 1, CityMapLayers.Blocks);
+            using var without = SkiaSharp.SKBitmap.Decode(excluded);
+            Assert.That(ContainsColor(without!, color, 700), Is.False);
+        }
+    }
+
+    private static bool ContainsColor(SkiaSharp.SKBitmap image, SkiaSharp.SKColor color, int height)
+    {
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < image.Width; x++)
+                if (image.GetPixel(x, y) == color) return true;
+        return false;
+    }
+
     [Test]
     [Platform("Win")]
     public void Publication_rejects_existing_destination_and_stale_snapshot()

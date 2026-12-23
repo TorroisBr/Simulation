@@ -11,8 +11,8 @@ public sealed class CityCanvas : Control
 {
     private static readonly IBrush BackgroundBrush = new SolidColorBrush(Color.Parse("#F5F6F7"));
     private static readonly IBrush BlockBrush = new SolidColorBrush(Color.Parse("#E7E2D8"));
-    private static readonly IBrush LotBrush = new SolidColorBrush(Color.Parse("#DDE7D4"));
-    private static readonly IBrush StreetBrush = new SolidColorBrush(Color.Parse("#B9C2CA"));
+    private static readonly IBrush LotBrush = new SolidColorBrush(Color.Parse("#A9C89A"));
+    private static readonly IBrush StreetBrush = new SolidColorBrush(Color.Parse("#526575"));
     private static readonly IBrush BuildingBrush = new SolidColorBrush(Color.Parse("#6C83A7"));
     private static readonly IBrush SelectedBrush = new SolidColorBrush(Color.Parse("#D59135"));
     private static readonly IPen BlockPen = new Pen(new SolidColorBrush(Color.Parse("#998F7F")), 1d);
