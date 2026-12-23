@@ -62,3 +62,8 @@
 4. Release/Architecture: retain CW-2 run 49438201927 as bounded in-process Lab acceptance; keep earlier scratch failures as separate historical outcomes.
 
 Owner-reported versus independently verified: CW-2 run/review facts were cross-checked against current Architecture/Core reports. Chronicle source facts were read directly from the exact available Core source object. CW-3 producer review/test outcomes are from the prior Core owner report; this checkpoint did not rerun them.
+
+## Production factory handoff
+
+- Production Host inventory and fixed-pin compatibility verified. Exact Core/Atlas identities and factory source, assembly, compile response and runtime inventory hashes are bound in the protected handoff.
+- Protected placement and copy verification passed. Atlas acknowledgment and independent review remain pending. Fresh Release authorization is required for any production execution. Diagnostic evidence remains separate.
