@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Headless.NUnit;
 using City.ProjectFiles;
+using City.Core;
 using NUnit.Framework;
 
 namespace City.Studio.Tests;
@@ -19,6 +20,22 @@ public sealed class CityImageExportTests
         Assert.Throws<ArgumentException>(() => CityImageExport.Render(snapshot, transform, new Size(10000, 700), 2, CityMapLayers.All));
     }
 
+    [AvaloniaTest]
+    public void Physical_png_dimensions_include_separate_legend_at_each_dpi()
+    {
+        using var session = new CitySession();
+        Assert.That(session.Generate("0").Succeeded, Is.True);
+        var snapshot = session.Current!;
+        Assert.That(CityViewport.TryFit(snapshot.Document, 1000, 700, out var transform), Is.True);
+        foreach (var dpi in new[] { 1d, 1.5d })
+        {
+            var png = CityImageExport.Render(snapshot, transform, new Size(1000, 700), dpi, CityMapLayers.All);
+            int Width(int offset) => System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(offset, 4));
+            Assert.That(Width(16), Is.EqualTo((int)(1000 * dpi)));
+            Assert.That(Width(20), Is.EqualTo((int)(776 * dpi)));
+        }
+    }
+
     [Test]
     [Platform("Win")]
     public void Publication_rejects_existing_destination_and_stale_snapshot()
@@ -26,15 +43,18 @@ public sealed class CityImageExportTests
         var root = Directory.CreateTempSubdirectory("city-image-test-").FullName;
         try
         {
+            var city = Path.Combine(root, "town.city.json");
+            File.WriteAllBytes(city, CityProjectCodec.TryEncode(CityGenerator.TryGenerate(0).Document).Bytes!);
+            using var store = new CityCompanionStore(city);
             var path = Path.Combine(root, "map.png");
             File.WriteAllBytes(path, new byte[] { 1, 2 });
-            Assert.Throws<IOException>(() => CityImagePublisher.Publish(path, new byte[] { 3 }, () => true));
+            Assert.Throws<IOException>(() => store.PublishImage(path, new byte[] { 3 }, () => true));
             Assert.That(File.ReadAllBytes(path), Is.EqualTo(new byte[] { 1, 2 }));
             var absent = Path.Combine(root, "new.png");
-            Assert.Throws<IOException>(() => CityImagePublisher.Publish(absent, new byte[] { 3 }, () => false));
+            Assert.Throws<IOException>(() => store.PublishImage(absent, new byte[] { 3 }, () => false));
             Assert.That(File.Exists(absent), Is.False);
-            Assert.That(Directory.GetFiles(root), Has.Length.EqualTo(1));
-            CityImagePublisher.Publish(absent, new byte[] { 3 }, () => true);
+            Assert.That(Directory.GetFiles(root), Has.Length.EqualTo(2));
+            store.PublishImage(absent, new byte[] { 3 }, () => true);
             Assert.That(File.ReadAllBytes(absent), Is.EqualTo(new byte[] { 3 }));
         }
         finally { Directory.Delete(root, recursive: true); }
