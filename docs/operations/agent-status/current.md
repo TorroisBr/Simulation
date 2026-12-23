@@ -367,3 +367,11 @@ Submitted to active Release, Core, Atlas, Architecture, City, Dungeon, Product A
 - Dungeon 3 corrected 79ca7ce8 source PASS and prior 113/113 evidence retained. Windows packaging requested.
 - City test-only review requested; City 3 owner package preserved. Product Architecture asked for next bounded functional increments.
 - Outcomes pending; delivery does not establish execution.
+
+## SIM-20261223-050 — consolidated results
+
+- Production factory: corrected eleven-input packet passed Architecture and Infrastructure review. After fresh Release authorization, population and legacy Start/Advance/Stop passed, linked City preserved the paused cut and selection, both Hosts and harness exited 0. All six response hashes reconciled. [Independent Architecture PASS](https://github.com/TorroisBr/Simulation/commit/fcc0504d6c6bfd3e0bf05eeb01192b07004acea9) and [Release PASS](https://github.com/TorroisBr/Simulation/commit/de64bad96ab1ab19786fd762cf9ad4fcfa8d595a). Production object-instance identity remains unexposed. 049 evidence preserved.
+- Atlas native readiness requires Windows x64, .NET Desktop Runtime 10.0.15 and intact framework-dependent package with LabHost and fixtures. No new native distribution produced. Headless qualification does not establish native acceptance.
+- City 3 test-only successor 20571fd3 independently PASS; [hosted 89/89](https://github.com/TorroisBr/Simulation/actions/runs/51243776001). Existing owner package and guide preserved, native acceptance pending.
+- Dungeon 3 79ca7ce8 independently PASS, 113/113 Headless. Infrastructure verified all 232 package files and writable fixture. Owner guide and package at E:\GitHub\GeneralSimulation\ProductPlanning\docs\dungeon3-native-79ca7ce8. Native acceptance pending. Dungeon 2 item-to-container manual verification remains open.
+- Product Architecture proposed a bounded Chronicle recorded-event-location query for Core/Lab contract confirmation. UX remains backlog work. No interactive control, rerun or promotion occurred.
