@@ -1,5 +1,9 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-049 — execution preflight stopped
+
+- The single authorized invocation stopped before creating a run root. The runtime-input guard rejected the preserved misdirected-compile DLL inside the packet as an unexpected runtime input.
+- No harness or Host started. The original evidence and failed invocation are retained. A separately reviewed packet correction and fresh execution authorization are required. Same-run continuity remains unverified.
 ## SIM-20261223-049 — independent artifact PASS
 
 - Architecture and Infrastructure report exact-artifact PASS for the corrected diagnostic packet. Infrastructure verified 194 Host, 301 consumer and 284 runtime files, with matching inventories and protected custody.
