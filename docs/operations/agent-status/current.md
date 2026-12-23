@@ -1,5 +1,7 @@
 # Architecture General — current status
 
+**Dungeon PNG eecf6055 source FINDINGS** / tree `b8e8a2824bd9f0f35de42981e41d4a2ebf2e3032`. Shared rendering and bounded DPI are present. Publication uses absolute-path create/rename with a null root, while the approved design requires directory-bound operations and identity revalidation. Cleanup failure is stored in exception Data but the UI reports only Message. Correct these and add hard-link/reparse, injected cleanup failure and DPI dimension/clipping assertions. Reuse reported 115/115. Release and Dungeon informed. No launch or promotion.
+
 **Dungeon PNG corrected design PASS.** Exact supplied SHA-256 1ADD43BC… matches protected design bytes. Absent-only directory-bound atomic rename, alias/reparse and race checks, cleanup error preservation, physical DPI bounds and clipping resolve prior findings. Focused tests cover the risks. Release and Dungeon informed. Implementation authorization remains separate. No execution or interactive control.
 
 **051 Dungeon PNG design FINDINGS.** Verified supplied design digest and D3 base. Shared scene, current camera, legend and immutable editor state fit scope. Specify bounded physical-pixel/DPI mapping and clipping, safe atomic absent-only publication or bound overwrite semantics, alias/reparse and destination-race protection, and preservation of original errors on cleanup failure. Add focused tests. Release and Dungeon informed. Design only, implementation authorization pending.
