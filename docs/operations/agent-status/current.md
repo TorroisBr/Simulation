@@ -357,3 +357,7 @@ Architecture and Infrastructure independently passed the bounded headless popula
 ### Dungeon 3 design disposition
 
 Architecture passed the bounded read-only route-query design. Release authorized isolated implementation with deterministic shortest-hop selection, same-floor endpoint checks, exact parallel connection identity and transient, byte-invariant presentation. Independent candidate review and applicable validation remain required. D2 accepted functionality remains preserved; item-to-container manual verification remains open. No native launch or promotion authorized.
+
+### City 3 source review
+
+Architecture PASS for the test-only successor 20571fd3. Shared scene geometry/order and production safeguards remain intact. Reuse accepted hosted validation [51243776001](https://github.com/TorroisBr/Simulation/actions/runs/51243776001) (89/89) and Windows publish evidence as applicable; native owner acceptance remains separate. No interactive launch authorized.
