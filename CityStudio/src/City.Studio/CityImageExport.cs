@@ -33,12 +33,7 @@ internal static class CityImageExport
                 dc.FillRectangle(new SolidColorBrush(Color.Parse("#F5F6F7")), new Rect(logical));
                 CityCanvas.DrawScene(dc, snapshot.Document, transform, null, layers);
             }
-            var origin = snapshot.Document.Origin!;
-            var lines = new[] {
-                $"City {snapshot.Document.DocumentId} | seed {origin.Seed} | {origin.GeneratorId} v{origin.GeneratorVersion}",
-                $"{1 / (transform.Scale * dpiScale):G8} cm/pixel | {layers}",
-                $"SHA-256 {snapshot.ResultSha256}"
-            };
+            var lines = BuildLegend(snapshot, transform, dpiScale, layers);
             for (int i = 0; i < lines.Length; i++)
             {
                 var text = new FormattedText(lines[i], CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
@@ -51,4 +46,14 @@ internal static class CityImageExport
         bitmap.Save(stream, PngBitmapEncoderOptions.Default);
         return stream.ToArray();
     }
+    internal static string[] BuildLegend(CitySnapshot snapshot, ViewportTransform transform, double dpiScale, CityMapLayers layers)
+    {
+        var origin = snapshot.Document.Origin!;
+        return new[] {
+            $"City {snapshot.Document.DocumentId} | seed {origin.Seed} | {origin.GeneratorId} v{origin.GeneratorVersion}",
+            $"{1 / (transform.Scale * dpiScale):G8} cm/pixel | {layers}",
+            $"SHA-256 {snapshot.ResultSha256}"
+        };
+    }
+
 }

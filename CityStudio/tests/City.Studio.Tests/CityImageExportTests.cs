@@ -1,4 +1,5 @@
 using Avalonia;
+using System.Runtime.InteropServices;
 using Avalonia.Headless.NUnit;
 using City.ProjectFiles;
 using City.Core;
@@ -29,10 +30,16 @@ public sealed class CityImageExportTests
         Assert.That(CityViewport.TryFit(snapshot.Document, 1000, 700, out var transform), Is.True);
         foreach (var dpi in new[] { 1d, 1.5d })
         {
+            var legend = CityImageExport.BuildLegend(snapshot, transform, dpi, CityMapLayers.All);
+            Assert.That(legend[0], Does.Contain(snapshot.Document.DocumentId).And.Contain("seed 0"));
+            Assert.That(legend[1], Does.Contain($"{1 / (transform.Scale * dpi):G8} cm/pixel"));
+            Assert.That(legend[2], Does.Contain(snapshot.ResultSha256));
             var png = CityImageExport.Render(snapshot, transform, new Size(1000, 700), dpi, CityMapLayers.All);
             int Width(int offset) => System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(offset, 4));
             Assert.That(Width(16), Is.EqualTo((int)(1000 * dpi)));
             Assert.That(Width(20), Is.EqualTo((int)(776 * dpi)));
+            var withoutBuildings = CityImageExport.Render(snapshot, transform, new Size(1000, 700), dpi, CityMapLayers.Blocks);
+            Assert.That(withoutBuildings, Is.Not.EqualTo(png));
         }
     }
 
@@ -73,4 +80,48 @@ public sealed class CityImageExportTests
         }
         finally { Directory.Delete(root, recursive: true); }
     }
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern bool CreateHardLink(string newName, string existingName, IntPtr security);
+
+    [Test]
+    [Platform("Win")]
+    public void Source_alias_and_cleanup_failure_are_rejected()
+    {
+        var root = Directory.CreateTempSubdirectory("city-image-alias-").FullName;
+        try
+        {
+            var city = Path.Combine(root, "town.city.json");
+            File.WriteAllBytes(city, CityProjectCodec.TryEncode(CityGenerator.TryGenerate(0).Document).Bytes!);
+            using var store = new CityCompanionStore(city);
+            var alias = Path.Combine(root, "alias.png");
+            Assert.That(CreateHardLink(alias, city, IntPtr.Zero), Is.True);
+            Assert.Throws<IOException>(() => store.PublishImage(alias, new byte[] { 1 }, () => true));
+            File.Delete(alias);
+            var failure = Assert.Throws<IOException>(() => store.PublishImage(Path.Combine(root, "map.png"),
+                new byte[] { 1 }, () => throw new IOException("original failure"),
+                _ => throw new IOException("cleanup failure")));
+            Assert.That(failure!.Message, Does.Contain("original failure").And.Contain("cleanup failure"));
+            Assert.That(failure.InnerException, Is.TypeOf<AggregateException>());
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
+    [Test]
+    [Platform("Win")]
+    public void Reparse_destination_is_rejected()
+    {
+        var root = Directory.CreateTempSubdirectory("city-image-link-").FullName;
+        try
+        {
+            var city = Path.Combine(root, "town.city.json");
+            File.WriteAllBytes(city, CityProjectCodec.TryEncode(CityGenerator.TryGenerate(0).Document).Bytes!);
+            using var store = new CityCompanionStore(city);
+            var link = Path.Combine(root, "link.png");
+            try { File.CreateSymbolicLink(link, city); }
+            catch (UnauthorizedAccessException) { Assert.Ignore("Symbolic link privilege unavailable."); }
+            Assert.Throws<IOException>(() => store.PublishImage(link, new byte[] { 1 }, () => true));
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
 }
