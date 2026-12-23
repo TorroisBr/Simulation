@@ -22,6 +22,7 @@ public sealed class MainWindow : Window
     private readonly Button _generateButton = new() { Content = "Generate" };
     private readonly Button _openButton = new() { Content = "Open" };
     private readonly Button _saveButton = new() { Content = "Save", IsEnabled = false };
+    private readonly Button _exportButton = new() { Content = "Export image", IsEnabled = false };
     private readonly Button _recoverButton = new() { Content = "Recover", IsEnabled = false };
     private readonly Button _authorButton = new() { Content = "Edit annotations", IsEnabled = false };
     private readonly Button _undoButton = new() { Content = "Undo" };
@@ -102,6 +103,7 @@ public sealed class MainWindow : Window
         _generateButton.Click += async (_, _) => { if (await ResolveChangesAsync()) Generate(); };
         _openButton.Click += async (_, _) => { if (await ResolveChangesAsync()) await OpenAsync(); };
         _saveButton.Click += async (_, _) => await SaveAsync();
+        _exportButton.Click += async (_, _) => await ExportImageAsync();
         _authorButton.Click += async (_, _) =>
         {
             var expected = _session.AuthoringPublication;
@@ -172,6 +174,7 @@ public sealed class MainWindow : Window
         toolbar.Children.Add(_generateButton);
         toolbar.Children.Add(_openButton);
         toolbar.Children.Add(_saveButton);
+        toolbar.Children.Add(_exportButton);
         toolbar.Children.Add(_recoverButton);
         toolbar.Children.Add(_authorButton);
         toolbar.Children.Add(_undoButton);
@@ -364,6 +367,34 @@ public sealed class MainWindow : Window
         SetStatus($"Saved {_session.Current!.Document.DocumentId} to {Path.GetFileName(path)}.");
     }
 
+    private async Task ExportImageAsync()
+    {
+        if (_session.Current is not { } snapshot || _canvas.Transform is not { } transform) return;
+        var size = _canvas.Bounds.Size;
+        var scaling = RenderScaling;
+        var choices = new CityLayerDialog();
+        var layers = await choices.ShowDialog<CityMapLayers?>(this);
+        if (layers is null) return;
+        try
+        {
+            var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Export City image",
+                SuggestedFileName = "city-map.png",
+                DefaultExtension = "png"
+            });
+            if (file is null) return;
+            if (!ReferenceEquals(snapshot, _session.Current)) { SetStatus("City changed. Export cancelled."); return; }
+            var png = CityImageExport.Render(snapshot, transform, size, scaling, layers.Value);
+            City.ProjectFiles.CityImagePublisher.Publish(file.Path.LocalPath, png, () => ReferenceEquals(snapshot, _session.Current));
+            SetStatus("City image exported.");
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            SetStatus($"Image export failed: {error.Message}");
+        }
+    }
+
     private async Task<bool> ResolveChangesAsync()
     {
         if (!_session.IsDirty) return true;
@@ -428,6 +459,7 @@ public sealed class MainWindow : Window
         _canvas.Snapshot = snapshot;
         _canvas.SelectedId = null;
         _saveButton.IsEnabled = true;
+        _exportButton.IsEnabled = true;
         _fitButton.IsEnabled = true;
         RefreshSelectionViews();
         UpdateAuthorControls();
