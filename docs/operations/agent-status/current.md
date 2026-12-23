@@ -1,5 +1,8 @@
 # Simulation Release Orchestrator — current status
 
+Product Architecture recommends City 3 standalone map image export. City received the design-only handoff for visible layers, scale/units and provenance while preserving the source pair. Dungeon read-only route/connectivity remains a later design slice. No implementation or interactive authorization granted. 049 remains held for corrected exact binding review.
+
+
 049 exact packet review remains blocked. Current packet binds cda27761 and lacks ownerAttestationSha256. Atlas has the corrected binding handoff for Core 2667bcdd. No launch authorized.
 
 
