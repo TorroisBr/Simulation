@@ -1,5 +1,7 @@
 # Architecture General — current status
 
+**City 3 correction FINDINGS** at `140a2e47f270ee347bca3e0484e2404d56745911` / tree `577f3d59470d3826b4dcf2420977b2353491adaa`. Source-pair stamps and held handles, absent-only publication, snapshot guard and combined cleanup error reporting address the source findings. Physical dimensions are tested at DPI 1 and 1.5. Focused tests still lack alias/hardlink/reparse rejection, injected cleanup failure, scale/legend/provenance and shared scene assertions. Add these or identify existing exact coverage. Hosted qualification remains separate. Release informed and Dispatcher asked to relay to City. No execution performed.
+
 **City Studio 3 implementation FINDINGS** at `0f21f2f9599ef6601af7a61f81f2fde53a83611a` / tree `33f52e7b5e1d0d736e1c32257ac07378321b4d6d`, against approved design `fb9e7f06`. Shared scene drawing, physical scaling and separate legend are present. The publisher uses retained-directory no-overwrite rename and a snapshot guard. It receives no active source paths or identities, so the explicit source-protection check is missing, including for an absent companion. Bind and guard the source pair under the directory protection. Preserve the original failure when cleanup also fails.
 
 Focused tests cover invalid dimensions and basic publication. Add the approved DPI/scale/legend and scene checks, source aliases/reparse, destination races and encode/rename cleanup coverage. Hosted qualification remains separate. Release informed and Dispatcher asked to relay to City. No interactive control used.
