@@ -1,5 +1,9 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-050 — independent execution PASS
+
+- Infrastructure independently verified the v2 packet and invocation binding, native exit 0, both Host exits, all six response lengths and hashes, linked-City return and legacy result. All 34 run files passed custody checks.
+- Bounded production-factory headless pairing is qualified. Same-owner object continuity remains supported by the separate 049 diagnostic. Native manual acceptance and broader promotion remain separate.
 ## SIM-20261223-050 — production factory headless PASS
 
 - The single Release-authorized v2 invocation completed with native exit 0. Population Start/Advance/Stop and separate legacy Start/Advance/Stop returned expected statuses and matching body digests. Both Hosts exited 0 and were reaped.
