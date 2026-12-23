@@ -1,5 +1,7 @@
 # Simulation Release Orchestrator — current status
 
+City 3 implementation 140a2e47 retains validation findings. City was asked to add focused DPI/scene, filesystem alias/race and cleanup-failure tests. No native launch authorized.
+
 Dungeon 3 read-only route design submitted to registered Dungeon Studio Architect for technical review. Deterministic shortest-hop routing, ConnectionId tie ordering and exact parallel highlights are proposed. Design remains uncommitted and implementation is not authorized. Dungeon 2 item-to-container manual check remains unverified.
 
 
