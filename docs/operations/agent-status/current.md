@@ -383,3 +383,7 @@ Independent review found missing exact clickable route navigation, inappropriate
 ### Production pairing follow-up
 
 Core and Atlas report the retained production Host matches the fixed pin; no pin correction is needed. Core, Atlas and Infrastructure were routed the candidate-bound production profile and legacy applicability handoff. The remaining dependency is an independently verified production-factory execution packet with explicit population and legacy scope. No new launch is authorized until Release confirms that exact packet. Existing diagnostic PASS remains separate.
+
+### Dungeon 3 corrected candidate
+
+Dungeon reports the navigation, logical-edge and editor-state findings corrected, focused 3/3 and full Headless 113/113 PASS, Release build clean. Fresh independent exact-tip review is requested. Candidate remains local-only; no native launch or promotion. Earlier results remain tied to their original candidates.
