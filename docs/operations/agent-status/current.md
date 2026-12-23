@@ -399,3 +399,7 @@ Infrastructure independently passed the retained production Host inventory and f
 Production factory population and legacy pairing awaits the exact candidate-bound consumer package, plan and independent Architecture/Infrastructure verification. Host fixed-pin verification is accepted. Release will authorize one bounded headless execution only after both reviews pass. The 049 diagnostic PASS remains separate.
 
 Dungeon 3 corrected source received Architecture PASS with 113/113 automated tests reported. Dungeon was asked to prepare a protected Windows package, writable fixture and Portuguese guide for independent verification. City 3 test-only source PASS and 89/89 hosted qualification remain accepted; private owner handoff requested. No interactive control or promotion authorized.
+
+### 050 production factory source review
+
+Architecture PASS for the exact production-factory packet and its fixed-pin binding. The harness uses the actual pinned factory and separates population and legacy. Infrastructure custody and full inventory verification remain pending. No launch authorized yet; 049 diagnostic evidence remains separate.
