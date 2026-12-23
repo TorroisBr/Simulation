@@ -371,3 +371,7 @@ The concrete remaining work is to bind the intended production Core/Atlas source
 ### City 3 native readiness
 
 Architecture source PASS for test-only successor 20571fd3; hosted 89/89 and Windows package verification retained. City reports the writable fixture and root Portuguese LEIA-ME verified. City was asked to deliver the private guide and verified paths to the owner. Native acceptance is pending; no interactive launch or control was performed.
+
+### Dungeon 3 implementation checkpoint
+
+Dungeon reports isolated read-only route-query implementation and locked audited restore, Release build, focused 1/1 and full Headless 111/111 PASS. Independent exact-tip review has been requested. Earlier setup and fixture failures remain preserved. Candidate remains local-only pending review and applicable disclosure disposition; no publication, native launch or promotion occurred.
