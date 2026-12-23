@@ -433,3 +433,7 @@ Architecture independently passed bounded production-factory population and lega
 Architecture and Infrastructure independently passed the actual production-factory population and legacy execution receipts. The fixed-pin factory returned Start/Advance/Stop for both profiles; population linked City retained the paused cut and selection, with fresh inspector. All six response hashes and lengths match, both Hosts and harness exited 0, and Hosts were reaped. Protected custody passed. Legacy correctly leaves population unobserved.
 
 Bounded headless production-factory pairing is PASS. Same-owner key continuity is verified; production object-instance identity is not exposed. The separate 049 diagnostic established response-bound instance continuity for its diagnostic binding only. Native owner acceptance, broader promotion and commercial release remain separate. No rerun or GUI occurred.
+
+### 051 City 3 source review
+
+Architecture PASS for the test-only layer-color correction. The headless export test checks actual PNG inclusion/exclusion for both layers. Reuse [CI 51462058335](https://github.com/TorroisBr/Simulation/actions/runs/51462058335) 91/91. Windows package inventory, guide and writable fixture await Infrastructure verification. Native acceptance remains pending. No GUI or repeat execution authorized.
