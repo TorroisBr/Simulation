@@ -391,3 +391,13 @@ Submitted to active Release, Core, Atlas, Architecture, City, Dungeon, Product A
 | M09 | Product | `01a257d9-7b53-7ac2-9ad1-43f357d4b417` | SUBMITTED |
 
 Model settings preserved. Protected internal coordination authorized. No interactive access authorized. Execution outcomes pending.
+
+## 051 — execution checkpoint
+
+All nine assignments delivered to registered active IDs. M06 used the previously verified Architecture Lab ID. Settings preserved. No desktop access.
+
+- City 3 correction 7f2d178d51a8735b72f775e92dbd807d849e0f67: source PASS, [91/91 CI](https://github.com/TorroisBr/Simulation/actions/runs/51462058335). Checkbox-to-decoded-PNG tests cover included and excluded roads/lots. Windows package independently verified; native retest pending. Visual cause still needs owner confirmation. [City guide](C:/Users/Martins/.codex/worktrees/city-foundation-v1/MainSimulation/.city-acceptance/city3-51462058335/app/LEIA-ME.txt).
+- Dungeon 3 owner PASS. Compact six-room fixture prepared. Long parallel fixture retained for edge cases. Product defined next increment as single-floor PNG export, with design/authorization coordination underway. [Product scope](https://github.com/TorroisBr/Simulation/commit/0f7e1d3691aaa87797c789fb0ef424518b1ba6f8).
+- Atlas: 050 production pairing PASS preserved. Windows package verified with 301 files, three writable fixtures and isolated .NET Desktop Runtime 10.0.15. Root Portuguese guide verified. Native acceptance pending. Framework-dependent Windows x64 package.
+- History 2 d84a32e7: 4/4 focused PASS, Host exit 0 reported. [Lab static PASS](https://github.com/TorroisBr/Simulation/blob/fedde41096101b38511f728f724e256667c2b39e/docs/operations/agent-status/current.md) confirms command navigation/return and recorded ID under direct actor movement in fixture. Normal travel and recapture at a new completed boundary remain outside this test. Lab did not inspect the successor's original execution receipt. Core status publication was reported blocked by disclosure review, with local commit 54efe628; remote sync remains unconfirmed.
+- D2 item-to-container manual check remains open. General UX redesign deferred. No GUI or interactive testing performed.
