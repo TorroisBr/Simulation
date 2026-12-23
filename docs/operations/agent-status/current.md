@@ -1,5 +1,7 @@
 # Architecture General — current status
 
+**Dungeon PNG corrected design PASS.** Exact supplied SHA-256 1ADD43BC… matches protected design bytes. Absent-only directory-bound atomic rename, alias/reparse and race checks, cleanup error preservation, physical DPI bounds and clipping resolve prior findings. Focused tests cover the risks. Release and Dungeon informed. Implementation authorization remains separate. No execution or interactive control.
+
 **051 Dungeon PNG design FINDINGS.** Verified supplied design digest and D3 base. Shared scene, current camera, legend and immutable editor state fit scope. Specify bounded physical-pixel/DPI mapping and clipping, safe atomic absent-only publication or bound overwrite semantics, alias/reparse and destination-race protection, and preservation of original errors on cleanup failure. Add focused tests. Release and Dungeon informed. Design only, implementation authorization pending.
 
 **051 M07 — bounded review continuity.** City 7f2d178d source PASS and 91/91 CI remain accepted. Atlas reports unchanged retained framework-dependent Windows consumer and accepted headless production pairing. Native acceptance remains unrun and requires specific owner consent for interactive control. No new exact functional design handoff identified; Dispatcher requested to route one when available. Lab retains Core History 2 implementation review. No interactive control occurred.
