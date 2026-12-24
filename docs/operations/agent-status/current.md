@@ -422,3 +422,7 @@ Architecture confirmed source PASS for corrected 5dff0a6b / tree 3e731c6f. Direc
 - Atlas d8f17d8b / Core e00b7146 hosted source closure requires exact disclosure clearance and a fixed apphost hash gate. No hosted run or artifact. Production pairing PASS remains bound to 050.
 - Infrastructure found no approved private Actions destination. Both available repositories are public. Owner can designate a verified private Actions repository or explicitly authorize the minimum exact public snapshots and workflows. No protected source uploaded. Reusable packaging procedure adoption remains with Infrastructure.
 - No interactive control or model overrides.
+
+### 052 — Atlas tooling review follow-up
+
+Architecture found the 9baf105c tooling verifies payload hash consistency without checking the fixed Atlas Host pin. Atlas and Infrastructure notified to bind the exact candidate pin before upload. Disclosure HOLD remains. No CI rerun or product publication.
