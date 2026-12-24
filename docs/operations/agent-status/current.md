@@ -525,3 +525,5 @@ Dungeon submitted a corrected private candidate with manifest digest pin, origin
 Architecture cannot access the private Dungeon candidate object for independent review. Dungeon was asked to provide an approved protected worktree or artifact handoff. Candidate remains unreviewed and no dispatch occurred; billing remains unverified.
 
 Correction: Dungeon confirms the candidate object is accessible by authenticated API in private Simulation-Builds and delivered its protected URL to Architecture. Exact review is now awaiting Architecture access confirmation, not an absent-object handoff. No ref update or run; billing remains unverified.
+
+Private Dungeon package review passed its source closure, manifest, workflow and guide checks. Architecture review remains pending. The private branch is unchanged. Hosted execution remains held because account Actions spending allowance cannot be verified through connected tools.
