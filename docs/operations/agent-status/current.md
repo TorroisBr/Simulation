@@ -475,3 +475,9 @@ Dungeon PNG Windows package independently verified PASS: 233 inventory entries, 
 [Instruction update](https://github.com/TorroisBr/Simulation/commit/7fd35647821b419fd92587fa7888ad818e4c0648) records pinned, source-bound development CI, original TRX, package inventory, Portuguese root guide, writable fixtures and direct artifact links. Local AGENTS.md also incorporates the standard; its pre-existing owner edits remain uncommitted. Canonical main was not modified.
 
 Existing public City 3 [run](https://github.com/TorroisBr/Simulation/actions/runs/51243776001) and [artifact](https://github.com/TorroisBr/Simulation/actions/runs/51243776001/artifacts/17624892574) remain available subject to retention. Dungeon PNG hosted snapshot is being prepared locally; source disclosure and workflow review are pending. No PNG hosted run or artifact exists yet. Atlas native package remains protected local delivery.
+
+### 052 corrected delivery links
+
+The corrected City 3 source 7f2d178d has [run 51462058335](https://github.com/TorroisBr/Simulation/actions/runs/51462058335), [native package](https://github.com/TorroisBr/Simulation/actions/runs/51462058335/artifacts/17717396548) and [TRX](https://github.com/TorroisBr/Simulation/actions/runs/51462058335/artifacts/17717516187). Earlier 51243776001 is historical. Remote artifact metadata confirms the new links are unexpired. Infrastructure verified the extracted corrected package and guide.
+
+The native delivery standard is adopted in the instruction branch and local AGENTS.md; local edits remain uncommitted to preserve owner changes. Dungeon snapshot disclosure review is pending. Atlas remains protected local delivery; no public disclosure authorization inferred.
