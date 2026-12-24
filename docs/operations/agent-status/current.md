@@ -498,3 +498,10 @@ Original source/workflow chain was verified metadata-safe: source ad9b170e/tree 
 SIM-063 final workflow review PASS: af778f8ff9072163011cce600c5e389004ed2267/tree 89915ed6, sole parent ad9b170e. Approved nonpersonal CI metadata, exact tag target recheck immediately before publish, final-step token, ZIP-only prerelease; static checks passed. Architecture and Infrastructure PASS. No run/ref/tag yet. Owner script requested from Dungeon.
 
 SIM-063 owner PowerShell helper PASS: [script](E:/GitHub/GeneralSimulation/MainSimulation/.worktrees/publish-dungeon-png-prerelease-20261224.ps1), 15,572 bytes, SHA-256 92A023A732319EE21AD1302EDFDD175A6EC93EAF85F034A701AE5DBEF8742E9D. Architecture, Infrastructure and Release verified exact bytes and syntax. Script uses authenticated gh, validates exact local chain/metadata/destination, safely ensures source tag, performs expected-base CAS branch update, watches one run, verifies prerelease ZIP and final tag target. Not executed; owner CLI authentication remains to be confirmed in owner's session. No refs/tag/run/release yet.
+
+## SIM-064
+
+- Dungeon prerelease run [51612988090](https://github.com/TorroisBr/Simulation/actions/runs/51612988090) passed 118/118 and package/release gates. Verified ZIP: https://github.com/TorroisBr/Simulation/releases/download/dungeon-png-ad9b170e91ec-prerelease/DungeonStudio-win-x64.zip, 75,618,388 bytes, SHA-256 606a49a41da34d615e5449ac8e70fb324a0f74af60da89f06c49fdf1dc67553c. Release body has a mismatched untagged URL; direct asset URL above is verified. Do not rerun.
+- Infrastructure fixed optional GraphQL errors-property exception without rerunning script. Prior success and idempotency preserved. Current helper hash recorded in Infrastructure status.
+- Owner reported route list presentation issue. Dungeon correction and compact multi-hop regression in progress. Compact fixture only for manual testing; long parallel cases automated only.
+- Atlas package reuse is pending exact asset review. No rebuild started.
