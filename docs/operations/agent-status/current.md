@@ -572,3 +572,11 @@ Current model and reasoning configurations were preserved. Recipient execution o
 | M04 | `01a27658-5db3-7e30-b2e4-e505508363b5` | SUBMITTED |
 
 The supplied SIM-071 recovery and Dungeon run references were forwarded as owner-reported inputs; recipient checks and execution outcomes remain pending.
+
+
+## SIM-20261224-073 — operational follow-up
+
+- Fresh local E: capacity check: 55.93 GiB free; the 8 GiB floor passes. The old 6.33 GiB reading is superseded.
+- The SIM-051 Atlas 301-file package and v3 receipt were not located in the accessible Atlas worktrees or evidence roots. Infrastructure and Atlas were asked for the protected custody locator. No substitute package was selected and no publication occurred.
+- The accepted Dungeon run 51612988090 remains the reported successful owner-authenticated publication precedent. Atlas-specific helper applicability and exact package disclosure review remain pending.
+- Dungeon, Release, Atlas and Infrastructure received the capacity and package-locator follow-up. Processing results are pending.
