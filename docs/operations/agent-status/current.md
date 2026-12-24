@@ -530,3 +530,11 @@ Architecture confirms source PASS and compact package closure for 277f4083, but 
 Infrastructure inventory totals: E:\ev 128.106 GiB and E:\t 84.716 GiB. GeneralSimulation subroots include 10.31 GiB CW3 private evidence, 1.48 GiB packaging outputs, 0.88 GiB recent infrastructure evidence, 0.49 GiB Chronicle private evidence, and other current/unknown data. Preserve.
 
 Worktree inventory: 437 registered, 279 dirty, 21 unreadable. Classes: 1 active, 350 keep-for-evidence, 71 investigate, 15 clean-review (120.62 MiB total). Twelve unregistered directories total 2.31 GiB; many hold dirty branches or evidence. No safe worktree cleanup identified. Five potentially large roots (8 older Atlas caches) total ~12.4 GiB and appear inactive/cache-only, but canonical evidence custody is unverified. Current defensible reclaim estimate: 0 GiB pending owner/custodian confirmation. E: has 6.33 GiB free, 1.67 below staging floor. C: is disallowed by current storage policy. No changes or deletions. Infrastructure status worktree is dirty/ahead-behind; no unsafe commit/push attempted.
+
+## SIM-068 focused cleanup proposal
+
+Seven Atlas cache roots were byte-identical. Six duplicate NuGet caches are proposed cleanup candidates totaling 9.30 GiB; one representative retained. No removal before owner approval and process-use/custody check.
+
+Worktree status-only audit: 279 dirty, 21 unreadable, 120 dirty detached. Generated paths dominate (23,078 of 33,843 classified entries); source/docs/evidence/other paths remain to preserve. 350 worktrees retained conservatively; evidence presence does not mean entire tree is permanent. Four largest mixed cache/evidence areas total 6.748 GiB and remain preserve-only. No worktree checkpoint commits or deletions made.
+
+Infrastructure exact path inventory is local-only in commit 9844b936a7a7f814166e8e090ce339d5a93877f6; push failed due credential-helper failure. Remote Infrastructure status remains 4fd19aca. No local status checkout touched by Dispatcher.
