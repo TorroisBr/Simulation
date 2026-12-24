@@ -591,3 +591,13 @@ The supplied SIM-071 recovery and Dungeon run references were forwarded as owner
 | M03 | `01a20dad-332b-7851-9f53-fbba5ee3a5a3` | SUBMITTED |
 
 Current model/reasoning settings were preserved. Processing and publication outcomes are pending.
+
+
+## SIM-20261224-076 — dispatch and package handoff
+
+| Message | Recipient ID | Delivery |
+| --- | --- | --- |
+| M01 | `01a21d6c-dddf-77f2-9385-24097898e90d` | SUBMITTED |
+| M02 | `01a27658-5db3-7e30-b2e4-e505508363b5` | SUBMITTED |
+
+The owner permits temporary local Atlas testing while GitHub release remains the standard. The exact qualified SIM-051 local package/executable/guide locator is still being reconciled; an unrelated local 230-file build was ruled out. No local acceptance package or test steps are represented as ready. Infrastructure's shared publication-pipeline work is pending.
