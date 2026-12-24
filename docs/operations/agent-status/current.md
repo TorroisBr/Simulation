@@ -1,6 +1,6 @@
 # Dungeon Studio Orchestrator — current status
 
-Updated 2026-12-24 16:06 UTC.
+Updated 2026-12-24 17:44 UTC.
 
 ## Assignment
 
@@ -14,12 +14,12 @@ The three-file route-panel candidate is local-only. Its specialized Architecture
 
 Read-only review found that the existing public Dungeon prerelease branch/workflow is still bound to the earlier source snapshot and 118-case gate; it is not applicable to this 119-case candidate and was not dispatched. No candidate-bound clean workflow/snapshot has been published or run.
 
-The current E: volume has 6.33 GiB free, below the required 8 GiB floor. No new worktree or local source/workflow writes were made after observing this. The available C: Simulation checkout is user-owned, dirty, and not an authorized staging location. No cleanup or alternate checkout was performed. The exact source candidate remains local-only; its local commit metadata is not suitable for public publication. No ref, tag, workflow run, or release was created.
+Release reports 76.94 GiB free on C:, 140.30 GiB on D:, and 6.33 GiB on E:. These are Release-reported DriveInfo values. The E: Simulation linked-worktree root is below the required 8 GiB floor. The C: Simulation checkout is user-owned and dirty under a no-modification boundary. D: has capacity but is not an approved Simulation worktree root under current instructions. I know of no already-clean, authorized D: executor checkout. No alternate checkout, worktree, cleanup, source write, ref, tag, workflow run, or release occurred. The exact local candidate is not suitable for public publication with its current commit metadata.
 
 ## Next action
 
-Release and Infrastructure: provide an approved metadata-safe staging/publication route that respects the storage floor, or an authorized route to restore the required free-space floor. Once available, prepare the public-parent-bound minimal source snapshot and workflow pinned to the candidate tree, with a 119-case unfiltered TRX gate and compact-only manual package; route the exact tip for Architecture and Infrastructure review before dispatch. Do not run the stale workflow or publish a ZIP until the clean hosted qualification passes.
+Release/owner must designate a clean executor checkout and exact staging root on D: or another approved location, including the approved raw commit identity, or authorize another compliant route. After that, prepare the minimal public-parent-bound source snapshot and candidate-bound workflow with an unfiltered 119-case TRX gate and compact-only manual package; obtain fresh Architecture and Infrastructure exact-tip review before publication or dispatch. Do not use the stale workflow or publish a ZIP unless clean hosted qualification passes.
 
 ## Fact source
 
-Source review and ZIP inventory PASS are reviewer-reported. Focused/full suite and restore outcomes are direct local command results. Branch/workflow binding and storage figures are read-only checks. Hosted qualification, publication, and owner native acceptance are not claimed.
+Source review and ZIP inventory PASS are reviewer-reported. Focused/full suite and restore outcomes are direct local command results. Candidate branch/workflow binding is a read-only GitHub check. C:/D:/E: free-space figures are Release-reported; the permitted-worktree and dirty-checkout constraints are independently known. Hosted qualification, publication, and owner native acceptance are not claimed.
