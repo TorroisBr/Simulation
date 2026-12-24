@@ -561,3 +561,5 @@ Dungeon submitted a private prerelease workflow candidate directly atop the revi
 Dungeon submitted a one-line prerelease workflow correction that separates source identity from workflow identity in the guide. Fresh exact-tip Architecture and Infrastructure review is pending. No build, test, push or release run occurred.
 
 Infrastructure found the corrected workflow still expects a direct parent that does not match its actual parent. Dungeon was asked to flatten the one-line correction onto the source snapshot or update the lineage guard, then request fresh exact-tip review. No push/run/tag/release occurred.
+
+Dungeon submitted a flattened workflow-only prerelease successor directly on the reviewed source snapshot, fixing the parent preflight. Fresh Architecture and Infrastructure review is pending. No run or release tag has been created.
