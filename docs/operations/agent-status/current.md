@@ -493,3 +493,5 @@ Corrected [City run 51468861581](https://github.com/TorroisBr/Simulation/actions
 Reusable native packaging tooling reports City/Dungeon local publish and inventory PASS. Independent tooling review requested. Atlas final package needs reviewed Host artifact/receipt. PNG disclosure remains held.
 
 Packaging tooling review found missing Atlas fixed-pin comparison. Infrastructure was asked to bind and enforce the exact candidate's expected pin before upload. Publication remains held pending corrected review; no product source disclosure authorized.
+
+Corrected packaging tooling source received Architecture PASS. The preflight binds the tracked Atlas factory blob and enforces the Host pin before build. Prior finding closed. PNG and Atlas product disclosure holds remain; no product publication or CI run occurred.
