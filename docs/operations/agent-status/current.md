@@ -430,3 +430,5 @@ Architecture found the 9baf105c tooling verifies payload hash consistency withou
 ### 052 — corrected Atlas tooling
 
 Architecture source PASS for 22545b39 / tree 86527c43. Preflight now verifies the exact tracked factory blob and compares its fixed pin before SDK/build. Previous finding closed. Disclosure HOLD remains; no CI or product publication.
+
+052 tooling [22545b39](https://github.com/TorroisBr/Simulation/tree/22545b39e7d33430d271a03af07f5c88fa4f1d34) remotely verified. Only tooling/docs were published. Dungeon PNG and Atlas hosted artifacts remain unavailable pending disclosure clearance. The original City native and Dungeon D2 artifacts remain bound to their original candidates; corrected City ZIP is [here](https://github.com/TorroisBr/Simulation/actions/runs/51468861581/artifacts/17720011386).
