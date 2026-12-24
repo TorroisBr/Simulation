@@ -426,3 +426,7 @@ Architecture confirmed source PASS for corrected 5dff0a6b / tree 3e731c6f. Direc
 ### 052 — Atlas tooling review follow-up
 
 Architecture found the 9baf105c tooling verifies payload hash consistency without checking the fixed Atlas Host pin. Atlas and Infrastructure notified to bind the exact candidate pin before upload. Disclosure HOLD remains. No CI rerun or product publication.
+
+### 052 — corrected Atlas tooling
+
+Architecture source PASS for 22545b39 / tree 86527c43. Preflight now verifies the exact tracked factory blob and compares its fixed pin before SDK/build. Previous finding closed. Disclosure HOLD remains; no CI or product publication.
