@@ -1,0 +1,18 @@
+CITY STUDIO 3 — ACEITE DE CAMADAS PNG
+Fonte qualificada 7f2d178d51a8735b72f775e92dbd807d849e0f67
+Qualificação Windows 51462058335
+https://github.com/TorroisBr/Simulation/actions/runs/51462058335
+
+Extraia todo o ZIP em uma pasta local NTFS gravável. Na mesma pasta estão City.Studio.exe e seed-0.city.json. O manifesto city-native-manifest.json identifica o binário qualificado.
+
+1. Abra City.Studio.exe. Clique Open e selecione seed-0.city.json nesta pasta. A cidade seed 0 deve aparecer.
+2. Clique Fit e Export image. Mantenha Blocks, Lots, Streets e Buildings marcados. Clique Export e salve city-map-all.png nesta pasta.
+3. Abra o PNG. Confira ruas cinza escuro, lotes verdes, edifícios e legenda com escala e proveniência.
+4. Exporte novamente desmarcando Streets e Lots. Salve city-map-excluded.png. Abra o PNG. Ruas e lotes devem estar ausentes, e a legenda deve listar Blocks e Buildings.
+5. Exporte apenas Streets e depois apenas Lots, usando nomes novos. Confira a camada escolhida em cada PNG.
+6. Confirme que os bytes de seed-0.city.json e das anotações existentes não mudaram. O SHA-256 inicial do documento está no manifesto.
+
+Opcional: tente salvar sobre um PNG existente. A operação deve ser recusada.
+Para reiniciar, feche o aplicativo e use novos nomes. Para restaurar a fixture, extraia o ZIP original em outra pasta. Preserve anotações próprias.
+Resultado PASS / FAIL:
+Etapa e observação:

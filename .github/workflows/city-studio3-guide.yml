@@ -1,0 +1,33 @@
+name: City Studio 3 qualified package guide
+on:
+  push:
+    branches:
+      - codex/ci/city-studio3-guide-20261223
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Repackage qualified native artifact
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          gh api repos/TorroisBr/Simulation/actions/artifacts/17717396548/zip > native.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          if ((Get-FileHash native.zip).Hash -ne 'B142080E35C32BDB0C9A124C5DC1357D7D469BBC3916735244C39C2AFD47C029') { throw 'Archive mismatch' }
+          Expand-Archive native.zip -DestinationPath package
+          $m = Get-Content package/city-native-manifest.json -Raw | ConvertFrom-Json
+          if ($m.source -ne '7f2d178d51a8735b72f775e92dbd807d849e0f67' -or $m.workflow -ne '9fb6e1ce4418d1ff5a50c1831c0c6e491f9a4ee4' -or $m.run -ne '51462058335') { throw 'Manifest mismatch' }
+          if ((Get-FileHash package/City.Studio.exe).Hash -ne $m.executableSha256 -or (Get-FileHash package/seed-0.city.json).Hash -ne $m.fixtureSha256) { throw 'File mismatch' }
+          Copy-Item CityStudio/LEIA-ME.txt package/LEIA-ME.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: city-studio3-native-guide-${{ github.run_id }}
+          path: package/
+          if-no-files-found: error
+          retention-days: 7
