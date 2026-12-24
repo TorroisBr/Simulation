@@ -514,3 +514,7 @@ SIM-063 owner PowerShell helper PASS: [script](E:/GitHub/GeneralSimulation/MainS
 - Infrastructure fixed helper optional errors-field handling; no rerun of successful publication. Atlas package exact public asset review remains pending.
 
 064 package verification update: Infrastructure independently streamed the corrected local ZIP for candidate 277f4083/tree 116e2a90. SHA-256 1D78582219D052390B707E01598129B4927E5DE3945D3A734274EF5F8A6AA166. 234 entries, 233 declared payloads, no mismatch; compact fixture blob verified and guide/executable hashes match. Manifest clearly claims focused test 1/1 only and full suite remains 107/11/1. No public download link, no publication, and actual destination ACL/writability not checked because package was not extracted. Existing prerelease link remains for old candidate only.
+
+## SIM-065 qualification hold
+
+Architecture confirms source PASS and compact package closure for 277f4083, but Infrastructure found no exact clean workflow binding to its tree. Existing D3 workflow targets another chain; no hosted run exists for 277f. The local full-suite result remains 107/11/1 and does not qualify it. Dungeon is preparing/assessing a new exact CI route; avoid further local restores. Existing 118/118 prerelease applies only to prior candidate ad9. Atlas still has no exact publicly reviewable package/receipt or asset. Existing Dungeon prerelease link remains available as previously verified.
