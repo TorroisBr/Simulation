@@ -1,3 +1,3 @@
 # Dungeon Studio Orchestrator — current status
 
-A minimal public-parent Dungeon PNG qualification snapshot is prepared in isolated local custody. Exact-tip Infrastructure and Architecture reviews are pending. No source ref has been published and no hosted workflow has run. Existing accepted Dungeon validation and package evidence remain preserved; no application launch occurred.
+The initial exact-tip review found workflow binding and artifact-budget gaps. A corrected minimal public-parent snapshot is under fresh Infrastructure and Architecture review. Account-wide Actions/Packages capacity is still unverified, so no source ref has been published and no hosted run has started. Accepted Dungeon validation and package evidence remain preserved; no application launch occurred.
