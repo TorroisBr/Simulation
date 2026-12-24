@@ -1,5 +1,15 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261224-074 — Atlas prerelease attempt
+
+The retained SIM-051 package was reused; no build or test was repeated. The reviewed prepared ZIP was 233,137,547 bytes with SHA-256 `79af18b836bd28d59cc1d1e65c0f87362202cb78375b6cd623ec9e6a1f46befe`. The owner-authorized, exact-reviewed v6 wrapper ran once. It started and reaped the publisher child; native exit was 1. The publisher suppressed GitHub CLI output by design, so the exact failing substep and successful authenticated identity/scope checks are not established. Read-only public GitHub checks after the attempt found neither the planned prerelease tag nor release. No downloadable asset URL or server asset digest/readback exists. No retry was made.
+
+Architecture, Infrastructure, and binary-disclosure review gates were PASS for the exact publisher scope. The earlier wrapper prelaunch failure remains preserved separately. Status synchronization is this report update; no product source, protected receipt, or private evidence was published. Dungeon delivery is not verified in this checkpoint.
+
+**Next action:** reconcile the owner CLI failure from protected attempt evidence or obtain a fresh authorization before any further publish attempt. Keep the package unchanged and do not infer publication from the local ZIP.
+
+# Simulation Release Orchestrator — current status
+
 Architecture and Infrastructure passed the clean isolated runtime packet. Release authorized one bounded headless integration with fresh preflight. Actual continuity remains unverified until execution. No retry or interactive control authorized.
 
 049 preflight stopped before harness or Host launch. Atlas is preparing a clean isolated runtime binding. Existing evidence remains preserved. Fresh exact-artifact reviews and Release authorization are required before execution.
