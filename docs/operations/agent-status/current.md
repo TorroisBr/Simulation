@@ -165,6 +165,13 @@ City, Architecture and Release retain the accepted source and CI results. Atlas 
 - GitHub connected-account inspection returned one admin-accessible repository, classified PUBLIC, and no organization memberships. The existing alternate repository was independently classified PUBLIC. No approved private Actions destination was found.
 - Connected tools do not expose the account or organization Actions allowance or spending limit. A no-paid-overage setting is therefore unverified. No repository, visibility, billing or Actions setting was changed, and no repository was created.
 - The independently reviewed reusable tooling remains published on its tooling branch. Private caller configuration, source upload and hosted execution remain blocked pending an approved private destination and verifiable spending controls.
+## SIM-20261223-054 — private packaging and budget check
+
+- Verified the existing `TorroisBr/Simulation-Builds` repository is private and accessible to the connected owner account. The dedicated Dungeon branch still points at its base; the staged candidate has not been referenced or run. The selected Dungeon D3 source is the public candidate `5dff0a6b`, limited to its reviewed 111-file source closure.
+- Exact private packaging review is **HOLD**. The workflow validates manifest rows against the private checkout but does not pin the manifest's own digest or independently bind those rows to the declared origin tree. The Portuguese guide also still needs a usable PASS/FAIL form and concrete fixture/UI values and commands. Dungeon and Release were asked for a guide-only correction and fresh exact-tip review.
+- No-paid-overage controls remain unverified: connected GitHub tools do not expose the account's Actions allowance or spending cap. No billing or repository settings changed and no hosted job was started. Local package inventory verification passed, but the existing local handoff directory has broad inherited write access and is not owner-only.
+- Next action: close the manifest/source binding and guide findings, obtain exact-tip independent review, and verify the no-overage budget through the account billing view before any hosted dispatch. Preserve the local package and existing evidence.
+
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
