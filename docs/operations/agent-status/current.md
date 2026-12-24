@@ -405,3 +405,20 @@ All nine assignments delivered to registered active IDs. M06 used the previously
 ### 051 — Dungeon PNG follow-up
 
 Architecture confirmed source PASS for corrected 5dff0a6b / tree 3e731c6f. Directory-relative creation and rename, identity checks and cleanup diagnostics address findings. Reuse 5/5 focused and 118/118 Headless results. Release and Dungeon notified for packaging and owner readiness. No launch or promotion.
+
+## SIM-20261223-052
+
+| Message | Recipient | Registered ID | Delivery |
+| --- | --- | --- | --- |
+| M01 | Release | `01a21d6c-dddf-77f2-9385-24097898e90d` | SUBMITTED |
+| M02 | Infrastructure | `01a27658-5db3-7e30-b2e4-e505508363b5` | SUBMITTED |
+| M03 | City | `01a21438-f8ed-7a21-97a4-55630c5d9a35` | SUBMITTED |
+| M04 | Dungeon | `01a20dad-332b-7851-9f53-fbba5ee3a5a3` | SUBMITTED |
+| M05 | Atlas | `01a212ee-db87-7ce0-a711-e097036b2e9f` | SUBMITTED |
+
+- Release committed native delivery standard in [AGENTS.md](https://github.com/TorroisBr/Simulation/commit/7fd35647821b419fd92587fa7888ad818e4c0648). Owner edits preserved.
+- City corrected 7f2d178d: [download Windows ZIP](https://github.com/TorroisBr/Simulation/actions/runs/51468861581/artifacts/17720011386), [packaging run](https://github.com/TorroisBr/Simulation/actions/runs/51468861581). Root Portuguese guide included; [91/91 qualification](https://github.com/TorroisBr/Simulation/actions/runs/51462058335) reused. Native retest pending.
+- Dungeon d2c79685 technical/ancestry/metadata review PASS. Public disclosure HOLD for new PNG snapshot and workflow. Prior D2 permission does not cover it. No push or run.
+- Atlas d8f17d8b / Core e00b7146 hosted source closure requires exact disclosure clearance and a fixed apphost hash gate. No hosted run or artifact. Production pairing PASS remains bound to 050.
+- Infrastructure found no approved private Actions destination. Both available repositories are public. Owner can designate a verified private Actions repository or explicitly authorize the minimum exact public snapshots and workflows. No protected source uploaded. Reusable packaging procedure adoption remains with Infrastructure.
+- No interactive control or model overrides.
