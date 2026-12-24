@@ -1,5 +1,9 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-052 — fixed Host pin guard corrected
+
+- A local tooling successor now extracts the unique executable pin from the exact Atlas candidate source and rejects a different supplied Host hash before packaging. PowerShell parsing, candidate pin extraction, matching/mismatching comparison and diff-check passed.
+- The successor is unpublished pending independent exact-tip review and disclosure clearance. No hosted run, upload or product launch occurred. Public disclosure remains held.
 ## SIM-20261223-052 — hosted native package preparation
 
 - A protected hosted-build plan preserves the qualified Atlas/Core pair, fixed Host pin, locked audited restores, Windows x64 runtime and Portuguese guide requirements.
