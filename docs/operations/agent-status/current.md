@@ -539,3 +539,5 @@ Infrastructure confirms public disclosure HOLD for the current private D3 packag
 Dungeon prepared a smaller public-parent snapshot using the 118-case Studio test project and two manual fixtures; exact Architecture and Infrastructure reviews are pending. No ref push or run occurred. Current public artifact usage is reported near the temporary guard; package dispatch waits for scheduled artifact expiry and a fresh storage check. No paid usage.
 
 Architecture review found two blockers in the minimum Dungeon snapshot: a manifest inside the DungeonStudio subtree changes the expected source-tree hash, and the storage guard does not cover failure-path TRX upload. Dungeon was asked to correct both. No push or workflow run occurred.
+
+Infrastructure found two further workflow findings in the minimum Dungeon snapshot: isolate the actions:read token from build/test subprocesses, and guard every artifact upload against account-wide shared storage overage. Current account allowance remains unverified. No push, run or upload occurred; Dungeon is preparing corrections.
