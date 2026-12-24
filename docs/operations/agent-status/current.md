@@ -1,25 +1,25 @@
 # Dungeon Studio Orchestrator — current status
 
-Updated 2026-12-24 18:12 UTC.
+Updated 2026-12-24 20:25 UTC.
 
 ## Assignment
 
-SIM-065: qualify the compact route-panel candidate in clean GitHub CI and publish a corrected ZIP only after qualification passes. No app launch or desktop interaction occurred.
+SIM-072 resumes SIM-065: qualify the compact route-panel candidate in clean GitHub CI and publish a corrected ZIP only after qualification passes. No app launch or desktop interaction occurred.
 
 ## Candidate and prior review
 
-The three-file route-panel candidate is local-only. Its specialized Architecture exact-tip review passed; the compact Entrance-to-Exit Headless regression passed 1/1. Infrastructure independently verified the prior local ZIP inventory and all file hashes. The full local suite remains 107 passed, 11 failed, 1 skipped of 119, not qualified. The fresh local locked restore exited 1 without a useful diagnostic. No redundant local restore was run.
+The three-file route-panel candidate remains local-only. Its specialized Architecture exact-tip review passed; the compact Entrance-to-Exit Headless regression passed 1/1. Infrastructure independently verified the prior local ZIP inventory and all file hashes. The full local suite remains 107 passed, 11 failed, 1 skipped of 119, not qualified. The fresh local locked restore exited 1 without a useful diagnostic. No redundant local restore was run.
 
-## CI preflight and hold
+## CI and package disposition
 
-The existing public Dungeon prerelease branch/workflow remains bound to the earlier source snapshot and 118-case gate; it is not applicable to this 119-case candidate and was not dispatched. No candidate-bound clean workflow/snapshot has been published or run.
+The existing local candidate-bound ZIP and Portuguese guide are preserved. They are not a hosted downloadable package and do not qualify the candidate. The existing public Dungeon prerelease workflow is pinned to the earlier source snapshot and 118-case gate; it is inapplicable and was not dispatched. There is no candidate-bound clean hosted workflow/run, no hosted asset, and no fresh restore PASS.
 
-Release reports 76.94 GiB free on C:, 140.30 GiB on D:, and 6.33 GiB on E:. These are Release-reported DriveInfo values. Infrastructure reports no safe E: reclamation is currently supported; its estimate is zero pending owner retention confirmations. Preserve all caches, worktrees, evidence and package copies. E: remains below the required 8 GiB floor. Current MainSimulation AGENTS.md prohibits new Simulation clones, worktrees, validation projects, build outputs or project temp files on C:, so C: is not an option despite available space. D: is not an approved Simulation worktree root; no already-clean authorized executor checkout there is known. No alternate checkout, cleanup, local source/workflow write, ref, tag, workflow run or release occurred.
+The 8 GiB storage-floor and staging blockers remain unchanged: E: is below the floor with no safe reclamation identified; current AGENTS prohibits new Simulation staging on C:; D: has no approved Simulation worktree route. Release's SIM-072 check found no existing candidate-bound hosted package or alternate prerelease path that avoids new local writes, cleanup, paid usage, or GUI. No source/workflow staging, ref, tag, CI run, or publication occurred.
 
 ## Next action
 
-Keep candidate staging and hosted qualification on hold until Release/owner designates an already-approved executor route or explicitly revises the storage/worktree policy. After a compliant route exists, prepare the minimal public-parent-bound source snapshot and candidate-bound workflow with an unfiltered 119-case TRX gate and compact-only manual package; obtain fresh Architecture and Infrastructure exact-tip review before publication or dispatch. Do not use the stale workflow or publish a ZIP unless clean hosted qualification passes.
+Release/owner must designate an already-approved clean executor route and staging location or explicitly revise the storage/worktree policy. Then prepare a minimal public-parent-bound source snapshot and workflow pinned to the candidate, with full unfiltered 119-case TRX reconciliation and compact-only manual package; obtain fresh Architecture and Infrastructure exact-tip review before publication or dispatch. Preserve existing local ZIP and evidence. Do not reuse the stale workflow or publish a ZIP until clean hosted qualification passes.
 
 ## Fact source
 
-Source review and ZIP inventory PASS are reviewer-reported. Focused/full suite and restore outcomes are direct local command results. Candidate branch/workflow binding is a read-only GitHub check. C:/D:/E: capacity values are Release-reported; zero safe reclaim and the worktree/storage inventory are Infrastructure-reported. The C: prohibition is from current AGENTS.md. Hosted qualification, publication, and owner native acceptance are not claimed.
+Source review and prior ZIP inventory PASS are reviewer-reported. Focused/full suite and restore outcomes are direct local command results. Existing branch/workflow bindings are read-only GitHub checks. Storage and route dispositions are Release/Infrastructure-reported and match current AGENTS restrictions. Hosted qualification, publication, and owner native acceptance are not claimed.
