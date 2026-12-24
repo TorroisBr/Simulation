@@ -459,3 +459,11 @@ Policy f9cf9e81 verified. Release may use reviewed ZIP assets on candidate-bound
 056 Dungeon workflow exact tip 8099adbefe9a6d8c11c3a809a6818ad6c23cba4e / tree d40b7e4b6f7daafc1abb6220fdc83b1fc96cb9e6 received Infrastructure PASS and Architecture carry-forward PASS. Release asked to publish reviewed ref and run public hosted qualification. No execution result or ZIP link yet.
 
 056 Dungeon workflow publication disposition: exact reviewed 8099adb... has Infrastructure and Architecture PASS, but push is blocked before ref update because Git Credential Manager failed and the native noninteractive route returned no existing credential. No login prompt, environment change, push, workflow, tag or release. Candidate and status report remain preserved; Dungeon status 766ace96073ab0ada61ba6f7471852252d199d6c. Release is checking an approved authenticated route.
+
+## SIM-20261224-057
+
+- Release recorded City 3 native PASS and PNG replacement as a nonblocking follow-up.
+- Dungeon reviewed tip 8099adb remains clean/local. No approved noninteractive path can publish the exact commit; remote branch absent. Recreating a commit changes the reviewed tip. No retry, workflow, tag or prerelease.
+- Atlas reports no new artifact; public source closure/review incomplete.
+- City replacement feature remains unimplemented pending safe confirmed replacement design.
+- No paid use or interactive sign-in. Publication requires an authenticated route compatible with the exact reviewed Dungeon tip. If owner-mediated GitHub sign-in is needed, request session-specific permission before interaction.
