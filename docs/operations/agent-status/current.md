@@ -457,3 +457,5 @@ Policy f9cf9e81 verified. Release may use reviewed ZIP assets on candidate-bound
 056 Dungeon workflow 0cd186b3 resolves checkout blocker; Infrastructure requests rename-only correction to stale Actions step title claiming TRX publication. No run/tag/release until exact corrected tip reviewed.
 
 056 Dungeon workflow exact tip 8099adbefe9a6d8c11c3a809a6818ad6c23cba4e / tree d40b7e4b6f7daafc1abb6220fdc83b1fc96cb9e6 received Infrastructure PASS and Architecture carry-forward PASS. Release asked to publish reviewed ref and run public hosted qualification. No execution result or ZIP link yet.
+
+056 Dungeon workflow publication disposition: exact reviewed 8099adb... has Infrastructure and Architecture PASS, but push is blocked before ref update because Git Credential Manager failed and the native noninteractive route returned no existing credential. No login prompt, environment change, push, workflow, tag or release. Candidate and status report remain preserved; Dungeon status 766ace96073ab0ada61ba6f7471852252d199d6c. Release is checking an approved authenticated route.
