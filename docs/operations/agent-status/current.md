@@ -547,3 +547,7 @@ Infrastructure found the minimized snapshot's full product-subtree equality chec
 Architecture closed the source manifest, origin path and token-scope findings, but found the current snapshot ancestry conflicts with its required direct public parent and will fail preflight. Dungeon was asked for a one-parent snapshot. Shared account storage remains unverified; no dispatch.
 
 Architecture passed the corrected one-parent minimum Dungeon snapshot, source closure, manifest and workflow. Exact 118-case TRX reconciliation remains bound. Execution is still blocked because account-wide pooled Actions artifact/Packages headroom is unverified. No push or run occurred.
+
+### SIM-20261224-056 prerelease delivery
+
+Policy [f9cf9e81](https://github.com/TorroisBr/Simulation/commit/f9cf9e813a261c2fb51764ad21bef4d62586cbf4) authorizes reviewed safe native package delivery as GitHub Release prerelease assets when Actions artifact headroom is unknown. Dungeon and Atlas were asked to prepare minimal candidate-bound source/workflow routes with no artifact uploads/cache, narrow trusted publication permission, unique tags, manifests and post-upload verification. Architecture review requested. No release tag or new asset exists yet; candidate-specific package/workflow reviews and execution remain pending. Existing City package is available for reuse subject to manifest verification.
