@@ -447,3 +447,7 @@ Architecture source PASS for 22545b39 / tree 86527c43. Preflight now verifies th
 Policy e10b8e5b authorizes reviewed minimum-source public CI; private Actions allowance is irrelevant to standard public windows runners. Infrastructure held the prior D3 111-file closure because it exposed unrun tests/corpus and generalized City/Atlas tooling. Dungeon is preparing a narrower snapshot from public ancestry. Private ancestry remains excluded.
 
 Infrastructure cannot inspect remaining GitHub Actions artifact-storage allowance. Existing usage is reported near the 500 MB free storage limit. Under the owner's no-paid-usage direction, artifact publication is held until free capacity can be confirmed. No public source or workflow run occurred. Atlas snapshot still awaits its own disclosure review. Policy and release coordination preserved.
+
+## SIM-20261224-056
+
+Policy f9cf9e81 verified. Release may use reviewed ZIP assets on candidate-bound GitHub prereleases with no Actions artifact/cache upload, scoped publish permission and no paid usage. Release coordination is active. City qualified ZIP remains available for reuse after manifest verification. Dungeon and Atlas prerelease workflows/snapshots are still under preparation/review. No new tag, release or asset link exists yet.
