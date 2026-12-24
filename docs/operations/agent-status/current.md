@@ -441,3 +441,9 @@ Architecture source PASS for 22545b39 / tree 86527c43. Preflight now verifies th
 - Atlas protected package prepared but no artifact upload route confirmed.
 - Infrastructure is reviewing local custody and identifying a supported workflow publication route. The currently available connector exposes no workflow dispatch or artifact upload operation. Actions allowance is not yet verified. No overages enabled.
 - No protected source/evidence uploaded and no desktop interaction.
+
+## SIM-20261223-055 — public CI resumption
+
+Policy e10b8e5b authorizes reviewed minimum-source public CI; private Actions allowance is irrelevant to standard public windows runners. Infrastructure held the prior D3 111-file closure because it exposed unrun tests/corpus and generalized City/Atlas tooling. Dungeon is preparing a narrower snapshot from public ancestry. Private ancestry remains excluded.
+
+Infrastructure cannot inspect remaining GitHub Actions artifact-storage allowance. Existing usage is reported near the 500 MB free storage limit. Under the owner's no-paid-usage direction, artifact publication is held until free capacity can be confirmed. No public source or workflow run occurred. Atlas snapshot still awaits its own disclosure review. Policy and release coordination preserved.
