@@ -453,3 +453,5 @@ Infrastructure cannot inspect remaining GitHub Actions artifact-storage allowanc
 Policy f9cf9e81 verified. Release may use reviewed ZIP assets on candidate-bound GitHub prereleases with no Actions artifact/cache upload, scoped publish permission and no paid usage. Release coordination is active. City qualified ZIP remains available for reuse after manifest verification. Dungeon and Atlas prerelease workflows/snapshots are still under preparation/review. No new tag, release or asset link exists yet.
 
 056 Dungeon prerelease workflow 259b86e2 review HOLD: empty checkout token fails at the pinned action. Dungeon is preparing a corrected successor. No push, run, tag or release. Exact successor review required.
+
+056 Dungeon workflow 0cd186b3 resolves checkout blocker; Infrastructure requests rename-only correction to stale Actions step title claiming TRX publication. No run/tag/release until exact corrected tip reviewed.
