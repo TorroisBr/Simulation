@@ -486,3 +486,7 @@ SIM-060 actual run result: run 51601221766 completed restore/build/tests/package
 - Run [51601221766](https://github.com/TorroisBr/Simulation/actions/runs/51601221766): restore/build, Headless **118/118**, TRX reconciliation and package creation passed. Prerelease Create Release failed HTTP 403 `Resource not accessible by integration`. No retry.
 - Raw API-created commit metadata remains retrievable by SHA and contained prohibited personal attribution. Connector cannot purge Git objects. No sensitive value repeated. Infrastructure recommends owner/GitHub Support purge guidance if removal is needed.
 - Publication correction requires organization/repository allowance for the workflow's GitHub Release write permission and compliant metadata on future commits. No GUI or paid usage.
+
+## SIM-062
+
+GitHub CLI exists at the absolute path `C:\Program Files\GitHub CLI\gh.exe`, but `gh auth status --hostname github.com` returned exit 1 in the active agent environment. No interactive login, credential output, or environment change occurred. The connector reconfirmed that the already-created API commits contain prohibited author/committer metadata; no new refs/runs occurred. Dungeon correctly held publication. Release is checking the approved route. The workflow's prior release-upload HTTP 403 also remains unresolved; no rerun or asset exists. User permission for a specific sign-in session is needed only after a corrected metadata-safe commit and workflow are reviewed.
