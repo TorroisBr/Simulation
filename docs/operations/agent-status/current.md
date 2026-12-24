@@ -1,5 +1,11 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261224-067 — Atlas viewport root retention audit
+
+Infrastructure requested a read-only retention classification for eight older Atlas viewport scratch roots. The bounded local scan found no matching dotnet, MSBuild, or testhost process at the snapshot. Root timestamps were all from 2026-11-26. Each root contains only the dotnet-home, NuGet package cache, and temporary-directory structure; the temporary children were empty.
+
+The scan found no TRX, ZIP, test/build/result log, or WorldAtlas executable in the eight roots. They are classified as inactive build caches in this snapshot, not as the sole home of those common evidence/package outputs. This scan cannot establish that every accepted result has been moved to canonical protected custody, nor rule out other retained evidence formats in the package caches. No files were moved or deleted.
+
 ## SIM-20261224-066 — Atlas native prerelease readiness
 
 **Assignment:** Prepare the independently qualified Atlas/Core Windows package for the approved no-cost prerelease route.
