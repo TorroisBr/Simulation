@@ -505,3 +505,10 @@ SIM-063 owner PowerShell helper PASS: [script](E:/GitHub/GeneralSimulation/MainS
 - Infrastructure fixed optional GraphQL errors-property exception without rerunning script. Prior success and idempotency preserved. Current helper hash recorded in Infrastructure status.
 - Owner reported route list presentation issue. Dungeon correction and compact multi-hop regression in progress. Compact fixture only for manual testing; long parallel cases automated only.
 - Atlas package reuse is pending exact asset review. No rebuild started.
+
+## SIM-064 follow-up status
+
+- Existing Dungeon prerelease remains verified from run 51612988090 (118/118). Exact verified ZIP link is preserved above. Release body has stale asset URL and embedded manual guide uses long parallel fixture contrary to ea8062ed; correction pending.
+- RouteQueryPanel compact multi-hop regression passed, but full Headless suite reported 107 passed, 11 failed, 1 skipped. Failures include route/generation, junction privilege and PNG publication cases. New package not qualified.
+- New package restore is blocked by SDK Restore target exiting with no NuGet diagnostics. Dungeon is attempting publish using assets from the focused test, but this cannot be called a fresh successful locked restore. No new downloadable package link yet.
+- Infrastructure fixed helper optional errors-field handling; no rerun of successful publication. Atlas package exact public asset review remains pending.
