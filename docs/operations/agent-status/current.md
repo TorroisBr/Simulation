@@ -469,3 +469,9 @@ Dungeon PNG corrected source received Architecture PASS. Handle-relative publica
 Dungeon reports Windows PNG package prepared with 233 entries, writable fixtures and Portuguese guide. Independent package verification remains pending. No launch authorized.
 
 Dungeon PNG Windows package independently verified PASS: 233 inventory entries, executable, runtime, writable fixtures and Portuguese guide match. Native owner acceptance remains pending. No launch or promotion occurred.
+
+### 052 native delivery standard
+
+[Instruction update](https://github.com/TorroisBr/Simulation/commit/7fd35647821b419fd92587fa7888ad818e4c0648) records pinned, source-bound development CI, original TRX, package inventory, Portuguese root guide, writable fixtures and direct artifact links. Local AGENTS.md also incorporates the standard; its pre-existing owner edits remain uncommitted. Canonical main was not modified.
+
+Existing public City 3 [run](https://github.com/TorroisBr/Simulation/actions/runs/51243776001) and [artifact](https://github.com/TorroisBr/Simulation/actions/runs/51243776001/artifacts/17624892574) remain available subject to retention. Dungeon PNG hosted snapshot is being prepared locally; source disclosure and workflow review are pending. No PNG hosted run or artifact exists yet. Atlas native package remains protected local delivery.
