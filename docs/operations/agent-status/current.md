@@ -481,3 +481,5 @@ Existing public City 3 [run](https://github.com/TorroisBr/Simulation/actions/run
 The corrected City 3 source 7f2d178d has [run 51462058335](https://github.com/TorroisBr/Simulation/actions/runs/51462058335), [native package](https://github.com/TorroisBr/Simulation/actions/runs/51462058335/artifacts/17717396548) and [TRX](https://github.com/TorroisBr/Simulation/actions/runs/51462058335/artifacts/17717516187). Earlier 51243776001 is historical. Remote artifact metadata confirms the new links are unexpired. Infrastructure verified the extracted corrected package and guide.
 
 The native delivery standard is adopted in the instruction branch and local AGENTS.md; local edits remain uncommitted to preserve owner changes. Dungeon snapshot disclosure review is pending. Atlas remains protected local delivery; no public disclosure authorization inferred.
+
+Dungeon PNG snapshot technical/ancestry/metadata review PASS. Public source disclosure remains HOLD: prior D2 authorization does not cover PNG. Scope-specific owner authorization is required before publishing the reviewed minimum source snapshot or running hosted CI. No PNG artifact exists yet.
