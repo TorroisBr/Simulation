@@ -1,28 +1,25 @@
 # Dungeon Studio Orchestrator — current status
 
-Updated 2026-12-24 16:04 UTC.
+Updated 2026-12-24 16:06 UTC.
 
 ## Assignment
 
-SIM-064: make the compact multi-hop route query fully visible, add a focused Headless regression, and prepare a compact-only owner guide and package. No desktop interaction, public product-source publication, release, or app launch occurred.
+SIM-065: qualify the compact route-panel candidate in clean GitHub CI and publish a corrected ZIP only after qualification passes. No app launch or desktop interaction occurred.
 
-## Candidate and review
+## Candidate and prior review
 
-A local-only successor of the accepted Dungeon PNG source changes the Route query panel’s capped scroll viewport and adds a compact Entrance-to-Exit UI regression. The specialized Architecture reviewer returned exact-tip `PASS` for the three-file change. Its implementation identity remains local-only and is not published in this status branch.
+The three-file route-panel candidate is local-only. Its specialized Architecture exact-tip review passed; the compact Entrance-to-Exit Headless regression passed 1/1. Infrastructure independently verified the prior local ZIP inventory and all file hashes. The full local suite remains 107 passed, 11 failed, 1 skipped of 119, not qualified. The fresh local locked restore exited 1 without a useful diagnostic. No redundant local restore was run.
 
-The test links only the compact Golden 0 document. The parallel-passage fixture remains automated-only and is not included in the manual package.
+## CI preflight
 
-## Validation
+Read-only review found that the existing public Dungeon prerelease branch/workflow is still bound to the earlier source snapshot and 118-case gate; it is not applicable to this 119-case candidate and was not dispatched. No candidate-bound clean workflow/snapshot has been published or run.
 
-- Focused compact multi-hop Headless regression: `PASS`, 1/1.
-- New local full Headless run: 107 passed, 11 failed, 1 skipped, 119 total. This is not a full-suite PASS. Failures span generator/profile expectations, a reparse permission case, spline validation, Crypt fixture/content setup, and PNG temporary-file handling. Two profile failures reproduced in an isolated focused run. Existing accepted 118/118 evidence remains preserved separately; this local run alone does not establish a regression against that earlier candidate.
-- A fresh locked restore attempt exited 1 during the Restore target with zero reported warnings/errors and no actionable package diagnostic. No new restore PASS is claimed.
-- Self-contained win-x64 publish completed with existing restored assets. Infrastructure independently verified the local ZIP’s 234 entries, 233 manifest records, source binding, executable and all recorded lengths/hashes. It confirms exactly one compact fixture and no parallel fixture. The compact fixture in the prepared local bundle also opens read/write under the executor account. The Portuguese root guide records the actual route and validation limits. No native launch or user acceptance is claimed.
+The current E: volume has 6.33 GiB free, below the required 8 GiB floor. No new worktree or local source/workflow writes were made after observing this. The available C: Simulation checkout is user-owned, dirty, and not an authorized staging location. No cleanup or alternate checkout was performed. The exact source candidate remains local-only; its local commit metadata is not suitable for public publication. No ref, tag, workflow run, or release was created.
 
-## Dependencies and next action
+## Next action
 
-Release: reconcile the new local full-suite outcome and restore diagnostic before any qualification or promotion decision. Keep the candidate local-only; no public product source, CI ref, tag, or release was changed. Owner manual acceptance remains unperformed. The immediate workstream remains limited to SIM-064; the compact fixture is the sole manual fixture, and the parallel fixture remains automated-only.
+Release and Infrastructure: provide an approved metadata-safe staging/publication route that respects the storage floor, or an authorized route to restore the required free-space floor. Once available, prepare the public-parent-bound minimal source snapshot and workflow pinned to the candidate tree, with a 119-case unfiltered TRX gate and compact-only manual package; route the exact tip for Architecture and Infrastructure review before dispatch. Do not run the stale workflow or publish a ZIP until the clean hosted qualification passes.
 
 ## Fact source
 
-Focused/full-suite counts, restore and publish results are direct local command outcomes. Exact-tip technical `PASS` is the Architecture reviewer’s report. Archive inventory and file hashes are Infrastructure’s independent read-only verification; read/write fixture opening is the executor’s local check. No app launch occurred.
+Source review and ZIP inventory PASS are reviewer-reported. Focused/full suite and restore outcomes are direct local command results. Branch/workflow binding and storage figures are read-only checks. Hosted qualification, publication, and owner native acceptance are not claimed.
