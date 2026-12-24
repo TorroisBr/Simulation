@@ -518,3 +518,9 @@ SIM-063 owner PowerShell helper PASS: [script](E:/GitHub/GeneralSimulation/MainS
 ## SIM-065 qualification hold
 
 Architecture confirms source PASS and compact package closure for 277f4083, but Infrastructure found no exact clean workflow binding to its tree. Existing D3 workflow targets another chain; no hosted run exists for 277f. The local full-suite result remains 107/11/1 and does not qualify it. Dungeon is preparing/assessing a new exact CI route; avoid further local restores. Existing 118/118 prerelease applies only to prior candidate ad9. Atlas still has no exact publicly reviewable package/receipt or asset. Existing Dungeon prerelease link remains available as previously verified.
+
+## SIM-066
+
+- Infrastructure read-only scan: E: free 6.33 GiB, about 1.67 GiB below 8 GiB floor. Current Dungeon .codex-work 2.3 GiB, build outputs 1.34 GiB, packaging-validation 1.48 GiB contain current outputs/candidate and are not classified obsolete. 437 registered worktrees; age/detached status is insufficient evidence for deletion. No safe reclamation identified and nothing deleted.
+- Release requests designation of a clean C: staging root or exact approved D: exception. Proposed D:\SimulationStaging\Dungeon065 does not exist; current executor DESKTOP-KDAE7JT\Martins. No staging created.
+- Atlas no-cost prerelease route remains blocked by missing exact reviewed public source closure/workflow and protected package bytes/custodian route. No rebuild or upload. Atlas status verified [7ddd2e9](https://github.com/TorroisBr/Simulation/commit/7ddd2e98e341c18245a5a88e27b55af561445649).
