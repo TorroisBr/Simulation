@@ -559,3 +559,5 @@ Infrastructure confirmed no approved TRX route outside Actions storage. The prer
 Dungeon submitted a private prerelease workflow candidate directly atop the reviewed public source. Architecture and Infrastructure exact-tip review are pending. Planned output is one manifest-bound Windows ZIP, with no Actions artifact or cache; TRX is omitted because no approved external custody route exists. No push, run, tag or release yet.
 
 Dungeon submitted a one-line prerelease workflow correction that separates source identity from workflow identity in the guide. Fresh exact-tip Architecture and Infrastructure review is pending. No build, test, push or release run occurred.
+
+Infrastructure found the corrected workflow still expects a direct parent that does not match its actual parent. Dungeon was asked to flatten the one-line correction onto the source snapshot or update the lineage guard, then request fresh exact-tip review. No push/run/tag/release occurred.
