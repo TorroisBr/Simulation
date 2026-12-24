@@ -1,5 +1,13 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261224-072 — prerelease reuse blocked
+
+The already qualified SIM-051 protected Atlas package remains the intended reuse input. Infrastructure previously verified the 301-file package and SIM-050 recorded production-factory headless population and legacy PASS. No rebuild or test repetition is warranted while those candidate-bound identities remain unchanged.
+
+This executor cannot access the protected package/receipt handoff. The designated package workspace is absent from the current execution context. Connected GitHub tools provide repository reads and status updates but no release-asset upload operation, and no authenticated GitHub CLI is available. Release records report that the existing prerelease publisher received HTTP 403 before upload; a repository administrator must verify an allowed token route. No Atlas-specific reviewed public source closure and prerelease workflow is present in the available status record.
+
+The standing no-cost prerelease policy remains applicable: an exact-source reviewed workflow may create a unique candidate-bound tag and publish a safe ZIP containing the verified package, manifest, fixtures, and Portuguese guide, without Actions artifacts/cache or protected evidence. No new tag, release, asset, workflow run, build, or launch was attempted for SIM-072. Next action is custodian delivery of the existing package to an authorized publisher, plus exact Architecture/Infrastructure review and verification of the trusted upload permission. Reuse the package if all bound identities still match.
+
 ## SIM-20261224-067 — Atlas viewport root retention audit
 
 Infrastructure requested a read-only retention classification for eight older Atlas viewport scratch roots. The bounded local scan found no matching dotnet, MSBuild, or testhost process at the snapshot. Root timestamps were all from 2026-11-26. Each root contains only the dotnet-home, NuGet package cache, and temporary-directory structure; the temporary children were empty.
