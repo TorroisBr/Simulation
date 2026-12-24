@@ -203,3 +203,8 @@ No new SDK, restore, build, test or product execution was performed by Infrastru
 - A narrowed public CI candidate received Infrastructure review; execution remains on hold pending internal corrections and fresh exact-tip review. No source was published, ref moved, workflow run started or artifact uploaded.
 - Standard public GitHub-hosted runners are free for compute. Account-specific artifact storage capacity could not be verified through available read-only tools, so no no-paid-use clearance is claimed. No paid usage or interactive control occurred.
 - Detailed review findings were sent directly to Dungeon, Release and Architecture.
+
+## SIM-20261223-055 — exact-tip review hold
+
+- The narrowed candidate is not cleared for publication or execution; its workflow has unresolved exact-binding and operational safeguards. Detailed findings were sent through authorized internal channels, and a corrected exact successor is required.
+- No ref movement, workflow run, artifact upload, paid usage or interactive control occurred. Account-specific artifact storage capacity remains unverified.
