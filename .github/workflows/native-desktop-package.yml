@@ -1,0 +1,157 @@
+name: Reusable native desktop package
+
+on:
+  workflow_call:
+    inputs:
+      product:
+        required: true
+        type: string
+      source_sha:
+        required: true
+        type: string
+      tooling_sha:
+        required: true
+        type: string
+      disclosure_sha:
+        required: false
+        type: string
+        default: ''
+      host_run_id:
+        required: false
+        type: string
+        default: ''
+      host_artifact_id:
+        required: false
+        type: string
+        default: ''
+      host_source_sha:
+        required: false
+        type: string
+        default: ''
+      host_disclosure_sha:
+        required: false
+        type: string
+        default: ''
+      host_manifest_sha256:
+        required: false
+        type: string
+        default: ''
+      host_exe_sha256:
+        required: false
+        type: string
+        default: ''
+    outputs:
+      artifact_id:
+        value: ${{ jobs.package.outputs.artifact_id }}
+      artifact_url:
+        value: ${{ jobs.package.outputs.artifact_url }}
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  package:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_url: ${{ steps.upload.outputs.artifact-url }}
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false'
+      PRODUCT: ${{ inputs.product }}
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      TOOLING_SHA: ${{ inputs.tooling_sha }}
+      DISCLOSURE_SHA: ${{ inputs.disclosure_sha }}
+      HOST_RUN_ID: ${{ inputs.host_run_id }}
+      HOST_ARTIFACT_ID: ${{ inputs.host_artifact_id }}
+      HOST_SOURCE_SHA: ${{ inputs.host_source_sha }}
+      HOST_DISCLOSURE_SHA: ${{ inputs.host_disclosure_sha }}
+      HOST_MANIFEST_SHA256: ${{ inputs.host_manifest_sha256 }}
+      HOST_EXE_SHA256: ${{ inputs.host_exe_sha256 }}
+    steps:
+      - name: Check candidate and disclosure scope
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:PRODUCT -notin @('City','Dungeon','Atlas')) { throw 'Unsupported product' }
+          if ($env:SOURCE_SHA -notmatch '^[0-9a-f]{40}$' -or $env:TOOLING_SHA -notmatch '^[0-9a-f]{40}$') { throw 'Exact SHAs required' }
+          if ($env:SOURCE_SHA -ne $env:GITHUB_SHA) { throw 'Caller must run at the reviewed source tip' }
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
+          $repo = Invoke-RestMethod -Headers $headers -Uri "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY"
+          if ($repo.visibility -ne 'private' -and $env:DISCLOSURE_SHA -ne $env:SOURCE_SHA) { throw 'Public or internal source disclosure approval missing' }
+          if ($env:PRODUCT -eq 'Atlas') {
+            if ($env:HOST_RUN_ID -notmatch '^\d+$' -or $env:HOST_ARTIFACT_ID -notmatch '^\d+$' -or $env:HOST_SOURCE_SHA -notmatch '^[0-9a-f]{40}$' -or $env:HOST_MANIFEST_SHA256 -notmatch '^[0-9a-fA-F]{64}$' -or $env:HOST_EXE_SHA256 -notmatch '^[0-9a-fA-F]{64}$') { throw 'Reviewed Host artifact pins required' }
+            if ($repo.visibility -ne 'private' -and $env:HOST_DISCLOSURE_SHA -ne $env:HOST_SOURCE_SHA) { throw 'Host disclosure approval missing' }
+            $artifact = Invoke-RestMethod -Headers $headers -Uri "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/$env:HOST_ARTIFACT_ID"
+            $run = Invoke-RestMethod -Headers $headers -Uri "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/runs/$env:HOST_RUN_ID"
+            if ($artifact.expired -or $artifact.workflow_run.id -ne [long]$env:HOST_RUN_ID -or $run.head_sha -ne $env:HOST_SOURCE_SHA -or $run.conclusion -ne 'success') { throw 'Host artifact provenance mismatch' }
+          }
+      - name: Checkout reviewed tooling
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.tooling_sha }}
+          path: tooling
+          persist-credentials: false
+      - name: Checkout exact source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          ref: ${{ inputs.source_sha }}
+          path: source
+          persist-credentials: false
+      - name: Prepare isolated SDK
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP "native-sdk-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path -LiteralPath $root) { throw 'SDK root already exists' }
+          New-Item -ItemType Directory -Path $root | Out-Null
+          @("DOTNET_INSTALL_DIR=$root","DOTNET_ROOT=$root","DOTNET_ROOT_X64=$root","NATIVE_DOTNET=$(Join-Path $root 'dotnet.exe')","DOTNET_CLI_HOME=$(Join-Path $env:RUNNER_TEMP 'native-cli')","NUGET_PACKAGES=$(Join-Path $env:RUNNER_TEMP 'native-packages')","NUGET_HTTP_CACHE_PATH=$(Join-Path $env:RUNNER_TEMP 'native-http')","NUGET_SCRATCH=$(Join-Path $env:RUNNER_TEMP 'native-scratch')") | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+      - name: Install exact SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.404'
+          architecture: x64
+          skip-lts-prepass: true
+      - name: Download reviewed Host payload
+        if: inputs.product == 'Atlas'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: ${{ inputs.host_artifact_id }}
+          run-id: ${{ inputs.host_run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/native-host
+          merge-multiple: true
+      - name: Build and verify native package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $toolHead = (git -C tooling rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $toolHead -ne $env:TOOLING_SHA) { throw 'Tooling identity mismatch' }
+          $argsForPackage = @{
+            Product = $env:PRODUCT
+            SourceRoot = (Join-Path $env:GITHUB_WORKSPACE 'source')
+            PackageRoot = (Join-Path $env:RUNNER_TEMP 'native-package')
+            SourceSha = $env:SOURCE_SHA
+          }
+          if ($env:PRODUCT -eq 'Atlas') {
+            $argsForPackage.HostRoot = Join-Path $env:RUNNER_TEMP 'native-host'
+            $argsForPackage.HostManifestSha256 = $env:HOST_MANIFEST_SHA256
+            $argsForPackage.HostExeSha256 = $env:HOST_EXE_SHA256
+            $argsForPackage.HostSourceSha = $env:HOST_SOURCE_SHA
+          }
+          & ./tooling/.github/scripts/pack-native-desktop.ps1 @argsForPackage
+      - name: Upload verified package
+        id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ inputs.product }}-win-x64-${{ github.sha }}
+          path: ${{ runner.temp }}/native-package
+          if-no-files-found: error
