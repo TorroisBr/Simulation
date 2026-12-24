@@ -79,3 +79,7 @@ Status
 - Priorizar soluções simples antes de abstrações genéricas.
 - Não criar uma classe diferente para cada ação sem necessidade.
 - Evitar sistemas excessivamente complexos antes de haver um caso concreto.
+
+## Native acceptance delivery
+
+For authorized native acceptance builds, prefer a dedicated reviewed development CI workflow with exact source/workflow binding, pinned SDK, locked audited restore, Release tests and self-contained Windows x64 publish where applicable. Retain original TRX and a package manifest with source/tree, run, executable and file hashes. Include root UTF-8 Brazilian Portuguese LEIA-ME.txt, writable fixtures, limitations, numbered expected results, reset and PASS/FAIL. Provide direct workflow-run and artifact links to the owner, and verify extracted hashes, paths and fixture write access. Keep protected material private; use approved local delivery when disclosure is restricted. No interactive launch without session-specific consent.
