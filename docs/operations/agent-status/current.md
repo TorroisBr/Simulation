@@ -1,3 +1,3 @@
 # Dungeon Studio Orchestrator — current status
 
-Private Dungeon PNG package preparation is on hold while its Portuguese acceptance guide receives a narrow correction and exact-tip verification. Previously accepted product and validation evidence remains preserved. No CI workflow or application was launched.
+A private Dungeon PNG package successor has been prepared and submitted for exact-tip review. Candidate-preparation checks verified the manifest digest pin and selected-source closure; the Portuguese guide now includes exact launch and route steps plus PASS/FAIL fields. No branch update, workflow run, package build, or application launch occurred. Previously accepted product and validation evidence remains preserved.
