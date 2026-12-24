@@ -152,6 +152,13 @@ City, Architecture and Release retain the accepted source and CI results. Atlas 
 
 - Infrastructure PASS for D3 candidate 5dff0a6b / tree 3e731c6f. All 233 inventory entries and executable identity match. The self-contained 10.0.15 runtime is present, and both writable fixtures match the previously verified copies. Published core content matches the candidate Git blobs.
 - The Portuguese root guide and required paths are present. The recorded SDK 10.0.404 locked restore and self-contained publish completed successfully. No launch or interactive control occurred.
+
+## SIM-20261223-052 — reusable native packaging
+
+- Prepared a local-only tooling candidate for City, Dungeon and Atlas with a reusable Windows Actions workflow, locked audited restore, self-contained publish, executable and file inventory checks, and a Portuguese root guide.
+- Non-interactive local packaging passed for City and Dungeon. Atlas UI publish passed, while final packaging requires a separately reviewed Host artifact and receipt. The portable runtime option uses a process-scoped launcher. No hosted run or application launch occurred.
+- The repository is public. The Dungeon PNG snapshot has technical source and workflow PASS, with disclosure held for specific owner authorization. No approved private Actions destination was identified. The existing alternate repository is also public.
+- Tooling publication remains pending independent review. Existing accepted qualification evidence remains applicable only to its original candidates. No new hosted artifact exists for this tooling candidate.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
