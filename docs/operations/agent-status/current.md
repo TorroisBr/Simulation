@@ -531,3 +531,5 @@ Private Dungeon package review passed its source closure, manifest, workflow and
 Architecture exact-tip PASS for the private Dungeon source, manifest provenance, guide and workflow. Review checked the 111-path origin closure, checkout and blob/hash guards, exact manual steps and 118/118 TRX gate. No ref movement or workflow run. Actions spending allowance remains unverified, so hosted execution is still held.
 
 Release confirmed the public Simulation CI project identity requirement does not apply to private build-only repository metadata. Preserve original source attribution; no history rewrite. This resolves the metadata question only. Actions spending allowance is still unverified and dispatch remains held.
+
+Infrastructure's feasibility review identified that public Dungeon CI can omit the solution and unrun Dungeon.Tests corpus. A minimal Studio test-project closure can build its references and package only core content plus compact/parallel fixtures. Exact snapshot review and source disclosure remain separate. Public runner compute is free; artifact storage overage remains unverified, so no run is dispatched yet.
