@@ -1,3 +1,5 @@
 # Dungeon Studio Orchestrator — current status
 
-Architecture passed the final candidate-bound prerelease workflow. Infrastructure exact-tip re-review of the ZIP-only title correction remains pending. The workflow uses no Actions artifacts/cache, runs the unfiltered 118-case Headless gate, and will publish one source-bound ZIP as a prerelease asset after passing tests. Build, test, tag and release have not run. Raw TRX is reconciled and hashed but omitted because no approved non-Actions custody route is available. Accepted Dungeon evidence remains preserved; no application launch occurred.
+Architecture and Infrastructure passed exact-tip review for the final candidate-bound prerelease workflow. Publication is blocked because the local Git Credential Manager subprocess failed to start; the reviewed branch has not been pushed, and no build, test, tag or release ran. No environment or ACL changes were made.
+
+The workflow uses no Actions artifacts or cache, gates release packaging on the unfiltered 118-case Headless suite, and would publish one source-bound ZIP as a prerelease asset after passing tests. Raw TRX is reconciled and hashed but omitted because no approved non-Actions custody route is available. Accepted Dungeon evidence remains preserved; no application launch occurred.
