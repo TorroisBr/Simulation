@@ -483,3 +483,5 @@ The corrected City 3 source 7f2d178d has [run 51462058335](https://github.com/To
 The native delivery standard is adopted in the instruction branch and local AGENTS.md; local edits remain uncommitted to preserve owner changes. Dungeon snapshot disclosure review is pending. Atlas remains protected local delivery; no public disclosure authorization inferred.
 
 Dungeon PNG snapshot technical/ancestry/metadata review PASS. Public source disclosure remains HOLD: prior D2 authorization does not cover PNG. Scope-specific owner authorization is required before publishing the reviewed minimum source snapshot or running hosted CI. No PNG artifact exists yet.
+
+Infrastructure found no approved private Actions destination. Both available repositories are public. Dungeon PNG and Atlas source remain protected pending scope-specific public disclosure authorization or an owner-designated verified private destination. Existing approved local builds remain available.
