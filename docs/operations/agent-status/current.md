@@ -485,3 +485,7 @@ The native delivery standard is adopted in the instruction branch and local AGEN
 Dungeon PNG snapshot technical/ancestry/metadata review PASS. Public source disclosure remains HOLD: prior D2 authorization does not cover PNG. Scope-specific owner authorization is required before publishing the reviewed minimum source snapshot or running hosted CI. No PNG artifact exists yet.
 
 Infrastructure found no approved private Actions destination. Both available repositories are public. Dungeon PNG and Atlas source remain protected pending scope-specific public disclosure authorization or an owner-designated verified private destination. Existing approved local builds remain available.
+
+### 052 final City delivery
+
+Corrected [City run 51468861581](https://github.com/TorroisBr/Simulation/actions/runs/51468861581) retains the [native package with root guide](https://github.com/TorroisBr/Simulation/actions/runs/51468861581/artifacts/17720011386). Remote metadata verified unexpired. Standard adopted in instruction branch and locally, preserving owner edits. Dungeon public snapshot technical PASS remains disclosure-held. Atlas public closure and fixed apphost reproducibility require scope-specific authorization and verification. No private Actions destination approved; local protected routes remain available.
