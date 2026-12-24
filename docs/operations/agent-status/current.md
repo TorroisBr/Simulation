@@ -538,3 +538,9 @@ Seven Atlas cache roots were byte-identical. Six duplicate NuGet caches are prop
 Worktree status-only audit: 279 dirty, 21 unreadable, 120 dirty detached. Generated paths dominate (23,078 of 33,843 classified entries); source/docs/evidence/other paths remain to preserve. 350 worktrees retained conservatively; evidence presence does not mean entire tree is permanent. Four largest mixed cache/evidence areas total 6.748 GiB and remain preserve-only. No worktree checkpoint commits or deletions made.
 
 Infrastructure exact path inventory is local-only in commit 9844b936a7a7f814166e8e090ce339d5a93877f6; push failed due credential-helper failure. Remote Infrastructure status remains 4fd19aca. No local status checkout touched by Dispatcher.
+
+## SIM-069 cleanup outcome
+
+Removed six previously verified byte-identical Atlas NuGet cache roots after final preflight; retained one verified 2,021-file copy. E: free space increased from 6.33 GiB to 15.66 GiB, approximately 9.33 GiB recovered. Exact deleted paths remain in private Infrastructure record.
+
+No worktrees, evidence, SDKs, packages, ambiguous caches, or protected data were removed. Current process snapshot found no relevant build processes, though CIM and Restart Manager checks were unavailable. Local AGENTS.md now includes storage/worktree retention and cleanup-preflight rules; its existing user edits are preserved. This AGENTS change is local and uncommitted. No product changes or public branch updates.
