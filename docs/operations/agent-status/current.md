@@ -585,3 +585,5 @@ Dungeon package publication remains on hold pending a compliant authenticated ro
 A hosted Dungeon validation run is active under containment. The native package and release publication steps have not started. An immediate cancellation was requested; no prerelease asset has been published.
 
 The hosted Dungeon qualification run [51601221766](https://github.com/TorroisBr/Simulation/actions/runs/51601221766) completed with source preflight, SDK selection, locked restore, Release build, unfiltered Headless 118/118, TRX reconciliation and self-contained package creation all passing. The final GitHub Release request failed with HTTP 403 before asset upload. Readback confirms no tag, release, release asset or Actions artifact exists. No rerun was made.
+
+Owner-authorized containment is complete. Remote readback confirms the dedicated Dungeon CI branch is restored to its previous approved public base. The failed hosted run remains preserved for evidence; no rerun, tag, release asset or Actions artifact exists.
