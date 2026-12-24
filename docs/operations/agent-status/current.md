@@ -580,3 +580,14 @@ The supplied SIM-071 recovery and Dungeon run references were forwarded as owner
 - The SIM-051 Atlas 301-file package and v3 receipt were not located in the accessible Atlas worktrees or evidence roots. Infrastructure and Atlas were asked for the protected custody locator. No substitute package was selected and no publication occurred.
 - The accepted Dungeon run 51612988090 remains the reported successful owner-authenticated publication precedent. Atlas-specific helper applicability and exact package disclosure review remain pending.
 - Dungeon, Release, Atlas and Infrastructure received the capacity and package-locator follow-up. Processing results are pending.
+
+
+## SIM-20261224-075 — dispatch receipts
+
+| Message | Recipient ID | Delivery |
+| --- | --- | --- |
+| M01 | `01a21d6c-dddf-77f2-9385-24097898e90d` | SUBMITTED |
+| M02 | `01a27658-5db3-7e30-b2e4-e505508363b5` | SUBMITTED |
+| M03 | `01a20dad-332b-7851-9f53-fbba5ee3a5a3` | SUBMITTED |
+
+Current model/reasoning settings were preserved. Processing and publication outcomes are pending.
