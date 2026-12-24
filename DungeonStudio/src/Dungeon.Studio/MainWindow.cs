@@ -79,6 +79,8 @@ internal sealed class MainWindow : Window
     internal TextBlock EmptyInspectorState { get; } = new() { Name = "EmptyInspectorState", Text = "Select a room or passage on the map to inspect it.", TextWrapping = TextWrapping.Wrap };
     internal TextBlock RoomConnectionsEmptyText { get; } = new() { Name = "RoomConnectionsEmptyText", Text = "No connected passages.", TextWrapping = TextWrapping.Wrap };
     internal TextBlock MapHintText { get; } = new() { Name = "MapHintText", TextWrapping = TextWrapping.Wrap };
+    private RouteQueryPanel? _routePanel;
+    internal RouteQueryPanel? RoutePanel => _routePanel;
     internal MapCanvas Canvas { get; } = new() { Name = "MapCanvas" };
     internal ComboBox GenerationProfileSelector { get; } = new() { Name = "GenerationProfileSelector", Width = 125 };
     internal ComboBox PassageModeSelector { get; } = new() { Name = "PassageGeometryModeSelector", Width = 220 };
@@ -389,6 +391,9 @@ internal sealed class MainWindow : Window
         var directory = BuildDirectory();
         DockPanel.SetDock(directory, Dock.Left);
         editor.Children.Add(directory);
+        _routePanel = new RouteQueryPanel(ViewModel, Canvas);
+        DockPanel.SetDock(_routePanel, Dock.Top);
+        editor.Children.Add(_routePanel);
         editor.Children.Add(Canvas);
         _editorSurface = editor;
         _editorSurface.IsVisible = ViewModel.HasDocument;
@@ -453,6 +458,32 @@ internal sealed class MainWindow : Window
         else if (e.Key == Key.F) { Canvas.FitToBounds(); e.Handled = true; }
     }
 
+    private async Task ExportMapPngAsync()
+    {
+        var doc = ViewModel.Document;
+        if (doc == null || doc.Floors.Count != 1) { ViewModel.ReportExportStatus("Open a single-floor map first.", true); return; }
+        try
+        {
+            var selected = await StorageProvider.SaveFilePickerAsync(new Avalonia.Platform.Storage.FilePickerSaveOptions
+            {
+                Title = "Export map as PNG",
+                SuggestedFileName = "dungeon-map.png",
+                DefaultExtension = "png",
+                FileTypeChoices = new[] { new Avalonia.Platform.Storage.FilePickerFileType("PNG image") { Patterns = new[] { "*.png" } } }
+            });
+            if (selected == null) { ViewModel.ReportExportStatus("PNG export canceled.", false); return; }
+            if (!selected.Path.IsFile) throw new IOException("Choose a local PNG destination.");
+            if (!ReferenceEquals(doc, ViewModel.Document)) throw new IOException("The document changed during export.");
+            using var image = Canvas.RenderMapPng(doc.Floors[0].Label, doc.DocumentState.ToString(), RenderScaling);
+            PngPublication.WriteNew(selected.Path.LocalPath, stream => image.Save(stream, new Avalonia.Media.Imaging.PngBitmapEncoderOptions()));
+            ViewModel.ReportExportStatus("Map PNG exported.", false);
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or NotSupportedException or UnauthorizedAccessException)
+        {
+            var cleanup = ex.Data["TemporaryCleanupError"] as string;
+            ViewModel.ReportExportStatus("PNG export failed: " + ex.Message + (cleanup == null ? "" : " · " + cleanup), true);
+        }
+    }
     private Menu BuildMenu()
     {
         var menu = new Menu { Name = "MainMenu" };
@@ -463,6 +494,9 @@ internal sealed class MainWindow : Window
         RefreshRecentFilesMenu();
         file.Items.Add(MenuCommand("Save     Ctrl+S", ViewModel.SaveCommand));
         file.Items.Add(MenuCommand("Save As...     Ctrl+Shift+S", ViewModel.SaveAsCommand));
+        var exportPng = new MenuItem { Header = "Export map as PNG..." };
+        exportPng.Click += async (_, _) => await ExportMapPngAsync();
+        file.Items.Add(exportPng);
         file.Items.Add(MenuCommand("Close project", ViewModel.CloseDocumentCommand));
         file.Items.Add(new Separator());
         file.Items.Add(MenuCommand("Generate from seed", ViewModel.GenerateCommand));
@@ -1212,6 +1246,7 @@ internal sealed class MainWindow : Window
         Canvas.Tool = ViewModel.MapTool;
         _roomContentEditor?.RefreshDocument();
         Canvas.SetScene(scene, selectedRoomId, selectedPassageId, fit);
+        _routePanel?.RefreshDocument();
         RefreshDirectory();
         SyncInspectorIdentities();
         SyncPassageModeSelector();

@@ -1377,6 +1377,8 @@ internal sealed class StudioViewModel : INotifyPropertyChanged
     private static bool IsSplineAuthoringCommand(EditorCommand? command) => command is SetSplineCorridorRouteCommand
         or MoveSplineControlPointCommand or InsertSplineAnchorCommand or MoveSplineAnchorCommand or DeleteSplineAnchorCommand;
 
+    internal void ReportExportStatus(string message, bool error) => SetStatus(message, error);
+
     private void SetStatus(string message, bool error = false, IReadOnlyList<Diagnostic>? diagnostics = null)
     {
         var hadDetails = HasTechnicalDetails;

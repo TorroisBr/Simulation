@@ -1,0 +1,241 @@
+name: Dungeon PNG native qualification
+
+on:
+  push:
+    branches:
+      - codex/ci/dungeon-png-minimum-20261224
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  native:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - name: Checkout exact snapshot
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify public parent and minimum source closure
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expectedParent = '4f74107b6ff8575364c030791c0845bd0a40a768'
+          $expectedManifestSha256 = '68dbdd474169d5594a7037a3efa08801695bf442703fc30df8ec8b6e3e469fd2'
+          $commitLine = (git rev-list --parents -n 1 $env:GITHUB_SHA).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read the workflow commit parents' }
+          $commitParts = @($commitLine -split '\s+')
+          if ($commitParts.Count -ne 2 -or $commitParts[1] -cne $expectedParent) { throw 'Unexpected public parent' }
+          $manifestPath = 'ci/dungeon-png-inputs.manifest.json'
+          if ((Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expectedManifestSha256) { throw 'Input manifest digest mismatch' }
+          $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'dungeon-ci-input-closure/v1' -or $manifest.publicParent.commit -cne $expectedParent -or $manifest.files.Count -ne 77 -or $manifest.validation.expectedExecutedAndPassed -ne 118 -or $manifest.validation.unfiltered -ne $true) { throw 'Input manifest contract mismatch' }
+          if ($manifest.sourceAttribution.acceptedDungeonSourceCommit -cne '5dff0a6bad935ce2eb17462254330594a3b388c5' -or $manifest.sourceAttribution.acceptedSourceTree -cne '3e731c6fe47433ffc9a90a02f944e013226c0aba' -or $manifest.sourceAttribution.dungeonStudioTree -cne '033b4eb628845d3740767af4ac57a920a7241fab' -or $manifest.sourceAttribution.sharedDesktopUiTree -cne 'ee8abe21ab9ba67b6c119f1338c9dd5f99ca0936') { throw 'Accepted source attribution mismatch' }
+          $viewportTree = (git rev-parse "$($env:GITHUB_SHA):SharedDesktopUi").Trim()
+          if ($LASTEXITCODE -ne 0 -or $viewportTree -cne $manifest.sourceAttribution.sharedDesktopUiTree) { throw 'Shared viewport source identity mismatch' }
+          $scope = @(
+            'DungeonStudio/Directory.Build.props',
+            'DungeonStudio/Directory.Packages.props',
+            'DungeonStudio/NuGet.Config',
+            'DungeonStudio/global.json',
+            'DungeonStudio/content/core',
+            'DungeonStudio/src/Dungeon.Core',
+            'DungeonStudio/src/Dungeon.ProjectFiles',
+            'DungeonStudio/src/Dungeon.Studio',
+            'DungeonStudio/tests/Dungeon.Studio.Tests',
+            'DungeonStudio/tests/Dungeon.Tests/Golden/0.dungeon.json',
+            'DungeonStudio/tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json',
+            'SharedDesktopUi')
+          $actualPaths = @(git ls-tree -r --name-only $env:GITHUB_SHA -- $scope)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate the selected source closure' }
+          $expectedPaths = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($entry in $manifest.files) {
+            if ($entry.path.Contains('..') -or $entry.path.StartsWith('/') -or -not $expectedPaths.Add([string]$entry.path)) { throw 'Unsafe or duplicate manifest path' }
+          }
+          if ($actualPaths.Count -ne $expectedPaths.Count) { throw 'Selected source closure count mismatch' }
+          foreach ($path in $actualPaths) { if (-not $expectedPaths.Contains([string]$path)) { throw "Unexpected selected source path: $path" } }
+          foreach ($entry in $manifest.files) {
+            $gitBlob = (git rev-parse "$($env:GITHUB_SHA):$($entry.path)").Trim()
+            if ($LASTEXITCODE -ne 0 -or $gitBlob -cne $entry.gitBlob) { throw "Git blob mismatch: $($entry.path)" }
+            $filePath = Join-Path $env:GITHUB_WORKSPACE ($entry.path -replace '/', [IO.Path]::DirectorySeparatorChar)
+            $fileInfo = Get-Item -LiteralPath $filePath -Force
+            if ($fileInfo.Length -ne [long]$entry.length) { throw "Materialized length mismatch: $($entry.path)" }
+            if ((Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Materialized SHA-256 mismatch: $($entry.path)" }
+          }
+          Write-Host "Verified $($manifest.files.Count) selected source inputs; excluded full Dungeon.Tests corpus and unrelated fixtures from the build/test input closure."
+
+      - name: Prepare isolated SDK root
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdkRoot = [IO.Path]::GetFullPath((Join-Path $env:RUNNER_TEMP "dungeon-sdk-10.0.404-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"))
+          if (Test-Path -LiteralPath $sdkRoot) { throw 'SDK root already exists' }
+          New-Item -ItemType Directory -Path $sdkRoot | Out-Null
+          $dotnet = Join-Path $sdkRoot 'dotnet.exe'
+          @("DOTNET_INSTALL_DIR=$sdkRoot", "DOTNET_ROOT=$sdkRoot", "DOTNET_ROOT_X64=$sdkRoot", "DUNGEON_DOTNET=$dotnet") | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Select pinned SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.404'
+          architecture: x64
+          skip-lts-prepass: true
+
+      - name: Locked restore, Release build and full Headless suite
+        shell: pwsh
+        working-directory: DungeonStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((& $env:DUNGEON_DOTNET --version).Trim() -cne '10.0.404') { throw 'SDK mismatch' }
+          $testProject = '.\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj'
+          & $env:DUNGEON_DOTNET restore $testProject --locked-mode --runtime win-x64 --verbosity minimal -m:1 -nr:false -p:Configuration=Release -p:NuGetAudit=true
+          if ($LASTEXITCODE -ne 0) { throw 'Locked test-project restore failed' }
+          & $env:DUNGEON_DOTNET build $testProject --configuration Release --no-restore --verbosity minimal -m:1 -nr:false -p:BuildInParallel=false -p:UseSharedCompilation=false
+          if ($LASTEXITCODE -ne 0) { throw 'Release Headless build failed' }
+          New-Item -ItemType Directory -Path TestResults | Out-Null
+          & $env:DUNGEON_DOTNET test $testProject --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false --logger 'trx;LogFileName=Dungeon.Studio.Tests.trx' --results-directory TestResults
+          if ($LASTEXITCODE -ne 0) { throw 'Unfiltered Headless suite failed' }
+
+      - name: Reconcile original per-case TRX
+        shell: pwsh
+        working-directory: DungeonStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $trxPath = 'TestResults/Dungeon.Studio.Tests.trx'
+          if (-not (Test-Path -LiteralPath $trxPath -PathType Leaf)) { throw 'Original TRX is missing' }
+          [xml]$trx = Get-Content -LiteralPath $trxPath -Raw
+          $counters = @($trx.SelectNodes("//*[local-name()='Counters']"))
+          $rows = @($trx.SelectNodes("//*[local-name()='UnitTestResult']"))
+          if ($counters.Count -ne 1) { throw 'TRX must contain exactly one counter row' }
+          $c = $counters[0]
+          if ([int]$c.total -ne 118 -or [int]$c.executed -ne 118 -or [int]$c.passed -ne 118 -or [int]$c.failed -ne 0 -or [int]$c.notExecuted -ne 0 -or $rows.Count -ne 118 -or @($rows | Where-Object { $_.outcome -cne 'Passed' }).Count -ne 0) { throw 'TRX reconciliation failed; expected 118 executed/passed, 0 failed/skipped' }
+          "TRX: 118/118 passed, 0 failed, 0 skipped" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+      - name: Restore and publish self-contained Windows x64 application
+        shell: pwsh
+        working-directory: DungeonStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $manifest = Get-Content -LiteralPath '..\ci\dungeon-png-inputs.manifest.json' -Raw | ConvertFrom-Json
+          $appProject = '.\src\Dungeon.Studio\Dungeon.Studio.csproj'
+          & $env:DUNGEON_DOTNET restore $appProject --locked-mode --runtime win-x64 --verbosity minimal -m:1 -nr:false -p:Configuration=Release -p:SelfContained=true -p:NuGetAudit=true
+          if ($LASTEXITCODE -ne 0) { throw 'Locked self-contained app restore failed' }
+          $root = Join-Path $env:RUNNER_TEMP 'dungeon-native-package'
+          $package = Join-Path $root 'package'
+          New-Item -ItemType Directory -Path $package | Out-Null
+          $appOutput = Join-Path $package 'win-x64'
+          & $env:DUNGEON_DOTNET publish $appProject --configuration Release --runtime win-x64 --self-contained true --no-restore --output $appOutput -p:BuildInParallel=false -p:UseSharedCompilation=false -m:1 -nr:false
+          if ($LASTEXITCODE -ne 0) { throw 'Self-contained publish failed' }
+          $fixtures = Join-Path $package 'fixtures'
+          New-Item -ItemType Directory -Path $fixtures | Out-Null
+          Copy-Item 'tests\Dungeon.Tests\Golden\0.dungeon.json' (Join-Path $fixtures 'compact-seed-0.dungeon.json')
+          Copy-Item 'tests\fixtures\atlas-c\orthogonal-parallel-wide.dungeon.json' (Join-Path $fixtures 'orthogonal-parallel-wide.dungeon.json')
+          $guide = @'
+          DUNGEON STUDIO — PACOTE DE ACEITAÇÃO PNG
+          Fonte candidata: @@SOURCE@@
+          Execução GitHub Actions: @@RUN@@
+          SDK de build: .NET 10.0.404; pacote win-x64 autocontido.
+
+          INÍCIO
+          Extraia o artifact em uma pasta local com permissão de escrita. Mantenha os dois JSONs em fixtures. Abra o PowerShell nessa pasta.
+          Comando compacto: .\win-x64\DungeonStudio.exe --open .\fixtures\compact-seed-0.dungeon.json
+          Comando paralelo: .\win-x64\DungeonStudio.exe --open .\fixtures\orthogonal-parallel-wide.dungeon.json
+          Os comandos abrem documentos separados. Não salve por cima dos fixtures.
+
+          OBRIGATÓRIO — MAPA COMPACTO
+          1. Execute o comando compacto. O título do documento é “Dungeon Seed 0”, o piso é “Ground” e o mapa mostra seis salas (Entrance, Exit e quatro Chamber) conectadas por cinco passagens.
+          2. No menu File, escolha “Export map as PNG...”. Salve como compact-seed-0.png em uma pasta gravável. O PNG deve mostrar a planta persistente, rótulos de salas, portas, indicação do piso, estado e escala. A exportação não altera nem salva o documento.
+
+          OBRIGATÓRIO — PARALELAS E CONSULTA DE ROTA
+          3. Feche o primeiro documento sem salvar e execute o comando paralelo. A planta contém parallel-west e parallel-east com duas passagens paralelas: parallel-lower e parallel-upper.
+          4. Nos seletores “From” e “To”, escolha “parallel-west · parallel-west” e “parallel-east · parallel-east”. Clique “Find route”. O resultado esperado é “Route · 1 passages”; a rota determinística destaca parallel-lower no mapa.
+          5. Use File > “Export map as PNG...” e salve como parallel-route.png. A imagem deve manter as duas passagens paralelas persistentes e não incluir o destaque temporário da rota.
+          6. Opcionalmente, clique “Clear route”. O destaque temporário desaparece. O documento deve continuar sem alterações pendentes de rota.
+
+          OPCIONAL — CANCELAMENTO E DESTINO EXISTENTE
+          7. Abra “Export map as PNG...” e cancele o seletor. Nenhum arquivo novo deve aparecer; a aplicação informa que a exportação foi cancelada.
+          8. Selecione um arquivo de destino já existente. A exportação deve recusar a substituição. Compare o SHA-256 do arquivo antes/depois com Get-FileHash e confirme que o conteúdo original foi preservado.
+
+          RESULTADO
+          Mandatórios: passos 1–5. Opcionais: passos 6–8.
+          PASS/FAIL: Compacto [ ] PASS [ ] FAIL | Exportação [ ] PASS [ ] FAIL | Rota/parallel-lower [ ] PASS [ ] FAIL | PNG sem destaque temporário [ ] PASS [ ] FAIL | Cancelamento/opcional [ ] PASS [ ] FAIL
+          Observações/erros: ______________________________________________________________
+          Não salve os documentos de teste. Preserve os JSONs originais; remova apenas os PNGs de saída que você criou. O manifest.json lista o SHA-256 dos demais arquivos do pacote; o digest SHA-256 do artifact identifica o arquivo baixado. O TRX original, com os 118 resultados de cada caso, acompanha o artifact separado.
+          Esta entrega qualifica build, testes automatizados e empacotamento. A aceitação nativa manual é um gate separado.
+          '@
+          $guide = $guide.Replace('@@SOURCE@@', $env:GITHUB_SHA).Replace('@@RUN@@', $env:GITHUB_RUN_ID)
+          Set-Content -LiteralPath (Join-Path $package 'LEIA-ME.txt') -Value $guide -Encoding utf8
+          $coreExpected = @($manifest.files | Where-Object { $_.path -in @('DungeonStudio/content/core/core.json','DungeonStudio/content/core/manifest.json') })
+          foreach ($entry in $coreExpected) {
+            $name = Split-Path $entry.path -Leaf
+            if ((Get-FileHash -LiteralPath (Join-Path 'content\core' $name) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256 -or (Get-FileHash -LiteralPath (Join-Path $appOutput (Join-Path 'content\core' $name)) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Content pack hash mismatch: $name" }
+          }
+          $packageItems = @(Get-ChildItem -LiteralPath $package -File -Recurse -Force)
+          if ($packageItems.Count -lt 10 -or @($packageItems | Where-Object { ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 }).Count -ne 0) { throw 'Package file inventory is incomplete or contains a reparse file' }
+          $packageFiles = @($packageItems | Sort-Object FullName | ForEach-Object { @{ path = [IO.Path]::GetRelativePath($package,$_.FullName).Replace('\','/'); length = [long]$_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() } })
+          $trxPath = 'TestResults\Dungeon.Studio.Tests.trx'
+          $trxHash = (Get-FileHash -LiteralPath $trxPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $packageManifest = @{ schema='dungeon-png-native-package/v1'; sourceCommit=$env:GITHUB_SHA; sourceTree=(git rev-parse "$($env:GITHUB_SHA)^{tree}").Trim(); publicParent='4f74107b6ff8575364c030791c0845bd0a40a768'; runId=$env:GITHUB_RUN_ID; sdk='10.0.404'; testProject='Dungeon.Studio.Tests'; expectedAndPassed=118; trxSha256=$trxHash; files=$packageFiles }
+          $packageManifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $package 'manifest.json') -Encoding utf8
+          $download = Join-Path $root 'download'
+          New-Item -ItemType Directory -Path $download | Out-Null
+          $zipPath = Join-Path $download 'DungeonStudio-win-x64.zip'
+          Compress-Archive -Path (Join-Path $package '*') -DestinationPath $zipPath -CompressionLevel Optimal
+          Copy-Item $trxPath (Join-Path $download 'Dungeon.Studio.Tests.trx')
+          "Package entries: $($packageFiles.Count); original TRX SHA-256: $trxHash" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+      - name: Guard every artifact upload against the storage allowance
+        id: artifact_budget
+        if: always()
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $uploadBytes = 0L
+          $zipPath = Join-Path $env:RUNNER_TEMP 'dungeon-native-package/download/DungeonStudio-win-x64.zip'
+          $trxPath = Join-Path $env:GITHUB_WORKSPACE 'DungeonStudio/TestResults/Dungeon.Studio.Tests.trx'
+          foreach ($path in @($zipPath,$trxPath)) { if (Test-Path -LiteralPath $path -PathType Leaf) { $uploadBytes += (Get-Item -LiteralPath $path).Length } }
+          if ($uploadBytes -gt 0) { $uploadBytes += 1MB }
+          $activeArtifactBytes = 0L
+          $page = 1
+          $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          do {
+            $response = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/actions/artifacts?per_page=100&page=$page" -Headers $headers -Method Get
+            foreach ($existing in $response.artifacts) { if (-not $existing.expired -and [DateTimeOffset]::Parse([string]$existing.expires_at) -gt [DateTimeOffset]::UtcNow) { $activeArtifactBytes += [long]$existing.size_in_bytes } }
+            $page++
+          } while ($response.artifacts.Count -eq 100)
+          $conservativeLimit = 450L * 1024 * 1024
+          $allowed = $uploadBytes -gt 0 -and ($activeArtifactBytes + $uploadBytes -le $conservativeLimit)
+          "allowed=$($allowed.ToString().ToLowerInvariant())" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "Artifact storage guard: current=$activeArtifactBytes bytes; projected=$($activeArtifactBytes + $uploadBytes) bytes; limit=$conservativeLimit bytes; allowed=$allowed." | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+          if (-not $allowed) { throw 'Artifact storage guard refused all uploads to preserve at least 50 MiB below the conservative 500 MiB allowance.' }
+
+      - name: Upload original TRX per-case evidence
+        if: always() && steps.artifact_budget.outputs.allowed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dungeon-png-trx-${{ github.run_id }}
+          path: DungeonStudio/TestResults/Dungeon.Studio.Tests.trx
+          if-no-files-found: ignore
+          retention-days: 1
+
+      - name: Upload native Windows package
+        if: success() && steps.artifact_budget.outputs.allowed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dungeon-png-win-x64-${{ github.run_id }}
+          path: ${{ runner.temp }}/dungeon-native-package/download
+          if-no-files-found: error
+          retention-days: 1

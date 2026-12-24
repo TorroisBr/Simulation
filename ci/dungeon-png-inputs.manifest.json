@@ -1,0 +1,487 @@
+{
+  "schema": "dungeon-ci-input-closure/v1",
+  "publicParent": {
+    "commit": "4f74107b6ff8575364c030791c0845bd0a40a768",
+    "tree": "8250b1e50de893bf9ab889b2e01868f28a845203"
+  },
+  "sourceAttribution": {
+    "acceptedDungeonSourceCommit": "5dff0a6bad935ce2eb17462254330594a3b388c5",
+    "acceptedSourceTree": "3e731c6fe47433ffc9a90a02f944e013226c0aba",
+    "dungeonStudioTree": "033b4eb628845d3740767af4ac57a920a7241fab",
+    "sharedDesktopUiTree": "ee8abe21ab9ba67b6c119f1338c9dd5f99ca0936"
+  },
+  "validation": {
+    "sdk": "10.0.404",
+    "testProject": "DungeonStudio/tests/Dungeon.Studio.Tests/Dungeon.Studio.Tests.csproj",
+    "expectedExecutedAndPassed": 118,
+    "unfiltered": true
+  },
+  "packageFixtures": [
+    "DungeonStudio/tests/Dungeon.Tests/Golden/0.dungeon.json",
+    "DungeonStudio/tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json"
+  ],
+  "files": [
+    {
+      "path": "DungeonStudio/content/core/core.json",
+      "gitBlob": "0d72bfb06338e5a694fe54e047e1d313d58fb013",
+      "length": 1187,
+      "sha256": "9898b070d63dd93aad4e019ff3febbf3c3bfa6fbf90b34672df8a83b637acf58"
+    },
+    {
+      "path": "DungeonStudio/content/core/manifest.json",
+      "gitBlob": "82a038ac5185c893263578b7eb54433ff3715041",
+      "length": 274,
+      "sha256": "2e97c550fe0c1f895caa1abf8294fb6882feebfb9032bb6e68d22802ef11d7e9"
+    },
+    {
+      "path": "DungeonStudio/Directory.Build.props",
+      "gitBlob": "43b194b86a7beba75c4c315202234d57c8f0269a",
+      "length": 402,
+      "sha256": "2017bbca8524f043fcd976fbe496e3ad33c84271278dc84b8c923ddb44cc32d9"
+    },
+    {
+      "path": "DungeonStudio/Directory.Packages.props",
+      "gitBlob": "b44d8667e4009e451710b192b688284033b9b85e",
+      "length": 698,
+      "sha256": "583b73bc104bf401f5e03b05c33dab06f1219d49dd53d2ac1fda6bc96546ffca"
+    },
+    {
+      "path": "DungeonStudio/global.json",
+      "gitBlob": "1f4a1376689ff600b99a16acaeba110dcd8daf0b",
+      "length": 105,
+      "sha256": "1611fd8a78391a91ae11893b73f5eb4ab1ba64787a6d492d025a2ca5767de380"
+    },
+    {
+      "path": "DungeonStudio/NuGet.Config",
+      "gitBlob": "4d736c19ec5ff475609182bf1152633c566d1458",
+      "length": 217,
+      "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/AuthoringDocumentValidator.cs",
+      "gitBlob": "138f05deaaf51733323d6a7c9fbc5b15462f07eb",
+      "length": 26269,
+      "sha256": "ea5eb6456c8050fbfd3fa7a9811ecf8051c01381cfe04a33fd08b8762e748247"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/ContentCommands.cs",
+      "gitBlob": "4585a3d52cda3e717e25d976e9e1ac31da12305e",
+      "length": 5507,
+      "sha256": "3f9038f8f36403fb77594f64f227033402100f688fa9fc4d8ac7e7a6a41b8a80"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/ContentNavigation.cs",
+      "gitBlob": "cb24655d530771cd08db753d05cbfd1c0c446bd6",
+      "length": 2970,
+      "sha256": "62803cdf9b7e0e8f0d06cd4349239667db6523bf383a2b432a141c4812ef29b7"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/CorridorRouteGeometry.cs",
+      "gitBlob": "4f692d24a3685d7026eaab0720d6350e8993f2f7",
+      "length": 9881,
+      "sha256": "33541c5e0dfd4ab99aaad3ecd0ab2813b10b3c391650d34c1a7ef7ff30898cd7"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/CryptDungeonGenerator.cs",
+      "gitBlob": "f306c3795bab4e9807e958c6aa7edf16b790221b",
+      "length": 18157,
+      "sha256": "53cf65e14b2322e4ee2274f57ea8507be6462d7acfbe7d12f9d0b1b0997f8bd6"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DeterministicGeneration.cs",
+      "gitBlob": "86672c1a78fb929c0640be0ac1715b804855553f",
+      "length": 18919,
+      "sha256": "f8898f2154880c6370bc454c842521cc482da65f16f3a0d6af1d8fbab2a512b7"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DirectPassageRouter.cs",
+      "gitBlob": "77cff7928f782ecbde38197815bfc51de58ac4fb",
+      "length": 8157,
+      "sha256": "77bb099a28cfcd472ec0e482c4a75efd7d734b7efdb445a14219d1b35c9126ba"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/Dungeon.Core.csproj",
+      "gitBlob": "f21fcdc83dc9a0995ae49fed234e971db16f5a66",
+      "length": 317,
+      "sha256": "933ea3b9d859c5da528eaa481f14ad2bf7bfc55937808bbbcdd07709480dd605"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DungeonGraphTopology.cs",
+      "gitBlob": "800b4a7988c58f5c97a8f1a445698776d27bf93a",
+      "length": 1855,
+      "sha256": "58ef369dc8ee70b76e94650ff67b9663112f0ec55781c8f48b2a63741f0076aa"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DungeonRouteQuery.cs",
+      "gitBlob": "9178433e4ce170cb4ec59a9dbcfa509b9ed0e620",
+      "length": 2555,
+      "sha256": "debd55131f9f972a7fb8cd751821d2a669112d74dcd676e9e4bce1f8f4e58886"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/DungeonValidator.cs",
+      "gitBlob": "9fa0b15bfc124ebab6ee49a9659854a01e30ac74",
+      "length": 31147,
+      "sha256": "7c28cb233db433801b7224cc8e71e2e6686f84e914cc84c12bbfa727b61ffc7b"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/EditorCommandApplier.cs",
+      "gitBlob": "b9e70ca30aa7209b432569295e74c08dd5bf38e6",
+      "length": 70845,
+      "sha256": "27babacd231cdb48de446465930324704cf8d16c86711165e2bdf46d71893b0e"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/EditorSession.cs",
+      "gitBlob": "b5381da9269ea5ae373053dd92c1ca4e06b895e8",
+      "length": 10195,
+      "sha256": "50f5e77e2779e3b63aecabdd97e47bb65469f4f055d158fbf0776d8f2633de8f"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/GeometryCommands.cs",
+      "gitBlob": "1eec71bde40e4002ff3c40192c6140966013f4ca",
+      "length": 9100,
+      "sha256": "07fc9846b263ad9f1f2bb2907296bbb4686448e2f3cec2e7de2a892e6fb1e0e2"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/IsExternalInit.cs",
+      "gitBlob": "ed1a03e3d5a4bbc8ff83f262a05134f118c5cec1",
+      "length": 85,
+      "sha256": "7ce06cb5d8910bb36593a181e89d786090fbc9ab8043013bd90f3316efa4e348"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/MapScene.cs",
+      "gitBlob": "1d2d38c94cf222e114f93eab4fa0a82472a000e3",
+      "length": 22765,
+      "sha256": "d215e763f1aa83c60e289120ee9a6ef6364d630a75c500fe2be0fc9e2ce369a5"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/Model.cs",
+      "gitBlob": "518aea5d00e821138fb070b5cf403a4615a136f6",
+      "length": 15805,
+      "sha256": "f9024ebba85bbaf75937df51572487614ea597ee8c6428497bf5f4a04cba616a"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/NetworkDungeonGenerator.cs",
+      "gitBlob": "180f67ec1baaf758c12d44333173c5313a16a8e0",
+      "length": 23964,
+      "sha256": "165abb4d73fa4ee9626f59f7bade60bdf4f3e64ed8c04d97e1ff41710107bbc5"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/OrthogonalPassageRouter.cs",
+      "gitBlob": "3d613128530aa6544a10ab5a15d109e2f53e3b6a",
+      "length": 30660,
+      "sha256": "e822159498bee5b2b6a688ce11a44188d5416b6728f28f387c563c02d4e4bd9a"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/packages.lock.json",
+      "gitBlob": "261ca670adfe2ece3ace875f6134b21632ad081c",
+      "length": 124,
+      "sha256": "f30114f448dbad40277d38de6cf0862f9d07fe4ce1cf87bc59edae1f5628b3e9"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/PolygonGeometry.cs",
+      "gitBlob": "664e705d4fe230371cf048c3da1b9fad1b99f6dd",
+      "length": 10125,
+      "sha256": "2526d24163b36f74f3586b5120db10092b1c41c64cd1b64053865e120260078d"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/SpatialNetworkDungeonGenerator.cs",
+      "gitBlob": "48bc0292e8e4ba8b9be7da159f7f5669c553c180",
+      "length": 30979,
+      "sha256": "605e971bb853dabb7e76fee2222f7a1011ffb828d7564b3a81090a96997cbe0c"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Core/SplineRouteGeometry.cs",
+      "gitBlob": "8eb03bbbbc07dd9aef7207972623d7c37081dcc2",
+      "length": 66593,
+      "sha256": "7a2caf064806ee68a281f5559f8c61dcab23e22d92698ce67a381ab3177ff5fc"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/AtomicProjectFileStore.cs",
+      "gitBlob": "747a11af26eb349f33266b97d097095d9c833fe5",
+      "length": 6699,
+      "sha256": "cabbb953e1e775b03c447d9dfedfca76115d7eb5ef33f0eb131ac6884d31ada5"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/ContentPackLoader.cs",
+      "gitBlob": "8e2d79adc4f8c6099dfd48ab74a5b0c4e0b2ef75",
+      "length": 10950,
+      "sha256": "be7889f6a96d359f5de326681d3239a598df22fd6d58d477b9077380da9d261b"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/Dungeon.ProjectFiles.csproj",
+      "gitBlob": "458585770244f4edbcaf495d235502af5d82cb15",
+      "length": 398,
+      "sha256": "6507ffefad4540d1c098a897477db13e58104bef8d73c6253caf13519a230969"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/packages.lock.json",
+      "gitBlob": "30fee69cc1124ace15b08e36d91176c6331c3b39",
+      "length": 2675,
+      "sha256": "52b69972ad5c3e6eacfaa16e3f8ba454363cb858f1cb0aa7a61e5aad95912f17"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/ProjectJsonCodec.cs",
+      "gitBlob": "1ceb9e850646cc9b19f400752d4ba0d8f9a3db1a",
+      "length": 31325,
+      "sha256": "9828941cddb037ffd86c80a129915671091a0a91530482b4e2aa3262eda587e2"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/Properties/AssemblyInfo.cs",
+      "gitBlob": "76ecf6a487f97e4e44c3787ab227563e0b7722bb",
+      "length": 88,
+      "sha256": "a065b912d1f1b69e7613e7c63d465c6e1a040dee17fccee838eef2efb46e81c3"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.ProjectFiles/StudioProjectService.cs",
+      "gitBlob": "f8ab855c251cb26a8a7fdf2fc59b80bd40d26687",
+      "length": 9813,
+      "sha256": "6afe58c4b00a404495cba18e688554facfdcfe7b4027558108a595ddaf41b147"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/App.cs",
+      "gitBlob": "e8cd501d39dd8fffd8de6271a7840113341b703e",
+      "length": 597,
+      "sha256": "0afe914cce43804195aceabac9f2b2ae2cf8f79a214b80820740271ad0f49e99"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/app.manifest",
+      "gitBlob": "7a2c9ab13fea5d963df1867b42fdfa9ed4a651c1",
+      "length": 712,
+      "sha256": "4c7c12ad93ca4777c117f8adf4e89c6a9175385703d98852937cca6d92a22537"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/AssemblyInfo.cs",
+      "gitBlob": "c3441e478e2bfa99487a72800782e3596749ef60",
+      "length": 95,
+      "sha256": "0e7d925b89efe95e034a76071c23584e471183e6ad3ee2e8bee75e03f8ae196e"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/AvaloniaProjectFilePicker.cs",
+      "gitBlob": "a57400a394de6cd004ecaf8fae5c45037b631af2",
+      "length": 3359,
+      "sha256": "fd719671d45337938c3e5d032da28aa2f23f0d5c86319d095e09f25311a02c1f"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/Dungeon.Studio.csproj",
+      "gitBlob": "f1c4e57245a7da437edc9be118cd5e337d97db8d",
+      "length": 1052,
+      "sha256": "3abc5c6c2fa2d523a078d4b2e99731869030b422ccd790b078bf16b12e4bf225"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/GeometryDragResolver.cs",
+      "gitBlob": "54524be527e49f86af5a76b432faae351dc081c2",
+      "length": 15482,
+      "sha256": "5db9871c2d23ad7c221a4592572c6b2a09eb4bb5d252c45b47da15c35cf2aad0"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/KeyboardChoiceDialog.cs",
+      "gitBlob": "833fb2f4effe5aefa5c05a321eda2a2ed4baead6",
+      "length": 7599,
+      "sha256": "69eb3089b1969081d91dc71d77557e4753dc609757ada5e0437ca521c5c70d6e"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/MainWindow.cs",
+      "gitBlob": "f9b8484c228c9b211de53085534591197494698e",
+      "length": 86727,
+      "sha256": "b9cbe78aad755721db6b5f3aade328c5dd4682832fb6724fdf48a03e531dae7e"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/MapCanvas.cs",
+      "gitBlob": "bd83521fc3cd696a44e77be1daee0c2ffd4e1d99",
+      "length": 62541,
+      "sha256": "b5bdd69ba0c884cd40e71c956221bcc0325ce31ff1341335af7c063368b4dfc1"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/packages.lock.json",
+      "gitBlob": "1fb236d48283ec7463b299a151e77a7517e9cf45",
+      "length": 9740,
+      "sha256": "df1a24286de87b52c05a552e7fbaf385edc7b93a7ac719121676ae9f3c781770"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/PngPublication.cs",
+      "gitBlob": "7c95d004664e1d365355c3d53cafab22c0a37dc5",
+      "length": 8834,
+      "sha256": "5625fd2c506286b4b1b7beb21c62761fef02a6fc9829c4eff7d321094b193104"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/Program.cs",
+      "gitBlob": "2fdfd5902fc5dde2e1044b3627abcaa21c5008a0",
+      "length": 3856,
+      "sha256": "6adc2db85bb975e0e0205fc38181c5844d287b11b69df951c2dda0d2a63878ac"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/RecentProjects.cs",
+      "gitBlob": "1129b8782c667c59b3b7f65d3d0fa9645db9af78",
+      "length": 6136,
+      "sha256": "8badec5f8d485c48997bc0bc697e7baa9451b1ad3551dc7cff46544f8c2de2f2"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/RoomContentEditor.cs",
+      "gitBlob": "56902ec230249e4a55a8c59b6a5ec50dbe87bfd7",
+      "length": 11048,
+      "sha256": "ce0a9998cfe8a3ea53b4c8f5608cb6f0b86b7f72a3680fed1dddaa92fa32a4d4"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/RouteQueryPanel.cs",
+      "gitBlob": "8cc965b290b42f6231ff74936aa91c398b61d896",
+      "length": 3609,
+      "sha256": "10cd00621c8903356b9f8ba00d271f0c86c1b5323ec0ac713786851f384a50a9"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/StudioViewModel.cs",
+      "gitBlob": "0d810b395c4022a33c0a9aa8b8c0be09c26c5136",
+      "length": 90464,
+      "sha256": "68d3a14988ef1fd4edd149e0a2101e639928b7f05d5ff281a5d2985641a7e7f6"
+    },
+    {
+      "path": "DungeonStudio/src/Dungeon.Studio/UiTheme.cs",
+      "gitBlob": "5f283d8f6a898cf725865f6eabc038281e878f82",
+      "length": 9685,
+      "sha256": "4744b7004c65a2f01a426539adbae3aba80ad8088008f3e1c282d1fcecba329b"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/ContentAuthoringTests.cs",
+      "gitBlob": "f079eb4466a0f86e2fd604878e47f2ba31c768f6",
+      "length": 16696,
+      "sha256": "bafe334e76baa80615965840a5b7b58536c92d5b1111415baddc1546ceb4c11f"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/CryptGenerationHeadlessTests.cs",
+      "gitBlob": "68c75cf559902b9ee0d0745e995722784fb000e1",
+      "length": 1561,
+      "sha256": "4ad7223808bef5bedbac790d7222ee45021ec95e059b42f185c9a09b931961d4"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/Dungeon.Studio.Tests.csproj",
+      "gitBlob": "55e49426e90179691ec52b2ccfa49adac13edcd0",
+      "length": 975,
+      "sha256": "e458b3f3737fe6a3fcf7a423eb0b5ebc528a540a56f4ca945b1a5038c0c1f318"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/DungeonRouteQueryTests.cs",
+      "gitBlob": "f0a3106f8918bed3757b5a8ba937ffc4941aa453",
+      "length": 6143,
+      "sha256": "79dbef0d3de4c5b8172b2c2ffe46b1a682ddfdf252962c372639ae782a6cd9b4"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/EditorGeometryCommandTests.cs",
+      "gitBlob": "81162fb7b067da093ee8aeb15d2c4e6d8c7d3f31",
+      "length": 63564,
+      "sha256": "1ea6e04af20ad75edc76e3794f253fb8720933efc6258f1351877f3f58645d19"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/MainWindowHeadlessTests.cs",
+      "gitBlob": "b329a9d2ccddd0fb6688781800278e75d3b84c4c",
+      "length": 236378,
+      "sha256": "ba27f0b4c5685cd9dec927e8bf0f837e59221b520873ccde78acb4438923bc81"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/MapPngTests.cs",
+      "gitBlob": "ba624947b1e9542a9c20bbb5f764737d3df327ac",
+      "length": 8135,
+      "sha256": "65b3d0f35fa295c38cc6e6be3de2fab055faa7f48d8e597180dd2621e2eeca8f"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/NetworkDungeonGenerationTests.cs",
+      "gitBlob": "c60f9d49f1f81d3433adc1859be0715920b489e6",
+      "length": 23479,
+      "sha256": "a2921d2de4556829f18a8276e6f53da9fb50af218ed415869377dfb8bdfda8ef"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/packages.lock.json",
+      "gitBlob": "efbd78b77660c8a1b2ab7ae0d11fbc1cbc9fe211",
+      "length": 15516,
+      "sha256": "01f21ade978f6a6e6ada331e83000e127110a2c7583b869b6e06b11f30153392"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/PolygonGeometryTests.cs",
+      "gitBlob": "135c5f466512b0fe495b367fc8686accf649570c",
+      "length": 3857,
+      "sha256": "3eeedfbdb1cf1e556bd02322e7b19637cce8c3079d87139eb7dca6052f4b57a4"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/SplineAuthoringContractTests.cs",
+      "gitBlob": "bb4b970c187f5aab58650093222d669f8c76e409",
+      "length": 11954,
+      "sha256": "b7c7fb346d00d5dedd799ac51f0d95d610c0e8388497ac13fe6eb789fd970b17"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/StudioViewModelTests.cs",
+      "gitBlob": "b5a5b1ea918272ed0324f59a438f21064d63f05e",
+      "length": 13120,
+      "sha256": "5879f0fd2e4edb2264427e9d7bf73cb4c6086963cf22e5318df6e1411ac65be2"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/StudioWorkflowIntegrationTests.cs",
+      "gitBlob": "761e11966948db925d0dc37425e4fbc1011a1776",
+      "length": 17464,
+      "sha256": "f7aee57f0c5ad6ebec5102505b115b86ca7daab6070aea042de7f8c75ec10759"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/TestApp.cs",
+      "gitBlob": "e98c6fcaaf6f9b43f5be706df1c53b760a1c113f",
+      "length": 523,
+      "sha256": "141581d72fdf35d883af421aa86f3df51651698bd5e932799b70d61f56df65a6"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Studio.Tests/TestSupport.cs",
+      "gitBlob": "2b9a9199c54630005ef8d67a9eff4ff8d664dd6f",
+      "length": 10108,
+      "sha256": "31ff33310ff0161e0ced77df4cb40d01c5c47e8f4fa2880aaa322e8a80838762"
+    },
+    {
+      "path": "DungeonStudio/tests/Dungeon.Tests/Golden/0.dungeon.json",
+      "gitBlob": "3eeb126af90797b9955ef277d65fbe1f3823df00",
+      "length": 11554,
+      "sha256": "1a2adc726b2b52484785da94e7c6e52537ef3ebfa87438ddbb7cbc7f2413b1f0"
+    },
+    {
+      "path": "DungeonStudio/tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json",
+      "gitBlob": "dff703bbe345ce40d22108c5147dd91369b8c79a",
+      "length": 3569,
+      "sha256": "a36b2ddcdaf3eb39aea39a4b779c825ccdbc6a95b46554b0da7799208778e632"
+    },
+    {
+      "path": "SharedDesktopUi/Directory.Build.props",
+      "gitBlob": "ce1e686c5a5f71c9b17384915ac1940a9bf79dc7",
+      "length": 345,
+      "sha256": "244a68f5f7545aa1d4ff06363ef6e1826ef2249be415d015ed5ead9ed5576848"
+    },
+    {
+      "path": "SharedDesktopUi/Directory.Packages.props",
+      "gitBlob": "6f0fce96058bb9251002ca327d81d7d84cf79c6a",
+      "length": 357,
+      "sha256": "165af03258d5163742ae0cb640ca74ef223cdbbd442794c66c4143a596ea6883"
+    },
+    {
+      "path": "SharedDesktopUi/global.json",
+      "gitBlob": "1f4a1376689ff600b99a16acaeba110dcd8daf0b",
+      "length": 105,
+      "sha256": "1611fd8a78391a91ae11893b73f5eb4ab1ba64787a6d492d025a2ca5767de380"
+    },
+    {
+      "path": "SharedDesktopUi/NuGet.Config",
+      "gitBlob": "4d736c19ec5ff475609182bf1152633c566d1458",
+      "length": 217,
+      "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/packages.lock.json",
+      "gitBlob": "0f43b377473b7cba5cfb89d3387392ddc54237b4",
+      "length": 88,
+      "sha256": "8d84b21d9bedd16f93b526ec5aa5d9b49b034646d5463195d58ba4617420bc1f"
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/Simulation.Ui.Viewport.csproj",
+      "gitBlob": "95a7b5807ebb14d00651611cf7237478910dfbec",
+      "length": 341,
+      "sha256": "d7d41e016a139c319804e782832906d5406d9ed435ec00d5f9cfd097889a69ff"
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/ViewportTransform.cs",
+      "gitBlob": "18351fd23054a8e0df3a8890430647569045e647",
+      "length": 7251,
+      "sha256": "276a835162f9bb48ea0116c476f098647ac13871bd9eada76a0ab4b62d7300e4"
+    }
+  ]
+}

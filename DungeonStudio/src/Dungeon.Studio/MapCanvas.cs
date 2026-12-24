@@ -13,6 +13,13 @@ internal sealed class MapCanvas : Control
     private enum Gesture { None, Pan, CreateRoom, MoveRoom, MoveVertex, ResizeCorner, MoveDoor, MoveCorridorSegment, MoveSplineControl, MoveSplineAnchor, SelectSplineAnchor, SelectRoom, SelectPassage, ConnectRooms }
 
     private MapScene? _scene;
+    private HashSet<string> _routeConnections = new(StringComparer.Ordinal);
+    internal IReadOnlySet<string> RouteConnections => _routeConnections;
+    internal void SetRouteConnections(IEnumerable<string> ids)
+    {
+        _routeConnections = ids.ToHashSet(StringComparer.Ordinal);
+        InvalidateVisual();
+    }
     private string? _selectedRoomId;
     private string? _selectedPassageId;
     private double _scale = 0.04;
@@ -333,28 +340,12 @@ internal sealed class MapCanvas : Control
             return;
         }
 
-        foreach (var fill in scene.Fills)
-            context.DrawGeometry(Brush.Parse(fill.Color), null, PolygonGeometry(fill.Points));
-        if (GridVisible) DrawGrid(context, scene);
-
-        // Authored spline paths are presentation geometry, not physical footprints. Draw them
-        // after room fills so a route remains visible when it crosses a room or has no polygon.
-        foreach (var path in scene.SplineCenterlines)
-            DrawSplineVisualCorridor(context, path);
-
+        DrawSceneBase(context, scene);
         var wallWidth = Math.Clamp(_scale * 45, 1.4, 3.2);
-        foreach (var wall in scene.Walls)
-            context.DrawLine(new Pen(Brush.Parse(wall.Color), wallWidth), ToScreen(wall.A), ToScreen(wall.B));
-
-        foreach (var door in scene.Doors)
-        {
-            var a = ToScreen(door.A);
-            var b = ToScreen(door.B);
-            var midpoint = new Point((a.X + b.X) / 2, (a.Y + b.Y) / 2);
-            var leafEnd = new Point(a.X + (midpoint.X - a.X) * 0.72, a.Y + (midpoint.Y - a.Y) * 0.72);
-            context.DrawLine(new Pen(Brush.Parse(door.Color), Math.Max(1.2, wallWidth * 0.75)), a, leafEnd);
-        }
-
+        foreach (var fill in scene.Fills.Where(item => item.IsCorridor && item.ConnectionId != null && _routeConnections.Contains(item.ConnectionId)))
+            context.DrawGeometry(null, new Pen(Brush.Parse("#008c88"), Math.Max(3, wallWidth + 1.4)), PolygonGeometry(fill.Points));
+        foreach (var path in scene.SplineCenterlines.Where(item => _routeConnections.Contains(item.ConnectionId)))
+            DrawSplineCenterline(context, path, "#008c88", Math.Max(2, wallWidth + 0.8));
         if (_selectedPassageId != null)
         {
             foreach (var fill in scene.Fills.Where(item => item.IsCorridor && item.ConnectionId == _selectedPassageId))
@@ -442,20 +433,7 @@ internal sealed class MapCanvas : Control
         if (_commandPreview != null && _commandPreview.Command is not MoveSplineControlPointCommand
             and not MoveSplineAnchorCommand)
             DrawValidatedGeometryPreview(context, _commandPreview);
-        foreach (var label in scene.Labels)
-        {
-            var point = ToScreen(label.Center);
-            var size = Math.Clamp(_scale * 230, 10, 18);
-            if (label.MaximumWidthCm > 0)
-            {
-                var availableWidth = Math.Max(1, label.MaximumWidthCm * _scale * 0.84);
-                var measured = new FormattedText(label.Text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                    new Typeface(FontFamily.Default), size, Brush.Parse(label.Color));
-                if (measured.Width > availableWidth)
-                    size = Math.Max(6, size * availableWidth / measured.Width);
-            }
-            DrawCenteredText(context, label.Text, size, Brush.Parse(label.Color), point.X, point.Y);
-        }
+        DrawSceneLabels(context, scene);
         var toolHint = ToolHint(Tool);
         DrawText(context, toolHint, 11, Brush.Parse("#756a59"), new Point(14, Bounds.Height - 24));
     }
@@ -917,6 +895,80 @@ internal sealed class MapCanvas : Control
         DrawText(context, preview.Message, 11, Brush.Parse(accent), new Point(14, Bounds.Height - 42));
     }
 
+    internal Avalonia.Media.Imaging.RenderTargetBitmap RenderMapPng(string floorLabel, string state, double dpiScale)
+    {
+        var scene = _scene ?? throw new InvalidOperationException("No map is open.");
+        var width = Bounds.Width;
+        var height = Bounds.Height;
+        var totalHeight = height + 36;
+        if (!double.IsFinite(dpiScale) || dpiScale <= 0 || !double.IsFinite(width) || !double.IsFinite(height)
+            || width <= 0 || height <= 0 || !double.IsFinite(_scale) || _scale <= 0)
+            throw new InvalidOperationException("The map viewport has no valid dimensions.");
+        var pw = Math.Ceiling(width * dpiScale);
+        var ph = Math.Ceiling(totalHeight * dpiScale);
+        if (pw > 8192 || ph > 8192 || pw * ph > 32_000_000 || pw < 1 || ph < 1)
+            throw new InvalidOperationException("The map exceeds the PNG pixel budget.");
+        var bitmap = new Avalonia.Media.Imaging.RenderTargetBitmap(
+            new PixelSize((int)pw, (int)ph), new Vector(96 * dpiScale, 96 * dpiScale));
+        try
+        {
+            using var context = bitmap.CreateDrawingContext();
+            using (context.PushClip(new Rect(0, 0, width, height)))
+            {
+                context.DrawRectangle(Brush.Parse(scene.Background ?? "#eee8d5"), null, new Rect(0, 0, width, height));
+                DrawSceneBase(context, scene);
+                DrawSceneLabels(context, scene);
+            }
+            context.DrawRectangle(Brush.Parse("#fffaf0"), null, new Rect(0, height, width, 36));
+            var scale = (1 / (_scale * dpiScale)).ToString("0.###", CultureInfo.InvariantCulture);
+            DrawText(context, floorLabel + " · " + state + " · " + scale + " cm/px", 12,
+                Brush.Parse("#493b2a"), new Point(10, height + 9));
+            return bitmap;
+        }
+        catch { bitmap.Dispose(); throw; }
+    }
+    private void DrawSceneBase(DrawingContext context, MapScene scene)
+    {
+        foreach (var fill in scene.Fills)
+            context.DrawGeometry(Brush.Parse(fill.Color), null, PolygonGeometry(fill.Points));
+        if (GridVisible) DrawGrid(context, scene);
+
+        // Authored spline paths are presentation geometry, not physical footprints. Draw them
+        // after room fills so a route remains visible when it crosses a room or has no polygon.
+        foreach (var path in scene.SplineCenterlines)
+            DrawSplineVisualCorridor(context, path);
+
+        var wallWidth = Math.Clamp(_scale * 45, 1.4, 3.2);
+        foreach (var wall in scene.Walls)
+            context.DrawLine(new Pen(Brush.Parse(wall.Color), wallWidth), ToScreen(wall.A), ToScreen(wall.B));
+
+        foreach (var door in scene.Doors)
+        {
+            var a = ToScreen(door.A);
+            var b = ToScreen(door.B);
+            var midpoint = new Point((a.X + b.X) / 2, (a.Y + b.Y) / 2);
+            var leafEnd = new Point(a.X + (midpoint.X - a.X) * 0.72, a.Y + (midpoint.Y - a.Y) * 0.72);
+            context.DrawLine(new Pen(Brush.Parse(door.Color), Math.Max(1.2, wallWidth * 0.75)), a, leafEnd);
+        }
+
+    }
+    private void DrawSceneLabels(DrawingContext context, MapScene scene)
+    {
+        foreach (var label in scene.Labels)
+        {
+            var point = ToScreen(label.Center);
+            var size = Math.Clamp(_scale * 230, 10, 18);
+            if (label.MaximumWidthCm > 0)
+            {
+                var availableWidth = Math.Max(1, label.MaximumWidthCm * _scale * 0.84);
+                var measured = new FormattedText(label.Text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                    new Typeface(FontFamily.Default), size, Brush.Parse(label.Color));
+                if (measured.Width > availableWidth)
+                    size = Math.Max(6, size * availableWidth / measured.Width);
+            }
+            DrawCenteredText(context, label.Text, size, Brush.Parse(label.Color), point.X, point.Y);
+        }
+    }
     private void DrawGesturePreview(DrawingContext context)
     {
         if (_gesture is Gesture.MoveSplineControl or Gesture.MoveSplineAnchor)
