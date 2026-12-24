@@ -543,3 +543,5 @@ Architecture review found two blockers in the minimum Dungeon snapshot: a manife
 Infrastructure found two further workflow findings in the minimum Dungeon snapshot: isolate the actions:read token from build/test subprocesses, and guard every artifact upload against account-wide shared storage overage. Current account allowance remains unverified. No push, run or upload occurred; Dungeon is preparing corrections.
 
 Infrastructure found the minimized snapshot's full product-subtree equality check also cannot pass because the selected snapshot intentionally prunes files and adds its manifest. Bind each selected row to the reviewed origin blobs instead. Dungeon was asked to correct this along with token isolation and account-wide storage gating. No push or run.
+
+Architecture closed the source manifest, origin path and token-scope findings, but found the current snapshot ancestry conflicts with its required direct public parent and will fail preflight. Dungeon was asked for a one-parent snapshot. Shared account storage remains unverified; no dispatch.
