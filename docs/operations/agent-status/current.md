@@ -1,5 +1,19 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261224-066 — Atlas native prerelease readiness
+
+**Assignment:** Prepare the independently qualified Atlas/Core Windows package for the approved no-cost prerelease route.
+
+**Reported and previously verified results:** Atlas production candidate d8f17d8b / tree 146070fd and Core Host e00b7146 remain the paired identities in the latest package records. SIM-050 production-factory headless pairing passed population and legacy Start/Advance/Stop. Infrastructure independently verified the protected SIM-051 Windows package, its 301-file inventory, pinned Host, three writable fixtures, Portuguese root guide, and isolated .NET 10.0.15 runtime route. No GUI/manual acceptance occurred.
+
+**Current publication status:** No Atlas prerelease tag, release, or public download asset is recorded. The prior package is protected local delivery. I could not access its package or receipt in this execution context. The connected GitHub tools support repository reads and source/report updates but do not expose a release-asset upload operation; no authenticated local GitHub CLI is available here.
+
+**Exact remaining gates:** The public no-cost prerelease route is allowed by the standing policy at f9cf9e81, but the available records do not identify an Architecture and Infrastructure PASS for a minimum public Atlas source closure and candidate-bound release workflow. They also do not establish an executable trusted upload route with the required narrowly scoped publication permission. The prior package inventory PASS does not clear these public-disclosure and publisher gates.
+
+**Next action:** Prepare or hand off the minimum public snapshot and unique-tag prerelease workflow bound to the exact Atlas source, Core Host pin, fixtures, manifest, and Portuguese guide. Obtain exact-tip Architecture and Infrastructure disclosure/integrity PASS, then use the reviewed trusted publisher and verify the remote release asset. Do not rebuild the already qualified package unless candidate identity or package inputs change. Protected evidence and receipts remain outside public assets.
+
+**Execution boundary:** No SDK command, build, test, product launch, tag, release, upload, paid usage, or interactive control was performed for SIM-066. Existing headless qualification and package verification remain separately scoped; manual owner acceptance remains unrun.
+
 ## SIM-20261223-052 — fixed Host pin guard corrected
 
 - A local tooling successor now extracts the unique executable pin from the exact Atlas candidate source and rejects a different supplied Host hash before packaging. PowerShell parsing, candidate pin extraction, matching/mismatching comparison and diff-check passed.
