@@ -213,3 +213,10 @@ No new SDK, restore, build, test or product execution was performed by Infrastru
 
 - Infrastructure exact-tip source/disclosure/workflow review passed for the corrected candidate. The candidate binds the minimum reviewed Dungeon source and public base; no unrelated source or private ancestry was included.
 - Execution remains **HOLD** because account-wide shared artifact capacity is unverified. No ref update, workflow run or artifact upload occurred. No paid usage or interactive control occurred.
+
+
+## SIM-20261224-056 — Dungeon PNG prerelease review
+
+- Infrastructure/Security and Architecture exact-tip PASS for candidate `8099adbefe9a6d8c11c3a809a6818ad6c23cba4e` / tree `d40b7e4b6f7daafc1abb6220fdc83b1fc96cb9e6`, a workflow-only successor directly on the reviewed source snapshot. The source closure, validation binding and prerelease asset scope passed.
+- The candidate remains local-only. No build, test, CI run, source publication, tag or release occurred in this review. Release execution is the next authorized step after publishing the reviewed ref.
+- The package contains one Windows x64 ZIP. Raw TRX is omitted; its digest and the custody limitation are documented. No Actions artifact or cache action is used. No paid usage occurred.
