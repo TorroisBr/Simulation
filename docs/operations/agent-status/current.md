@@ -548,3 +548,15 @@ The eight duplicate package caches matched a sorted relative-path/length/SHA-256
 Dirty, evidence-bearing, unreadable, unregistered, and other ambiguous worktrees remain. No suspended source or documentation was checkpointed because none of those worktrees was removed. E:\ev was not changed because duplicate evidence custody was not established. E:\t temporary directories were retained; the targeted scan found only about 13 MiB of immediate tmp/temp files with nested contents requiring preservation review.
 
 The retention policy is committed locally as 7f5756df2164dcdf8f8d01ed3f14851bcf13d234. No product-source or checkpoint commit was pushed. Other existing root-checkout AGENTS.md and project changes remain preserved and uncommitted.
+
+
+## SIM-20261224-072 — dispatch receipts
+
+| Message | Recipient ID | Delivery |
+| --- | --- | --- |
+| M01 | `01a21d6c-dddf-77f2-9385-24097898e90d` | SUBMITTED |
+| M02 | `01a20dad-332b-7851-9f53-fbba5ee3a5a3` | SUBMITTED |
+| M03 | `01a212ee-db87-7ce0-a711-e097036b2e9f` | SUBMITTED |
+| M04 | `01a27658-5db3-7e30-b2e4-e505508363b5` | SUBMITTED |
+
+Current model and reasoning configurations were preserved. Recipient execution outcomes are not established by these delivery receipts.
