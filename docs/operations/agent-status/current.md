@@ -521,3 +521,5 @@ Private Dungeon candidate source closure and workflow were independently checked
 Correction to the preceding Dungeon review note: the candidate remains HOLD. The manifest itself lacks a pinned digest and its rows are not independently bound to the declared origin tree. The guide also needs an explicit PASS/FAIL form and exact UI/fixture values and commands. Infrastructure additionally cannot verify the Actions spending cap through connected tools, so no-overage is unverified. No private ref update or dispatch is authorized. Dungeon is preparing a corrected exact tip.
 
 Dungeon submitted a corrected private candidate with manifest digest pin, origin-tree/path closure, checkout binding and completed Portuguese manual form. Exact Architecture/Infrastructure review is pending. No private ref update or run occurred. Billing cap remains unverified, so dispatch is held.
+
+Architecture cannot access the private Dungeon candidate object for independent review. Dungeon was asked to provide an approved protected worktree or artifact handoff. Candidate remains unreviewed and no dispatch occurred; billing remains unverified.
