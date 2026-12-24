@@ -523,3 +523,5 @@ Correction to the preceding Dungeon review note: the candidate remains HOLD. The
 Dungeon submitted a corrected private candidate with manifest digest pin, origin-tree/path closure, checkout binding and completed Portuguese manual form. Exact Architecture/Infrastructure review is pending. No private ref update or run occurred. Billing cap remains unverified, so dispatch is held.
 
 Architecture cannot access the private Dungeon candidate object for independent review. Dungeon was asked to provide an approved protected worktree or artifact handoff. Candidate remains unreviewed and no dispatch occurred; billing remains unverified.
+
+Correction: Dungeon confirms the candidate object is accessible by authenticated API in private Simulation-Builds and delivered its protected URL to Architecture. Exact review is now awaiting Architecture access confirmation, not an absent-object handoff. No ref update or run; billing remains unverified.
