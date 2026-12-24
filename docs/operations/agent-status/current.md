@@ -1,5 +1,10 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261223-052 — hosted native package preparation
+
+- A protected hosted-build plan preserves the qualified Atlas/Core pair, fixed Host pin, locked audited restores, Windows x64 runtime and Portuguese guide requirements.
+- Existing public CI covers an earlier snapshot. The exact production source closure and metadata need disclosure review; hosted apphost reproducibility against the fixed pin remains unverified. No protected local evidence may be uploaded.
+- No hosted workflow, artifact upload or GUI launch occurred. No downloadable artifact link exists yet.
 ## SIM-20261223-051 — independent native package PASS
 
 - Infrastructure reports final Atlas package PASS for the v3 guide/receipt, 301 file identities, fixed Host pin, writable fixtures, custody and isolated 10.0.15 runtime route.
