@@ -471,3 +471,5 @@ Policy f9cf9e81 verified. Release may use reviewed ZIP assets on candidate-bound
 ## SIM-20261224-058
 
 Exact reviewed Dungeon tip 8099adbe remains local-only. Dungeon confirmed no bundle transfer to an authenticated publisher is available. Infrastructure verified GitHub connector can write refs/contents but not authenticated Git push; API-created commit would change identity and need provenance review. Existing noninteractive Git push failed before GitHub authentication because MSYS helper could not start and no HTTPS credential was available. No further GCM retry, ref change, paid usage or desktop login. Release reports no approved authenticated publisher currently. Actionable blocker: publish exact commit from an already authenticated noninteractive Git environment. No ZIP link.
+
+SIM-058 connector API attempt: create-commit against reviewed tree d40b7e4 failed HTTP 422, “Tree SHA does not exist” in public Simulation. Reviewed commit/tree absent remotely. No ref changed. A new API tree requires source blob mapping and object availability; Dungeon asked for reviewed file/blob manifest. No authenticated publish, workflow or tag.
