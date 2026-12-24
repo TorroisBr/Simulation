@@ -565,3 +565,5 @@ Infrastructure found the corrected workflow still expects a direct parent that d
 Dungeon submitted a flattened workflow-only prerelease successor directly on the reviewed source snapshot, fixing the parent preflight. Fresh Architecture and Infrastructure review is pending. No run or release tag has been created.
 
 Architecture found a checkout runtime blocker in the current prerelease workflow: the checkout action rejects a blank token before build. Dungeon was asked to provide a nonempty read-only or unauthenticated public checkout method while preserving the trusted release-token boundary. No run/tag/release occurred.
+
+Dungeon submitted a corrected prerelease workflow using anonymous fetch for public source, avoiding an early write-token exposure and the prior blank-token checkout failure. Fresh Architecture and Infrastructure exact-tip review is pending. No run, push or release occurred.
