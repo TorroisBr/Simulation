@@ -62,6 +62,23 @@ if ($Product -eq 'Atlas' -and
      $HostSourceSha -notmatch '^[0-9a-f]{40}$' -or !$HostRoot -or !(Test-Path -LiteralPath $HostRoot -PathType Container))) {
     throw 'Missing reviewed Host payload or pins'
 }
+$atlasPinBlob = $null
+if ($Product -eq 'Atlas') {
+    $pinPath = 'WorldAtlas/src/WorldAtlas.Desktop/Live/LiveHostProcessSession.cs'
+    $pinFile = Get-SafeFile $SourceRoot $pinPath
+    $atlasPinBlob = (& git -C $SourceRoot rev-parse "HEAD:$pinPath").Trim()
+    if ($LASTEXITCODE -ne 0) { throw 'Atlas pin source is not tracked' }
+    $pinActual = (& git -C $SourceRoot hash-object --no-filters $pinFile).Trim()
+    if ($LASTEXITCODE -ne 0 -or $pinActual -ne $atlasPinBlob) { throw 'Atlas pin source bytes differ from Git' }
+    $pinText = [IO.File]::ReadAllText($pinFile)
+    $pinMatches = [regex]::Matches($pinText, '(?m)^\s*internal const string ExpectedExecutableSha256 = "([0-9a-f]{64})";\s*$')
+    if ($pinText -notmatch 'internal sealed class PinnedLiveHostSessionFactory\s*:' -or $pinMatches.Count -ne 1) {
+        throw 'Atlas fixed Host pin could not be identified'
+    }
+    if ($pinMatches[0].Groups[1].Value -ne $HostExeSha256.ToLowerInvariant()) {
+        throw 'Reviewed Host executable does not match the exact Atlas candidate pin'
+    }
+}
 switch ($Product) {
     City {
         $directory = 'CityStudio'
@@ -203,6 +220,7 @@ $manifest = @{
     sdk='10.0.404'; runtime='10.0.15'; rid='win-x64'; selfContained=$true
     executable="win-x64/$exe"; executableSha256=(Get-FileDigest $exePath)
     hostManifestSha256=$HostManifestSha256; hostExeSha256=$HostExeSha256; hostSourceSha=$HostSourceSha
+    atlasPinSourceBlob=$atlasPinBlob
     runId=$env:GITHUB_RUN_ID; files=$files
 }
 $manifestPath = Join-Path $PackageRoot 'native-manifest.json'

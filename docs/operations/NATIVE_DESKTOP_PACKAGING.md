@@ -68,7 +68,10 @@ runtime there. For portable mode include the approved .NET 10.0.15 installation
 under `runtime/`, with `dotnet.exe`, `host/fxr/10.0.15/` and
 `shared/Microsoft.NETCore.App/10.0.15/`.
 The consumer verifies the manifest and executable pins and every file before
-copying to `win-x64/LabHost`. Portable mode adds a root `Abrir.ps1` that sets
+copying to `win-x64/LabHost`. It also checks the supplied executable pin against
+the exact Atlas candidate's tracked `PinnedLiveHostSessionFactory` constant.
+The source blob identity is recorded in the package manifest. Portable mode
+adds a root `Abrir.ps1` that sets
 the runtime location only for the launched process. Existing framework-dependent
 Host receipts need a reviewed producer adapter and portable runtime inventory,
 or a self-contained producer package. Do not silently reinterpret an existing
