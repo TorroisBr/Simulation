@@ -467,3 +467,7 @@ Policy f9cf9e81 verified. Release may use reviewed ZIP assets on candidate-bound
 - Atlas reports no new artifact; public source closure/review incomplete.
 - City replacement feature remains unimplemented pending safe confirmed replacement design.
 - No paid use or interactive sign-in. Publication requires an authenticated route compatible with the exact reviewed Dungeon tip. If owner-mediated GitHub sign-in is needed, request session-specific permission before interaction.
+
+## SIM-20261224-058
+
+Exact reviewed Dungeon tip 8099adbe remains local-only. Dungeon confirmed no bundle transfer to an authenticated publisher is available. Infrastructure verified GitHub connector can write refs/contents but not authenticated Git push; API-created commit would change identity and need provenance review. Existing noninteractive Git push failed before GitHub authentication because MSYS helper could not start and no HTTPS credential was available. No further GCM retry, ref change, paid usage or desktop login. Release reports no approved authenticated publisher currently. Actionable blocker: publish exact commit from an already authenticated noninteractive Git environment. No ZIP link.
