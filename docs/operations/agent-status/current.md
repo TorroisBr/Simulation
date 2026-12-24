@@ -541,3 +541,5 @@ Dungeon prepared a smaller public-parent snapshot using the 118-case Studio test
 Architecture review found two blockers in the minimum Dungeon snapshot: a manifest inside the DungeonStudio subtree changes the expected source-tree hash, and the storage guard does not cover failure-path TRX upload. Dungeon was asked to correct both. No push or workflow run occurred.
 
 Infrastructure found two further workflow findings in the minimum Dungeon snapshot: isolate the actions:read token from build/test subprocesses, and guard every artifact upload against account-wide shared storage overage. Current account allowance remains unverified. No push, run or upload occurred; Dungeon is preparing corrections.
+
+Infrastructure found the minimized snapshot's full product-subtree equality check also cannot pass because the selected snapshot intentionally prunes files and adds its manifest. Bind each selected row to the reviewed origin blobs instead. Dungeon was asked to correct this along with token isolation and account-wide storage gating. No push or run.
