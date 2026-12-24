@@ -76,6 +76,16 @@ Every native acceptance package must include a Brazilian Portuguese `LEIA-ME.txt
 
 Verify executable and fixture existence, identities and write access before delivering the guide. Preserve original fixtures and evidence. Use the approved protected local route when public disclosure is not authorized. Documentation-only guide updates can reuse accepted executable evidence without repeating builds or tests. Native owner acceptance remains separate from automated validation.
 
+## Public CI and disclosure boundary
+
+Use `TorroisBr/Simulation` for standard GitHub-hosted CI and native acceptance delivery. Keep `TorroisBr/Simulation-Builds` private. Do not change either repository's visibility, add payment methods, enable paid usage, or run builds against an exhausted private Actions allowance.
+
+The owner authorizes publication of the minimum reviewed product source, non-sensitive test fixtures, dependency/build inputs, workflows and native packages required for the approved functional scope. Use dedicated CI snapshot branches with a reviewed source closure, exact origin and workflow binding, pinned SDK, locked audited restore, Release tests, and self-contained Windows x64 publish where applicable. Review the complete reachable history and content being exposed, including manifests, guides, filenames, logs and artifacts. Infrastructure/Security must verify the disclosure scope and Architecture must verify technical integrity as applicable. Within this standing authorization, reviewed safe publication does not require repeated owner approval.
+
+Never publish credentials, tokens, secrets, personal information, private local paths, protected evidence, private source or unrelated history outside the approved minimum source closure, restricted third-party material, or unreviewed inputs. Use sanitized fixtures, relative portable paths and sanitized reports in public packages. Keep protected evidence in its approved private custody. If the required closure cannot be safely disclosed, identify the specific blocker and use an authorized protected build/delivery route; obtain scope-specific owner authorization for any proposed expansion. Never bypass safeguards by changing visibility or uploading protected material. Preserve exact source attribution and accepted evidence.
+
+Include the Portuguese `LEIA-ME.txt`, fixtures and manifest in the downloadable package before artifact upload, and provide a direct verified artifact link. Prefer compact representative manual fixtures (conventional rooms, short corridors and legible labels) and retain complex fixtures for targeted edge-case tests. Do not rebuild unchanged qualified artifacts unnecessarily.
+
 ## Registered conversation routing
 
 Use registered active conversation IDs for all assignments and direct agent communications; never fall back to names or send to superseded IDs. Architecture General V2, Orchestrate Simulation V2 and _Garbage replace their legacy counterparts. If a registered recipient is unavailable, record the actionable handoff for Dispatcher rather than sending to a legacy conversation.
