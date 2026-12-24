@@ -541,6 +541,10 @@ Infrastructure exact path inventory is local-only in commit 9844b936a7a7f814166e
 
 ## SIM-069 cleanup outcome
 
-Removed six previously verified byte-identical Atlas NuGet cache roots after final preflight; retained one verified 2,021-file copy. E: free space increased from 6.33 GiB to 15.66 GiB, approximately 9.33 GiB recovered. Exact deleted paths remain in private Infrastructure record.
+Verified cleanup recovered approximately 12.18 GiB total: the six byte-identical Atlas caches (~9.33 GiB), one regenerable NuGet HTTP cache, one 1.70 GB public NuGet package cache, eight exact duplicate 95,974,885-byte NuGet package caches, and four completed clean CI worktrees (~49.8 MB). Current E: free space is 18.505 GiB.
 
-No worktrees, evidence, SDKs, packages, ambiguous caches, or protected data were removed. Current process snapshot found no relevant build processes, though CIM and Restart Manager checks were unavailable. Local AGENTS.md now includes storage/worktree retention and cleanup-preflight rules; its existing user edits are preserved. This AGENTS change is local and uncommitted. No product changes or public branch updates.
+The eight duplicate package caches matched a sorted relative-path/length/SHA-256 manifest (441 files per copy); one verified copy remains. The Dungeon cache used only nuget.org sources and was removed as regenerable. The four worktrees had no tracked, untracked, ignored, or standard evidence files; their commits remain reachable from preserved local branches. Registered worktrees: 433.
+
+Dirty, evidence-bearing, unreadable, unregistered, and other ambiguous worktrees remain. No suspended source or documentation was checkpointed because none of those worktrees was removed. E:\ev was not changed because duplicate evidence custody was not established. E:\t temporary directories were retained; the targeted scan found only about 13 MiB of immediate tmp/temp files with nested contents requiring preservation review.
+
+The retention policy is committed locally as 7f5756df2164dcdf8f8d01ed3f14851bcf13d234. No product-source or checkpoint commit was pushed. Other existing root-checkout AGENTS.md and project changes remain preserved and uncommitted.
