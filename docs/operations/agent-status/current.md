@@ -1,5 +1,11 @@
 # Simulation Release Orchestrator — current status
 
+## SIM-20261224-075 — publication failure reconciliation
+
+The SIM-074 Atlas ZIP remains unchanged: 233,137,547 bytes, SHA-256 `79af18b836bd28d59cc1d1e65c0f87362202cb78375b6cd623ec9e6a1f46befe`. The preserved owner-wrapper record shows the child started and was reaped, native exit 1, no timeout, stdout 0 bytes, and stderr 399 bytes. The publisher suppresses GitHub CLI output; the retained record does not identify the failing stage or establish successful identity/scope checks. Read-only public checks found neither the intended tag nor release. No retry occurred.
+
+Infrastructure has been asked to prepare stage-specific sanitized diagnostics and a reusable owner-session PowerShell/GitHub CLI handoff. Dungeon has been asked for its exact reviewed publication candidate/package/tag inputs. Until that handoff is reviewed, neither package publication nor follow-on hosted qualification is reported as complete. No paid usage or Atlas rebuild occurred.
+
 ## SIM-20261224-074 — Atlas prerelease attempt
 
 The retained SIM-051 package was reused; no build or test was repeated. The reviewed prepared ZIP was 233,137,547 bytes with SHA-256 `79af18b836bd28d59cc1d1e65c0f87362202cb78375b6cd623ec9e6a1f46befe`. The owner-authorized, exact-reviewed v6 wrapper ran once. It started and reaped the publisher child; native exit was 1. The publisher suppressed GitHub CLI output by design, so the exact failing substep and successful authenticated identity/scope checks are not established. Read-only public GitHub checks after the attempt found neither the planned prerelease tag nor release. No downloadable asset URL or server asset digest/readback exists. No retry was made.
