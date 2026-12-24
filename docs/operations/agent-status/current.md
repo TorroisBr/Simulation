@@ -1,3 +1,3 @@
 # Dungeon Studio Orchestrator — current status
 
-The corrected candidate remains on hold pending candidate-bound artifact verification and Release authorization. Existing accepted evidence is preserved. No launch occurred.
+Private Dungeon PNG package preparation is on hold while its Portuguese acceptance guide receives a narrow correction and exact-tip verification. Previously accepted product and validation evidence remains preserved. No CI workflow or application was launched.
