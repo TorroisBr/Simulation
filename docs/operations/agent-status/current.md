@@ -589,3 +589,5 @@ The hosted Dungeon qualification run [51601221766](https://github.com/TorroisBr/
 Owner-authorized containment is complete. Remote readback confirms the dedicated Dungeon CI branch is restored to its previous approved public base. The failed hosted run remains preserved for evidence; no rerun, tag, release asset or Actions artifact exists.
 
 The requested authenticated GitHub CLI route is not ready in this session. A noninteractive status check failed, and no sign-in was initiated. The branch remains at the approved base; publication stays held until an approved authenticated route is available.
+
+Infrastructure confirms the reviewed release workflow already uses the narrowest supported YAML permission pattern: `contents:write` at job scope with the token environment only in the trusted final release step. GitHub does not support step-scoped `permissions`; the observed 403 is an effective repository/installation token-permission gate. A workflow-only permission edit cannot clear it. No repository settings or secrets were changed; a repository admin must verify an allowed token route before another release attempt.
