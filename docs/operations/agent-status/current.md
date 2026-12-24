@@ -155,10 +155,10 @@ City, Architecture and Release retain the accepted source and CI results. Atlas 
 
 ## SIM-20261223-052 — reusable native packaging
 
-- Prepared a local-only tooling candidate for City, Dungeon and Atlas with a reusable Windows Actions workflow, locked audited restore, self-contained publish, executable and file inventory checks, and a Portuguese root guide.
+- Prepared a reusable tooling candidate for City, Dungeon and Atlas with a reusable Windows Actions workflow, locked audited restore, self-contained publish, executable and file inventory checks, and a Portuguese root guide.
 - Non-interactive local packaging passed for City and Dungeon. Atlas UI publish passed, while final packaging requires a separately reviewed Host artifact and receipt. The portable runtime option uses a process-scoped launcher. No hosted run or application launch occurred.
 - The repository is public. The Dungeon PNG snapshot has technical source and workflow PASS, with disclosure held for specific owner authorization. No approved private Actions destination was identified. The existing alternate repository is also public.
-- Tooling publication remains pending independent review. Existing accepted qualification evidence remains applicable only to its original candidates. No new hosted artifact exists for this tooling candidate.
+- Independent Architecture and Release review PASS closed the Atlas fixed Host-pin finding. The tooling-only successor 22545b39 is published on the dedicated tooling branch and remote readback matches. No product source was published and no hosted run was started. Existing qualification evidence remains applicable only to its original candidates.
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
