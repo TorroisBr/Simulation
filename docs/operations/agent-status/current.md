@@ -172,6 +172,12 @@ City, Architecture and Release retain the accepted source and CI results. Atlas 
 - No-paid-overage controls remain unverified: connected GitHub tools do not expose the account's Actions allowance or spending cap. No billing or repository settings changed and no hosted job was started. Local package inventory verification passed, but the existing local handoff directory has broad inherited write access and is not owner-only.
 - Next action: close the manifest/source binding and guide findings, obtain exact-tip independent review, and verify the no-overage budget through the account billing view before any hosted dispatch. Preserve the local package and existing evidence.
 
+## SIM-20261223-054 — D3 private candidate review update
+
+- Infrastructure/Security exact-tip PASS for the private one-commit successor. Its manifest digest matches the pinned value; an independent read-only origin check confirms all 111 declared paths and blobs match source 5dff0a6b/tree 3e731c6f and the full DungeonStudio/SharedDesktopUi closure. Checkout byte handling, exact source and tooling binding, locked audited build, 118/118 TRX gate, and three-day private artifact retention passed static review.
+- The Portuguese guide now includes the concrete compact and parallel fixture paths, exact File/route UI labels and values, expected route/passages, mandatory and optional steps, reset procedure, and explicit PASS/FAIL fields. The guide/source values were checked against the exact source files.
+- The candidate remains an unreferenced private Git object; the dedicated branch still points to its base. No hosted job, product build/test, or app launch occurred. Architecture and Release exact-tip dispositions are pending. The Actions no-overage budget is still unverified, so hosted execution remains blocked pending account billing confirmation and Release authorization.
+
 ## Handoffs
 
 - SIM-20261216-032-M03 · Infrastructure → Core, Atlas, Release · SDK route identified and delivered. Release and owners to confirm executor and operation authorization for each candidate.
