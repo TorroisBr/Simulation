@@ -505,3 +505,7 @@ Infrastructure confirmed the GitHub connector exposes only the public Simulation
 ### 054 private native build destination
 
 GitHub now verifies the owner-designated Simulation-Builds repository as private. Initialized root AGENTS.md with exact-source/workflow binding, package inventory, Portuguese LEIA-ME, protected evidence and direct owner delivery rules. Dungeon, Atlas and Infrastructure were notified through registered private channels. No source history or protected evidence has been copied; no visibility, billing or ACL setting changed. Private run/artifact links will be recorded after actual handoff and verification.
+
+### 054 Dungeon private package handoff
+
+Dungeon reports the verified PNG package was copied into the private build destination without product source or repository history. Infrastructure is checking destination hashes, access and the approved owner handoff/link route. No public artifact or path is reported. Native owner acceptance remains pending.
