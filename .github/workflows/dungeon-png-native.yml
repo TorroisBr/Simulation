@@ -3,14 +3,15 @@ name: Dungeon PNG native qualification
 on:
   push:
     branches:
-      - codex/ci/dungeon-png-minimum-20261224
+      - codex/ci/dungeon-png-release-20261224
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   native:
+    permissions:
+      contents: write
     runs-on: windows-2022
     timeout-minutes: 60
     env:
@@ -20,27 +21,44 @@ jobs:
       GIT_CONFIG_KEY_0: core.autocrlf
       GIT_CONFIG_VALUE_0: 'false'
     steps:
-      - name: Checkout exact snapshot
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 2
-          persist-credentials: false
+      - name: Fetch public snapshot without credentials
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $workspace = [IO.Path]::GetFullPath($env:GITHUB_WORKSPACE)
+          if (Test-Path -LiteralPath (Join-Path $workspace '.git')) { throw 'The runner workspace is not empty' }
+          git init --quiet $workspace
+          if ($LASTEXITCODE -ne 0) { throw 'Could not initialize the isolated checkout' }
+          git -C $workspace config core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Could not bind exact checkout line-ending behavior' }
+          git -C $workspace remote add origin "https://github.com/$env:GITHUB_REPOSITORY.git"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not configure the public repository origin' }
+          git -C $workspace -c credential.helper= fetch --no-tags --depth 3 origin $env:GITHUB_REF
+          if ($LASTEXITCODE -ne 0) { throw 'Anonymous public source fetch failed' }
+          git -C $workspace checkout --quiet --detach $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Could not materialize the exact workflow commit' }
+          $head = (git -C $workspace rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) { throw 'Anonymous checkout did not match the workflow commit' }
 
       - name: Verify public parent and minimum source closure
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $expectedParent = '4f74107b6ff8575364c030791c0845bd0a40a768'
+          $expectedSourceSnapshot = 'ad9b170e91ecea5d4d376536aeaad1911875f40c'
+          $expectedPublicParent = '4f74107b6ff8575364c030791c0845bd0a40a768'
           $expectedManifestSha256 = '68dbdd474169d5594a7037a3efa08801695bf442703fc30df8ec8b6e3e469fd2'
           $commitLine = (git rev-list --parents -n 1 $env:GITHUB_SHA).Trim()
           if ($LASTEXITCODE -ne 0) { throw 'Could not read the workflow commit parents' }
           $commitParts = @($commitLine -split '\s+')
-          if ($commitParts.Count -ne 2 -or $commitParts[1] -cne $expectedParent) { throw 'Unexpected public parent' }
+          if ($commitParts.Count -ne 2 -or $commitParts[1] -cne $expectedSourceSnapshot) { throw 'Workflow successor must have the reviewed product snapshot as its sole parent' }
+          $sourceLine = (git rev-list --parents -n 1 $expectedSourceSnapshot).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read the reviewed source snapshot parent' }
+          $sourceParts = @($sourceLine -split '\s+')
+          if ($sourceParts.Count -ne 2 -or $sourceParts[0] -cne $expectedSourceSnapshot -or $sourceParts[1] -cne $expectedPublicParent) { throw 'Reviewed product snapshot must be a single commit directly on the public base' }
           $manifestPath = 'ci/dungeon-png-inputs.manifest.json'
           if ((Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expectedManifestSha256) { throw 'Input manifest digest mismatch' }
           $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
-          if ($manifest.schema -cne 'dungeon-ci-input-closure/v1' -or $manifest.publicParent.commit -cne $expectedParent -or $manifest.files.Count -ne 77 -or $manifest.validation.expectedExecutedAndPassed -ne 118 -or $manifest.validation.unfiltered -ne $true) { throw 'Input manifest contract mismatch' }
+          if ($manifest.schema -cne 'dungeon-ci-input-closure/v1' -or $manifest.publicParent.commit -cne $expectedPublicParent -or $manifest.files.Count -ne 77 -or $manifest.validation.expectedExecutedAndPassed -ne 118 -or $manifest.validation.unfiltered -ne $true) { throw 'Input manifest contract mismatch' }
           if ($manifest.sourceAttribution.acceptedDungeonSourceCommit -cne '5dff0a6bad935ce2eb17462254330594a3b388c5' -or $manifest.sourceAttribution.acceptedSourceTree -cne '3e731c6fe47433ffc9a90a02f944e013226c0aba' -or $manifest.sourceAttribution.dungeonStudioTree -cne '033b4eb628845d3740767af4ac57a920a7241fab' -or $manifest.sourceAttribution.sharedDesktopUiTree -cne 'ee8abe21ab9ba67b6c119f1338c9dd5f99ca0936') { throw 'Accepted source attribution mismatch' }
           $viewportTree = (git rev-parse "$($env:GITHUB_SHA):SharedDesktopUi").Trim()
           if ($LASTEXITCODE -ne 0 -or $viewportTree -cne $manifest.sourceAttribution.sharedDesktopUiTree) { throw 'Shared viewport source identity mismatch' }
@@ -144,6 +162,7 @@ jobs:
           $guide = @'
           DUNGEON STUDIO — PACOTE DE ACEITAÇÃO PNG
           Fonte candidata: @@SOURCE@@
+          Workflow de qualificação: @@WORKFLOW@@
           Execução GitHub Actions: @@RUN@@
           SDK de build: .NET 10.0.404; pacote win-x64 autocontido.
 
@@ -171,10 +190,10 @@ jobs:
           Mandatórios: passos 1–5. Opcionais: passos 6–8.
           PASS/FAIL: Compacto [ ] PASS [ ] FAIL | Exportação [ ] PASS [ ] FAIL | Rota/parallel-lower [ ] PASS [ ] FAIL | PNG sem destaque temporário [ ] PASS [ ] FAIL | Cancelamento/opcional [ ] PASS [ ] FAIL
           Observações/erros: ______________________________________________________________
-          Não salve os documentos de teste. Preserve os JSONs originais; remova apenas os PNGs de saída que você criou. O manifest.json lista o SHA-256 dos demais arquivos do pacote; o digest SHA-256 do artifact identifica o arquivo baixado. O TRX original, com os 118 resultados de cada caso, acompanha o artifact separado.
+          Não salve os documentos de teste. Preserve os JSONs originais; remova apenas os PNGs de saída que você criou. O manifest.json lista o SHA-256 dos demais arquivos do ZIP; o digest do asset do GitHub Release identifica o arquivo baixado. O TRX original é reconciliado no workflow e seu digest fica no manifest.json; o arquivo bruto não acompanha o pacote por não haver rota de custódia não-Actions aprovada.
           Esta entrega qualifica build, testes automatizados e empacotamento. A aceitação nativa manual é um gate separado.
           '@
-          $guide = $guide.Replace('@@SOURCE@@', $env:GITHUB_SHA).Replace('@@RUN@@', $env:GITHUB_RUN_ID)
+          $guide = $guide.Replace('@@SOURCE@@', 'ad9b170e91ecea5d4d376536aeaad1911875f40c').Replace('@@WORKFLOW@@', $env:GITHUB_SHA).Replace('@@RUN@@', $env:GITHUB_RUN_ID)
           Set-Content -LiteralPath (Join-Path $package 'LEIA-ME.txt') -Value $guide -Encoding utf8
           $coreExpected = @($manifest.files | Where-Object { $_.path -in @('DungeonStudio/content/core/core.json','DungeonStudio/content/core/manifest.json') })
           foreach ($entry in $coreExpected) {
@@ -186,7 +205,9 @@ jobs:
           $packageFiles = @($packageItems | Sort-Object FullName | ForEach-Object { @{ path = [IO.Path]::GetRelativePath($package,$_.FullName).Replace('\','/'); length = [long]$_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() } })
           $trxPath = 'TestResults\Dungeon.Studio.Tests.trx'
           $trxHash = (Get-FileHash -LiteralPath $trxPath -Algorithm SHA256).Hash.ToLowerInvariant()
-          $packageManifest = @{ schema='dungeon-png-native-package/v1'; sourceCommit=$env:GITHUB_SHA; sourceTree=(git rev-parse "$($env:GITHUB_SHA)^{tree}").Trim(); publicParent='4f74107b6ff8575364c030791c0845bd0a40a768'; runId=$env:GITHUB_RUN_ID; sdk='10.0.404'; testProject='Dungeon.Studio.Tests'; expectedAndPassed=118; trxSha256=$trxHash; files=$packageFiles }
+          $workflowBlob = (git rev-parse "$($env:GITHUB_SHA):.github/workflows/dungeon-png-native.yml").Trim()
+          $inputManifestSha256 = (Get-FileHash -LiteralPath '..\ci\dungeon-png-inputs.manifest.json' -Algorithm SHA256).Hash.ToLowerInvariant()
+          $packageManifest = @{ schema='dungeon-png-native-package/v1'; sourceCommit='ad9b170e91ecea5d4d376536aeaad1911875f40c'; sourceTree=(git rev-parse 'ad9b170e91ecea5d4d376536aeaad1911875f40c^{tree}').Trim(); workflowCommit=$env:GITHUB_SHA; workflowTree=(git rev-parse "$($env:GITHUB_SHA)^{tree}").Trim(); publicParent='4f74107b6ff8575364c030791c0845bd0a40a768'; prereleaseTag='dungeon-png-ad9b170e91ec-prerelease'; workflowPath='.github/workflows/dungeon-png-native.yml'; workflowGitBlob=$workflowBlob; inputManifestSha256=$inputManifestSha256; runId=$env:GITHUB_RUN_ID; sdk='10.0.404'; testProject='Dungeon.Studio.Tests'; expectedAndPassed=118; trxSha256=$trxHash; rawTrxIncluded=$false; files=$packageFiles }
           $packageManifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $package 'manifest.json') -Encoding utf8
           $download = Join-Path $root 'download'
           New-Item -ItemType Directory -Path $download | Out-Null
@@ -195,47 +216,54 @@ jobs:
           Copy-Item $trxPath (Join-Path $download 'Dungeon.Studio.Tests.trx')
           "Package entries: $($packageFiles.Count); original TRX SHA-256: $trxHash" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
 
-      - name: Guard every artifact upload against the storage allowance
-        id: artifact_budget
-        if: always()
+      - name: Publish verified prerelease ZIP
         shell: pwsh
+        if: success()
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $uploadBytes = 0L
           $zipPath = Join-Path $env:RUNNER_TEMP 'dungeon-native-package/download/DungeonStudio-win-x64.zip'
           $trxPath = Join-Path $env:GITHUB_WORKSPACE 'DungeonStudio/TestResults/Dungeon.Studio.Tests.trx'
-          foreach ($path in @($zipPath,$trxPath)) { if (Test-Path -LiteralPath $path -PathType Leaf) { $uploadBytes += (Get-Item -LiteralPath $path).Length } }
-          if ($uploadBytes -gt 0) { $uploadBytes += 1MB }
-          $activeArtifactBytes = 0L
-          $page = 1
           $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
-          do {
-            $response = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/actions/artifacts?per_page=100&page=$page" -Headers $headers -Method Get
-            foreach ($existing in $response.artifacts) { if (-not $existing.expired -and [DateTimeOffset]::Parse([string]$existing.expires_at) -gt [DateTimeOffset]::UtcNow) { $activeArtifactBytes += [long]$existing.size_in_bytes } }
-            $page++
-          } while ($response.artifacts.Count -eq 100)
-          $conservativeLimit = 450L * 1024 * 1024
-          $allowed = $uploadBytes -gt 0 -and ($activeArtifactBytes + $uploadBytes -le $conservativeLimit)
-          "allowed=$($allowed.ToString().ToLowerInvariant())" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
-          "Artifact storage guard: current=$activeArtifactBytes bytes; projected=$($activeArtifactBytes + $uploadBytes) bytes; limit=$conservativeLimit bytes; allowed=$allowed." | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
-          if (-not $allowed) { throw 'Artifact storage guard refused all uploads to preserve at least 50 MiB below the conservative 500 MiB allowance.' }
-
-      - name: Upload original TRX per-case evidence
-        if: always() && steps.artifact_budget.outputs.allowed == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: dungeon-png-trx-${{ github.run_id }}
-          path: DungeonStudio/TestResults/Dungeon.Studio.Tests.trx
-          if-no-files-found: ignore
-          retention-days: 1
-
-      - name: Upload native Windows package
-        if: success() && steps.artifact_budget.outputs.allowed == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: dungeon-png-win-x64-${{ github.run_id }}
-          path: ${{ runner.temp }}/dungeon-native-package/download
-          if-no-files-found: error
-          retention-days: 1
+          $shortSha = $env:GITHUB_SHA.Substring(0,12)
+          $sourceCommit = 'ad9b170e91ecea5d4d376536aeaad1911875f40c'
+          $tag = 'dungeon-png-ad9b170e91ec-prerelease'
+          $releaseCheck = Invoke-WebRequest -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" -Method Get -Headers $headers -SkipHttpErrorCheck
+          if ([int]$releaseCheck.StatusCode -ne 404) { throw 'The deterministic prerelease release already exists or absence could not be verified' }
+          $tagCheck = Invoke-WebRequest -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers -SkipHttpErrorCheck
+          if ([int]$tagCheck.StatusCode -ne 200) { throw 'The source-bound prerelease tag must exist before workflow execution' }
+          $tagRef = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers
+          $tagTarget = $tagRef.object
+          if ($tagTarget.type -ceq 'tag') { $tagTarget = (Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/tags/$($tagTarget.sha)" -Method Get -Headers $headers).object }
+          if ($tagRef.ref -cne "refs/tags/$tag" -or $tagTarget.type -cne 'commit' -or $tagTarget.sha -cne $sourceCommit) { throw 'Pre-created prerelease tag does not resolve to the exact reviewed source commit' }
+          $body = "Automated Dungeon PNG qualification package for reviewed source $sourceCommit.`n`nThe full unfiltered Headless suite passed 118/118. The package manifest records the source/workflow identities and the original TRX digest. Native owner acceptance remains a separate gate. The raw TRX is not attached because no approved non-Actions custody route is available. This prerelease is not a canonical product promotion."
+          $releaseRequest = @{ tag_name=$tag; name="Dungeon PNG qualification $($sourceCommit.Substring(0,12))"; body=$body; draft=$true; prerelease=$true }
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases" -Method Post -Headers $headers -ContentType 'application/json' -Body ($releaseRequest | ConvertTo-Json -Depth 5)
+          $tagRef = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers
+          $tagTarget = $tagRef.object
+          if ($tagTarget.type -ceq 'tag') { $tagTarget = (Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/tags/$($tagTarget.sha)" -Method Get -Headers $headers).object }
+          if ($tagRef.ref -cne "refs/tags/$tag" -or $tagTarget.type -cne 'commit' -or $tagTarget.sha -cne $sourceCommit) { throw 'Prerelease tag did not resolve to the exact reviewed source commit' }
+          $uploadBase = $release.upload_url -replace '\{\?name,label\}$',''
+          $assetsToUpload = @(@{ path=$zipPath; name='DungeonStudio-win-x64.zip'; contentType='application/zip' })
+          $verifiedAssets = @()
+          foreach ($item in $assetsToUpload) {
+            if (-not (Test-Path -LiteralPath $item.path -PathType Leaf)) { throw "Release input is missing: $($item.name)" }
+            $local = Get-Item -LiteralPath $item.path
+            $localSha = (Get-FileHash -LiteralPath $item.path -Algorithm SHA256).Hash.ToLowerInvariant()
+            $uploadUri = $uploadBase + '?name=' + [Uri]::EscapeDataString($item.name)
+            $asset = Invoke-RestMethod -Uri $uploadUri -Method Post -Headers $headers -InFile $item.path -ContentType $item.contentType
+            if ($asset.name -cne $item.name -or $asset.state -cne 'uploaded' -or [long]$asset.size -ne [long]$local.Length -or $asset.digest -cne "sha256:$localSha") { throw "Uploaded release asset failed name/size/SHA-256 verification: $($item.name)" }
+            $verifiedAssets += $asset
+          }
+          if ($verifiedAssets.Count -ne 1) { throw 'The Windows ZIP must be verified before publishing the prerelease' }
+          $releaseNotes = $body + "`n`nVerified download:`n- Windows x64 package: $($verifiedAssets[0].browser_download_url) (SHA-256 $($verifiedAssets[0].digest))"
+          $finalTagRef = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers
+          $finalTagTarget = $finalTagRef.object
+          if ($finalTagTarget.type -ceq 'tag') { $finalTagTarget = (Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/tags/$($finalTagTarget.sha)" -Method Get -Headers $headers).object }
+          if ($finalTagRef.ref -cne "refs/tags/$tag" -or $finalTagTarget.type -cne 'commit' -or $finalTagTarget.sha -cne $sourceCommit) { throw 'Prerelease tag target changed before release publication' }
+          $publishRequest = @{ draft=$false; prerelease=$true; body=$releaseNotes }
+          $published = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases/$($release.id)" -Method Patch -Headers $headers -ContentType 'application/json' -Body ($publishRequest | ConvertTo-Json -Depth 5)
+          if ($published.draft -ne $false -or $published.prerelease -ne $true -or $published.tag_name -cne $tag -or $published.assets.Count -ne 1) { throw 'Published prerelease metadata did not match the verified ZIP asset' }
+          foreach ($asset in $published.assets) { $expected = $verifiedAssets | Where-Object { $_.name -ceq $asset.name }; if (-not $expected -or $asset.digest -cne $expected.digest -or $asset.state -cne 'uploaded') { throw "Published prerelease asset readback mismatch: $($asset.name)" } }
+          "### Verified Dungeon PNG prerelease`n- Tag: $tag`n- Source commit: $sourceCommit`n- Workflow commit: $env:GITHUB_SHA`n- ZIP: $($published.assets | Where-Object { $_.name -ceq 'DungeonStudio-win-x64.zip' } | Select-Object -ExpandProperty browser_download_url)`n- Release: $($published.html_url)`n- Status: prerelease; not a canonical promotion. Original TRX was reconciled but not attached; no approved non-Actions custody route is available." | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
