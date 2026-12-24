@@ -515,3 +515,5 @@ Infrastructure matched all 233 package files, executable and fixtures, but found
 Reusable packaging workflow retention successor received exact-tip review request. It bounds artifact retention to one through three days, default three. No CI run or publication occurred pending review.
 
 Architecture passed the reusable workflow retention change. It limits artifact retention to one through three days, default three. The candidate remains unpublished because this coordination excludes changes to the existing Simulation development repository. No CI run occurred.
+
+Private Dungeon candidate source closure and workflow were independently checked: 111 manifest-bound files, exact tree, manual dispatch, pinned SDK, locked audited restore, 118-case TRX gate and test-success-gated package. Guide review needs a usable PASS/FAIL form, concrete values and runnable fixture invocation. Private ref remains at its original parent; no run or launch occurred.
