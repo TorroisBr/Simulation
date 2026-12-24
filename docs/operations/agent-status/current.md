@@ -479,3 +479,10 @@ SIM-059 API-created Dungeon candidate source commit 0dea0e723a25d5b513ac28872e4c
 SIM-060 correction: raw Git commit objects for API commits 0dea0e723a25d5b513ac28872e4ca48dd16e3738 and workflow 4a0a20037803f2e43d6b98f720ad0be1932c45cd contain the account holder's legal name in author/committer metadata, despite normalized connector hiding names. This violates AGENTS.md 6fe1bbc7. Infrastructure HOLD; no refs moved, workflow/tag/release. Connector create_commit cannot supply alternate author/committer. Need approved nonpersonal raw metadata path and fresh exact-tip review.
 
 SIM-060 actual run result: run 51601221766 completed restore/build/tests/package successfully; prerelease publication step failed with GitHub API HTTP 403. Workflow lacks required release-write permission. No verified ZIP asset/link. No rerun authorized. Raw API commit metadata was found to contain prohibited personal legal-name data; do not repeat it in reports. Release/Infrastructure are handling containment and corrected workflow permissions. Existing refs preserved.
+
+## SIM-061 — containment verified
+
+- Release restored Dungeon CI branch to previous approved public base. Read-only ref lookup confirms the branch is absent/base state. No tag, release asset or Actions artifact exists.
+- Run [51601221766](https://github.com/TorroisBr/Simulation/actions/runs/51601221766): restore/build, Headless **118/118**, TRX reconciliation and package creation passed. Prerelease Create Release failed HTTP 403 `Resource not accessible by integration`. No retry.
+- Raw API-created commit metadata remains retrievable by SHA and contained prohibited personal attribution. Connector cannot purge Git objects. No sensitive value repeated. Infrastructure recommends owner/GitHub Support purge guidance if removal is needed.
+- Publication correction requires organization/repository allowance for the workflow's GitHub Release write permission and compliant metadata on future commits. No GUI or paid usage.
