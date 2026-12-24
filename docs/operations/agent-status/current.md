@@ -501,3 +501,7 @@ Reviewed packaging tooling published at [22545b39](https://github.com/TorroisBr/
 ### 053 private CI destination check
 
 Infrastructure confirmed the GitHub connector exposes only the public Simulation repository; the other known repository is also public. No private destination is available. Actions billing or spending limits cannot be verified through connected tools. No repository, visibility or billing setting changed. Private Dungeon/Atlas source and artifacts remain local. Owner creation of a private destination and verification of its access and billing controls are the remaining dependencies.
+
+### 054 private native build destination
+
+GitHub now verifies the owner-designated Simulation-Builds repository as private. Initialized root AGENTS.md with exact-source/workflow binding, package inventory, Portuguese LEIA-ME, protected evidence and direct owner delivery rules. Dungeon, Atlas and Infrastructure were notified through registered private channels. No source history or protected evidence has been copied; no visibility, billing or ACL setting changed. Private run/artifact links will be recorded after actual handoff and verification.
