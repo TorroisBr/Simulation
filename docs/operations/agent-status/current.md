@@ -495,3 +495,5 @@ Reusable native packaging tooling reports City/Dungeon local publish and invento
 Packaging tooling review found missing Atlas fixed-pin comparison. Infrastructure was asked to bind and enforce the exact candidate's expected pin before upload. Publication remains held pending corrected review; no product source disclosure authorized.
 
 Corrected packaging tooling source received Architecture PASS. The preflight binds the tracked Atlas factory blob and enforces the Host pin before build. Prior finding closed. PNG and Atlas product disclosure holds remain; no product publication or CI run occurred.
+
+Reviewed packaging tooling published at [22545b39](https://github.com/TorroisBr/Simulation/commit/22545b39e7d33430d271a03af07f5c88fa4f1d34); remote readback matches. No product source or CI run published. Existing [Dungeon D2 native artifact](https://github.com/TorroisBr/Simulation/actions/runs/50070714373/artifacts/17122979238) applies only to D2. PNG and Atlas hosted artifacts remain unavailable pending disclosure and Host-package prerequisites.
