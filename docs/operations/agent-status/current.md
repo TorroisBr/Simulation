@@ -1,8 +1,16 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-25 02:10:14 UTC  
+**Updated** 2026-12-25 02:19:02 UTC  
 **Assignment** SIM-082 exact History 2 two-cut successor review.  
-**Status** Two-cut successor NEEDS_CHANGES. The guarded reader still rejects Day 2.
+**Status** Day 2 date guard removed at 4440da28. Directed Host regression coverage remains open.
+
+## SIM-082 — guarded capture follow-up at 4440da28
+
+**NEEDS_CHANGES for closure of the directed Host regression.** Verified commit `4440da281c16bfc7fd42ce4a5519ce49eb9e9338`, tree `fb517b80f226cf473f5ecf11e146daab98fa9549`, parent `d2e020a0b61a78e9bbf96d49cd150c8a7d1aa71d`, and the local branch tip. Cumulative diff check passed. Clean worktree is Core-reported.
+
+- The unconditional Day 1 rejection is removed. Day 2 now reaches the guarded capture in the same NoSave run. The captured cut is returned only after revalidation, and stale-cut handles are rejected for the actor-location witness. These source changes close the unconditional rejection and the old direct-capture shortcut.
+- **[P2] The regression omits the directed fixture predicate still evaluated at the second cut.** The Host starts NoSave genesis with the Directed scenario and the protected reader still calls `fixture.MatchesCompletedDayOne` on each captured day when a fixture exists (DailyV1LabObservationRun.cs:968). This checks mutable Justice state, including the warrant and actor statuses. The new test starts the default .NET application, injects its escape into EventStore for Day 2, and moves/recaptures through Day 3 (DailyV1LabChronicleTests.cs:64). It exercises the common protected reader with no Chronicle fixture. It cannot establish that the directed Day 2 capture accepts the actual post-movement state. The predicate contains no independent day-number rejection. A Day 2 Host failure is therefore unverified. Core should add a regression with the directed fixture through the guarded Day 1 and Day 2 reads, or scope the Day 1 Justice proof to its own cut and exercise the successor checks with the fixture present.
+- Focused executable validation is **NOT_RUN**. Core reports the SDK workload locator blocker. Lab performed source review only.
 
 ## SIM-082 — exact two-cut successor review
 
