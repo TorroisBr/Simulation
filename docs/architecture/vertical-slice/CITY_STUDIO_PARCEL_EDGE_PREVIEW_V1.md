@@ -4,21 +4,20 @@ Status: design proposal for exact-tip Architecture review. Preview only. Persist
 
 ## Authorities
 
-Product roadmap: City roadmap at `docs/architecture/vertical-slice/VERTICAL_SLICE_V1_CITY_FOUNDATION.md`, bound to the accepted City source baseline `7f2d178d51a8735b72f775e92dbd807d849e0f67` / tree `4708509e5acfe6bdccc8b1b8ac4d5a58a455b901`.
+Product roadmap: ProductPlanning `docs/product-planning/02-roadmaps.md`, City Studio section, commit `cc5723a75f644211510e827f5c60a5a930535d24`, blob `9ae49aad15e72951ca84bfaa71f9183a42bb8015`.
+CV1 scope baseline: `docs/architecture/vertical-slice/VERTICAL_SLICE_V1_CITY_FOUNDATION.md` at accepted City source baseline `7f2d178d51a8735b72f775e92dbd807d849e0f67` / tree `4708509e5acfe6bdccc8b1b8ac4d5a58a455b901`.
 Domain contract: `docs/architecture/vertical-slice/CITY_FOUNDATION_V1_DOMAIN.md`, blob `af34cd80d8c5898165497873bcd6faeba231d0a5`.
 The phase roadmap `docs/ROADMAP.md` is not used as City product scope.
 
 ## Preview contract
 
-The user selects one existing lot and proposes a candidate CV1 integer-centimetre rectangle `CityRect`. Reject non-integer coordinates, invalid extents, and any candidate outside the City document/domain bounds defined by the bound City snapshot. Viewport visibility and zoom do not determine validity.
+The user selects one existing lot and moves exactly one of its four edges to an integer-centimetre coordinate. The other three bounds are preserved. Reject invalid extents and candidates outside City document/domain bounds. Viewport visibility and zoom do not determine validity.
 
 The preview is an immutable, ephemeral value bound to the exact active CitySnapshot instance and selected typed lot reference. It does not mutate City v1, companion data, authored revisions, save state, Undo/Redo, or canonical bytes. Snapshot replacement, lot change, or cancellation discards it.
 
 ## Typed geometry relations
 
-Use typed lot and street references from the same snapshot. A street is shared frontage only when the candidate lot boundary has a positive-length collinear overlap with that street's materialized surface boundary. Point contact is not frontage.
-
-Report crossings separately. A candidate crossing a street surface is a street conflict, not frontage. Candidate rectangles must be valid and domain-bounded, but a street crossing remains a preview conflict rather than silently inferred topology.
+Use typed lot and street references from the same snapshot. Use the selected lot's existing typed `frontStreetId` and pinned CV1 street/lot rules to classify frontage and crossing. Do not add an authoritative frontage reference or materialized street-surface field. Shared frontage follows the existing front street relation and CV1 boundary rules. Report a candidate crossing of the front street separately as a conflict, not as frontage. Point contact alone is not frontage.
 
 ## Affected buildings and neighbors
 
