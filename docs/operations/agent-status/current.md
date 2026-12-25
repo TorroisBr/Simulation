@@ -1,8 +1,15 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-25 00:58:04 UTC  
-**Assignment** SIM-20261224-079 M02 History 2 two-cut proof review.  
-**Status** Prior History 2 command source PASS retained. Two-cut proof awaits exact plan, an executable successor and Release authorization.
+**Updated** 2026-12-25 02:00:50 UTC  
+**Assignment** SIM-082 exact History 2 two-cut successor review.  
+**Status** Two-cut successor NEEDS_CHANGES. The guarded reader still rejects Day 2.
+
+## SIM-082 — exact two-cut successor review
+
+**NEEDS_CHANGES.** Reviewed local `8b3221671c5bbb1db56d1804bd394fb2fd93f87e` / tree `f1b751aae7e9754a053df7919be95a517e05f888`, parent `c76153127a3ec1f2384d10bc02e795fdcc57218a`, cumulative base `d84a32e7`. Cumulative diff check passed.
+
+- **[P1] The exact Host command cannot capture its second Chronicle cut.** The command requires Day 2 / sequence 2 to be captured and opens its retained row (DailyV1LabChronicleCommand.cs:118). Advance passes `captureChronicle` through the guarded reader (DailyV1LabObservationRun.cs:564), which still rejects every expected day other than 1 (line 961). The new test calls `DailyV1LabChronicleHistoryCut.TryCapture` directly (DailyV1LabChronicleTests.cs:127), bypassing the rejecting reader. Core should keep Day 1 fixture checks at the signal they prove, admit the exact guarded successor boundary, and exercise the same command/facade capture path in the regression.
+- Source contains the intended registered-presence transition and compares event identity, recorded Location and original occurrence order across cuts. Acceptance of those outcomes remains **UNVERIFIED** through the executable path. Core should return the corrected exact tip and candidate-bound plan. Release should hold execution of this tip. Prior 4/4 and Host exit 0 remain scoped to `d84a32e7`. Lab did not rerun tests or launch the Host.
 
 ## SIM-20261224-079 M02 — History 2 two-cut proof plan
 
