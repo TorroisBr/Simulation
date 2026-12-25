@@ -652,3 +652,14 @@ Current model/reasoning settings were preserved. Review and execution outcomes a
 | M01 | `01a2804f-17e3-7682-b564-cb7506b23f49` | SUBMITTED |
 
 Core was asked for an exact History 2 source/plan/execution binding and Architecture Lab/Release review before any execution. Existing accepted tests are to be reused; execution outcome is pending.
+
+
+## SIM-076 through SIM-080 — consolidated outcome
+
+- **City parcel-edge preview:** UI prepared an ephemeral preview concept for candidate edge changes, frontage and affected building footprints. Architecture General found the direction aligned with the roadmap but could not approve implementation because it could not find the exact concept handoff; implementation disposition is pending that identity. No candidate or design commit is established.
+- **Atlas establishment navigation:** no design was prepared. Atlas reported the assignment was routed to another thread and did not start it. Owner-reported functional PASS remains separate: the package-specific manual session is still not bound to the complete SIM-051 package/guide receipt.
+- **Core History 2:** the earlier deterministic replay plan is recorded by local Core status commit `3cb77d22`; remote Core status remains at `b3df3e31`. Architecture Lab says candidate `d84a32e7` ends a session after one advance and rejects captures after Day 1, so it cannot execute the required two-cut scenario. Core reports no successor change or execution. Existing 4/4 evidence remains scoped to the earlier candidate. Fresh exact successor, Lab review and Release authorization are pending; execution remains NOT_RUN.
+- **Dungeon:** compact route-panel qualification and publication remain pending. The reviewed branch/tag/run/release are absent. Recorded full-suite evidence is 107/119, not a pass. No redundant run or publication occurred.
+- **Shared publication pipeline:** Infrastructure’s read-only package validator and AGENTS procedure update are exact-reviewed and locally committed as `3cbf59c4`; the already-qualified Atlas ZIP passed read-only package validation. No package rebuild occurred. The commit remains two commits ahead of origin/main and unpublished. The v7 owner wrapper is idle: the Infrastructure process is unauthenticated, and the prior one-attempt authorization was consumed. No Atlas publication or new attempt occurred.
+- **Status/report state:** Release local status is `3cbac5e4`, while remote Release status is `2806b33f`; refs diverged and need safe reconciliation. Core’s `3cb77d22` status commit is local-only. No agents were restarted and no tests/builds were initiated for this consolidation.
+
