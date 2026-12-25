@@ -1,8 +1,8 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-21
-**Assignment:** Coordinate Chronicle Host qualification and the separate CW-3 producer payload handoff.
-**Status:** Chronicle source review and local Lab Host qualification PASS. Independent Lab disposition and CW-3 production pairing remain pending.
+**Updated:** 2026-12-24
+**Assignment:** Complete History 2 same-run two-cut replay design and exact candidate review handoff.
+**Status:** Two-cut successor is committed locally and submitted for Architecture review. New execution awaits Architecture disposition and Release authorization.
 
 ## Chronicle execution handoff
 
@@ -64,6 +64,11 @@
 Owner-reported versus independently verified: CW-2 run/review facts were cross-checked against current Architecture/Core reports. Chronicle source facts were read directly from the exact available Core source object. CW-3 producer review/test outcomes are from the prior Core owner report; this checkpoint did not rerun them.
 
 ## Production factory handoff
+**SIM-20261221-047 — Core scratch diagnostic source PASS** at `cda277612186f22b3884a17b75d6161d035f1ecd`, tree `0d019f0b6fc7dff5da0ba686a48396852a7b4d01`, parent `e00b7146a2a158a2a55a4a061f73e14181d78755`.
+
+The sole diff separates the five short-circuit rejection codes for handle identity, directory attribute, reparse attribute, path identity and owner-only ACL. The original predicates, order, protected ACL and ownership checks, held handles and cleanup guards remain intact. Codes are fixed strings. Core reports locked audited win-x64 restore and Release build PASS. Architecture reused that evidence and performed source review only. No Host launch or interactive control occurred. Existing Chronicle Host qualification remains separate.
+
+
 
 - Production Host inventory and fixed-pin compatibility verified. Exact Core/Atlas identities and factory source, assembly, compile response and runtime inventory hashes are bound in the protected handoff.
 - Protected placement and copy verification passed. Architecture and Infrastructure report exact-artifact PASS, including custody and complete Host, consumer and runtime inventories. Production execution remains NOT_RUN. Fresh Release authorization is required for any production execution. Diagnostic evidence remains separate.
@@ -84,3 +89,17 @@ Owner-reported versus independently verified: CW-2 run/review facts were cross-c
 
 - Private replay design binds the accepted candidate and 4/4 tests. It moves the actor after the Day 1 event, advances the same run, and verifies the retained event still opens its original recorded Location and returns to the same cut.
 - Lab review and fresh Release authorization are pending. Accepted tests were not repeated. New execution remains NOT_RUN.
+
+## Producer paired acceptance preparation
+
+- The independently verified diagnostic Start/Stop PASS is retained. The protected plan binds the exact diagnostic Core and Atlas candidates, source blobs and receipts.
+- Static inspection confirms the producer copies City population and revision from each City owner and checks the required P12-D aggregate witness before exposing rows. Actual Advance and same-owner linked-City return remain unverified.
+- The proposed capture includes Start/Advance response bytes and digests, matching world/run/cut and City witnesses, paused linked-City return, Stop and process reap, and legacy unavailable display. Release must authorize the exact route before launch. The production pin remains unchanged.
+- An isolated diagnostic successor implements an opt-in two-cut witness and binds a sanitized stderr attestation to each exact response digest. Review found retained diagnostic references after disposal; the corrected successor clears them on the owner thread. Architecture source review PASS confirms that disposal correction and unchanged diagnostic separation. Runtime continuity remains unverified. No Host launch occurred. Manual acceptance remains unqualified.
+
+## History 2 same-run two-cut candidate
+
+- Candidate `8b3221671c5bbb1db56d1804bd394fb2fd93f87e`, tree `f1b751aae7e9754a053df7919be95a517e05f888`, is a local-only direct successor of `c76153127a3ec1f2384d10bc02e795fdcc57218a` on `codex/core/history-two-cut-replay-20261224`; `d84a32e7d08b32b577d7c213caaf94bf34db1f61` is a preserved ancestor. It changes the Lab command, Core run/facade, and focused Chronicle test only.
+- Each directed proof keeps one NoSave run across completed day 1 / sequence 1 and day 2 / sequence 2. The event actor moves using the admitted `DailyV1SelectedTravelTransitionPlan.TrySetCurrentPresence` transaction to a different registered City Location. The successor cut checks actor current Location separately from the retained EventId, original occurrence LocationRuntimeId, day, and record sequence; Location detail returns to that exact successor row.
+- The deterministic replay compares both cuts and the selected destination. The completed zero-row control remains separate. Existing EventStore/cut guards and default NoSave path are unchanged. The focused test and Host command changes have not been executed on this successor.
+- Exact candidate binding and replay plan were submitted to Architecture Lab and Release. Architecture source behavior review passed; packet binding and focused witness coverage needed correction. Corrected exact-tip review and Release authorization are pending. The candidate worktree is clean; source is not merged or published.
