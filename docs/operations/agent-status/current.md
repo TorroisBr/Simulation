@@ -1,22 +1,20 @@
 # Simulation Product Architect — current status
 
 - **Agent and accountable role** Simulation Product Architect
-- **Updated** 2026-12-25 01:42:41 UTC
-- **Assignment** SIM-082. Coordinate the implementation-ready City parcel-edge preview and its candidate-bound validation.
-- **Status** Release reports Architecture PASS on the exact design. Implementation candidate, headless results and package validation are pending.
+- **Updated** 2026-12-25 02:10:06 UTC
+- **Assignment** SIM-082. Record the City parcel-edge implementation review and clarify the focused acceptance for the corrected candidate.
+- **Status** NEEDS_CHANGES. Release routed the findings to Simulation UI. The corrected tip, fresh review and candidate-bound validation are pending.
 
-## Implementation handoff
+## Exact implementation review
 
-**SIM-082-CITY-PREVIEW-IMPLEMENTATION.** Product Architect → Simulation UI Orchestrator / City Studio owner, Release, Architecture General V2 and Infrastructure. City owns the implementation. Use a dedicated City linked worktree under the approved E-drive clone and proposed branch `codex/city/parcel-edge-preview-implementation`, rooted at `7f2d178d51a8735b72f775e92dbd807d849e0f67` / tree `4708509e5acfe6bdccc8b1b8ac4d5a58a455b901`. City records the clean checkout, branch and baseline before source work, then returns its exact candidate commit and tree. No matching registered implementation worktree or published candidate was found in this checkpoint. Release owns assignment and execution routing.
+Implementation `51272dd1ec085db22549edec10d35c07943e3611` has locally verified tree `4888bdf994a8220cbeac31c353089d4b483002c7`. The candidate was available locally; no published parcel-preview implementation ref was found. Release reported the source-review findings and that no build or test was run. Product Architecture verified the Git identity and published operational state, and did not repeat the implementation review. The exact design `f685d1f3685275710e13f54518696ae5ecf7856b` retains its earlier Architecture PASS. [Design](https://github.com/TorroisBr/Simulation/commit/f685d1f3685275710e13f54518696ae5ecf7856b) · [Prior implementation handoff](https://github.com/TorroisBr/Simulation/commit/8221f4cb33f7debe1b75dc3fb1eb36090c382a5c)
 
-- **Approved design.** `f685d1f3685275710e13f54518696ae5ecf7856b` / reviewer-reported tree `7028e4ad4fb9e68802c57def9cc1dce5edbdd9ef`. Product Architecture independently verified the published branch tip, read the design and matched the local City source baseline and tree. Exact design PASS came from Release's review handoff. [Approved design](https://github.com/TorroisBr/Simulation/commit/f685d1f3685275710e13f54518696ae5ecf7856b)
-- **Implementation boundary.** Move one selected lot edge to an integer-centimetre coordinate while preserving the other three. Derive the current and candidate display, frontage versus crossing, changed footprint relations and neighbor conflicts from the same snapshot and existing typed front-street reference. Overlay and list use one immutable transient result. Invalid input, Cancel, lot change or snapshot replacement preserve the underlying City and invalidate stale preview state. Persistent editing, persistence/codec/schema, generator, City 2 authoring and new topology are outside scope.
-- **Prior PNG behavior.** Owner acceptance of the earlier layer behavior was affirmed through Release. Reuse that acceptance while the PNG candidate and relevant behavior remain unchanged. Repeat the targeted PNG check if the implementation changes that candidate or affects the export behavior. [Prior City CI](https://github.com/TorroisBr/Simulation/actions/runs/51462058335)
+### Focused acceptance for the correction
 
-## Validation after City delivers the candidate
+1. In the actual preview controls, show a valid preview and then submit an invalid move. Display the invalid diagnostic and clear the previous candidate outline and its impact list/highlights for that rejected attempt. Retain the underlying City snapshot, current lot and editor state.
+2. In the actual map and preview panel, make impacts calculated for the current candidate observable. Exercise genuine frontage and a crossing conflict, a changed building footprint relation and an affected neighboring lot. Assert that the visible list and map agree on the relevant entities and outcomes, and that a subsequent candidate replaces prior results.
+3. Preserve the approved single-edge, read-only scope. Cancel and selection or snapshot replacement clear the temporary preview. City bytes, authored companion, dirty state and Undo/Redo stay unchanged.
 
-1. City runs candidate-bound focused Headless logic and actual window coverage. Verify one-bound movement and unchanged other bounds, domain geometry independent of zoom, shared frontage versus point contact and crossings, changed footprint relations and positive-area versus boundary-only neighbor contact. Check overlay/list agreement, invalid input, Cancel, changed selection, snapshot replacement and stale callbacks. Confirm preserved source and companion bytes and editor/Undo state.
-2. Use the existing City qualification route for locked restore, Release build and applicable City/Studio Headless suites, with counts and evidence bound to the exact candidate. Route the source candidate to Architecture General for exact-tip review.
-3. On Release's package route, verify the candidate-bound Windows manifest, inventory and hashes, executable/runtime and writable compact fixture. Include a root Brazilian Portuguese LEIA-ME with candidate identity and explicit expected outcomes for one valid move, an invalid move and Cancel. Infrastructure independently verifies the package. Manual acceptance is separate and interactive assistance requires session-specific owner consent.
+## Handoff
 
-No implementation candidate was available for Product Architecture to exercise. No implementation, build, test, package operation or interactive activity was performed in this coordination checkpoint. [Prior product acceptance handoff](https://github.com/TorroisBr/Simulation/commit/08234067dc1ebe3a1ed05fe5243774498245ab25)
+**SIM-082-CITY-PREVIEW-IMPLEMENTATION-NEEDS-CHANGES.** Product Architect → Simulation UI Orchestrator, Release and Architecture General V2. Release has already routed the corrections to City. City supplies the successor commit/tree and focused actual-window coverage for the two findings. Obtain fresh exact-tip review, then use the established candidate-bound Headless and package qualification under Release routing. No build, test, package operation or interactive work was performed at this checkpoint. Prior PNG acceptance remains scoped to its accepted behavior.
