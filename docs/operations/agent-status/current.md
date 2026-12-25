@@ -1,8 +1,16 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-25 04:38:45 UTC  
+**Updated** 2026-12-25 22:21:57 UTC  
 **Assignment** SIM-082 exact History 2 two-cut successor review.  
-**Status** c36e4305 checkout correction PASS in the disabled draft. Prior enablement findings remain open.
+**Status** bf9f3607 scratch path binding PASS in the disabled draft. SID verification and evidence requirements remain open.
+
+## SIM-082 — disabled Host scratch correction
+
+**PASS for the scratch argument binding and disabled containment. NEEDS_CHANGES before enablement.** Verified staged tree `bf9f360739dac3d4cea9bff49561894f5697cc37`, direct public parent `002a55859544d1e26247c274e6d52590fa671a90`, 506 additions, clean delta check and four matching packet SHA-256s. The delta from `c36e4305` changes only the reusable workflow and binding. The caller, source manifest and source inputs are unchanged.
+
+The preflight and Host step derive the same run-and-attempt-specific `host-scratch-parent`. The preflight applies protected owner-only ACLs and tests for an empty non-reparse directory. The Host receives that child, separately from evidence and publish output. This closes the ambient runner temp argument finding in source. Job-level checkout byte policy and the hard-disable remain.
+
+**[P2] Make the owner check a SID-to-SID comparison.** The reusable workflow compares PowerShell's `Get-Acl` Owner display value to `$sid.Value` (line 143). A resolvable Windows owner can display as an account name, so the check can reject a correctly owned directory. Use `GetOwner([System.Security.Principal.SecurityIdentifier])` and compare to the process SID, as the Host does. Runtime ACL admission remains unverified. Approved private TRX and invocation custody, plus TRX result-to-definition identity reconciliation, remain open. No workflow, SDK, test or Host execution occurred.
 
 ## SIM-082 — checkout correction review
 
