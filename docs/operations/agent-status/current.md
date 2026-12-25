@@ -1,8 +1,16 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-25 02:19:02 UTC  
+**Updated** 2026-12-25 03:19:39 UTC  
 **Assignment** SIM-082 exact History 2 two-cut successor review.  
-**Status** Day 2 date guard removed at 4440da28. Directed Host regression coverage remains open.
+**Status** af8ce0a0 preserves guarded Chronicle capture. Directed Host coverage remains open.
+
+## SIM-082 — exact source follow-up at af8ce0a0
+
+**NEEDS_CHANGES for directed Host coverage.** Verified `af8ce0a09cc6259fd9e8ad4387a71215ab6cb724` / tree `e95861631ee379f653a660104235a232349daff4`, direct parent `4440da281c16bfc7fd42ce4a5519ce49eb9e9338`. Cumulative diff check passed. The exact delta adds only an assertion that the focused regression has no Chronicle fixture.
+
+- The actual Directed Host command advances one NoSave run through both cuts. The protected reader preserves exact session/world/token checks, completed-boundary admission, census and epoch checks, and before/after History equality. The fixture checks remain active at Day 2. The Directed retained-row predicate requires one escape for the original actor, recorded Location and occurrence Day 1. The separate Control fixture supplies the zero-row expectation. The command checks stable EventId/order, registered actor destination and return to the exact successor row. Source admits the second day conditionally and preserves the fixture's retained-row contract.
+- **[P2] Directed post-movement capture is still uncovered.** The regression expressly excludes the fixture, so it bypasses the mutable Justice predicate still used at the successor boundary. No rejection is established from source alone. The new assertion message also attributes the empty-row contract to Directed, while it belongs to Control. For closure, bind an authorized directed Host proof or equivalent guarded fixture regression to the exact source/tree, fixture, build/package and invocation. Retain exit and output proving both guarded cuts, original EventId/Location/day/order, distinct current Location and exact-cut return, matching repeats and separate completed zero-row control.
+- Candidate-bound test and Host execution **NOT_RUN**. Core reports the incomplete pinned SDK workload locator. Lab performed source review only.
 
 ## SIM-082 — guarded capture follow-up at 4440da28
 
