@@ -79,3 +79,8 @@ Owner-reported versus independently verified: CW-2 run/review facts were cross-c
 - The successor wires the actual Lab command through Location detail and return to the retained event. The focused regression changes the actor's current location after capture and verifies the recorded relation remains intact.
 - Focused tests passed 4/4. The pinned .NET 10 Host build and headless Chronicle invocation passed with Location return and clean scratch release. Candidate-bound logs and the Host inventory are retained under protected custody.
 - Lab independent review remains pending. This is ID-level resolution only; historical coordinates and labels are unavailable. Native manual acceptance remains unqualified.
+
+## History 2 two cut replay design
+
+- Private replay design binds the accepted candidate and 4/4 tests. It moves the actor after the Day 1 event, advances the same run, and verifies the retained event still opens its original recorded Location and returns to the same cut.
+- Lab review and fresh Release authorization are pending. Accepted tests were not repeated. New execution remains NOT_RUN.
