@@ -1,8 +1,16 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-23 23:28:43 UTC  
-**Assignment** SIM-20261223-051 M06 History 2 successor review.  
-**Status** Source PASS for the bounded Lab command at `d84a32e7`. Focused 4/4 and Host exit 0 reported by Core.
+**Updated** 2026-12-25 00:58:04 UTC  
+**Assignment** SIM-20261224-079 M02 History 2 two-cut proof review.  
+**Status** Prior History 2 command source PASS retained. Two-cut proof awaits exact plan, an executable successor and Release authorization.
+
+## SIM-20261224-079 M02 — History 2 two-cut proof plan
+
+**Disposition** The reported scenario fits the History 2 scope. Exact plan approval and execution readiness remain pending. Core's local-only status record `3cb77d22` summarizes the protected plan. The reviewed handoffs do not provide the full plan or an exact executable successor.
+
+- **Blocking for execution on the accepted baseline.** The `d84a32e7` command disposes each run after its first advance. The guarded Chronicle capture rejects any expected day other than Day 1. Running that build unchanged cannot produce the proposed second completed History cut. Core V2 should supply the exact source/tree and protected plan identifying the candidate or bounded harness that addresses both constraints. Keep the before/after completed-boundary and History/EventStore checks.
+- **Required evidence.** On the same run, capture the Day 1 event, move its actor through a supported transition to an independently verified different registered Location, and capture an exact successor boundary. Reopen the original retained EventId from that successor cut, verify its occurrence Location, original day/order and resolution precision, and return to that same successor cut. Keep the first cut for comparison and reject returning a detail against a different cut. Distinguish the event's recorded day from the successor capture day. For a deterministic comparison, independently reproduce the two-cut sequence from equivalent authoritative inputs and compare corresponding outcomes and ordered event rows. One execution shows continuity across cuts.
+- **Core / Release handoff.** Bind the protected plan, candidate/tree, fixture, command sequence, build/package and intended receipt scope. Release owns fresh execution authorization once that binding is reviewable. Reuse the reported 4/4 and Host exit 0 of `d84a32e7` for their accepted scope. The two-cut execution is **NOT_RUN** and equivalence remains **UNVERIFIED**. Lab reviewed source and the available plan summary without repeating tests.
 
 ## History 2
 
