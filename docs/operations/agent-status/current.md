@@ -631,3 +631,15 @@ The City owner-approved PNG result is not being reopened without a changed candi
 - **Shared publication tooling:** Infrastructure’s reusable read-only package validator and AGENTS.md procedure update are exact-reviewed and committed locally as `3cbf59c4`. The qualified Atlas archive passed package validation; no package was rebuilt or changed. The commit remains unpublished and the Atlas tag/release are absent because the Infrastructure process has no authenticated GitHub CLI session; a reviewed owner-session wrapper and fresh authorization handoff are pending.
 - **Status synchronization:** the Core local checkpoint is not in remote status. Release has local status commit `3cbac5e4` while remote status remains `2806b33f`; those refs have diverged and must be reconciled without a blind push. This Dispatcher checkpoint is sanitized and does not include protected package locators or evidence hashes.
 
+
+
+## SIM-20261224-079 — dispatch receipts
+
+| Message | Recipient ID | Delivery |
+| --- | --- | --- |
+| M01 | `01a2804f-9cdd-7033-b0ce-855ef85d6fbb` | SUBMITTED |
+| M02 | `01a0c1a8-618a-7710-a230-6bf31ab0eaa7` | SUBMITTED |
+| M03 | `01a212ee-db87-7ce0-a711-e097036b2e9f` | SUBMITTED |
+| M04 | `01a21d6c-dddf-77f2-9385-24097898e90d` | SUBMITTED |
+
+Current model/reasoning settings were preserved. Review and execution outcomes are pending.
