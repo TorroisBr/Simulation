@@ -1,10 +1,12 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-25 02:00:50 UTC  
+**Updated** 2026-12-25 02:10:14 UTC  
 **Assignment** SIM-082 exact History 2 two-cut successor review.  
 **Status** Two-cut successor NEEDS_CHANGES. The guarded reader still rejects Day 2.
 
 ## SIM-082 — exact two-cut successor review
+
+**Exact-tip follow-up.** Chain verified: `d84a32e7` → `a91c80b8` → `b382e3e1` → `c7615312` → `8b322167`. The last three commits follow the initial two-cut implementation. `c7615312` is the direct parent, and `d84a32e7` is the cumulative base. The successor actor-location witness exists in source and the command compares it with the committed registered destination. It remains unreachable through the Day 2 guarded capture on this tip. The focused test recaptures directly and does not establish command-path closure. Core reports restore blocked by incomplete .NET 9.0.315 workload locator directories. Focused test **NOT_RUN**, no qualification claimed. The local branch now points to `432855d3`, a distinct direct successor of the requested tip. This disposition applies to `8b322167` only.
 
 **NEEDS_CHANGES.** Reviewed local `8b3221671c5bbb1db56d1804bd394fb2fd93f87e` / tree `f1b751aae7e9754a053df7919be95a517e05f888`, parent `c76153127a3ec1f2384d10bc02e795fdcc57218a`, cumulative base `d84a32e7`. Cumulative diff check passed.
 
