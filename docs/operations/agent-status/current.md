@@ -1,8 +1,14 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-25 04:34:33 UTC  
+**Updated** 2026-12-25 04:38:45 UTC  
 **Assignment** SIM-082 exact History 2 two-cut successor review.  
-**Status** History 2 staged workflow containment PASS. Enablement blocked on invocation and evidence corrections.
+**Status** c36e4305 checkout correction PASS in the disabled draft. Prior enablement findings remain open.
+
+## SIM-082 — checkout correction review
+
+**PASS for the checkout correction and disabled boundary. NEEDS_CHANGES before enablement.** The staged index matches `c36e4305ada7e1aa202ab7b1fe97f6052ff5446d`, with parent `002a55859544d1e26247c274e6d52590fa671a90` and 506 additions. All four packet SHA-256s match. The exact tree delta from `298d0117` changes only the reusable workflow and its binding. The 502 previously verified source inputs, manifest and caller are byte-identical. The job sets `core.autocrlf=false` through Git configuration environment variables before checkout and retains fail-closed byte verification before SDK setup. Actual hosted materialization remains unverified.
+
+The hard-disable remains in effect. Previous enablement findings remain open: pass the verified private scratch parent to the Host, retain the original TRX and Host invocation evidence through an approved private receiver, and reconcile TRX results by identity against exact fixture definitions. No SDK, tests, Host or workflow ran.
 
 ## SIM-082 — disabled hosted workflow review
 
