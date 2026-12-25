@@ -1,8 +1,19 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-25 03:19:39 UTC  
+**Updated** 2026-12-25 04:34:33 UTC  
 **Assignment** SIM-082 exact History 2 two-cut successor review.  
-**Status** af8ce0a0 preserves guarded Chronicle capture. Directed Host coverage remains open.
+**Status** History 2 staged workflow containment PASS. Enablement blocked on invocation and evidence corrections.
+
+## SIM-082 — disabled hosted workflow review
+
+**PASS for the hard-disabled boundary. NEEDS_CHANGES before enablement.** Independently checked staged tree `298d0117aad51e5f66a8ce40efea0001dc967537`, public parent `002a55859544d1e26247c274e6d52590fa671a90`, source `b8f2e93f8948742024060decc27247f1472ffe47` / tree `8252649780effa5cf86bcbd0d40a1debcd28433c`, all four packet digests and all 502 source and snapshot blobs against materialized lengths and hashes. The index matches the reviewed tree and contains 506 additions. The reusable job is hard-disabled, with a fixed product and exact ref/commit binding. Execution and publication are outside this review.
+
+- **[P2] The Host bypasses the verified scratch parent.** The workflow creates and checks a private run root, then passes the ambient runner temp parent to `chronicle-escape` (reusable workflow line 233). The Host checks its actual argument's owner against the process principal before any proof starts. Use a dedicated verified child for Host scratch and validate that exact argument. Keep evidence and publish output separate.
+- **[P2] Original evidence is runner-local only.** Exit 0 is the Host step's only success check. The workflow needs an approved private receiver and invocation binding for original TRX, stdout/stderr, exit record and exact Host inventory. The bounded Host output must correlate the two guarded cuts, distinct registered current Location, original EventId/Location/day/order, exact-cut return, directed repeat and separate known-empty control. The command's stdout records its internal repeat assertion. Preserve that scope during independent review.
+- **TRX boundary.** Reviewed filter and five method names match the source. Counts and all-Passed unique names are checked, but names are reduced to their last segment. Reconcile each result by execution/test ID to a unique expected fixture/method definition and retain the original TRX with the source/build binding. The directed fixture test checks both cuts and fixture predicates in-process. The separate Host step supplies the guarded NoSave command proof.
+- **Checkout reproducibility.** The local byte match was checked with line-ending conversion disabled. The workflow verifies raw bytes before SDK setup and fails closed on drift. Make checkout byte policy explicit and revalidate the exact Windows materialization before enablement.
+
+Keep the gate disabled. No SDK, tests, Host or workflow ran in this review.
 
 ## SIM-082 — exact source follow-up at af8ce0a0
 
