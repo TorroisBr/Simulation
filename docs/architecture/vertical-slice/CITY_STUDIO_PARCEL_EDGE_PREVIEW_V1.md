@@ -1,42 +1,44 @@
 # City Studio parcel-edge preview v1
 
-Status: proposed for Architecture review. Design only. No persistent parcel editing.
+Status: design proposal for exact-tip Architecture review. Preview only. Persistent editing and editor acceptance are separate checkpoints.
 
-## Authority and baseline
+## Authorities
 
-Local authoritative checkout: `31f0df6972bdd843aa7bd8c16867a7a8dc04328f`.
-Roadmap: `docs/ROADMAP.md`, blob `f50ff29b66788b4762042b05d5ff0f10e69ea9c1`.
-Architecture: `docs/SIMULATION_ARCHITECTURE.md`, blob `6ce481b403dd742bc9a0bb5989f071bdfa5c3ebc`.
-City baseline: accepted City 3 source `7f2d178d51a8735b72f775e92dbd807d849e0f67`, tree `4708509e5acfe6bdccc8b1b8ac4d5a58a455b901`.
+Product roadmap: City roadmap at `docs/architecture/vertical-slice/VERTICAL_SLICE_V1_CITY_FOUNDATION.md`, bound to the accepted City source baseline `7f2d178d51a8735b72f775e92dbd807d849e0f67` / tree `4708509e5acfe6bdccc8b1b8ac4d5a58a455b901`.
+Domain contract: `docs/architecture/vertical-slice/CITY_FOUNDATION_V1_DOMAIN.md`, blob `af34cd80d8c5898165497873bcd6faeba231d0a5`.
+The phase roadmap `docs/ROADMAP.md` is not used as City product scope.
 
-## Purpose
+## Preview contract
 
-Preview proposed lot-edge geometry in the standalone City Studio. Show the current lot and candidate boundary together with affected street frontage and existing building footprints. The preview is temporary and does not change City v1 documents, authored companions, canonical bytes, Save state, or undo history.
+The user selects one existing lot and proposes a candidate CV1 integer-centimetre rectangle `CityRect`. Reject non-integer coordinates, invalid extents, and any candidate outside the City document/domain bounds defined by the bound City snapshot. Viewport visibility and zoom do not determine validity.
 
-## Inputs and identity
+The preview is an immutable, ephemeral value bound to the exact active CitySnapshot instance and selected typed lot reference. It does not mutate City v1, companion data, authored revisions, save state, Undo/Redo, or canonical bytes. Snapshot replacement, lot change, or cancellation discards it.
 
-Bind the preview to the exact active City snapshot instance and selected lot ID. Candidate edges are explicit finite coordinates in City world units. Reject invalid rectangles, non-positive area, and coordinates outside the existing viewport-supported domain. Discard the preview when its source snapshot is replaced or selected lot changes.
+## Typed geometry relations
 
-## Derived display
+Use typed lot and street references from the same snapshot. A street is shared frontage only when the candidate lot boundary has a positive-length collinear overlap with that street's materialized surface boundary. Point contact is not frontage.
 
-Render the current lot outline and candidate outline as distinct overlays. Show existing street segments intersecting the candidate boundary as affected frontage. Show existing building footprints intersecting or outside the proposed lot as affected buildings. Use only materialized City v1 street, lot, and building geometry. Do not infer a new street, modify a footprint, create parcel records, or imply ownership or occupancy.
+Report crossings separately. A candidate crossing a street surface is a street conflict, not frontage. Candidate rectangles must be valid and domain-bounded, but a street crossing remains a preview conflict rather than silently inferred topology.
 
-The preview panel lists affected entity stable IDs and derived labels. Map overlay and list are derived from one immutable preview result. Search and ordinary selection keep their existing behavior. The candidate overlay is display-only and does not become an active City selection.
+## Affected buildings and neighbors
 
-## Failure and lifecycle
+Evaluate existing building footprints only when their geometric relationship to the selected lot changes between its current rectangle and the candidate rectangle. List the typed building reference and classify current/candidate relation as contained, intersecting, or outside. A building wholly outside both rectangles is unaffected.
 
-Invalid candidate geometry returns a diagnostic and leaves the last accepted City snapshot, camera, selection and trail unchanged. Cancel clears the preview. Opening or generating a replacement City snapshot clears it. Revalidation against a different snapshot is required before showing a preview. No file writes occur.
+Compare existing neighboring lots only for overlap involving the selected lot. Positive-area intersection with another lot is a conflict. Boundary-only contact is allowed and is not an overlap. Do not report unrelated pre-existing overlaps between other lots or buildings.
 
-## Acceptance cases
+## Presentation
 
-- A candidate lot edge intersects a materialized street and reports that street frontage.
-- Existing building footprint fully inside the candidate is shown as unaffected.
-- Footprints crossing or outside the candidate are listed and visibly highlighted.
-- Invalid or degenerate geometry is rejected with no snapshot, bytes, or authored revision change.
-- Snapshot replacement discards the preview and its callbacks cannot reactivate it.
-- Cancel removes overlays and leaves City v1 and companion bytes unchanged.
-- Current and candidate outlines, frontage highlights, and footprint highlights match the same preview result.
+Overlay current and candidate lot outlines distinctly. Draw shared frontage with its own style and street crossings/conflicts separately. Highlight only affected building footprints and neighboring lots from the rules above. The list and map are materialized from one immutable preview result. Keep normal selection semantics; the candidate is not a City entity or selection.
 
-## Implementation boundary
+## Focused acceptance
 
-Candidate geometry calculation, preview model, temporary map overlay and focused tests only. Persistent lot editing, serialization/schema changes, generator changes, and City 2 authored record changes are excluded.
+- Integer-centimetre candidate within document bounds is previewed at different zooms with identical domain relations.
+- Fractional, degenerate, and out-of-domain candidates are rejected.
+- Positive-length boundary overlap is shared frontage; point contact is not.
+- Street-surface crossing is reported as conflict, not frontage.
+- Buildings contained, intersecting, or outside are classified only when their relation changes.
+- Positive-area neighbor-lot overlap is a conflict; boundary-only contact is allowed.
+- Snapshot or selected-lot replacement invalidates callbacks and clears the preview.
+- Cancel clears map/list preview. City v1 bytes, companion bytes, authored revision and Undo/Redo remain unchanged.
+
+No persistent parcel editing, schema/codec change, generator change, new topology, or inference of occupancy, ownership or establishment is included.
