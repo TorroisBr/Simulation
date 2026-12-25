@@ -643,3 +643,12 @@ The City owner-approved PNG result is not being reopened without a changed candi
 | M04 | `01a21d6c-dddf-77f2-9385-24097898e90d` | SUBMITTED |
 
 Current model/reasoning settings were preserved. Review and execution outcomes are pending.
+
+
+## SIM-20261224-080 — dispatch receipt
+
+| Message | Recipient ID | Delivery |
+| --- | --- | --- |
+| M01 | `01a2804f-17e3-7682-b564-cb7506b23f49` | SUBMITTED |
+
+Core was asked for an exact History 2 source/plan/execution binding and Architecture Lab/Release review before any execution. Existing accepted tests are to be reused; execution outcome is pending.
