@@ -620,3 +620,14 @@ The owner permits temporary local Atlas testing while GitHub release remains the
 | M04 | `01a2804f-17e3-7682-b564-cb7506b23f49` | SUBMITTED |
 
 The City owner-approved PNG result is not being reopened without a changed candidate. Dungeon route-panel qualification and Atlas package identity remain pending. Current model/reasoning settings were preserved.
+
+
+## SIM-078 — consolidated execution and reporting checkpoint
+
+- **City design:** UI prepared a temporary parcel-edge preview concept covering affected frontage and building footprints. It is not yet checked against the authoritative roadmap/architecture documents; no design review or candidate commit is established.
+- **Atlas design and acceptance:** the read-only building-to-establishment design was not completed. The owner-reported Atlas/Core manual functional PASS remains unbound to the complete tested package, guide and receipt. The retained package receipt says launch NOT_RUN; formal package-specific closure is still unconfirmed. No retest or publication occurred.
+- **Core/History 2:** deterministic two-cut replay plan prepared in protected custody: move the actor after the recorded event, advance the same run, then reopen that event at its original recorded location. Core status commit `3cb77d22` is local-only; the remote Core status still ends at `b3df3e31`. Lab review and fresh Release authorization remain pending. Accepted tests were not repeated.
+- **Dungeon:** compact route-panel qualification remains pending. Release’s latest read-only reconciliation says the reviewed branch, tag, hosted run and release remain absent; the recorded full suite is 107/119, not a pass.
+- **Shared publication tooling:** Infrastructure’s reusable read-only package validator and AGENTS.md procedure update are exact-reviewed and committed locally as `3cbf59c4`. The qualified Atlas archive passed package validation; no package was rebuilt or changed. The commit remains unpublished and the Atlas tag/release are absent because the Infrastructure process has no authenticated GitHub CLI session; a reviewed owner-session wrapper and fresh authorization handoff are pending.
+- **Status synchronization:** the Core local checkpoint is not in remote status. Release has local status commit `3cbac5e4` while remote status remains `2806b33f`; those refs have diverged and must be reconciled without a blind push. This Dispatcher checkpoint is sanitized and does not include protected package locators or evidence hashes.
+
