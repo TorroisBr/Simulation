@@ -608,3 +608,15 @@ The owner permits temporary local Atlas testing while GitHub release remains the
 - The owner reports Atlas/Core manual functional PASS for Start, Day 1→Day 2, population inspection, linked City navigation/return with state preserved, Stop, and a separate legacy session. This is recorded as owner-reported only; exact tested package identity remains pending reconciliation before candidate-specific closure.
 - Release, Infrastructure and Product Architecture received their assigned handoffs. Current model/reasoning settings were preserved. Processing outcomes are pending.
 - Dungeon route-panel qualification remains a retest gate; no new qualification result is claimed.
+
+
+## SIM-20261224-078 — dispatch receipts
+
+| Message | Recipient ID | Delivery |
+| --- | --- | --- |
+| M01 | `01a21d6c-dddf-77f2-9385-24097898e90d` | SUBMITTED |
+| M02 | `01a21438-f8ed-7a21-97a4-55630c5d9a35` | SUBMITTED |
+| M03 | `01a212ee-db87-7ce0-a711-e097036b2e9f` | SUBMITTED |
+| M04 | `01a2804f-17e3-7682-b564-cb7506b23f49` | SUBMITTED |
+
+The City owner-approved PNG result is not being reopened without a changed candidate. Dungeon route-panel qualification and Atlas package identity remain pending. Current model/reasoning settings were preserved.
