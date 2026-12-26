@@ -1,0 +1,17 @@
+name: City Studio parcel preview hosted qualification
+
+on:
+  push:
+    branches:
+      - codex/ci/city-150a-hosted-qualification-20261226
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    uses: TorroisBr/Simulation/.github/workflows/native-studio-qualification.yml@f609511c3d1baf4500b4472e9c75ac69624b820d
+    with:
+      profile: city-studio3
+      binding_path: ci/city-studio3-parcel-preview-qualification-binding.json
+      binding_sha256: f9a16e6c6e8af3c4de13b2348cdf81158557625d9e1420830fc8d07f24afe586
