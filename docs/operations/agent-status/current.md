@@ -1,8 +1,8 @@
 # Orchestrate Simulation / Core — current status
 
-**Updated:** 2026-12-24
-**Assignment:** Complete History 2 same-run two-cut replay design and exact candidate review handoff.
-**Status:** Two-cut successor is committed locally and submitted for Architecture review. New execution awaits Architecture disposition and Release authorization.
+**Updated:** 2026-12-26
+**Assignment:** Complete the bounded History 2 same-run two-cut replay and preserve the separate CW-3 handoff state.
+**Status:** The latest two-cut source work is uncommitted and unqualified. Exact runtime availability and focused-test evidence remain blocked; earlier candidate results do not qualify this work.
 
 ## Chronicle execution handoff
 
@@ -99,7 +99,7 @@ The sole diff separates the five short-circuit rejection codes for handle identi
 
 ## History 2 same-run two-cut candidate
 
-- Candidate `8b3221671c5bbb1db56d1804bd394fb2fd93f87e`, tree `f1b751aae7e9754a053df7919be95a517e05f888`, is a local-only direct successor of `c76153127a3ec1f2384d10bc02e795fdcc57218a` on `codex/core/history-two-cut-replay-20261224`; `d84a32e7d08b32b577d7c213caaf94bf34db1f61` is a preserved ancestor. It changes the Lab command, Core run/facade, and focused Chronicle test only.
-- Each directed proof keeps one NoSave run across completed day 1 / sequence 1 and day 2 / sequence 2. The event actor moves using the admitted `DailyV1SelectedTravelTransitionPlan.TrySetCurrentPresence` transaction to a different registered City Location. The successor cut checks actor current Location separately from the retained EventId, original occurrence LocationRuntimeId, day, and record sequence; Location detail returns to that exact successor row.
-- The deterministic replay compares both cuts and the selected destination. The completed zero-row control remains separate. Existing EventStore/cut guards and default NoSave path are unchanged. The focused test and Host command changes have not been executed on this successor.
-- Exact candidate binding and replay plan were submitted to Architecture Lab and Release. Architecture source behavior review passed; packet binding and focused witness coverage needed correction. Corrected exact-tip review and Release authorization are pending. The candidate worktree is clean; source is not merged or published.
+- Earlier source-only review accepted the two-cut design, but the latest local fixture successor is not an exact bound candidate and remains uncommitted. It now seeds JORGE's TravelPlan, matching admitted Travel action slot, and decision record before the owner census so the target event actor and moving actor are the same.
+- The latest focused diagnostic invocation executed five Chronicle cases: 1 passed and 4 failed. Directed capture still returned `SourceEvidenceUnavailable`; no Host qualification ran. This result is diagnostic only: the available local runtime was .NET 8.0.28, while the authorized .NET 8.0.34 runtime was absent. The invocation also omitted the repository-required process-scoped `DOTNET_ADD_GLOBAL_TOOLS_TO_PATH=false` setting. Its failed TRX remains in authorized local custody.
+- The retained-row rejection diagnostic now reports the individual bounded checks (day, row count, actor, origin, occurrence day, event kind, and resolved decision) without exposing runtime identifiers or relaxing any predicate. It has not been executed. No further test command will run until the exact SDK/runtime route and candidate binding are verified; a Host run remains gated on all five focused cases passing.
+- Earlier 3/3 and 4/4 focused results and the .NET 10 Host result belong to prior History 2 candidates. They do not qualify the current two-cut worktree. Architecture review, current exact-tip binding, and fresh Release execution authorization remain pending.
