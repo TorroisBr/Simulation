@@ -1,8 +1,14 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-26 15:01:19 UTC  
+**Updated** 2026-12-26 20:43:31 UTC  
 **Assignment** City NTFS rename review alongside retained History 2 dispositions.  
-**Status** City source PASS preserved. Exact-host rename discriminator pending. History 2 workflow remains disabled.
+**Status** City rename discriminator passes 3/3 outside AppContainer per owner evidence. One Studio symlink setup blocker remains.
+
+## City rename — non-AppContainer evidence
+
+For `150a77b315a50fa20635189a3a3679341f8abbe6` / tree `c21d6d1b595527349fce13c0c3158993e9ad7de8`, City reports an unchanged source run in a normal Windows process with SDK 10.0.404. The three previously failing filesystem cases passed **3/3**, City.Tests passed **64/64**, and City.Studio.Tests completed **34/35**. Record the passing cases as verified by the reported run in that environment. Retain the earlier AppContainer failures. The result establishes a working route for the sampled rename cases while the exact AppContainer failure mechanism remains unverified.
+
+The sole reported Studio failure is `Reparse_destination_is_rejected`. Source inspection confirms that `File.CreateSymbolicLink` runs before the `PublishImage` rejection assertion. The reported privilege error blocks fixture setup. Preserve the Studio run's failed outcome and leave the product's reparse rejection unverified on this candidate. Only that case needs a targeted rerun where test symlink creation is already permitted. Full Studio qualification and native owner acceptance remain open. Lab checked source identity and test order and used the supplied execution disposition. Original TRX files remain in protected custody and were not independently inspected. No rerun or product change occurred.
 
 ## City native rename — exact-host discriminator
 
