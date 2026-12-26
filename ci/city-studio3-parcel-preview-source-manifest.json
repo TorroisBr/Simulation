@@ -1,0 +1,559 @@
+{
+  "schema": "city-studio3-source-closure/v1",
+  "candidateCommit": "150a77b315a50fa20635189a3a3679341f8abbe6",
+  "candidateTree": "c21d6d1b595527349fce13c0c3158993e9ad7de8",
+  "publicBase": "002a55859544d1e26247c274e6d52590fa671a90",
+  "includedSubtrees": [
+    "CityStudio",
+    "SharedDesktopUi"
+  ],
+  "fileCount": 78,
+  "files": [
+    {
+      "path": "CityStudio/.gitignore",
+      "mode": "100644",
+      "gitBlob": "474cba8a1325c24abf7f60ee0478d5a3305f0490",
+      "bytes": 265,
+      "sha256": "8eb0db7471490aa6bd509dbb932c83c5127f557f30ef81734823bae0f9cafb92"
+    },
+    {
+      "path": "CityStudio/CityStudio.sln",
+      "mode": "100644",
+      "gitBlob": "62207503d5fafc367b62e54e4e3175507c01bacb",
+      "bytes": 8060,
+      "sha256": "af7134cbd1ac0b2e9669489dc98c47c95439075ad24a313453932354a9553b8c"
+    },
+    {
+      "path": "CityStudio/Directory.Build.props",
+      "mode": "100644",
+      "gitBlob": "ebdc7f499a0b088d26a3d5a76192c912dde94d57",
+      "bytes": 402,
+      "sha256": "42ca0c0c4dc46a95c41ee7d2aa98e274aa4b1d0b01ea3dc7f9373f253ac91882"
+    },
+    {
+      "path": "CityStudio/Directory.Packages.props",
+      "mode": "100644",
+      "gitBlob": "3ae30f350f55a7c86e69360e8aabfca2236f1009",
+      "bytes": 630,
+      "sha256": "32ab9153c572c09a3ee0560a1e893863299680034e4e460a55cf1ae49349c82b"
+    },
+    {
+      "path": "CityStudio/NuGet.Config",
+      "mode": "100644",
+      "gitBlob": "4d736c19ec5ff475609182bf1152633c566d1458",
+      "bytes": 217,
+      "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+    },
+    {
+      "path": "CityStudio/README.md",
+      "mode": "100644",
+      "gitBlob": "b6bb22095f0bde75625ce7e4a44ce1c3904d4e4b",
+      "bytes": 1362,
+      "sha256": "a6da596f4de2d7d7c409dbdb838beb8213836044af7d896f0b4959caedfabce3"
+    },
+    {
+      "path": "CityStudio/global.json",
+      "mode": "100644",
+      "gitBlob": "1f4a1376689ff600b99a16acaeba110dcd8daf0b",
+      "bytes": 105,
+      "sha256": "1611fd8a78391a91ae11893b73f5eb4ab1ba64787a6d492d025a2ca5767de380"
+    },
+    {
+      "path": "CityStudio/src/City.Core/AssemblyInfo.cs",
+      "mode": "100644",
+      "gitBlob": "dd268e12a5180d1accb319974cfd242c738504cb",
+      "bytes": 137,
+      "sha256": "c039ac0f103bd8e232b09fd40ef3a6522fcbc170e0847b0a4a9d7e67d2f38391"
+    },
+    {
+      "path": "CityStudio/src/City.Core/City.Core.csproj",
+      "mode": "100644",
+      "gitBlob": "f5ae8eaf81302c6a46aa6de5666d4c3b935fd742",
+      "bytes": 224,
+      "sha256": "eb8b31839883fd5bbed4a312aa68994085a97e117b9803d120d950bc311b0c1a"
+    },
+    {
+      "path": "CityStudio/src/City.Core/CityAuthoring.cs",
+      "mode": "100644",
+      "gitBlob": "50d4c73dd8cc363e9684def684cfc9cfab429265",
+      "bytes": 27632,
+      "sha256": "24492760831675bb7e5f2f21c4821542f342a933392159c85d06e062719bc1d1"
+    },
+    {
+      "path": "CityStudio/src/City.Core/CityAuthoringCommands.cs",
+      "mode": "100644",
+      "gitBlob": "0deb9a4d47476dbbed7490e322afbf3cede0fe1d",
+      "bytes": 12111,
+      "sha256": "6e426a5dd8b82cf7a917428196c53ac4ae739b5db5df0452ae21e437def47153"
+    },
+    {
+      "path": "CityStudio/src/City.Core/CityGenerator.cs",
+      "mode": "100644",
+      "gitBlob": "3af19ead270e09398eebc656e12504f63fd0fe98",
+      "bytes": 8491,
+      "sha256": "cf5a6304fac8b9d918ff14328abda19c0ea3a6ba7db12bd25b45d26a516792bc"
+    },
+    {
+      "path": "CityStudio/src/City.Core/CityTypes.cs",
+      "mode": "100644",
+      "gitBlob": "12e94e85b6a1dfedd80628660a0f3e3cf818a64e",
+      "bytes": 9465,
+      "sha256": "23d58df2586fb5a2f069384acb767960708b7f38ae78459595bb26655408633a"
+    },
+    {
+      "path": "CityStudio/src/City.Core/CityValidator.cs",
+      "mode": "100644",
+      "gitBlob": "92de43073426b97353f73f1c9487364a35ca83fe",
+      "bytes": 21745,
+      "sha256": "f6ab64676a1c2ecac7c201ed75402af31b5717657da7add984f089a3ad901fda"
+    },
+    {
+      "path": "CityStudio/src/City.Core/packages.lock.json",
+      "mode": "100644",
+      "gitBlob": "a2617b35b3a8ab695a61084707ed4f0bc4244ef7",
+      "bytes": 79,
+      "sha256": "0b87fbd61b35dacf8b8e6565450101c9cbf985cce89aab742f13d50990d2916d"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/AssemblyInfo.cs",
+      "mode": "100644",
+      "gitBlob": "248e251d4c1c3546a2a966a1fea052cba600ddaf",
+      "bytes": 85,
+      "sha256": "6810e1ae31106a8d386b39c35e9ef62210b283298dfb61720e52ae2304b78a24"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/City.ProjectFiles.csproj",
+      "mode": "100644",
+      "gitBlob": "e75d8750728bf09fb48642225649aa79653405c3",
+      "bytes": 327,
+      "sha256": "403729006f98c986889fc3f9cc0e3984453c374245e7f93062c177d842dea54b"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/CityAuthoringCodec.cs",
+      "mode": "100644",
+      "gitBlob": "83b4f37491c9d7fbfa0a43267d84e1f2c785eb67",
+      "bytes": 35031,
+      "sha256": "98a2bc7d9a7c6a0be0a5677f22c217d478205014e60b004a49ba83d1af717a45"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/CityCompanionStore.cs",
+      "mode": "100644",
+      "gitBlob": "972b786ccd0902dee24676581b0200c326e5599d",
+      "bytes": 13990,
+      "sha256": "aa2d57418d2a0cf89cd5790ffecf575a8df9aea4fae73865e06d3e8a978586ac"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/CityImagePublisher.cs",
+      "mode": "100644",
+      "gitBlob": "09837a83e95108995adc8325c67f2de030d41f50",
+      "bytes": 2481,
+      "sha256": "2d36de6d96a17c0716389586d9ee6bbc67e92bbdfac660296d6b803151042a99"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/CityNtfsDirectory.cs",
+      "mode": "100644",
+      "gitBlob": "6554ff674995de31ff194c9596f4bb8306018972",
+      "bytes": 10193,
+      "sha256": "aa600434e1fcb465a3cce22effaf562001c66ffe0dbe63db6c09cae432ebeca0"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/CityProjectCodec.cs",
+      "mode": "100644",
+      "gitBlob": "dd61b860fea679593f9ec8337ac6e110e90ecdaf",
+      "bytes": 31394,
+      "sha256": "10f6c5c6a4717fc42d7b0a9408325e00e548fd1798433ebb2b92707c92b9da30"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/CitySaveRevision.cs",
+      "mode": "100644",
+      "gitBlob": "3b06d02bd8fea23cab85505eed80fa231983b954",
+      "bytes": 955,
+      "sha256": "6a89f9ed357e189bf27b051a1b3025f290d4ef5973d2753b65ae858d6329c2c0"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/CityTestVisibility.cs",
+      "mode": "100644",
+      "gitBlob": "63e3c753b79b3f14e0b9ad4e0d6b2a31f8dddb4a",
+      "bytes": 91,
+      "sha256": "6dbbbe246b6458fcf008097ce96452d4889f4ff117dc5f24867dbd39cf084b62"
+    },
+    {
+      "path": "CityStudio/src/City.ProjectFiles/packages.lock.json",
+      "mode": "100644",
+      "gitBlob": "a431daedcf05a5e8040a9676c7102aa6088c4df7",
+      "bytes": 121,
+      "sha256": "aaf1a3546499071e9f6d50bf1e51399c1b78898feed70a2bc969d18bbd99ff86"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/App.axaml",
+      "mode": "100644",
+      "gitBlob": "2a3ec388bf31a1c444c9e60a30ac40fd54533931",
+      "bytes": 284,
+      "sha256": "dfcd8f000b37ddd2bdf30cd5a633810eb0451da13f416ab4e1cd7d583525be17"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/App.cs",
+      "mode": "100644",
+      "gitBlob": "28c074124a9a66d542aa1208b84d5551747ab6a5",
+      "bytes": 511,
+      "sha256": "84aad593b5d484f37bcd3dbd12f8bb91bf33b3b860b11f4901b02701f6a5b222"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/AssemblyInfo.cs",
+      "mode": "100644",
+      "gitBlob": "5e98adc5cb4b79778ac6ff84c2fe8969d70bcbc2",
+      "bytes": 92,
+      "sha256": "6b5c59db24686b32dc6e3c386b088ecd2d7e4827825fb8079c665aaed3ca6713"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/City.Studio.csproj",
+      "mode": "100644",
+      "gitBlob": "70f2d2023cf9d25fdebf999ee205c9eb67e2c448",
+      "bytes": 932,
+      "sha256": "09aae113a5354b2c38c7f2e433f85c3f1fe1428ef40b50bc3ed88c46e4a3223e"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CityAuthoringDialog.cs",
+      "mode": "100644",
+      "gitBlob": "4f9663cfc6cbd50fa52724e1f1a9943f5435e1e9",
+      "bytes": 7842,
+      "sha256": "1db0c0a57b3e9b00e49df4da0961624c6465d8a0325f55797bcfcaacbac8b7b4"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CityCanvas.cs",
+      "mode": "100644",
+      "gitBlob": "b01077f258a4921c56a1cbe68f100817d7c3638c",
+      "bytes": 10555,
+      "sha256": "39b5d304092494e3242feef5e1548fc24391d775a39291f1a995290dffc4bf2a"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CityImageExport.cs",
+      "mode": "100644",
+      "gitBlob": "f3df500f327cfd24c69000e44e6840a25c448061",
+      "bytes": 2801,
+      "sha256": "7a4f2fdd4283390584d8cbd308459c6a9b12cfefe007890754af16b100ed82d6"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CityLayerDialog.cs",
+      "mode": "100644",
+      "gitBlob": "a11db9b5e275bb53f0b44f5200fb988cdcfdd983",
+      "bytes": 1165,
+      "sha256": "558ec2c47faf9d62dc1dfff7d365fe70ea3733b9858c0477da5a1aa480edd6c0"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CityNavigation.cs",
+      "mode": "100644",
+      "gitBlob": "39e275e1ca02ac716387af87a7d20366d64b0553",
+      "bytes": 5352,
+      "sha256": "35da0bee06c2272bdf3b0bda833e775f56c782a5626d5fa10d3fba830b88027c"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CityParcelPreview.cs",
+      "mode": "100644",
+      "gitBlob": "e589dde491587505e8445d13b4aa917253e043d7",
+      "bytes": 4542,
+      "sha256": "b7608b2b8768a07b9dbb290f45420e0ccaeed27bc23d2e0881e805769a064f0c"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CitySelection.cs",
+      "mode": "100644",
+      "gitBlob": "4ac468aff45222d6b13933239139bff3b1c9891d",
+      "bytes": 14362,
+      "sha256": "59299264ee5b1a14980eeef8d8e0082917c534481592d5fe78d0df5dcd5ec486"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CitySession.Authoring.cs",
+      "mode": "100644",
+      "gitBlob": "736b47a80b27253513b874597de0c0ecc0efb897",
+      "bytes": 5191,
+      "sha256": "efd950fa83269f05c46847ccb4cd7a601fc6ec0ebe48e63df97bda8d8aaeecd0"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CitySession.cs",
+      "mode": "100644",
+      "gitBlob": "5c40b328af1dc4fdb70aaae5052cd4bd3fa039af",
+      "bytes": 10478,
+      "sha256": "369d76bfb31892f7dd922952c2d3e030c19fda2bbbb861345f41f67005d83dd9"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/CityViewport.cs",
+      "mode": "100644",
+      "gitBlob": "a2acd6193b703903563201e32c23c58c75b8d96c",
+      "bytes": 7497,
+      "sha256": "0ce310f2c325f83a5680db20dd12f7414e091a7e5d2c84b2f54e9d96191c9981"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/MainWindow.cs",
+      "mode": "100644",
+      "gitBlob": "bd02bc722f1ce9bf13cc92a19efcec8980f92470",
+      "bytes": 31504,
+      "sha256": "9b787c080e3f106810b019dc8221e0ff45a05bd6b011817e605ecd4573ccc60d"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/Program.cs",
+      "mode": "100644",
+      "gitBlob": "2a5380206a00f20428c903d74fbf0f13a1a27015",
+      "bytes": 317,
+      "sha256": "3c7ac589ec2de70eaa438f119f56f890d5024db92a47be654497de71b9bbaff3"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/app.manifest",
+      "mode": "100644",
+      "gitBlob": "83d09872a777f6d0904a1da63a457a8f87167c99",
+      "bytes": 734,
+      "sha256": "94f3cad7bc106845c250fecd6ce67d0acad11806932a039ca4e7560a09e4c584"
+    },
+    {
+      "path": "CityStudio/src/City.Studio/packages.lock.json",
+      "mode": "100644",
+      "gitBlob": "390540a09e664b34b694b4a9cccd4e34c436468d",
+      "bytes": 9573,
+      "sha256": "b61f5fa784bcea383f108f50b1f69c2357476f83a11e65e2867b6bd4a6fa29cc"
+    },
+    {
+      "path": "CityStudio/tests/City.Studio.Tests/City.Studio.Tests.csproj",
+      "mode": "100644",
+      "gitBlob": "b8d966937b5d823e81de05af45c073f48af6c46c",
+      "bytes": 764,
+      "sha256": "9348e1de22d3cd2818f5129ac313467953cc5c5847ddfa6778e7d9514c17a602"
+    },
+    {
+      "path": "CityStudio/tests/City.Studio.Tests/CityAuthoringHeadlessTests.cs",
+      "mode": "100644",
+      "gitBlob": "ffb0e6d98caf59a07405e676a11ceeb45b0f1328",
+      "bytes": 4450,
+      "sha256": "4340c42f7b07c8832f3c8330e64912298cdeea9b5dcfe1cb81d3b283cace8abe"
+    },
+    {
+      "path": "CityStudio/tests/City.Studio.Tests/CityAuthoringSessionTests.cs",
+      "mode": "100644",
+      "gitBlob": "ec1ba90870d0ca426967842e3215ad09ee494579",
+      "bytes": 6228,
+      "sha256": "baee33dec65c285b04c5217938384cbdabcb1d853a7a4c653b907c10a6d042bc"
+    },
+    {
+      "path": "CityStudio/tests/City.Studio.Tests/CityImageExportTests.cs",
+      "mode": "100644",
+      "gitBlob": "6e0d71421dd1502d6c3c9820557776c54653ae6d",
+      "bytes": 11763,
+      "sha256": "8a71f26fb6671d5e2a07091c500e9185a20ad150f5f473a4116229477110e8f4"
+    },
+    {
+      "path": "CityStudio/tests/City.Studio.Tests/CityParcelPreviewTests.cs",
+      "mode": "100644",
+      "gitBlob": "485194aed0c686a4d738f3f26f28e2e85a07c77d",
+      "bytes": 1556,
+      "sha256": "68fa5535bddb363eef737b8928915e5428c21ef4090e785d90e917df5da961c4"
+    },
+    {
+      "path": "CityStudio/tests/City.Studio.Tests/CityStudioHeadlessTests.cs",
+      "mode": "100644",
+      "gitBlob": "8dc5034bdbeb9abe154e885736e245e75b2c3859",
+      "bytes": 33495,
+      "sha256": "10fc2086628ac35dba1f72b6f6a802024a45abf32e1f8f8ababd3b43017334c3"
+    },
+    {
+      "path": "CityStudio/tests/City.Studio.Tests/HeadlessTestApp.cs",
+      "mode": "100644",
+      "gitBlob": "185aa87987f6ac69b8dc55167c7ce495f4ccab45",
+      "bytes": 420,
+      "sha256": "61ab8d08f15143e1f986bb9d05ae2de5f9cc119b407a914d8c3f749c2968ad95"
+    },
+    {
+      "path": "CityStudio/tests/City.Studio.Tests/packages.lock.json",
+      "mode": "100644",
+      "gitBlob": "d2367a9ac07382fb17bf88c8b985b4ebc8b09b14",
+      "bytes": 15330,
+      "sha256": "568181fdd8e2380433394d27316ef9c46d55235ecaeb37949b5facf930a70e9f"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/City.Tests.csproj",
+      "mode": "100644",
+      "gitBlob": "2af5dfd30a4431f56ec9aa128b1abcebc3df0016",
+      "bytes": 860,
+      "sha256": "3abc84857c8db99eee58cee25410bb6ae17ea3504857caf0a6f8b29eb7ed85f3"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/CityAuthoringCodecTests.cs",
+      "mode": "100644",
+      "gitBlob": "61f05ef0409a81eb4e73d60a22f3fc4835c77fcb",
+      "bytes": 17444,
+      "sha256": "30be3b1f536a4cbe2e41ccab107a4abd5b3284852bd7ecc52dff5d5ffed55f6e"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/CityAuthoringTests.cs",
+      "mode": "100644",
+      "gitBlob": "ac30cd7331601ab676dc578ac260c7962e5e5843",
+      "bytes": 21514,
+      "sha256": "8aab289767c7c299d342553143adbf8b50125c5f78d699848c5e7beeed82bcfd"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/CityCompanionStoreTests.cs",
+      "mode": "100644",
+      "gitBlob": "795ea791177257698d13b8a5802fa208b614dfe4",
+      "bytes": 5889,
+      "sha256": "c523ebbef6a4cc8d0fa28d0b2fba068f3914896c48bce85b210f9cd76560c6c9"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/CityGenerationTests.cs",
+      "mode": "100644",
+      "gitBlob": "3fef3a93fcd29f35cf6f238821c70eb6096dc3c4",
+      "bytes": 5508,
+      "sha256": "dc46bc56faff66ca2d40711d9deffe231313d380c3018fbde6e6ddcc3309710b"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/CityProjectFileTests.cs",
+      "mode": "100644",
+      "gitBlob": "5dca2eb0dec4bc55dfe12a73b101c8a58ae7aa17",
+      "bytes": 22529,
+      "sha256": "61833162d363ed46ebd69f4f04704344fcd02519aead6d0a1bfc3c0dfc5238b1"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/CitySaveRevisionTests.cs",
+      "mode": "100644",
+      "gitBlob": "7f0931eb63f934a751d33d0c78447082d3a03357",
+      "bytes": 819,
+      "sha256": "f880cbcdcb839e4e91f93e8b07d2561485f4ff9ba92f5182ea2cfbf180aebd2e"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/Golden/seed-0.city.json",
+      "mode": "100644",
+      "gitBlob": "9e31b2e6960fec7244a7db124dd5dc433c598dcb",
+      "bytes": 4505,
+      "sha256": "886d71e840d8c3fdf8bff3bab9bf009c2b8a3c6ea8d92cf832b343f6512d2251"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/Golden/seed-21.city.json",
+      "mode": "100644",
+      "gitBlob": "c6cdfc70c9c0866b4fcb93f69ebf3956cfb1ffb1",
+      "bytes": 4521,
+      "sha256": "48a42c1962b004e7352e08ecf27f999643db91d9d018b2cf42b298f09aed8ec7"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/Golden/seed-42.city.json",
+      "mode": "100644",
+      "gitBlob": "92065c4c8c77b6da18136943dcfd02a41de04e90",
+      "bytes": 4521,
+      "sha256": "6f9aff54d8ec636a692c76de955ce16525d41932a3c8d9b38ac6dfceea4315f3"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/Golden/seed-max.city.json",
+      "mode": "100644",
+      "gitBlob": "0a8f200555f9e9b1d8dfa33aea661e8521317c31",
+      "bytes": 4558,
+      "sha256": "fbf680bedfe8b483663e1899ce9bb3eba81027231a8b562520e7f9bf93027d0a"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/Golden/seed-min.city.json",
+      "mode": "100644",
+      "gitBlob": "4751166e08b82b0025d27f6ddd57bd96b9541a14",
+      "bytes": 4559,
+      "sha256": "30d5a80a149a9eb7e712c6dc45237dd7181075f325ecc468868be45cdd296dba"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/Golden/seed-minus-1.city.json",
+      "mode": "100644",
+      "gitBlob": "6f68581cd5c941573e9335c5f1728367bc5031cb",
+      "bytes": 4516,
+      "sha256": "2c6a19c71ab2cf687661c5af33ac805af839f0d3accbdda32e1ac96cd651ec9b"
+    },
+    {
+      "path": "CityStudio/tests/City.Tests/packages.lock.json",
+      "mode": "100644",
+      "gitBlob": "b1ac88b831d6e270febdfae4c6519870de2d2985",
+      "bytes": 4664,
+      "sha256": "7b1fdbc962ea8a743e1755838013bc4efbf13b3d35eb93d544ee86e8ad7da5c4"
+    },
+    {
+      "path": "SharedDesktopUi/.gitignore",
+      "mode": "100644",
+      "gitBlob": "f3ca48a75a95a795465f5a363353fa78e4302ce0",
+      "bytes": 180,
+      "sha256": "9eb5520e7b8d854cb338efbaa04bd89158f376222de0c3f4f11f922212ccaaf7"
+    },
+    {
+      "path": "SharedDesktopUi/Directory.Build.props",
+      "mode": "100644",
+      "gitBlob": "ce1e686c5a5f71c9b17384915ac1940a9bf79dc7",
+      "bytes": 345,
+      "sha256": "244a68f5f7545aa1d4ff06363ef6e1826ef2249be415d015ed5ead9ed5576848"
+    },
+    {
+      "path": "SharedDesktopUi/Directory.Packages.props",
+      "mode": "100644",
+      "gitBlob": "6f0fce96058bb9251002ca327d81d7d84cf79c6a",
+      "bytes": 357,
+      "sha256": "165af03258d5163742ae0cb640ca74ef223cdbbd442794c66c4143a596ea6883"
+    },
+    {
+      "path": "SharedDesktopUi/NuGet.Config",
+      "mode": "100644",
+      "gitBlob": "4d736c19ec5ff475609182bf1152633c566d1458",
+      "bytes": 217,
+      "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+    },
+    {
+      "path": "SharedDesktopUi/README.md",
+      "mode": "100644",
+      "gitBlob": "5d65fb9f96bc42abde7a000d42ebc9330fb5a364",
+      "bytes": 1426,
+      "sha256": "0791731541469a948b7d145f4cd31c7bbab2725457181c52bea3b5264e72fd85"
+    },
+    {
+      "path": "SharedDesktopUi/SharedDesktopUi.sln",
+      "mode": "100644",
+      "gitBlob": "e8f470529d25f4c412fad8957511e3768401faa2",
+      "bytes": 1464,
+      "sha256": "8f6e3d0d5cb7b2024e187186cc56a9c0ed1ea8cb3041aefbf4e150f971ed4ac8"
+    },
+    {
+      "path": "SharedDesktopUi/global.json",
+      "mode": "100644",
+      "gitBlob": "1f4a1376689ff600b99a16acaeba110dcd8daf0b",
+      "bytes": 105,
+      "sha256": "1611fd8a78391a91ae11893b73f5eb4ab1ba64787a6d492d025a2ca5767de380"
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/Simulation.Ui.Viewport.csproj",
+      "mode": "100644",
+      "gitBlob": "95a7b5807ebb14d00651611cf7237478910dfbec",
+      "bytes": 341,
+      "sha256": "d7d41e016a139c319804e782832906d5406d9ed435ec00d5f9cfd097889a69ff"
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/ViewportTransform.cs",
+      "mode": "100644",
+      "gitBlob": "18351fd23054a8e0df3a8890430647569045e647",
+      "bytes": 7251,
+      "sha256": "276a835162f9bb48ea0116c476f098647ac13871bd9eada76a0ab4b62d7300e4"
+    },
+    {
+      "path": "SharedDesktopUi/src/Simulation.Ui.Viewport/packages.lock.json",
+      "mode": "100644",
+      "gitBlob": "0f43b377473b7cba5cfb89d3387392ddc54237b4",
+      "bytes": 88,
+      "sha256": "8d84b21d9bedd16f93b526ec5aa5d9b49b034646d5463195d58ba4617420bc1f"
+    },
+    {
+      "path": "SharedDesktopUi/tests/Simulation.Ui.Viewport.Tests/Simulation.Ui.Viewport.Tests.csproj",
+      "mode": "100644",
+      "gitBlob": "ff06ab3165f6127bdcbd2b3129d8ced420516397",
+      "bytes": 518,
+      "sha256": "7258a305129ced6c435f5d13fc416a4a97dbbec92913e12f9512b54f01dd421a"
+    },
+    {
+      "path": "SharedDesktopUi/tests/Simulation.Ui.Viewport.Tests/ViewportTransformTests.cs",
+      "mode": "100644",
+      "gitBlob": "80006d98fdbb10dcd15e72de5c69dea882a7fe36",
+      "bytes": 16195,
+      "sha256": "c5b733a4c9f864690effb69549fac3f1a2193ad989fba1e13127962e772956c9"
+    },
+    {
+      "path": "SharedDesktopUi/tests/Simulation.Ui.Viewport.Tests/packages.lock.json",
+      "mode": "100644",
+      "gitBlob": "9ac96cd3138e05c62c0abecd2c7fbde0910951f8",
+      "bytes": 4541,
+      "sha256": "16ddb9810205eba05aec6ad9a0dbc012f3913ed09f16e42ea5d13ec866b348b6"
+    }
+  ]
+}
