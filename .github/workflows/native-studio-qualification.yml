@@ -173,6 +173,7 @@ jobs:
         with:
           global-json-file: CityStudio/global.json
           architecture: x64
+          skip-lts-prepass: true
 
       - name: Verify selected SDK and runtime
         working-directory: CityStudio
