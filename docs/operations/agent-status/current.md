@@ -1,8 +1,16 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-25 22:21:57 UTC  
-**Assignment** SIM-082 exact History 2 two-cut successor review.  
-**Status** bf9f3607 scratch path binding PASS in the disabled draft. SID verification and evidence requirements remain open.
+**Updated** 2026-12-26 15:01:19 UTC  
+**Assignment** City NTFS rename review alongside retained History 2 dispositions.  
+**Status** City source PASS preserved. Exact-host rename discriminator pending. History 2 workflow remains disabled.
+
+## City native rename — exact-host discriminator
+
+City source `150a77b315a50fa20635189a3a3679341f8abbe6` / tree `c21d6d1b595527349fce13c0c3158993e9ad7de8` retains its Architecture source PASS. The handoff reports three failing cases across authoring Saves and PNG publication at their shared rename primitive. The AppContainer scratch variants changed the error from ACCESS_DENIED to INVALID_HANDLE without a passing case. Null root and directory access variants also failed. These observations do not isolate the cause.
+
+**Release / City handoff.** Use an authorized, non-interactive Windows x64 run outside AppContainer on local NTFS, with the exact candidate, SDK and same three cases. Keep the environment comparison controlled and retain process isolation status, volume type, per-case outcome and raw NTSTATUS plus mapped Win32 code when available. A pass establishes the supported route for the sampled cases. A failure on that route warrants a bounded rename investigation with Save, recovery and PNG callers all in scope.
+
+The contract allows review of a Win32 successor if the exact implementation preserves the open source handle, retained destination directory identity, atomic same-volume no-overwrite rename, share/delete rules, identity/digest verification and recovery. The documented `SetFileInformationByHandle/FileRenameInfo` relative-directory form is a possible review target. An absolute-path or copy fallback has no demonstrated equivalent authority. Earlier Win32 error 87 and hosted success on a native handle-relative predecessor make a blind API swap a poor discriminator. No implementation or execution was performed by Lab. [Win32 structure](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_rename_info) · [Native structure](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information)
 
 ## SIM-082 — disabled Host scratch correction
 
