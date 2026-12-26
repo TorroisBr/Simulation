@@ -1,3 +1,10 @@
+## SIM-20261225-082 — implementation review and focused validation
+
+- Architecture General V2 exact-source review passed for the bounded Atlas companion navigation candidate. The review confirmed detail visibility/selection notifications, exact admitted destination binding to the City snapshot and companion bytes, and a valid City header layout for the return button. City authoring remains read-only.
+- Audited locked restore completed with the approved .NET 10.0.404 SDK and the patched Dungeon package closure at System.Text.Json 10.0.16. Native restore exit: 0.
+- Focused headless City companion navigation tests passed 5/5. The original TRX remains in local task evidence; it was not uploaded.
+- The implementation candidate remains local and unpublished. The previously qualified SIM-051 package remains unchanged. No product promotion, package replacement, or prerelease publication occurred.
+
 # Atlas Orchestrator — current status
 
 ## SIM-20261225-082 — City companion navigation implementation checkpoint
