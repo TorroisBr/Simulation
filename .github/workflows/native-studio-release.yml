@@ -72,7 +72,7 @@ jobs:
       - name: Checkout exact workflow and source parent
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
+          fetch-depth: 5
           persist-credentials: false
 
       - name: Select the pinned Studio SDK
@@ -104,13 +104,21 @@ jobs:
           if ($binding.branch -cne $env:GITHUB_REF_NAME) { throw 'Push branch differs from the reviewed binding.' }
           $sourceCommit = [string]$binding.sourceSnapshotCommit
           $sourceTree = [string]$binding.sourceSnapshotTree
+          $expectedSourceCommit = '727333c729c70e379af0e6aa47b145251920da58'
+          $expectedSourceTree = 'cc300dc4a1424f3479c3b3e570852a9901c13791'
+          $expectedCallerParent = 'ebba7c463d5b50047b3f2a2a70e803b15292103e'
           if ($sourceCommit -cnotmatch '^[0-9a-f]{40}$' -or $sourceTree -cnotmatch '^[0-9a-f]{40}$') { throw 'Source snapshot identity is malformed.' }
+          if ($sourceCommit -cne $expectedSourceCommit -or $sourceTree -cne $expectedSourceTree) { throw 'City source snapshot differs from the reviewed tip.' }
           $actualParent = (git rev-parse "$head^1").Trim()
-          if ($LASTEXITCODE -ne 0 -or $actualParent -cne $sourceCommit) { throw 'Workflow tip must be a single child of the bound source snapshot.' }
-          if ((git rev-parse "$sourceCommit^{tree}").Trim() -cne $sourceTree) { throw 'Source snapshot tree does not match the reviewed binding.' }
+          if ($LASTEXITCODE -ne 0 -or $actualParent -cne $expectedCallerParent) { throw 'City caller must be a single child of the reviewed caller tip.' }
+          if ((git rev-parse "$sourceCommit^{tree}").Trim() -cne $expectedSourceTree) { throw 'Source snapshot tree does not match the reviewed binding.' }
+          git merge-base --is-ancestor $sourceCommit $head
+          if ($LASTEXITCODE -ne 0) { throw 'Bound source snapshot is not an ancestor of the City caller.' }
+          $callerChanges = @(git diff --no-renames --name-only $expectedCallerParent $head)
+          if ($LASTEXITCODE -ne 0 -or $callerChanges.Count -ne 1 -or $callerChanges[0] -cne '.github/workflows/city-studio3-parcel-preview.yml') { throw 'City caller successor must change only the reviewed caller workflow.' }
           $changed = @(git diff --no-renames --name-only $sourceCommit $head)
           if ($LASTEXITCODE -ne 0) { throw 'Could not compare workflow tip to source snapshot.' }
-          $allowed = @('.github/workflows/city-studio3-parcel-preview.yml', $env:BINDING_PATH.Replace('\', '/'))
+          $allowed = @('.github/workflows/city-studio3-parcel-preview.yml', '.github/workflows/native-studio-release.yml', $env:BINDING_PATH.Replace('\', '/'))
           $changedSorted = @($changed | Sort-Object -CaseSensitive)
           $allowedSorted = @($allowed | Sort-Object -CaseSensitive)
           if (($changedSorted -join "`n") -cne ($allowedSorted -join "`n")) { throw 'Workflow successor contains unreviewed file paths.' }
@@ -313,8 +321,14 @@ jobs:
         if: steps.publish.outcome == 'success'
         id: package
         working-directory: .
+        env:
+          REUSABLE_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          REUSABLE_WORKFLOW_REF: ${{ job.workflow_ref }}
+          REUSABLE_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          REUSABLE_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
         run: |
           $ErrorActionPreference = 'Stop'
+          if ($env:REUSABLE_WORKFLOW_SHA -cnotmatch '^[0-9a-f]{40}$' -or $env:REUSABLE_WORKFLOW_REPOSITORY -cne 'TorroisBr/Simulation' -or $env:REUSABLE_WORKFLOW_FILE_PATH -cne '.github/workflows/native-studio-release.yml' -or -not $env:REUSABLE_WORKFLOW_REF.StartsWith('TorroisBr/Simulation/.github/workflows/native-studio-release.yml@', [StringComparison]::Ordinal)) { throw 'Reusable workflow identity is missing or unexpected.' }
           $binding = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $env:BINDING_PATH.Replace('/', '\')) -Raw | ConvertFrom-Json
           $stage = Join-Path $env:RUNNER_TEMP "city-studio-package-$env:GITHUB_RUN_ID"
           if (Test-Path -LiteralPath $stage) { throw 'Unique package stage already exists.' }
@@ -330,7 +344,7 @@ jobs:
             '',
             'IDENTIDADE DA ENTREGA',
             "Fonte pública exata: $env:SOURCE_SNAPSHOT_COMMIT (árvore $env:SOURCE_SNAPSHOT_TREE).",
-            "Workflow: $env:GITHUB_SHA. Execução: $runUrl.",
+            "Commit do chamador: $env:GITHUB_SHA. Pipeline reutilizável: $env:REUSABLE_WORKFLOW_REPOSITORY/$env:REUSABLE_WORKFLOW_FILE_PATH@$env:REUSABLE_WORKFLOW_SHA ($env:REUSABLE_WORKFLOW_REF). Execução: $runUrl.",
             "SDK usado: .NET $($binding.sdkVersion). Publicação: Windows x64 autocontida.",
             'Esta entrega não altera o esquema, não salva a prévia e não constitui aceitação manual do proprietário.',
             '',
@@ -357,7 +371,11 @@ jobs:
             sourceSnapshotTree = $env:SOURCE_SNAPSHOT_TREE
             sourceCandidateCommit = $env:SOURCE_CANDIDATE_COMMIT
             sourceManifestSha256 = $env:SOURCE_MANIFEST_SHA256
-            workflowCommit = $env:GITHUB_SHA
+            workflowCommit = $env:REUSABLE_WORKFLOW_SHA
+            workflowRef = $env:REUSABLE_WORKFLOW_REF
+            workflowRepository = $env:REUSABLE_WORKFLOW_REPOSITORY
+            workflowFilePath = $env:REUSABLE_WORKFLOW_FILE_PATH
+            callerWorkflowCommit = $env:GITHUB_SHA
             runId = $env:GITHUB_RUN_ID
             runUrl = $runUrl
             sdk = $binding.sdkVersion
@@ -416,6 +434,10 @@ jobs:
         if: steps.package.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          REUSABLE_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          REUSABLE_WORKFLOW_REF: ${{ job.workflow_ref }}
+          REUSABLE_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          REUSABLE_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
         working-directory: .
         run: |
           $ErrorActionPreference = 'Stop'
@@ -437,7 +459,7 @@ jobs:
           $releaseBody = @{
             tag_name = $tag
             name = 'City Studio 3 parcel edge preview — prerelease'
-            body = "Automated Studio qualification passed for source snapshot $($env:SOURCE_SNAPSHOT_COMMIT), tree $($env:SOURCE_SNAPSHOT_TREE), workflow $($env:GITHUB_SHA), run $($env:GITHUB_RUN_ID). Original City.Tests and City.Studio.Tests TRX files were reconciled in-run: $($env:TOTAL_TESTS)/$($env:TOTAL_TESTS) passed. Their SHA-256 digests and counters are recorded in the package manifest. Native package SHA-256: $($env:PACKAGE_SHA256); size: $($env:PACKAGE_BYTES) bytes. Manual owner acceptance remains separate."
+            body = "Automated Studio qualification passed for source snapshot $($env:SOURCE_SNAPSHOT_COMMIT), tree $($env:SOURCE_SNAPSHOT_TREE), caller commit $($env:GITHUB_SHA), reusable pipeline $($env:REUSABLE_WORKFLOW_REPOSITORY)/$($env:REUSABLE_WORKFLOW_FILE_PATH)@$($env:REUSABLE_WORKFLOW_SHA), run $($env:GITHUB_RUN_ID). Original City.Tests and City.Studio.Tests TRX files were reconciled in-run: $($env:TOTAL_TESTS)/$($env:TOTAL_TESTS) passed. Their SHA-256 digests and counters are recorded in the package manifest. Native package SHA-256: $($env:PACKAGE_SHA256); size: $($env:PACKAGE_BYTES) bytes. Manual owner acceptance remains separate."
             draft = $true
             prerelease = $true
           } | ConvertTo-Json -Depth 6
@@ -784,8 +806,13 @@ jobs:
           BASELINE_CASES_PASSED: ${{ steps.reconcile.outputs.baseline_passed }}
           BASELINE_CASES_FAILED: ${{ steps.reconcile.outputs.baseline_failed }}
           BASELINE_CASE_RESULTS: ${{ steps.reconcile.outputs.baseline_case_results }}
+          REUSABLE_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          REUSABLE_WORKFLOW_REF: ${{ job.workflow_ref }}
+          REUSABLE_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          REUSABLE_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
         run: |
           $ErrorActionPreference = 'Stop'
+          if ($env:REUSABLE_WORKFLOW_SHA -cnotmatch '^[0-9a-f]{40}$' -or $env:REUSABLE_WORKFLOW_REPOSITORY -cne 'TorroisBr/Simulation' -or $env:REUSABLE_WORKFLOW_FILE_PATH -cne '.github/workflows/native-studio-release.yml' -or -not $env:REUSABLE_WORKFLOW_REF.StartsWith('TorroisBr/Simulation/.github/workflows/native-studio-release.yml@', [StringComparison]::Ordinal)) { throw 'Reusable workflow identity is missing or unexpected.' }
           $expectedBaselineManifestSha256 = '167fea6d109b4166fdc77a89e4d4a07cfce316d157c1c6671fa1b016d19015cd'
           $manifest = Get-Content -LiteralPath '..\ci\dungeon-route-ui-scroll-inputs.manifest.json' -Raw | ConvertFrom-Json
           $appProject = '.\src\Dungeon.Studio\Dungeon.Studio.csproj'
@@ -834,7 +861,8 @@ jobs:
           Não salve o documento. Preserve o JSON original; remova somente os PNGs de saída criados no teste. O manifest.json contém a identidade do pacote e os hashes dos arquivos distribuídos. Os TRX originais foram reconciliados no workflow; seus hashes e os totais sanitizados estão no manifest.json. Os arquivos TRX brutos não acompanham o ZIP.
           Esta entrega qualifica build, suíte automatizada e empacotamento. A aceitação nativa manual continua sendo um gate separado.
           '@
-          $guide = $guide.Replace('@@SOURCE@@', 'bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85').Replace('@@WORKFLOW@@', $env:GITHUB_SHA).Replace('@@RUN@@', $env:GITHUB_RUN_ID)
+          $guideWorkflowIdentity = "caller $env:GITHUB_SHA; reusable pipeline $env:REUSABLE_WORKFLOW_REPOSITORY/$env:REUSABLE_WORKFLOW_FILE_PATH@$env:REUSABLE_WORKFLOW_SHA ($env:REUSABLE_WORKFLOW_REF)"
+          $guide = $guide.Replace('@@SOURCE@@', 'bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85').Replace('@@WORKFLOW@@', $guideWorkflowIdentity).Replace('@@RUN@@', $env:GITHUB_RUN_ID)
           Set-Content -LiteralPath (Join-Path $package 'LEIA-ME.txt') -Value $guide -Encoding utf8
           $coreExpected = @($manifest.files | Where-Object { $_.path -in @('DungeonStudio/content/core/core.json','DungeonStudio/content/core/manifest.json') })
           foreach ($entry in $coreExpected) {
@@ -849,7 +877,7 @@ jobs:
           $workflowBlob = (git rev-parse "$($env:GITHUB_SHA):.github/workflows/dungeon-route-ui-native.yml").Trim()
           $inputManifestSha256 = (Get-FileHash -LiteralPath '..\ci\dungeon-route-ui-scroll-inputs.manifest.json' -Algorithm SHA256).Hash.ToLowerInvariant()
           $baselineCases = ConvertFrom-Json -InputObject $env:BASELINE_CASE_RESULTS
-          $packageManifest = @{ schema='dungeon-route-ui-native-package/v2'; sourceCommit='bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85'; sourceTree=(git rev-parse 'bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85^{tree}').Trim(); workflowCommit=$env:GITHUB_SHA; workflowTree=(git rev-parse "$($env:GITHUB_SHA)^{tree}").Trim(); publicParent='4f74107b6ff8575364c030791c0845bd0a40a768'; prereleaseTag='dungeon-route-ui-bca9c85a8be1-prerelease'; workflowPath='.github/workflows/dungeon-route-ui-native.yml'; workflowGitBlob=$workflowBlob; inputManifestSha256=$inputManifestSha256; baselineManifestSha256=$expectedBaselineManifestSha256; runId=$env:GITHUB_RUN_ID; sdk='10.0.404'; testProject='Dungeon.Studio.Tests'; expectedAndPassed=119; baselineComparison=@{ baselineCommit='5dff0a6bad935ce2eb17462254330594a3b388c5'; baselineTree='3e731c6fe47433ffc9a90a02f944e013226c0aba'; exactCaseCount=3; passed=[int]$env:BASELINE_CASES_PASSED; failed=[int]$env:BASELINE_CASES_FAILED; cases=$baselineCases; trxSha256=$env:BASELINE_TRX_SHA256 }; manualFixtures=@('fixtures/compact-seed-0.dungeon.json'); automationOnlyFixture='DungeonStudio/tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json'; originCandidateCommit='277f40831de5cfe84c5f8fa9d12211c573c1d855'; candidateTrxSha256=$trxHash; rawTrxIncluded=$false; files=$packageFiles }
+          $packageManifest = @{ schema='dungeon-route-ui-native-package/v2'; sourceCommit='bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85'; sourceTree=(git rev-parse 'bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85^{tree}').Trim(); workflowCommit=$env:REUSABLE_WORKFLOW_SHA; workflowRef=$env:REUSABLE_WORKFLOW_REF; workflowRepository=$env:REUSABLE_WORKFLOW_REPOSITORY; workflowFilePath=$env:REUSABLE_WORKFLOW_FILE_PATH; callerWorkflowCommit=$env:GITHUB_SHA; callerWorkflowTree=(git rev-parse "$($env:GITHUB_SHA)^{tree}").Trim(); publicParent='4f74107b6ff8575364c030791c0845bd0a40a768'; prereleaseTag='dungeon-route-ui-bca9c85a8be1-prerelease'; workflowPath='.github/workflows/dungeon-route-ui-native.yml'; workflowGitBlob=$workflowBlob; inputManifestSha256=$inputManifestSha256; baselineManifestSha256=$expectedBaselineManifestSha256; runId=$env:GITHUB_RUN_ID; sdk='10.0.404'; testProject='Dungeon.Studio.Tests'; expectedAndPassed=119; baselineComparison=@{ baselineCommit='5dff0a6bad935ce2eb17462254330594a3b388c5'; baselineTree='3e731c6fe47433ffc9a90a02f944e013226c0aba'; exactCaseCount=3; passed=[int]$env:BASELINE_CASES_PASSED; failed=[int]$env:BASELINE_CASES_FAILED; cases=$baselineCases; trxSha256=$env:BASELINE_TRX_SHA256 }; manualFixtures=@('fixtures/compact-seed-0.dungeon.json'); automationOnlyFixture='DungeonStudio/tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json'; originCandidateCommit='277f40831de5cfe84c5f8fa9d12211c573c1d855'; candidateTrxSha256=$trxHash; rawTrxIncluded=$false; files=$packageFiles }
           $packageManifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $package 'manifest.json') -Encoding utf8
           $download = Join-Path $root 'download'
           New-Item -ItemType Directory -Path $download | Out-Null
@@ -862,6 +890,10 @@ jobs:
         if: success()
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          REUSABLE_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          REUSABLE_WORKFLOW_REF: ${{ job.workflow_ref }}
+          REUSABLE_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          REUSABLE_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
         run: |
           $ErrorActionPreference = 'Stop'
           $zipPath = Join-Path $env:RUNNER_TEMP 'dungeon-route-ui-native-package/download/DungeonStudio-route-ui-win-x64.zip'
@@ -877,7 +909,7 @@ jobs:
           $tagTarget = $tagRef.object
           if ($tagTarget.type -ceq 'tag') { $tagTarget = (Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/tags/$($tagTarget.sha)" -Method Get -Headers $headers).object }
           if ($tagRef.ref -cne "refs/tags/$tag" -or $tagTarget.type -cne 'commit' -or $tagTarget.sha -cne $sourceCommit) { throw 'Pre-created prerelease tag does not resolve to the exact reviewed source commit' }
-          $body = "Automated Dungeon route UI qualification package for reviewed source $sourceCommit.`n`nThe baseline comparison reconciled exactly three selected cases. The candidate's full unfiltered Headless suite passed 119/119. The package manifest records both original TRX digests and sanitized case totals; the two original Studio TRX files are retained separately as a 30-day Actions artifact and are not attached to the public ZIP. Native owner acceptance remains a separate gate. This prerelease is not a canonical product promotion."
+          $body = "Automated Dungeon route UI qualification package for reviewed source $sourceCommit.`n`nCaller commit: $($env:GITHUB_SHA). Reusable pipeline: $($env:REUSABLE_WORKFLOW_REPOSITORY)/$($env:REUSABLE_WORKFLOW_FILE_PATH)@$($env:REUSABLE_WORKFLOW_SHA) ($($env:REUSABLE_WORKFLOW_REF)). The baseline comparison reconciled exactly three selected cases. The candidate's full unfiltered Headless suite passed 119/119. The package manifest records both original TRX digests and sanitized case totals; the two original Studio TRX files are retained separately as a 30-day Actions artifact and are not attached to the public ZIP. Native owner acceptance remains a separate gate. This prerelease is not a canonical product promotion."
           $releaseRequest = @{ tag_name=$tag; name="Dungeon PNG qualification $($sourceCommit.Substring(0,12))"; body=$body; draft=$true; prerelease=$true }
           $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases" -Method Post -Headers $headers -ContentType 'application/json' -Body ($releaseRequest | ConvertTo-Json -Depth 5)
           $tagRef = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers
