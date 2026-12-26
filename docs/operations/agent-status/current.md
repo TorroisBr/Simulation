@@ -1,5 +1,14 @@
 # Atlas Orchestrator — current status
 
+## SIM-20261225-082 — City companion navigation implementation checkpoint
+
+- Architecture General V2 passed the bounded read-only building-to-establishment design and admitted the exact City schema-1 companion codec/source closure. The implementation keeps City authoring read-only and resolves destinations only through exact authored OperatesAt relations.
+- An Atlas implementation candidate and focused headless regressions are prepared locally. They cover exact City binding, multiple and absent authored links, malformed/unsupported/wrong-base rejection without replacing admitted state, City replacement lifecycle, and the actual establishment-row/return-button route with selection, viewport, scroll and focus preservation.
+- The implementation candidate remains local and unpublished. Its exact product-source commit is omitted from this public status under the source-isolation rule. Architecture exact-tip implementation review has not completed.
+- Executable qualification is NOT_RUN. The pinned SDK route was confirmed, but locked restore stopped during project-reference path evaluation with native exit 1 and no diagnostic errors. The focused no-restore test stopped before compilation because Avalonia 12.2.0 was absent from the stale package-assets path. No focused cases or build were completed.
+- The previously qualified SIM-051 package and its existing evidence remain unchanged. No product launch, package replacement, promotion or source publication occurred.
+- Next action: obtain the exact-tip implementation review and resolve the locked restore graph/cache route before running the focused tests. Do not report the candidate as qualified.
+
 ## SIM-20261224-073 — owner-authenticated package publication handoff
 
 Atlas requested Infrastructure to locate the existing protected 301-file package and receipt and confirm an owner-authenticated publisher handoff. Release was asked to confirm the exact Atlas source/workflow review and token route. These handoffs are pending.
