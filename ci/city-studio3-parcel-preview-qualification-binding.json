@@ -1,0 +1,29 @@
+{
+  "schema": "city-studio3-qualification-binding/v1",
+  "profile": "city-studio3",
+  "branch": "codex/ci/city-150a-hosted-qualification-20261226",
+  "publicBaseCommit": "002a55859544d1e26247c274e6d52590fa671a90",
+  "sourceCandidateCommit": "150a77b315a50fa20635189a3a3679341f8abbe6",
+  "sourceCandidateTree": "c21d6d1b595527349fce13c0c3158993e9ad7de8",
+  "sourceSnapshotCommit": "aec24640d11ef92bad942070aae3a8339109573a",
+  "sourceSnapshotTree": "cbf12b721f0bc26c7f986ef0a56187e2049bdf60",
+  "sourceManifestPath": "ci/city-studio3-parcel-preview-source-manifest.json",
+  "sourceManifestSha256": "8f8ca78006b0ce82c17f92af8aa94184af149fceee22c74df4c2d24fe006446c",
+  "sdkGlobalJson": "CityStudio/global.json",
+  "sdkVersion": "10.0.404",
+  "testRuntimeVersion": "10.0.15",
+  "testCounts": {
+    "City.Tests": 64,
+    "City.Studio.Tests": 35
+  },
+  "requiredStudioMethods": [
+    "District_and_establishment_links_survive_save_and_reopen",
+    "Save_reopen_and_undo_preserve_the_base_and_dirty_revision",
+    "Publication_rejects_existing_destination_and_stale_snapshot",
+    "Reparse_destination_is_rejected",
+    "Source_alias_and_cleanup_failure_are_rejected",
+    "Parcel_edge_preview_button_uses_selected_lot_and_clears_on_deselect",
+    "Parcel_edge_preview_uses_road_surface_face_for_typed_frontage",
+    "Parcel_edge_preview_reports_a_building_when_its_footprint_is_partially_clipped"
+  ]
+}
