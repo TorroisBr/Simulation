@@ -14,7 +14,7 @@
 - The implementation candidate remains local and unpublished; its exact product-source commit is omitted under the source-isolation rule. Architecture General V2 exact-tip review passed.
 - Audited locked restore completed with .NET SDK 10.0.404 and System.Text.Json 10.0.16. The focused CityCompanionNavigationTests run passed 5/5 with native exit 0. The complete original TRX remains local; no full-suite qualification is claimed.
 - The previously qualified SIM-051 package and its existing evidence remain unchanged. No product launch, package replacement, promotion or source publication occurred.
-- Next action: obtain the exact-tip implementation review and resolve the locked restore graph/cache route before running the focused tests. Do not report the candidate as qualified.
+- Next action: retain the local candidate and focused result for applicable integration review. Full-suite qualification, native owner acceptance, promotion, and publication remain separate and unclaimed.
 
 ## SIM-20261224-073 — owner-authenticated package publication handoff
 
