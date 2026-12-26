@@ -1,0 +1,909 @@
+name: Shared native Studio qualification and prerelease
+
+on:
+  workflow_call:
+    inputs:
+      profile:
+        required: true
+        type: string
+      binding_path:
+        required: false
+        type: string
+        default: ''
+      binding_sha256:
+        required: false
+        type: string
+        default: ''
+      asset_name:
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  profile-gate:
+    name: Validate fixed product profile
+    runs-on: windows-2022
+    permissions:
+      contents: none
+    steps:
+      - name: Validate caller profile and fixed inputs
+        shell: pwsh
+        env:
+          PROFILE: ${{ inputs.profile }}
+          BINDING_PATH: ${{ inputs.binding_path }}
+          BINDING_SHA256: ${{ inputs.binding_sha256 }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:REPOSITORY -cne 'TorroisBr/Simulation') { throw 'Only the reviewed Simulation repository may call this workflow.' }
+          switch -CaseSensitive ($env:PROFILE) {
+            'city-studio3' {
+              if ($env:BINDING_PATH -cne 'ci/city-studio3-parcel-preview-workflow-binding.json' -or $env:BINDING_SHA256.ToLowerInvariant() -cne '0f04e31ca20749ee48330d03ae8ee2c49c3a6c104452d7d9a26bd55c3e38b0aa' -or $env:ASSET_NAME -cne 'CityStudio-parcel-preview-win-x64.zip') { throw 'City profile inputs differ from the reviewed candidate.' }
+              break
+            }
+            'dungeon-route-ui' {
+              if (-not [string]::IsNullOrEmpty($env:BINDING_PATH) -or -not [string]::IsNullOrEmpty($env:BINDING_SHA256) -or -not [string]::IsNullOrEmpty($env:ASSET_NAME)) { throw 'Dungeon profile does not accept City-only binding inputs.' }
+              break
+            }
+            default { throw 'Unsupported native Studio profile.' }
+          }
+  city-studio3:
+    if: ${{ inputs.profile == 'city-studio3' }}
+    needs: profile-gate
+    name: Bind, qualify, package, and publish one native Studio candidate
+    runs-on: windows-2022
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: CityStudio
+    steps:
+      - name: Checkout exact workflow and source parent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Select the pinned Studio SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: CityStudio/global.json
+          architecture: x64
+
+      - name: Verify exact binding and source closure
+        id: bind
+        working-directory: .
+        env:
+          BINDING_PATH: ${{ inputs.binding_path }}
+          EXPECTED_BINDING_SHA256: ${{ inputs.binding_sha256 }}
+          EXPECTED_ASSET_NAME: ${{ inputs.asset_name }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) { throw 'Workflow checkout does not match the triggering commit.' }
+          $bindingPath = $env:BINDING_PATH.Replace('/', '\')
+          if ([IO.Path]::IsPathRooted($bindingPath) -or $bindingPath.Split('\') -contains '..') { throw 'Workflow binding path is unsafe.' }
+          $bindingFull = Join-Path $env:GITHUB_WORKSPACE $bindingPath
+          if (-not (Test-Path -LiteralPath $bindingFull -PathType Leaf)) { throw 'Workflow binding is missing.' }
+          $bindingHash = (Get-FileHash -LiteralPath $bindingFull -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($bindingHash -cne $env:EXPECTED_BINDING_SHA256.ToLowerInvariant()) { throw 'Workflow binding digest differs from the reviewed pin.' }
+          $binding = Get-Content -LiteralPath $bindingFull -Raw | ConvertFrom-Json
+          if ($binding.schema -cne 'native-studio-release-binding/v1') { throw 'Unexpected binding schema.' }
+          if ($binding.profile -cne 'city-studio3') { throw 'Unexpected Studio profile.' }
+          if ($binding.branch -cne $env:GITHUB_REF_NAME) { throw 'Push branch differs from the reviewed binding.' }
+          $sourceCommit = [string]$binding.sourceSnapshotCommit
+          $sourceTree = [string]$binding.sourceSnapshotTree
+          if ($sourceCommit -cnotmatch '^[0-9a-f]{40}$' -or $sourceTree -cnotmatch '^[0-9a-f]{40}$') { throw 'Source snapshot identity is malformed.' }
+          $actualParent = (git rev-parse "$head^1").Trim()
+          if ($LASTEXITCODE -ne 0 -or $actualParent -cne $sourceCommit) { throw 'Workflow tip must be a single child of the bound source snapshot.' }
+          if ((git rev-parse "$sourceCommit^{tree}").Trim() -cne $sourceTree) { throw 'Source snapshot tree does not match the reviewed binding.' }
+          $changed = @(git diff --no-renames --name-only $sourceCommit $head)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not compare workflow tip to source snapshot.' }
+          $allowed = @('.github/workflows/city-studio3-parcel-preview.yml', $env:BINDING_PATH.Replace('\', '/'))
+          $changedSorted = @($changed | Sort-Object -CaseSensitive)
+          $allowedSorted = @($allowed | Sort-Object -CaseSensitive)
+          if (($changedSorted -join "`n") -cne ($allowedSorted -join "`n")) { throw 'Workflow successor contains unreviewed file paths.' }
+          if ($binding.sdkVersion -cne '10.0.404' -or $binding.testRuntimeVersion -cne '10.0.12' -or $binding.sdkGlobalJson -cne 'CityStudio/global.json') { throw 'Unexpected SDK/runtime pin.' }
+          if ($binding.runtime -cne 'win-x64' -or $binding.assetName -cne $env:EXPECTED_ASSET_NAME) { throw 'Unexpected package identity.' }
+          if ([string]$binding.releaseTag -cnotmatch '^city-studio3-parcel-preview-[0-9a-f]{12}-prerelease$') { throw 'Release tag is not in the reviewed source-bound form.' }
+          $manifestPath = [string]$binding.sourceManifestPath
+          $manifestFull = Join-Path $env:GITHUB_WORKSPACE $manifestPath.Replace('/', '\')
+          $manifestBlob = (git rev-parse "$sourceCommit`:$manifestPath").Trim()
+          if ($LASTEXITCODE -ne 0 -or (git hash-object $manifestFull).Trim() -cne $manifestBlob) { throw 'Materialized source manifest differs from the bound source commit.' }
+          $manifestHash = (Get-FileHash -LiteralPath $manifestFull -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($manifestHash -cne $binding.sourceManifestSha256.ToLowerInvariant()) { throw 'Source manifest digest differs from the reviewed pin.' }
+          $manifest = Get-Content -LiteralPath $manifestFull -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'city-studio3-source-closure/v1' -or $manifest.fileCount -ne 78 -or @($manifest.files).Count -ne 78) { throw 'Source closure manifest shape is invalid.' }
+          if ($manifest.candidateCommit -cne $binding.sourceCandidateCommit -or $manifest.candidateTree -cne $binding.sourceCandidateTree) { throw 'Source candidate binding differs.' }
+          if ($manifest.publicBase -cne $binding.publicBaseCommit) { throw 'Source public base differs.' }
+          $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+          $listed = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+          foreach ($row in $manifest.files) {
+            $relative = [string]$row.path
+            if ([string]::IsNullOrWhiteSpace($relative) -or $relative.Contains('\') -or [IO.Path]::IsPathRooted($relative) -or $relative.Split('/') -contains '..' -or $relative.Split('/') -contains '.') { throw 'Unsafe source manifest path.' }
+            if (-not ($relative.StartsWith('CityStudio/', [StringComparison]::Ordinal) -or $relative.StartsWith('SharedDesktopUi/', [StringComparison]::Ordinal))) { throw 'Source row is outside the reviewed subtrees.' }
+            if (-not $seen.Add($relative)) { throw 'Duplicate or case-colliding source manifest path.' }
+            if ($row.mode -cne '100644') { throw 'Unexpected source file mode.' }
+            $gitRows = @(git ls-tree $sourceCommit -- $relative)
+            if ($LASTEXITCODE -ne 0 -or $gitRows.Count -ne 1) { throw "Source path missing or ambiguous: $relative" }
+            if ($gitRows[0] -cnotmatch '^100644 blob ([0-9a-f]{40})\t(.+)$') { throw "Unexpected Git tree entry: $relative" }
+            if ($Matches[1] -cne $row.gitBlob -or $Matches[2] -cne $relative) { throw "Source Git blob differs: $relative" }
+            $filePath = Join-Path $env:GITHUB_WORKSPACE $relative.Replace('/', '\')
+            if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) { throw "Materialized source file is missing: $relative" }
+            $item = Get-Item -LiteralPath $filePath -Force
+            if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "Reparse source file rejected: $relative" }
+            $info = Get-Item -LiteralPath $filePath
+            if ($info.Length -ne [long]$row.bytes) { throw "Source file length differs: $relative" }
+            $hash = (Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($hash -cne $row.sha256.ToLowerInvariant()) { throw "Source file digest differs: $relative" }
+            [void]$listed.Add($relative)
+          }
+          $actual = @(git ls-tree -r --name-only $sourceCommit | Where-Object { $_.StartsWith('CityStudio/', [StringComparison]::Ordinal) -or $_.StartsWith('SharedDesktopUi/', [StringComparison]::Ordinal) })
+          if ($LASTEXITCODE -ne 0 -or $actual.Count -ne $listed.Count) { throw 'Source subtree has unlisted or missing files.' }
+          foreach ($path in $actual) { if (-not $listed.Contains($path)) { throw "Unlisted source subtree file: $path" } }
+          "SOURCE_SNAPSHOT_COMMIT=$sourceCommit" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "SOURCE_SNAPSHOT_TREE=$sourceTree" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "SOURCE_CANDIDATE_COMMIT=$($binding.sourceCandidateCommit)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "SOURCE_MANIFEST_SHA256=$manifestHash" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "BINDING_PATH=$($env:BINDING_PATH)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "BINDING_SHA256=$bindingHash" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "RELEASE_TAG=$($binding.releaseTag)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "ASSET_NAME=$($binding.assetName)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "FIXTURE_SOURCE=$($binding.fixtures[0].sourcePath)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "FIXTURE_PACKAGE=$($binding.fixtures[0].packagePath)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "FIXTURE_SHA256=$($binding.fixtures[0].sha256.ToLowerInvariant())" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Source closure verified: $($listed.Count) files, commit=$sourceCommit, tree=$sourceTree"
+
+      - name: Verify selected SDK and runtime
+        working-directory: CityStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = (& dotnet --version).Trim()
+          if ($LASTEXITCODE -ne 0 -or $sdk -cne '10.0.404') { throw "Expected SDK 10.0.404; selected $sdk." }
+          $dotnetRoot = Split-Path -Parent (Get-Command dotnet).Source
+          $sdkRoot = Join-Path $dotnetRoot 'sdk\10.0.404'
+          if (-not (Test-Path -LiteralPath $sdkRoot -PathType Container)) { throw 'Pinned SDK root is missing.' }
+          $runtimeRows = @(& dotnet --list-runtimes)
+          $runtimeExit = $LASTEXITCODE
+          $runtimeExpected = 'Microsoft.NETCore.App 10.0.12 [' + (Join-Path $dotnetRoot 'shared\Microsoft.NETCore.App') + ']'
+          if ($runtimeExit -ne 0 -or $runtimeRows -cnotcontains $runtimeExpected) { throw 'Pinned .NET 10.0.12 test runtime is missing from the selected SDK root.' }
+          Write-Host "Pinned .NET SDK and test runtime selected: $sdk / 10.0.12"
+
+      - name: Restore locked solution
+        working-directory: CityStudio
+        run: |
+          dotnet restore .\CityStudio.sln --locked-mode -m:1 -p:BuildInParallel=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Release solution
+        working-directory: CityStudio
+        run: |
+          dotnet build .\CityStudio.sln --configuration Release --no-restore --verbosity minimal -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run complete test projects
+        id: tests
+        working-directory: CityStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $trxRoot = Join-Path $env:RUNNER_TEMP "city-studio-trx-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $trxRoot) { throw 'Unique TRX output root already exists.' }
+          New-Item -ItemType Directory -Path $trxRoot | Out-Null
+          "TRX_ROOT=$trxRoot" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          $testExitCodes = [ordered]@{}
+          foreach ($project in @('City.Tests', 'City.Studio.Tests')) {
+            $projectRoot = Join-Path $trxRoot $project
+            New-Item -ItemType Directory -Path $projectRoot | Out-Null
+            try {
+              dotnet test ".\tests\$project\$project.csproj" --configuration Release --no-build --no-restore --verbosity minimal -p:BuildInParallel=false -m:1 --logger "trx;LogFileName=$project.trx" --results-directory $projectRoot
+              $testExitCodes[$project] = $LASTEXITCODE
+            } catch {
+              Write-Host "$project launch failure type=$($_.Exception.GetType().FullName)"
+              $testExitCodes[$project] = 9009
+            }
+          }
+          foreach ($project in $testExitCodes.Keys) { Write-Host "$project native exit=$($testExitCodes[$project])" }
+          $failedProjects = @($testExitCodes.Keys | Where-Object { $testExitCodes[$_] -ne 0 })
+          if ($failedProjects.Count -gt 0) { exit 1 }
+
+      - name: Verify exact original Studio TRX paths
+        id: trx_files
+        if: always() && steps.tests.outcome != 'skipped'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          'ready=false' | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          $expectedRelative = @('City.Tests\City.Tests.trx', 'City.Studio.Tests\City.Studio.Tests.trx')
+          $expectedPaths = @($expectedRelative | ForEach-Object { Join-Path $env:TRX_ROOT $_ })
+          $actualFiles = @(Get-ChildItem -LiteralPath $env:TRX_ROOT -Filter '*.trx' -File -Recurse -Force)
+          if ($actualFiles.Count -ne 2) { throw 'Original TRX path set is incomplete or has extras.' }
+          foreach ($path in $expectedPaths) {
+            $item = Get-Item -LiteralPath $path -Force -ErrorAction Stop
+            if (-not $item -or $item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Expected original TRX is missing or not a regular file.' }
+            $current = $item.Directory
+            while ($null -ne $current -and $current.FullName.StartsWith($env:TRX_ROOT, [StringComparison]::OrdinalIgnoreCase)) {
+              if (($current.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'TRX output path crosses a reparse directory.' }
+              $current = $current.Parent
+            }
+          }
+          $actualPaths = @($actualFiles | ForEach-Object { [IO.Path]::GetFullPath($_.FullName) } | Sort-Object -CaseSensitive)
+          $boundPaths = @($expectedPaths | ForEach-Object { [IO.Path]::GetFullPath($_) } | Sort-Object -CaseSensitive)
+          if (($actualPaths -join "`n") -cne ($boundPaths -join "`n")) { throw 'Original TRX paths differ from the two authorized files.' }
+          'ready=true' | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+
+      - name: Reconcile and retain original Studio TRX
+        id: reconcile
+        if: always() && steps.tests.outcome != 'skipped'
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(Get-ChildItem -LiteralPath $env:TRX_ROOT -Filter '*.trx' -File -Recurse -ErrorAction SilentlyContinue)
+          if ($files.Count -ne 2) { throw 'Expected exactly one original TRX per complete Studio test project.' }
+          $expectedNames = @('City.Tests.trx', 'City.Studio.Tests.trx')
+          if (@($files.Name | Sort-Object) -join '|' -cne (@($expectedNames | Sort-Object) -join '|')) { throw 'Unexpected original TRX file set.' }
+          $totals = [ordered]@{ total = 0; executed = 0; passed = 0; failed = 0; notExecuted = 0 }
+          $trxFiles = @()
+          foreach ($file in $files) {
+            $xml = [System.Xml.XmlDocument]::new()
+            $xml.Load($file.FullName)
+            $summary = @($xml.SelectNodes("//*[local-name()='ResultSummary']"))
+            $counter = @($xml.SelectNodes("//*[local-name()='Counters']"))
+            $rows = @($xml.SelectNodes("//*[local-name()='UnitTestResult']"))
+            $methods = @($xml.SelectNodes("//*[local-name()='TestMethod']"))
+            if ($summary.Count -ne 1 -or $counter.Count -ne 1 -or $rows.Count -le 0 -or $methods.Count -le 0) { throw "TRX is empty or has ambiguous summary: $($file.Name)" }
+            $assembly = [IO.Path]::GetFileNameWithoutExtension($file.Name) + '.dll'
+            foreach ($method in $methods) { if ([IO.Path]::GetFileName($method.GetAttribute('codeBase')) -cne $assembly) { throw "Unexpected test assembly in $($file.Name)." } }
+            $c = $counter[0]
+            $one = [ordered]@{
+              total = [int]$c.GetAttribute('total')
+              executed = [int]$c.GetAttribute('executed')
+              passed = [int]$c.GetAttribute('passed')
+              failed = [int]$c.GetAttribute('failed')
+              notExecuted = [int]$c.GetAttribute('notExecuted')
+            }
+            if ($summary[0].GetAttribute('outcome') -cne 'Completed' -or $one.total -ne $rows.Count -or $one.executed -ne $one.total -or $one.passed -ne $one.total -or $one.failed -ne 0 -or $one.notExecuted -ne 0) { throw "TRX counters are not a consistent all-pass result: $($file.Name)" }
+            foreach ($row in $rows) { if ($row.GetAttribute('outcome') -cne 'Passed') { throw "Non-passed row in $($file.Name)." } }
+            foreach ($key in $totals.Keys) { $totals[$key] += $one[$key] }
+            $trxHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            $trxFiles += [ordered]@{ name = $file.Name; bytes = $file.Length; sha256 = $trxHash; counts = $one }
+            Write-Host "Original TRX reconciled: $($file.Name) total=$($one.total) passed=$($one.passed) failed=0 notExecuted=0 sha256=$trxHash"
+          }
+          if ($totals.total -le 0 -or $totals.executed -ne $totals.total -or $totals.passed -ne $totals.total -or $totals.failed -ne 0 -or $totals.notExecuted -ne 0) { throw 'Aggregate original TRX is not all-pass.' }
+          "TOTAL_TESTS=$($totals.total)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "PASSED_TESTS=$($totals.passed)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          $trxJson = ConvertTo-Json -InputObject $trxFiles -Depth 8 -Compress
+          "TRX_RECORDS_JSON=$trxJson" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Retain the two original City-only TRX files
+        if: always() && steps.trx_files.outputs.ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: city-studio3-original-trx-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/city-studio-trx-${{ github.run_id }}/City.Tests/City.Tests.trx
+            ${{ runner.temp }}/city-studio-trx-${{ github.run_id }}/City.Studio.Tests/City.Studio.Tests.trx
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish self-contained Windows x64 app
+        id: publish
+        if: steps.reconcile.outcome == 'success'
+        working-directory: CityStudio
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP "city-studio-publish-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $output) { throw 'Unique publish output root already exists.' }
+          dotnet publish .\src\City.Studio\City.Studio.csproj --configuration Release --runtime win-x64 --self-contained true --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 --output $output
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Join-Path $output 'City.Studio.exe'
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Published apphost is missing.' }
+          "PUBLISH_ROOT=$output" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "EXE_SHA256=$((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant())" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Prepare Portuguese guide and native package
+        if: steps.publish.outcome == 'success'
+        id: package
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $binding = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $env:BINDING_PATH.Replace('/', '\')) -Raw | ConvertFrom-Json
+          $stage = Join-Path $env:RUNNER_TEMP "city-studio-package-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $stage) { throw 'Unique package stage already exists.' }
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          Copy-Item -Path (Join-Path $env:PUBLISH_ROOT '*') -Destination $stage -Recurse -Force
+          $fixtureTarget = Join-Path $stage $env:FIXTURE_PACKAGE.Replace('/', '\')
+          New-Item -ItemType Directory -Force -Path (Split-Path -Parent $fixtureTarget) | Out-Null
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $env:FIXTURE_SOURCE.Replace('/', '\')) -Destination $fixtureTarget
+          if ((Get-FileHash -LiteralPath $fixtureTarget -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:FIXTURE_SHA256) { throw 'Packaged fixture digest differs from binding.' }
+          $runUrl = "https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          $guide = @(
+            'City Studio 3 — prévia de bordas de lotes',
+            '',
+            'IDENTIDADE DA ENTREGA',
+            "Fonte pública exata: $env:SOURCE_SNAPSHOT_COMMIT (árvore $env:SOURCE_SNAPSHOT_TREE).",
+            "Workflow: $env:GITHUB_SHA. Execução: $runUrl.",
+            "SDK usado: .NET $($binding.sdkVersion). Publicação: Windows x64 autocontida.",
+            'Esta entrega não altera o esquema, não salva a prévia e não constitui aceitação manual do proprietário.',
+            '',
+            'ARQUIVOS',
+            'Executável: City.Studio.exe na raiz deste pacote.',
+            "Fixture original preservada: $($env:FIXTURE_PACKAGE.Replace('/', '\')). Edite somente uma cópia gravável.",
+            '',
+            'VERIFICAÇÕES MANUAIS',
+            ($binding.manualSteps -join "`r`n"),
+            '',
+            'REGISTRO PASS/FAIL',
+            'PASS/FAIL: ______  Data: ______  Windows: ______',
+            'Primeira observação divergente (se houver): ________________________________',
+            'Não salve sobre a fixture original. Feche sem salvar e recomece de uma cópia nova.'
+          ) -join "`r`n"
+          Set-Content -LiteralPath (Join-Path $stage 'LEIA-ME.txt') -Value $guide -Encoding utf8NoBOM
+          $payload = @(Get-ChildItem -LiteralPath $stage -File -Recurse | Sort-Object FullName | ForEach-Object {
+            $relative = $_.FullName.Substring($stage.Length + 1).Replace('\', '/')
+            [ordered]@{ path = $relative; bytes = $_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+          })
+          $nativeManifest = [ordered]@{
+            schema = 'city-studio-native-package/v1'
+            sourceSnapshotCommit = $env:SOURCE_SNAPSHOT_COMMIT
+            sourceSnapshotTree = $env:SOURCE_SNAPSHOT_TREE
+            sourceCandidateCommit = $env:SOURCE_CANDIDATE_COMMIT
+            sourceManifestSha256 = $env:SOURCE_MANIFEST_SHA256
+            workflowCommit = $env:GITHUB_SHA
+            runId = $env:GITHUB_RUN_ID
+            runUrl = $runUrl
+            sdk = $binding.sdkVersion
+            testRuntime = $binding.testRuntimeVersion
+            runtime = $binding.runtime
+            releaseTag = $binding.releaseTag
+            assetName = $binding.assetName
+            tests = [ordered]@{ total = [int]$env:TOTAL_TESTS; executed = [int]$env:TOTAL_TESTS; passed = [int]$env:PASSED_TESTS; failed = 0; notExecuted = 0; originalTrx = (ConvertFrom-Json -InputObject $env:TRX_RECORDS_JSON) }
+            executable = [ordered]@{ path = 'City.Studio.exe'; bytes = (Get-Item -LiteralPath (Join-Path $stage 'City.Studio.exe')).Length; sha256 = $env:EXE_SHA256 }
+            writableFixtures = @([ordered]@{ path = $env:FIXTURE_PACKAGE; bytes = (Get-Item -LiteralPath $fixtureTarget).Length; sha256 = $env:FIXTURE_SHA256 })
+            manualGuide = 'LEIA-ME.txt'
+            files = $payload
+          }
+          $nativeManifest | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $stage 'package-manifest.json') -Encoding utf8NoBOM
+          $zipPath = Join-Path $env:RUNNER_TEMP $env:ASSET_NAME
+          if (Test-Path -LiteralPath $zipPath) { throw 'Package ZIP destination already exists.' }
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zipPath -CompressionLevel Optimal
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
+          try {
+            $entries = @($archive.Entries | Where-Object { -not [string]::IsNullOrEmpty($_.Name) })
+            $entryNames = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+            foreach ($entry in $entries) {
+              $name = $entry.FullName.Replace('\', '/')
+              if ([string]::IsNullOrWhiteSpace($name) -or $name.StartsWith('/') -or $name.Split('/') -contains '..' -or $name.Split('/') -contains '.') { throw 'Unsafe path in the prepared ZIP.' }
+              if (-not $entryNames.Add($name)) { throw 'Duplicate or case-colliding path in the prepared ZIP.' }
+            }
+            if (-not $entryNames.Contains('package-manifest.json') -or -not $entryNames.Contains('LEIA-ME.txt') -or -not $entryNames.Contains('City.Studio.exe') -or -not $entryNames.Contains($env:FIXTURE_PACKAGE)) { throw 'Required native package entry is missing.' }
+            if ($entries.Count -ne ($payload.Count + 1)) { throw 'Prepared ZIP has missing or extra entries.' }
+            $manifestEntry = $archive.GetEntry('package-manifest.json')
+            $manifestStream = $manifestEntry.Open()
+            $manifestSha = [System.Security.Cryptography.SHA256]::Create()
+            try { $archivedManifestDigest = [Convert]::ToHexString($manifestSha.ComputeHash($manifestStream)).ToLowerInvariant() }
+            finally { $manifestStream.Dispose(); $manifestSha.Dispose() }
+            $stagedManifestDigest = (Get-FileHash -LiteralPath (Join-Path $stage 'package-manifest.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($archivedManifestDigest -cne $stagedManifestDigest) { throw 'Package manifest changed during archive creation.' }
+            foreach ($row in $payload) {
+              $entry = $archive.GetEntry([string]$row.path)
+              if ($null -eq $entry -or [long]$entry.Length -ne [long]$row.bytes) { throw "Prepared ZIP payload length differs: $($row.path)" }
+              $entryStream = $entry.Open()
+              $sha = [System.Security.Cryptography.SHA256]::Create()
+              try { $entryDigest = [Convert]::ToHexString($sha.ComputeHash($entryStream)).ToLowerInvariant() }
+              finally { $entryStream.Dispose(); $sha.Dispose() }
+              if ($entryDigest -cne [string]$row.sha256) { throw "Prepared ZIP payload digest differs: $($row.path)" }
+            }
+          } finally { $archive.Dispose() }
+          $zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $zipBytes = (Get-Item -LiteralPath $zipPath).Length
+          "PACKAGE_PATH=$zipPath" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "PACKAGE_SHA256=$zipHash" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "PACKAGE_BYTES=$zipBytes" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "PACKAGE_STAGE=$stage" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Native package prepared: name=$env:ASSET_NAME bytes=$zipBytes sha256=$zipHash"
+
+
+      - name: Publish verified prerelease assets
+        if: steps.package.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $owner, $repo = $env:GITHUB_REPOSITORY.Split('/', 2)
+          $api = "https://api.github.com/repos/$owner/$repo"
+          $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          $tag = $env:RELEASE_TAG
+          $ref = "refs/tags/$tag"
+          $tagUrl = "$api/git/ref/tags/$tag"
+          $tagRead = Invoke-WebRequest -Uri $tagUrl -Headers $headers -SkipHttpErrorCheck
+          if ($tagRead.StatusCode -ne 404) { throw 'Release tag already exists or tag preflight failed.' }
+          $releaseRead = Invoke-WebRequest -Uri "$api/releases/tags/$tag" -Headers $headers -SkipHttpErrorCheck
+          if ($releaseRead.StatusCode -ne 404) { throw 'Release already exists or release preflight failed.' }
+          $tagBody = @{ ref = $ref; sha = $env:SOURCE_SNAPSHOT_COMMIT } | ConvertTo-Json -Compress
+          $createdTag = Invoke-RestMethod -Method Post -Uri "$api/git/refs" -Headers $headers -ContentType 'application/json' -Body $tagBody
+          if ($createdTag.ref -cne $ref -or $createdTag.object.type -cne 'commit' -or $createdTag.object.sha -cne $env:SOURCE_SNAPSHOT_COMMIT) { throw 'Created release tag does not target the exact source snapshot.' }
+          $tagAgain = Invoke-RestMethod -Uri $tagUrl -Headers $headers
+          if ($tagAgain.object.type -cne 'commit' -or $tagAgain.object.sha -cne $env:SOURCE_SNAPSHOT_COMMIT) { throw 'Release tag readback differs from source snapshot.' }
+          $releaseBody = @{
+            tag_name = $tag
+            name = 'City Studio 3 parcel edge preview — prerelease'
+            body = "Automated Studio qualification passed for source snapshot $($env:SOURCE_SNAPSHOT_COMMIT), tree $($env:SOURCE_SNAPSHOT_TREE), workflow $($env:GITHUB_SHA), run $($env:GITHUB_RUN_ID). Original City.Tests and City.Studio.Tests TRX files were reconciled in-run: $($env:TOTAL_TESTS)/$($env:TOTAL_TESTS) passed. Their SHA-256 digests and counters are recorded in the package manifest. Native package SHA-256: $($env:PACKAGE_SHA256); size: $($env:PACKAGE_BYTES) bytes. Manual owner acceptance remains separate."
+            draft = $true
+            prerelease = $true
+          } | ConvertTo-Json -Depth 6
+          $release = Invoke-RestMethod -Method Post -Uri "$api/releases" -Headers $headers -ContentType 'application/json' -Body $releaseBody
+          if ($release.tag_name -cne $tag -or -not $release.draft -or -not $release.prerelease) { throw 'Draft prerelease identity is unexpected.' }
+          $uploadUrl = ($release.upload_url -split '\{', 2)[0] + '?name=' + [uri]::EscapeDataString($env:ASSET_NAME)
+          $uploaded = Invoke-RestMethod -Method Post -Uri $uploadUrl -Headers $headers -ContentType 'application/zip' -InFile $env:PACKAGE_PATH
+          if ($uploaded.name -cne $env:ASSET_NAME -or [long]$uploaded.size -ne [long]$env:PACKAGE_BYTES -or $uploaded.digest -cne "sha256:$($env:PACKAGE_SHA256)") { throw 'Uploaded native package asset identity/digest differs.' }
+          $tagBeforePublish = Invoke-RestMethod -Uri $tagUrl -Headers $headers
+          if ($tagBeforePublish.object.type -cne 'commit' -or $tagBeforePublish.object.sha -cne $env:SOURCE_SNAPSHOT_COMMIT) { throw 'Release tag changed before publication.' }
+          $publishBody = @{ draft = $false } | ConvertTo-Json -Compress
+          $published = Invoke-RestMethod -Method Patch -Uri "$api/releases/$($release.id)" -Headers $headers -ContentType 'application/json' -Body $publishBody
+          if ($published.draft -or -not $published.prerelease -or $published.tag_name -cne $tag) { throw 'Published release readback is unexpected.' }
+          $finalTag = Invoke-RestMethod -Uri $tagUrl -Headers $headers
+          $finalRelease = Invoke-RestMethod -Uri "$api/releases/tags/$tag" -Headers $headers
+          if ($finalTag.object.type -cne 'commit' -or $finalTag.object.sha -cne $env:SOURCE_SNAPSHOT_COMMIT) { throw 'Final release tag target is wrong.' }
+          if ($finalRelease.draft -or -not $finalRelease.prerelease -or $finalRelease.tag_name -cne $tag -or $finalRelease.assets.Count -ne 1) { throw 'Final release metadata or asset count is unexpected.' }
+          $expected = @(@{ name = $env:ASSET_NAME; size = [long]$env:PACKAGE_BYTES; digest = "sha256:$($env:PACKAGE_SHA256)" })
+          foreach ($want in $expected) {
+            $assets = @($finalRelease.assets | Where-Object { $_.name -ceq $want.name })
+            if ($assets.Count -ne 1 -or [long]$assets[0].size -ne $want.size -or $assets[0].digest -cne $want.digest -or $assets[0].state -cne 'uploaded' -or [string]::IsNullOrWhiteSpace($assets[0].browser_download_url)) { throw "Final release asset readback failed: $($want.name)" }
+          }
+          Write-Host "Published prerelease verified: $($finalRelease.html_url)"
+          foreach ($asset in $finalRelease.assets) { Write-Host "Asset verified: $($asset.name) bytes=$($asset.size) digest=$($asset.digest) url=$($asset.browser_download_url)" }
+          "`nPublished prerelease: $($finalRelease.html_url)" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+          "`nVerified asset:`n- $($finalRelease.assets[0].name): $($finalRelease.assets[0].browser_download_url)`nOriginal TRX summaries and digests are in the package manifest.`n`nWorkflow run: https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+  dungeon-route-ui:
+    if: ${{ inputs.profile == 'dungeon-route-ui' }}
+    needs: profile-gate
+    permissions:
+      contents: write
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - name: Fetch public snapshot without credentials
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $workspace = [IO.Path]::GetFullPath($env:GITHUB_WORKSPACE)
+          if (Test-Path -LiteralPath (Join-Path $workspace '.git')) { throw 'The runner workspace is not empty' }
+          git init --quiet $workspace
+          if ($LASTEXITCODE -ne 0) { throw 'Could not initialize the isolated checkout' }
+          git -C $workspace config core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'Could not bind exact checkout line-ending behavior' }
+          git -C $workspace remote add origin "https://github.com/$env:GITHUB_REPOSITORY.git"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not configure the public repository origin' }
+          git -C $workspace -c credential.helper= fetch --no-tags --depth 16 origin $env:GITHUB_REF
+          if ($LASTEXITCODE -ne 0) { throw 'Anonymous public source fetch failed' }
+          git -C $workspace checkout --quiet --detach $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Could not materialize the exact workflow commit' }
+          $head = (git -C $workspace rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) { throw 'Anonymous checkout did not match the workflow commit' }
+
+      - name: Verify public parent and minimum source closure
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expectedSourceSnapshot = 'bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85'
+          $expectedPriorWorkflow = '44791806e32004064cbd770eb531e7ec3b14ca57'
+          $expectedPublicParent = '4f74107b6ff8575364c030791c0845bd0a40a768'
+          $expectedManifestSha256 = '631a0cc344548df817e7a94004bbf01455bb32c2a19038eb88b103913db689a8'
+          $expectedBaselineManifestSha256 = '167fea6d109b4166fdc77a89e4d4a07cfce316d157c1c6671fa1b016d19015cd'
+          $commitLine = (git rev-list --parents -n 1 $env:GITHUB_SHA).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read the workflow commit parents' }
+          $commitParts = @($commitLine -split '\s+')
+          if ($commitParts.Count -ne 2 -or $commitParts[1] -cne $expectedPriorWorkflow) { throw 'Workflow successor must have the reviewed workflow as its sole parent' }
+          $callerChanges = @(git diff --no-renames --name-only $expectedPriorWorkflow $env:GITHUB_SHA)
+          if ($LASTEXITCODE -ne 0 -or $callerChanges.Count -ne 1 -or $callerChanges[0] -cne '.github/workflows/dungeon-route-ui-native.yml') { throw 'Dungeon caller successor must change only its pinned reusable-workflow call.' }
+          git merge-base --is-ancestor $expectedSourceSnapshot $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'Reviewed source snapshot is not an ancestor of the workflow commit' }
+          $sourceLine = (git rev-list --parents -n 1 $expectedSourceSnapshot).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read the reviewed source snapshot parent' }
+          $sourceParts = @($sourceLine -split '\s+')
+          if ($sourceParts.Count -ne 2 -or $sourceParts[0] -cne $expectedSourceSnapshot -or $sourceParts[1] -cne $expectedPublicParent) { throw 'Reviewed product snapshot must be a single commit directly on the public base' }
+          $manifestPath = 'ci/dungeon-route-ui-scroll-inputs.manifest.json'
+          if ((Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expectedManifestSha256) { throw 'Input manifest digest mismatch' }
+          $manifestBlob = (git rev-parse "$($env:GITHUB_SHA):$manifestPath").Trim()
+          $materializedManifestBlob = (git hash-object -- $manifestPath).Trim()
+          if ($LASTEXITCODE -ne 0 -or $manifestBlob -cne $materializedManifestBlob) { throw 'Input manifest Git blob mismatch' }
+          $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'dungeon-ci-input-closure/v1' -or $manifest.publicParent.commit -cne $expectedPublicParent -or $manifest.files.Count -ne 77 -or $manifest.validation.expectedExecutedAndPassed -ne 119 -or $manifest.validation.unfiltered -ne $true) { throw 'Input manifest contract mismatch' }
+          if ($manifest.sourceAttribution.acceptedDungeonSourceCommit -cne '5dff0a6bad935ce2eb17462254330594a3b388c5' -or $manifest.sourceAttribution.acceptedSourceTree -cne '3e731c6fe47433ffc9a90a02f944e013226c0aba' -or $manifest.sourceAttribution.dungeonStudioTree -cne '81e019d8c3d11d32cb4be1cc9f5edf6cca09e0fa' -or $manifest.sourceAttribution.sharedDesktopUiTree -cne 'ee8abe21ab9ba67b6c119f1338c9dd5f99ca0936') { throw 'Accepted source attribution mismatch' }
+          if ($manifest.sourceAttribution.originCandidateCommit -cne '277f40831de5cfe84c5f8fa9d12211c573c1d855' -or $manifest.sourceAttribution.originCandidateTree -cne '116e2a9025737409bd4a14a60cf2a4ce40e52973' -or $manifest.sourceAttribution.originDungeonStudioTree -cne '9a976616506fb4c667bfe1eea2e2596bacfb7e1f') { throw 'Origin candidate attribution mismatch' }
+          if ($manifest.publicParent.tree -cne '8250b1e50de893bf9ab889b2e01868f28a845203') { throw 'Public parent tree identity mismatch' }
+          $sourceDungeonTree = (git rev-parse "$($expectedSourceSnapshot):DungeonStudio").Trim()
+          if ($LASTEXITCODE -ne 0 -or $sourceDungeonTree -cne $manifest.sourceAttribution.dungeonStudioTree) { throw 'Selected Dungeon source tree identity mismatch' }
+          $viewportTree = (git rev-parse "$($expectedSourceSnapshot):SharedDesktopUi").Trim()
+          if ($LASTEXITCODE -ne 0 -or $viewportTree -cne $manifest.sourceAttribution.sharedDesktopUiTree) { throw 'Shared viewport source identity mismatch' }
+          $scope = @(
+            'DungeonStudio/Directory.Build.props',
+            'DungeonStudio/Directory.Packages.props',
+            'DungeonStudio/NuGet.Config',
+            'DungeonStudio/global.json',
+            'DungeonStudio/content/core',
+            'DungeonStudio/src/Dungeon.Core',
+            'DungeonStudio/src/Dungeon.ProjectFiles',
+            'DungeonStudio/src/Dungeon.Studio',
+            'DungeonStudio/tests/Dungeon.Studio.Tests',
+            'DungeonStudio/tests/Dungeon.Tests/Golden/0.dungeon.json',
+            'DungeonStudio/tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json',
+            'SharedDesktopUi')
+          $actualPaths = @(git ls-tree -r --name-only $env:GITHUB_SHA -- $scope)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate the selected source closure' }
+          $expectedPaths = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($entry in $manifest.files) {
+            if ($entry.path.Contains('..') -or $entry.path.StartsWith('/') -or -not $expectedPaths.Add([string]$entry.path)) { throw 'Unsafe or duplicate manifest path' }
+          }
+          if ($actualPaths.Count -ne $expectedPaths.Count) { throw 'Selected source closure count mismatch' }
+          foreach ($path in $actualPaths) { if (-not $expectedPaths.Contains([string]$path)) { throw "Unexpected selected source path: $path" } }
+          foreach ($entry in $manifest.files) {
+            $gitBlob = (git rev-parse "$($env:GITHUB_SHA):$($entry.path)").Trim()
+            if ($LASTEXITCODE -ne 0 -or $gitBlob -cne $entry.gitBlob) { throw "Git blob mismatch: $($entry.path)" }
+            $filePath = Join-Path $env:GITHUB_WORKSPACE ($entry.path -replace '/', [IO.Path]::DirectorySeparatorChar)
+            $fileInfo = Get-Item -LiteralPath $filePath -Force
+            if ($fileInfo.Length -ne [long]$entry.length) { throw "Materialized length mismatch: $($entry.path)" }
+            if ((Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Materialized SHA-256 mismatch: $($entry.path)" }
+          }
+          $baselineManifestPath = 'ci/dungeon-route-ui-baseline-overlay.manifest.json'
+          if ((Get-FileHash -LiteralPath $baselineManifestPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne $expectedBaselineManifestSha256) { throw 'Baseline overlay manifest digest mismatch' }
+          $baselineManifestBlob = (git rev-parse "$($env:GITHUB_SHA):$baselineManifestPath").Trim()
+          $materializedBaselineManifestBlob = (git hash-object -- $baselineManifestPath).Trim()
+          if ($LASTEXITCODE -ne 0 -or $baselineManifestBlob -cne $materializedBaselineManifestBlob) { throw 'Baseline overlay manifest Git blob mismatch' }
+          $baselineManifest = Get-Content -LiteralPath $baselineManifestPath -Raw | ConvertFrom-Json
+          if ($baselineManifest.schema -cne 'dungeon-baseline-closure/v2' -or $baselineManifest.baselineCommit -cne '5dff0a6bad935ce2eb17462254330594a3b388c5' -or $baselineManifest.baselineTree -cne '3e731c6fe47433ffc9a90a02f944e013226c0aba' -or $baselineManifest.candidateCommit -cne $manifest.sourceAttribution.originCandidateCommit -or $baselineManifest.candidateTree -cne $manifest.sourceAttribution.originCandidateTree -or $baselineManifest.selectedInputCount -ne 77 -or $baselineManifest.candidateIdenticalInputCount -ne 74 -or $baselineManifest.overrides.Count -ne 3 -or $baselineManifest.files.Count -ne 77) { throw 'Baseline closure manifest identity/count mismatch' }
+          $candidateByPath = @{}
+          foreach ($entry in $manifest.files) { $candidateByPath[[string]$entry.path] = $entry }
+          $baselinePaths = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          $expectedOverridePaths = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($entry in $baselineManifest.files) {
+            $path = [string]$entry.path
+            if (-not $candidateByPath.ContainsKey($path) -or -not $baselinePaths.Add($path)) { throw 'Baseline closure path set mismatch' }
+            $candidateEntry = $candidateByPath[$path]
+            if ($entry.candidateGitBlob -cne $candidateEntry.gitBlob) { throw "Baseline manifest candidate blob mismatch: $path" }
+            if ([bool]$entry.matchesCandidate -ne ($entry.baselineGitBlob -ceq $candidateEntry.gitBlob)) { throw "Baseline identity relation mismatch: $path" }
+            if ([bool]$entry.matchesCandidate) {
+              if ($entry.overlayPath -or [long]$entry.length -ne [long]$candidateEntry.length -or $entry.sha256 -cne $candidateEntry.sha256) { throw "Unexpected baseline override or materialized identity: $path" }
+            } else {
+              if (-not $entry.overlayPath -or $entry.overlayPath -cne ('ci/dungeon-baseline-overlay/' + $path)) { throw "Baseline override mapping mismatch: $path" }
+              if (-not $expectedOverridePaths.Add([string]$entry.overlayPath)) { throw 'Duplicate baseline override path' }
+              $overlayGitBlob = (git rev-parse "$($env:GITHUB_SHA):$($entry.overlayPath)").Trim()
+              if ($LASTEXITCODE -ne 0 -or $overlayGitBlob -cne $entry.baselineGitBlob) { throw "Baseline override Git blob mismatch: $path" }
+              $overlayFile = Join-Path $env:GITHUB_WORKSPACE ($entry.overlayPath -replace '/', [IO.Path]::DirectorySeparatorChar)
+              $overlayInfo = Get-Item -LiteralPath $overlayFile -Force
+              if ($overlayInfo.Length -ne [long]$entry.length -or (Get-FileHash -LiteralPath $overlayFile -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Baseline override materialization mismatch: $path" }
+            }
+          }
+          if ($baselinePaths.Count -ne $candidateByPath.Count) { throw 'Baseline closure did not cover the exact candidate path set' }
+          $declaredOverridePaths = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          foreach ($entry in $baselineManifest.overrides) { if (-not $declaredOverridePaths.Add([string]$entry.overlayPath)) { throw 'Duplicate declared baseline override path' } }
+          if ($declaredOverridePaths.Count -ne $expectedOverridePaths.Count) { throw 'Declared baseline override set mismatch' }
+          foreach ($path in $expectedOverridePaths) { if (-not $declaredOverridePaths.Contains($path)) { throw 'Declared baseline override set mismatch' } }
+          $actualOverridePaths = @(git ls-tree -r --name-only $env:GITHUB_SHA -- 'ci/dungeon-baseline-overlay')
+          if ($LASTEXITCODE -ne 0 -or $actualOverridePaths.Count -ne $expectedOverridePaths.Count) { throw 'Baseline override Git path closure mismatch' }
+          foreach ($path in $actualOverridePaths) { if (-not $expectedOverridePaths.Contains([string]$path)) { throw 'Unexpected baseline override file' } }
+          Write-Host "Verified $($manifest.files.Count) selected source inputs; excluded full Dungeon.Tests corpus and unrelated fixtures from the build/test input closure."
+
+      - name: Prepare isolated SDK root
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdkRoot = [IO.Path]::GetFullPath((Join-Path $env:RUNNER_TEMP "dungeon-sdk-10.0.404-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"))
+          if (Test-Path -LiteralPath $sdkRoot) { throw 'SDK root already exists' }
+          New-Item -ItemType Directory -Path $sdkRoot | Out-Null
+          $dotnet = Join-Path $sdkRoot 'dotnet.exe'
+          @("DOTNET_INSTALL_DIR=$sdkRoot", "DOTNET_ROOT=$sdkRoot", "DOTNET_ROOT_X64=$sdkRoot", "DUNGEON_DOTNET=$dotnet") | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Select pinned SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.404'
+          architecture: x64
+          skip-lts-prepass: true
+
+      - name: Build baseline overlay and run exact three-case comparison
+        id: baseline
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((& $env:DUNGEON_DOTNET --version).Trim() -cne '10.0.404') { throw 'SDK mismatch' }
+          $baselineRoot = Join-Path $env:RUNNER_TEMP "dungeon-baseline-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path -LiteralPath $baselineRoot) { throw 'Baseline workspace already exists' }
+          New-Item -ItemType Directory -Path $baselineRoot | Out-Null
+          foreach ($folder in @('DungeonStudio','SharedDesktopUi')) {
+            $sourceFolder = Join-Path $env:GITHUB_WORKSPACE $folder
+            $targetFolder = Join-Path $baselineRoot $folder
+            New-Item -ItemType Directory -Path $targetFolder | Out-Null
+            foreach ($item in Get-ChildItem -LiteralPath $sourceFolder -Force) { Copy-Item -LiteralPath $item.FullName -Destination (Join-Path $targetFolder $item.Name) -Recurse }
+          }
+          $closure = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'ci/dungeon-route-ui-baseline-overlay.manifest.json') -Raw | ConvertFrom-Json
+          foreach ($entry in $closure.files) {
+            $baselineFile = Join-Path $baselineRoot ($entry.path -replace '/', [IO.Path]::DirectorySeparatorChar)
+            if ([bool]$entry.matchesCandidate) {
+              if ((Get-FileHash -LiteralPath $baselineFile -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Shared baseline input mismatch: $($entry.path)" }
+            } else {
+              $overlayFile = Join-Path $env:GITHUB_WORKSPACE ($entry.overlayPath -replace '/', [IO.Path]::DirectorySeparatorChar)
+              $overlayBytes = [IO.File]::ReadAllBytes($overlayFile)
+              if ($overlayBytes.LongLength -ne [long]$entry.length -or [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($overlayBytes)).ToLowerInvariant() -cne $entry.sha256) { throw "Baseline override mismatch: $($entry.path)" }
+              [IO.File]::WriteAllBytes($baselineFile, $overlayBytes)
+            }
+            $materialized = Get-Item -LiteralPath $baselineFile
+            if ($materialized.Length -ne [long]$entry.length -or (Get-FileHash -LiteralPath $baselineFile -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Reconstructed baseline input mismatch: $($entry.path)" }
+          }
+          Push-Location (Join-Path $baselineRoot 'DungeonStudio')
+          $baselineTestProject = '.\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj'
+          & $env:DUNGEON_DOTNET restore $baselineTestProject --locked-mode --runtime win-x64 --verbosity minimal -m:1 -nr:false -p:Configuration=Release -p:NuGetAudit=true
+          if ($LASTEXITCODE -ne 0) { throw 'Baseline locked test-project restore failed' }
+          & $env:DUNGEON_DOTNET build $baselineTestProject --configuration Release --no-restore --verbosity minimal -m:1 -nr:false -p:BuildInParallel=false -p:UseSharedCompilation=false
+          if ($LASTEXITCODE -ne 0) { throw 'Baseline Release Headless build failed' }
+          $baselineBuiltCore = Join-Path (Get-Location).Path 'tests/Dungeon.Studio.Tests/bin/Release/net10.0/content/core'
+          foreach ($entry in @($closure.files | Where-Object { $_.path -in @('DungeonStudio/content/core/manifest.json','DungeonStudio/content/core/core.json') })) {
+            $builtFile = Join-Path $baselineBuiltCore (Split-Path $entry.path -Leaf)
+            $builtInfo = Get-Item -LiteralPath $builtFile
+            if ($builtInfo.Length -ne [long]$entry.length -or (Get-FileHash -LiteralPath $builtFile -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Baseline built content-pack input mismatch: $($entry.path)" }
+          }
+          $trxRoot = Join-Path $env:RUNNER_TEMP "dungeon-route-ui-trx-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path -LiteralPath $trxRoot) { throw 'TRX workspace already exists' }
+          $baselineResults = Join-Path $trxRoot 'baseline'
+          New-Item -ItemType Directory -Path $baselineResults -Force | Out-Null
+          $filter = 'FullyQualifiedName~NetworkDungeonGenerationTests.Profile_IsDeterministicPhysicallyConnectedAndMeetsItsTopologyGuarantee|FullyQualifiedName~StudioViewModelTests.CryptProfile_GeneratesSavesReopensAndRegeneratesWithExactProvenance'
+          $baselineLog = Join-Path $baselineResults 'test-output.txt'
+          & $env:DUNGEON_DOTNET test $baselineTestProject --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false --filter $filter --logger 'trx;LogFileName=Dungeon.Baseline.ThreeCases.trx' --results-directory $baselineResults *> $baselineLog
+          $baselineExit = $LASTEXITCODE
+          "exit_code=$baselineExit" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "trx_root=$trxRoot" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Pop-Location
+
+      - name: Build candidate and run full unfiltered Headless suite
+        id: candidate
+        shell: pwsh
+        working-directory: DungeonStudio
+        env:
+          TRX_ROOT: ${{ steps.baseline.outputs.trx_root }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $testProject = '.\tests\Dungeon.Studio.Tests\Dungeon.Studio.Tests.csproj'
+          & $env:DUNGEON_DOTNET restore $testProject --locked-mode --runtime win-x64 --verbosity minimal -m:1 -nr:false -p:Configuration=Release -p:NuGetAudit=true
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate locked test-project restore failed' }
+          & $env:DUNGEON_DOTNET build $testProject --configuration Release --no-restore --verbosity minimal -m:1 -nr:false -p:BuildInParallel=false -p:UseSharedCompilation=false
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate Release Headless build failed' }
+          $candidateInputs = Get-Content -LiteralPath '..\ci\dungeon-route-ui-scroll-inputs.manifest.json' -Raw | ConvertFrom-Json
+          $candidateBuiltCore = Join-Path (Get-Location).Path 'tests\Dungeon.Studio.Tests\bin\Release\net10.0\content\core'
+          foreach ($entry in @($candidateInputs.files | Where-Object { $_.path -in @('DungeonStudio/content/core/manifest.json','DungeonStudio/content/core/core.json') })) {
+            $builtFile = Join-Path $candidateBuiltCore (Split-Path $entry.path -Leaf)
+            $builtInfo = Get-Item -LiteralPath $builtFile
+            if ($builtInfo.Length -ne [long]$entry.length -or (Get-FileHash -LiteralPath $builtFile -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Candidate built content-pack input mismatch: $($entry.path)" }
+          }
+          $candidateResults = Join-Path $env:TRX_ROOT 'candidate'
+          New-Item -ItemType Directory -Path $candidateResults | Out-Null
+          $candidateLog = Join-Path $env:TRX_ROOT 'candidate/test-output.txt'
+          & $env:DUNGEON_DOTNET test $testProject --configuration Release --no-build --no-restore --verbosity minimal -m:1 -nr:false --logger 'trx;LogFileName=Dungeon.Candidate.FullSuite.trx' --results-directory $candidateResults *> $candidateLog
+          $candidateExit = $LASTEXITCODE
+          "exit_code=$candidateExit" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+
+      - name: Reconcile original baseline and candidate TRX files
+        id: reconcile
+        shell: pwsh
+        env:
+          BASELINE_EXIT: ${{ steps.baseline.outputs.exit_code }}
+          CANDIDATE_EXIT: ${{ steps.candidate.outputs.exit_code }}
+          TRX_ROOT: ${{ steps.baseline.outputs.trx_root }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $baselinePath = Join-Path $env:TRX_ROOT 'baseline/Dungeon.Baseline.ThreeCases.trx'
+          $candidatePath = Join-Path $env:TRX_ROOT 'candidate/Dungeon.Candidate.FullSuite.trx'
+          foreach ($path in @($baselinePath, $candidatePath)) { if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw 'An original TRX file is missing' } }
+          [xml]$baselineTrx = Get-Content -LiteralPath $baselinePath -Raw
+          [xml]$candidateTrx = Get-Content -LiteralPath $candidatePath -Raw
+          $baselineCounters = @($baselineTrx.SelectNodes("//*[local-name()='Counters']"))
+          $baselineRows = @($baselineTrx.SelectNodes("//*[local-name()='UnitTestResult']"))
+          if ($baselineCounters.Count -ne 1 -or $baselineRows.Count -ne 3) { throw 'Baseline TRX must contain exactly three result rows and one counter set' }
+          $bc = $baselineCounters[0]
+          if ([int]$bc.total -ne 3 -or [int]$bc.executed -ne 3 -or [int]$bc.passed + [int]$bc.failed -ne 3 -or [int]$bc.notExecuted -ne 0) { throw 'Baseline TRX counter reconciliation failed' }
+          $baselineExit = [int]$env:BASELINE_EXIT
+          if (([int]$bc.failed -eq 0) -ne ($baselineExit -eq 0)) { throw 'Baseline native exit did not agree with reconciled case outcomes' }
+          $baselineNames = @($baselineRows | ForEach-Object { [string]$_.testName })
+          if (@($baselineNames | Where-Object { $_ -match 'Profile_IsDeterministicPhysicallyConnectedAndMeetsItsTopologyGuarantee' }).Count -ne 2 -or @($baselineNames | Where-Object { $_ -match 'CryptProfile_GeneratesSavesReopensAndRegeneratesWithExactProvenance' }).Count -ne 1) { throw 'Baseline TRX did not contain exactly the reviewed three test cases' }
+          if (@($baselineRows | Where-Object { $_.outcome -ceq 'Passed' }).Count -ne [int]$bc.passed -or @($baselineRows | Where-Object { $_.outcome -ceq 'Failed' }).Count -ne [int]$bc.failed -or @($baselineRows | Where-Object { $_.outcome -cnotin @('Passed','Failed') }).Count -ne 0) { throw 'Baseline TRX case rows do not match its reconciled counters' }
+          $baselineCaseResults = @()
+          foreach ($row in $baselineRows) {
+            $name = [string]$row.testName
+            if ($name -match 'Profile_IsDeterministicPhysicallyConnectedAndMeetsItsTopologyGuarantee' -and $name -match 'Branching') { $case = 'Profile_IsDeterministicPhysicallyConnectedAndMeetsItsTopologyGuarantee/Branching' }
+            elseif ($name -match 'Profile_IsDeterministicPhysicallyConnectedAndMeetsItsTopologyGuarantee' -and $name -match 'Looped') { $case = 'Profile_IsDeterministicPhysicallyConnectedAndMeetsItsTopologyGuarantee/Looped' }
+            elseif ($name -match 'CryptProfile_GeneratesSavesReopensAndRegeneratesWithExactProvenance') { $case = 'CryptProfile_GeneratesSavesReopensAndRegeneratesWithExactProvenance' }
+            else { throw 'Baseline TRX contains an unreviewed case identity' }
+            $baselineCaseResults += @{ case = $case; outcome = [string]$row.outcome }
+          }
+          if (@($baselineCaseResults | Select-Object -ExpandProperty case -Unique).Count -ne 3) { throw 'Baseline TRX case identities are not unique' }
+          $candidateCounters = @($candidateTrx.SelectNodes("//*[local-name()='Counters']"))
+          $candidateRows = @($candidateTrx.SelectNodes("//*[local-name()='UnitTestResult']"))
+          if ($candidateCounters.Count -ne 1 -or $candidateRows.Count -ne 119) { throw 'Candidate TRX must contain exactly 119 result rows and one counter set' }
+          $cc = $candidateCounters[0]
+          if ([int]$cc.total -ne 119 -or [int]$cc.executed -ne 119 -or [int]$cc.passed -ne 119 -or [int]$cc.failed -ne 0 -or [int]$cc.notExecuted -ne 0 -or @($candidateRows | Where-Object { $_.outcome -cne 'Passed' }).Count -ne 0 -or [int]$env:CANDIDATE_EXIT -ne 0) { throw 'Candidate TRX reconciliation failed; expected 119 executed/passed, 0 failed/skipped' }
+          $baselineHash = (Get-FileHash -LiteralPath $baselinePath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $candidateHash = (Get-FileHash -LiteralPath $candidatePath -Algorithm SHA256).Hash.ToLowerInvariant()
+          "baseline_trx_sha256=$baselineHash" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "candidate_trx_sha256=$candidateHash" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "baseline_passed=$([int]$bc.passed)" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "baseline_failed=$([int]$bc.failed)" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          $caseJson = ConvertTo-Json -InputObject $baselineCaseResults -Depth 3 -Compress
+          "baseline_case_results=$caseJson" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          $caseSummary = ($baselineCaseResults | Sort-Object case | ForEach-Object { "  - $($_.case): $($_.outcome)" }) -join "`n"
+          "### TRX reconciliation`n- Baseline comparison: 3 executed; $([int]$bc.passed) passed; $([int]$bc.failed) failed; 0 not executed.`n$caseSummary`n- Candidate full suite: 119/119 passed; 0 failed; 0 skipped.`n- Original baseline TRX SHA-256: $baselineHash`n- Original candidate TRX SHA-256: $candidateHash`n- Original Studio TRX files are retained separately as a 30-day Actions artifact; they are not included in the public ZIP." | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+      - name: Gate exact original Studio TRX artifact paths
+        id: trx_artifact_gate
+        if: ${{ always() && steps.baseline.outputs.trx_root != '' }}
+        shell: pwsh
+        env:
+          TRX_ROOT: ${{ steps.baseline.outputs.trx_root }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $baselinePath = Join-Path $env:TRX_ROOT 'baseline/Dungeon.Baseline.ThreeCases.trx'
+          $candidatePath = Join-Path $env:TRX_ROOT 'candidate/Dungeon.Candidate.FullSuite.trx'
+          foreach ($path in @($baselinePath, $candidatePath)) {
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw 'One of the two original Studio TRX files is missing' }
+            if ((Get-Item -LiteralPath $path -Force).Length -le 0) { throw 'One of the two original Studio TRX files is empty' }
+          }
+          'ready=true' | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+
+      - name: Retain only the two original Studio TRX files for 30 days
+        id: trx_artifact
+        if: ${{ always() && steps.trx_artifact_gate.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dungeon-studio-original-trx-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.baseline.outputs.trx_root }}/baseline/Dungeon.Baseline.ThreeCases.trx
+            ${{ steps.baseline.outputs.trx_root }}/candidate/Dungeon.Candidate.FullSuite.trx
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Restore and publish self-contained Windows x64 application
+        shell: pwsh
+        working-directory: DungeonStudio
+        env:
+          BASELINE_TRX_SHA256: ${{ steps.reconcile.outputs.baseline_trx_sha256 }}
+          CANDIDATE_TRX_SHA256: ${{ steps.reconcile.outputs.candidate_trx_sha256 }}
+          BASELINE_CASES_PASSED: ${{ steps.reconcile.outputs.baseline_passed }}
+          BASELINE_CASES_FAILED: ${{ steps.reconcile.outputs.baseline_failed }}
+          BASELINE_CASE_RESULTS: ${{ steps.reconcile.outputs.baseline_case_results }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $expectedBaselineManifestSha256 = '167fea6d109b4166fdc77a89e4d4a07cfce316d157c1c6671fa1b016d19015cd'
+          $manifest = Get-Content -LiteralPath '..\ci\dungeon-route-ui-scroll-inputs.manifest.json' -Raw | ConvertFrom-Json
+          $appProject = '.\src\Dungeon.Studio\Dungeon.Studio.csproj'
+          & $env:DUNGEON_DOTNET restore $appProject --locked-mode --runtime win-x64 --verbosity minimal -m:1 -nr:false -p:Configuration=Release -p:SelfContained=true -p:NuGetAudit=true
+          if ($LASTEXITCODE -ne 0) { throw 'Locked self-contained app restore failed' }
+          $root = Join-Path $env:RUNNER_TEMP 'dungeon-route-ui-native-package'
+          $package = Join-Path $root 'package'
+          New-Item -ItemType Directory -Path $package | Out-Null
+          $appOutput = Join-Path $package 'win-x64'
+          & $env:DUNGEON_DOTNET publish $appProject --configuration Release --runtime win-x64 --self-contained true --no-restore --output $appOutput -p:BuildInParallel=false -p:UseSharedCompilation=false -m:1 -nr:false
+          if ($LASTEXITCODE -ne 0) { throw 'Self-contained publish failed' }
+          $fixtures = Join-Path $package 'fixtures'
+          New-Item -ItemType Directory -Path $fixtures | Out-Null
+          Copy-Item 'tests\Dungeon.Tests\Golden\0.dungeon.json' (Join-Path $fixtures 'compact-seed-0.dungeon.json')
+          $guide = @'
+          DUNGEON STUDIO — QUALIFICAÇÃO DO PAINEL DE ROTAS
+          Fonte candidata: @@SOURCE@@
+          Workflow de qualificação: @@WORKFLOW@@
+          Execução GitHub Actions: @@RUN@@
+          SDK de build: .NET 10.0.404; pacote Windows x64 autocontido.
+
+          INÍCIO
+          Extraia o ZIP em uma pasta local gravável. Use somente fixtures\compact-seed-0.dungeon.json; ela é uma cópia gravável do documento de teste. Abra o PowerShell na pasta extraída.
+          Execute: .\win-x64\DungeonStudio.exe --open .\fixtures\compact-seed-0.dungeon.json
+          Não salve por cima do fixture.
+
+          OBRIGATÓRIO — CONSULTA DE ROTA MULTI-HOP
+          1. Confirme o título “Dungeon Seed 0”, piso “Ground” e o mapa de seis salas conectadas por cinco passagens.
+          2. No painel de rota, em “From”, escolha a opção que começa com “Entrance · room-v1-8c76a6185cd9b055d7e9a7adf342eea84c6197934904497ee0062da519dbc8d1”. Em “To”, escolha “Exit · room-v1-4d01fbe8fda0d19d6de4284db3bfe1658e323481f1d87f0ac27ac81467a0a868”.
+          3. Clique “Find route”. O resultado esperado é “Route · 3 passages”. A lista apresenta, em ordem, quatro salas e três passagens da Entrance à Exit; todos os itens da rota ficam acessíveis no painel.
+          4. Clique nos itens da lista. Cada item deve selecionar a sala ou passagem exata correspondente no editor. A rota destaca no mapa as três passagens do caminho.
+          5. Confirme que a rota e a seleção não marcam o documento como alterado nem mudam o arquivo JSON.
+
+          OBRIGATÓRIO — EXPORTAÇÃO PNG
+          6. No menu “File”, escolha “Export map as PNG...”. Salve como route-preview.png em uma pasta gravável. O PNG deve mostrar a geometria e os rótulos persistentes; o destaque temporário da consulta não deve aparecer. Exportar não salva nem altera o documento.
+
+          OPCIONAL — LIMPAR E RECUSAR SUBSTITUIÇÃO
+          7. Clique “Clear route”. O destaque temporário desaparece e o documento continua sem alterações pendentes.
+          8. Inicie outra exportação e cancele o seletor. Nenhum arquivo novo deve ser criado.
+          9. Tente exportar sobre um arquivo existente. A aplicação deve recusar a substituição. Compare o SHA-256 antes/depois com Get-FileHash e confirme que o original foi preservado.
+
+          RESULTADO
+          Obrigatórios: passos 1–6. Opcionais: passos 7–9.
+          PASS/FAIL: Fixture abriu [ ] PASS [ ] FAIL | Rota e lista completa [ ] PASS [ ] FAIL | Seleção exata [ ] PASS [ ] FAIL | PNG sem destaque temporário [ ] PASS [ ] FAIL | Cancelamento/substituição [ ] PASS [ ] FAIL
+          Observações/erros: ______________________________________________________________
+          Não salve o documento. Preserve o JSON original; remova somente os PNGs de saída criados no teste. O manifest.json contém a identidade do pacote e os hashes dos arquivos distribuídos. Os TRX originais foram reconciliados no workflow; seus hashes e os totais sanitizados estão no manifest.json. Os arquivos TRX brutos não acompanham o ZIP.
+          Esta entrega qualifica build, suíte automatizada e empacotamento. A aceitação nativa manual continua sendo um gate separado.
+          '@
+          $guide = $guide.Replace('@@SOURCE@@', 'bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85').Replace('@@WORKFLOW@@', $env:GITHUB_SHA).Replace('@@RUN@@', $env:GITHUB_RUN_ID)
+          Set-Content -LiteralPath (Join-Path $package 'LEIA-ME.txt') -Value $guide -Encoding utf8
+          $coreExpected = @($manifest.files | Where-Object { $_.path -in @('DungeonStudio/content/core/core.json','DungeonStudio/content/core/manifest.json') })
+          foreach ($entry in $coreExpected) {
+            $name = Split-Path $entry.path -Leaf
+            if ((Get-FileHash -LiteralPath (Join-Path 'content\core' $name) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256 -or (Get-FileHash -LiteralPath (Join-Path $appOutput (Join-Path 'content\core' $name)) -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry.sha256) { throw "Content pack hash mismatch: $name" }
+          }
+          $packageItems = @(Get-ChildItem -LiteralPath $package -File -Recurse -Force)
+          if ($packageItems.Count -lt 10 -or @($packageItems | Where-Object { ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 }).Count -ne 0) { throw 'Package file inventory is incomplete or contains a reparse file' }
+          $packageFiles = @($packageItems | Sort-Object FullName | ForEach-Object { @{ path = [IO.Path]::GetRelativePath($package,$_.FullName).Replace('\','/'); length = [long]$_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() } })
+          $trxHash = $env:CANDIDATE_TRX_SHA256
+          if ($trxHash -notmatch '^[0-9a-f]{64}$' -or $env:BASELINE_TRX_SHA256 -notmatch '^[0-9a-f]{64}$') { throw 'Reconciled original TRX digests are unavailable' }
+          $workflowBlob = (git rev-parse "$($env:GITHUB_SHA):.github/workflows/dungeon-route-ui-native.yml").Trim()
+          $inputManifestSha256 = (Get-FileHash -LiteralPath '..\ci\dungeon-route-ui-scroll-inputs.manifest.json' -Algorithm SHA256).Hash.ToLowerInvariant()
+          $baselineCases = ConvertFrom-Json -InputObject $env:BASELINE_CASE_RESULTS
+          $packageManifest = @{ schema='dungeon-route-ui-native-package/v2'; sourceCommit='bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85'; sourceTree=(git rev-parse 'bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85^{tree}').Trim(); workflowCommit=$env:GITHUB_SHA; workflowTree=(git rev-parse "$($env:GITHUB_SHA)^{tree}").Trim(); publicParent='4f74107b6ff8575364c030791c0845bd0a40a768'; prereleaseTag='dungeon-route-ui-bca9c85a8be1-prerelease'; workflowPath='.github/workflows/dungeon-route-ui-native.yml'; workflowGitBlob=$workflowBlob; inputManifestSha256=$inputManifestSha256; baselineManifestSha256=$expectedBaselineManifestSha256; runId=$env:GITHUB_RUN_ID; sdk='10.0.404'; testProject='Dungeon.Studio.Tests'; expectedAndPassed=119; baselineComparison=@{ baselineCommit='5dff0a6bad935ce2eb17462254330594a3b388c5'; baselineTree='3e731c6fe47433ffc9a90a02f944e013226c0aba'; exactCaseCount=3; passed=[int]$env:BASELINE_CASES_PASSED; failed=[int]$env:BASELINE_CASES_FAILED; cases=$baselineCases; trxSha256=$env:BASELINE_TRX_SHA256 }; manualFixtures=@('fixtures/compact-seed-0.dungeon.json'); automationOnlyFixture='DungeonStudio/tests/fixtures/atlas-c/orthogonal-parallel-wide.dungeon.json'; originCandidateCommit='277f40831de5cfe84c5f8fa9d12211c573c1d855'; candidateTrxSha256=$trxHash; rawTrxIncluded=$false; files=$packageFiles }
+          $packageManifest | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $package 'manifest.json') -Encoding utf8
+          $download = Join-Path $root 'download'
+          New-Item -ItemType Directory -Path $download | Out-Null
+          $zipPath = Join-Path $download 'DungeonStudio-route-ui-win-x64.zip'
+          Compress-Archive -Path (Join-Path $package '*') -DestinationPath $zipPath -CompressionLevel Optimal
+          "Package entries: $($packageFiles.Count); candidate TRX SHA-256: $trxHash; baseline TRX SHA-256: $env:BASELINE_TRX_SHA256" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
+
+      - name: Publish verified prerelease ZIP
+        shell: pwsh
+        if: success()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zipPath = Join-Path $env:RUNNER_TEMP 'dungeon-route-ui-native-package/download/DungeonStudio-route-ui-win-x64.zip'
+          $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          $shortSha = $env:GITHUB_SHA.Substring(0,12)
+          $sourceCommit = 'bca9c85a8be1d64ac5ab55c6e3ff06c31effbd85'
+          $tag = 'dungeon-route-ui-bca9c85a8be1-prerelease'
+          $releaseCheck = Invoke-WebRequest -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases/tags/$tag" -Method Get -Headers $headers -SkipHttpErrorCheck
+          if ([int]$releaseCheck.StatusCode -ne 404) { throw 'The deterministic prerelease release already exists or absence could not be verified' }
+          $tagCheck = Invoke-WebRequest -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers -SkipHttpErrorCheck
+          if ([int]$tagCheck.StatusCode -ne 200) { throw 'The source-bound prerelease tag must exist before workflow execution' }
+          $tagRef = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers
+          $tagTarget = $tagRef.object
+          if ($tagTarget.type -ceq 'tag') { $tagTarget = (Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/tags/$($tagTarget.sha)" -Method Get -Headers $headers).object }
+          if ($tagRef.ref -cne "refs/tags/$tag" -or $tagTarget.type -cne 'commit' -or $tagTarget.sha -cne $sourceCommit) { throw 'Pre-created prerelease tag does not resolve to the exact reviewed source commit' }
+          $body = "Automated Dungeon route UI qualification package for reviewed source $sourceCommit.`n`nThe baseline comparison reconciled exactly three selected cases. The candidate's full unfiltered Headless suite passed 119/119. The package manifest records both original TRX digests and sanitized case totals; the two original Studio TRX files are retained separately as a 30-day Actions artifact and are not attached to the public ZIP. Native owner acceptance remains a separate gate. This prerelease is not a canonical product promotion."
+          $releaseRequest = @{ tag_name=$tag; name="Dungeon PNG qualification $($sourceCommit.Substring(0,12))"; body=$body; draft=$true; prerelease=$true }
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases" -Method Post -Headers $headers -ContentType 'application/json' -Body ($releaseRequest | ConvertTo-Json -Depth 5)
+          $tagRef = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers
+          $tagTarget = $tagRef.object
+          if ($tagTarget.type -ceq 'tag') { $tagTarget = (Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/tags/$($tagTarget.sha)" -Method Get -Headers $headers).object }
+          if ($tagRef.ref -cne "refs/tags/$tag" -or $tagTarget.type -cne 'commit' -or $tagTarget.sha -cne $sourceCommit) { throw 'Prerelease tag did not resolve to the exact reviewed source commit' }
+          $uploadBase = $release.upload_url -replace '\{\?name,label\}$',''
+          $assetsToUpload = @(@{ path=$zipPath; name='DungeonStudio-route-ui-win-x64.zip'; contentType='application/zip' })
+          $verifiedAssets = @()
+          foreach ($item in $assetsToUpload) {
+            if (-not (Test-Path -LiteralPath $item.path -PathType Leaf)) { throw "Release input is missing: $($item.name)" }
+            $local = Get-Item -LiteralPath $item.path
+            $localSha = (Get-FileHash -LiteralPath $item.path -Algorithm SHA256).Hash.ToLowerInvariant()
+            $uploadUri = $uploadBase + '?name=' + [Uri]::EscapeDataString($item.name)
+            $asset = Invoke-RestMethod -Uri $uploadUri -Method Post -Headers $headers -InFile $item.path -ContentType $item.contentType
+            if ($asset.name -cne $item.name -or $asset.state -cne 'uploaded' -or [long]$asset.size -ne [long]$local.Length -or $asset.digest -cne "sha256:$localSha") { throw "Uploaded release asset failed name/size/SHA-256 verification: $($item.name)" }
+            $verifiedAssets += $asset
+          }
+          if ($verifiedAssets.Count -ne 1) { throw 'The Windows ZIP must be verified before publishing the prerelease' }
+          $releaseNotes = $body + "`n`nVerified download:`n- Windows x64 package: $($verifiedAssets[0].browser_download_url) (SHA-256 $($verifiedAssets[0].digest))"
+          $finalTagRef = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/ref/tags/$tag" -Method Get -Headers $headers
+          $finalTagTarget = $finalTagRef.object
+          if ($finalTagTarget.type -ceq 'tag') { $finalTagTarget = (Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/git/tags/$($finalTagTarget.sha)" -Method Get -Headers $headers).object }
+          if ($finalTagRef.ref -cne "refs/tags/$tag" -or $finalTagTarget.type -cne 'commit' -or $finalTagTarget.sha -cne $sourceCommit) { throw 'Prerelease tag target changed before release publication' }
+          $publishRequest = @{ draft=$false; prerelease=$true; body=$releaseNotes }
+          $published = Invoke-RestMethod -Uri "https://api.github.com/repos/$env:GITHUB_REPOSITORY/releases/$($release.id)" -Method Patch -Headers $headers -ContentType 'application/json' -Body ($publishRequest | ConvertTo-Json -Depth 5)
+          if ($published.draft -ne $false -or $published.prerelease -ne $true -or $published.tag_name -cne $tag -or $published.assets.Count -ne 1) { throw 'Published prerelease metadata did not match the verified ZIP asset' }
+          foreach ($asset in $published.assets) { $expected = $verifiedAssets | Where-Object { $_.name -ceq $asset.name }; if (-not $expected -or $asset.digest -cne $expected.digest -or $asset.state -cne 'uploaded') { throw "Published prerelease asset readback mismatch: $($asset.name)" } }
+          "### Verified Dungeon route UI prerelease`n- Tag: $tag`n- Source commit: $sourceCommit`n- Workflow commit: $env:GITHUB_SHA`n- ZIP: $($published.assets | Where-Object { $_.name -ceq 'DungeonStudio-route-ui-win-x64.zip' } | Select-Object -ExpandProperty browser_download_url)`n- Release: $($published.html_url)`n- Status: prerelease; not a canonical promotion. Original baseline and candidate TRX were reconciled in-run; raw TRX files are not attached." | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Encoding utf8
