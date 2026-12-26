@@ -1,0 +1,321 @@
+name: Shared native Studio qualification
+
+on:
+  workflow_call:
+    inputs:
+      profile:
+        required: true
+        type: string
+      binding_path:
+        required: false
+        type: string
+        default: ''
+      binding_sha256:
+        required: false
+        type: string
+        default: ''
+      asset_name:
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  profile-gate:
+    name: Validate fixed product profile
+    runs-on: windows-2022
+    permissions:
+      contents: none
+    steps:
+      - name: Validate caller profile and fixed inputs
+        shell: pwsh
+        env:
+          PROFILE: ${{ inputs.profile }}
+          BINDING_PATH: ${{ inputs.binding_path }}
+          BINDING_SHA256: ${{ inputs.binding_sha256 }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:REPOSITORY -cne 'TorroisBr/Simulation') { throw 'Only the reviewed Simulation repository may call this workflow.' }
+          switch -CaseSensitive ($env:PROFILE) {
+            'city-studio3' {
+              if ($env:BINDING_PATH -cne 'ci/city-studio3-parcel-preview-qualification-binding.json' -or $env:BINDING_SHA256.ToLowerInvariant() -cne 'f9a16e6c6e8af3c4de13b2348cdf81158557625d9e1420830fc8d07f24afe586' -or -not [string]::IsNullOrEmpty($env:ASSET_NAME)) { throw 'City profile inputs differ from the reviewed candidate.' }
+              break
+            }
+            default { throw 'Unsupported native Studio profile.' }
+          }
+  city-studio3:
+    if: ${{ inputs.profile == 'city-studio3' }}
+    needs: profile-gate
+    name: Qualify the exact City parcel preview candidate
+    runs-on: windows-2022
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: CityStudio
+    steps:
+      - name: Checkout exact workflow and source parent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+
+      - name: Verify exact binding and source closure
+        id: bind
+        working-directory: .
+        env:
+          BINDING_PATH: ${{ inputs.binding_path }}
+          EXPECTED_BINDING_SHA256: ${{ inputs.binding_sha256 }}
+          REUSABLE_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          CALLER_WORKFLOW: ${{ github.workflow_ref }}
+          QUALIFICATION_BRANCH: codex/ci/city-150a-hosted-qualification-20261226
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:GITHUB_SHA) { throw 'Workflow checkout does not match the triggering commit.' }
+          $bindingPath = $env:BINDING_PATH.Replace('/', '\')
+          if ([IO.Path]::IsPathRooted($bindingPath) -or $bindingPath.Split('\') -contains '..') { throw 'Workflow binding path is unsafe.' }
+          $bindingFull = Join-Path $env:GITHUB_WORKSPACE $bindingPath
+          if (-not (Test-Path -LiteralPath $bindingFull -PathType Leaf)) { throw 'Workflow binding is missing.' }
+          $bindingHash = (Get-FileHash -LiteralPath $bindingFull -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($bindingHash -cne $env:EXPECTED_BINDING_SHA256.ToLowerInvariant()) { throw 'Workflow binding digest differs from the reviewed pin.' }
+          $binding = Get-Content -LiteralPath $bindingFull -Raw | ConvertFrom-Json
+          if ($binding.schema -cne 'city-studio3-qualification-binding/v1') { throw 'Unexpected binding schema.' }
+          if ($binding.profile -cne 'city-studio3') { throw 'Unexpected Studio profile.' }
+          if ($env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REF -cne "refs/heads/$env:QUALIFICATION_BRANCH" -or $binding.branch -cne $env:QUALIFICATION_BRANCH) { throw 'Push branch differs from the reviewed binding.' }
+          $expectedCaller = "TorroisBr/Simulation/.github/workflows/city-studio3-parcel-preview.yml@refs/heads/$env:QUALIFICATION_BRANCH"
+          if ($env:CALLER_WORKFLOW -cne $expectedCaller -or $env:REUSABLE_WORKFLOW_SHA -cnotmatch '^[0-9a-f]{40}$') { throw 'Unexpected caller or reusable workflow identity.' }
+          $sourceCommit = [string]$binding.sourceSnapshotCommit
+          $sourceTree = [string]$binding.sourceSnapshotTree
+          $expectedSourceCommit = 'aec24640d11ef92bad942070aae3a8339109573a'
+          $expectedSourceTree = 'cbf12b721f0bc26c7f986ef0a56187e2049bdf60'
+          $expectedCallerParent = 'cbcdb17f5b9f0abd46f0af35ae2383ef58f7ab80'
+          if ($sourceCommit -cnotmatch '^[0-9a-f]{40}$' -or $sourceTree -cnotmatch '^[0-9a-f]{40}$') { throw 'Source snapshot identity is malformed.' }
+          if ($sourceCommit -cne $expectedSourceCommit -or $sourceTree -cne $expectedSourceTree) { throw 'City source snapshot differs from the reviewed tip.' }
+          $callerParentLine = (git rev-list --parents -n 1 $head).Trim()
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read City caller parents.' }
+          $callerParentParts = @($callerParentLine -split '\s+')
+          if ($callerParentParts.Count -ne 2 -or $callerParentParts[0] -cne $head -or $callerParentParts[1] -cne $expectedCallerParent) { throw 'City caller must have exactly one parent: the reviewed caller tip.' }
+          if ((git rev-parse "$sourceCommit^{tree}").Trim() -cne $expectedSourceTree) { throw 'Source snapshot tree does not match the reviewed binding.' }
+          $expectedPublicParent = '002a55859544d1e26247c274e6d52590fa671a90'
+          $snapshotParents = (git rev-list --parents -n 1 $sourceCommit).Trim()
+          if ($LASTEXITCODE -ne 0 -or $snapshotParents -cne "$sourceCommit $expectedPublicParent" -or $binding.publicBaseCommit -cne $expectedPublicParent) { throw 'City snapshot must have exactly the reviewed public parent.' }
+          git merge-base --is-ancestor $sourceCommit $head
+          if ($LASTEXITCODE -ne 0) { throw 'Bound source snapshot is not an ancestor of the City caller.' }
+          $callerChanges = @(git diff --no-renames --name-only $expectedCallerParent $head)
+          if ($LASTEXITCODE -ne 0 -or $callerChanges.Count -ne 1 -or $callerChanges[0] -cne '.github/workflows/city-studio3-parcel-preview.yml') { throw 'City caller successor must change only the reviewed caller workflow.' }
+          $changed = @(git diff --no-renames --name-only $sourceCommit $head)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not compare workflow tip to source snapshot.' }
+          $allowed = @('.github/workflows/city-studio3-parcel-preview.yml', $env:BINDING_PATH.Replace('\', '/'))
+          $changedSorted = @($changed | Sort-Object -CaseSensitive)
+          $allowedSorted = @($allowed | Sort-Object -CaseSensitive)
+          if (($changedSorted -join "`n") -cne ($allowedSorted -join "`n")) { throw 'Workflow successor contains unreviewed file paths.' }
+          if ($binding.sdkVersion -cne '10.0.404' -or $binding.testRuntimeVersion -cne '10.0.15' -or $binding.sdkGlobalJson -cne 'CityStudio/global.json') { throw 'Unexpected SDK/runtime pin.' }
+          $manifestPath = [string]$binding.sourceManifestPath
+          $manifestFull = Join-Path $env:GITHUB_WORKSPACE $manifestPath.Replace('/', '\')
+          $manifestBlob = (git rev-parse "$sourceCommit`:$manifestPath").Trim()
+          if ($LASTEXITCODE -ne 0 -or (git hash-object $manifestFull).Trim() -cne $manifestBlob) { throw 'Materialized source manifest differs from the bound source commit.' }
+          $manifestHash = (Get-FileHash -LiteralPath $manifestFull -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($manifestHash -cne $binding.sourceManifestSha256.ToLowerInvariant()) { throw 'Source manifest digest differs from the reviewed pin.' }
+          $manifest = Get-Content -LiteralPath $manifestFull -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'city-studio3-source-closure/v1' -or $manifest.fileCount -ne 78 -or @($manifest.files).Count -ne 78) { throw 'Source closure manifest shape is invalid.' }
+          if ($manifest.candidateCommit -cne $binding.sourceCandidateCommit -or $manifest.candidateTree -cne $binding.sourceCandidateTree) { throw 'Source candidate binding differs.' }
+          if ($manifest.publicBase -cne $binding.publicBaseCommit) { throw 'Source public base differs.' }
+          $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+          $listed = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+          foreach ($row in $manifest.files) {
+            $relative = [string]$row.path
+            if ([string]::IsNullOrWhiteSpace($relative) -or $relative.Contains('\') -or [IO.Path]::IsPathRooted($relative) -or $relative.Split('/') -contains '..' -or $relative.Split('/') -contains '.') { throw 'Unsafe source manifest path.' }
+            if (-not ($relative.StartsWith('CityStudio/', [StringComparison]::Ordinal) -or $relative.StartsWith('SharedDesktopUi/', [StringComparison]::Ordinal))) { throw 'Source row is outside the reviewed subtrees.' }
+            if (-not $seen.Add($relative)) { throw 'Duplicate or case-colliding source manifest path.' }
+            if ($row.mode -cne '100644') { throw 'Unexpected source file mode.' }
+            $gitRows = @(git ls-tree $sourceCommit -- $relative)
+            if ($LASTEXITCODE -ne 0 -or $gitRows.Count -ne 1) { throw "Source path missing or ambiguous: $relative" }
+            if ($gitRows[0] -cnotmatch '^100644 blob ([0-9a-f]{40})\t(.+)$') { throw "Unexpected Git tree entry: $relative" }
+            if ($Matches[1] -cne $row.gitBlob -or $Matches[2] -cne $relative) { throw "Source Git blob differs: $relative" }
+            $filePath = Join-Path $env:GITHUB_WORKSPACE $relative.Replace('/', '\')
+            if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) { throw "Materialized source file is missing: $relative" }
+            $item = Get-Item -LiteralPath $filePath -Force
+            if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "Reparse source file rejected: $relative" }
+            $info = Get-Item -LiteralPath $filePath
+            if ($info.Length -ne [long]$row.bytes) { throw "Source file length differs: $relative" }
+            $hash = (Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($hash -cne $row.sha256.ToLowerInvariant()) { throw "Source file digest differs: $relative" }
+            [void]$listed.Add($relative)
+          }
+          $actual = @(git ls-tree -r --name-only $sourceCommit | Where-Object { $_.StartsWith('CityStudio/', [StringComparison]::Ordinal) -or $_.StartsWith('SharedDesktopUi/', [StringComparison]::Ordinal) })
+          if ($LASTEXITCODE -ne 0 -or $actual.Count -ne $listed.Count) { throw 'Source subtree has unlisted or missing files.' }
+          foreach ($path in $actual) { if (-not $listed.Contains($path)) { throw "Unlisted source subtree file: $path" } }
+          "CITY_BINDING_PATH=$env:BINDING_PATH" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Source candidate=$($binding.sourceCandidateCommit) sourceSnapshot=$sourceCommit sourceTree=$sourceTree manifestSha256=$manifestHash inputs=$($listed.Count)"
+          Write-Host "Caller=$head reusable=$env:REUSABLE_WORKFLOW_SHA"
+
+      - name: Define an isolated SDK installation root
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP "city-sdk-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path -LiteralPath $root) { throw 'City SDK installation root already exists.' }
+          "DOTNET_INSTALL_DIR=$root" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Select the pinned Studio SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: CityStudio/global.json
+          architecture: x64
+
+      - name: Verify selected SDK and runtime
+        working-directory: CityStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sdk = (& dotnet --version).Trim()
+          if ($LASTEXITCODE -ne 0 -or $sdk -cne '10.0.404') { throw "Expected SDK 10.0.404; selected $sdk." }
+          $dotnetRoot = Split-Path -Parent (Get-Command dotnet).Source
+          $sdkRoot = Join-Path $dotnetRoot 'sdk\10.0.404'
+          if (-not (Test-Path -LiteralPath $sdkRoot -PathType Container)) { throw 'Pinned SDK root is missing.' }
+          $runtimeRows = @(& dotnet --list-runtimes)
+          $runtimeExit = $LASTEXITCODE
+          if ($dotnetRoot -ine (Get-Item -LiteralPath $env:DOTNET_INSTALL_DIR).FullName) { throw 'The selected dotnet executable is outside the pinned installation.' }
+          $runtimeExpected = 'Microsoft.NETCore.App 10.0.15 [' + (Join-Path $dotnetRoot 'shared\Microsoft.NETCore.App') + ']'
+          $coreRuntimes = @($runtimeRows | Where-Object { $_ -cmatch '^Microsoft\.NETCore\.App ' })
+          if ($runtimeExit -ne 0 -or $coreRuntimes.Count -ne 1 -or $coreRuntimes[0] -cne $runtimeExpected) { throw 'Expected only .NET 10.0.15 in the isolated host.' }
+          "DOTNET_ROOT_X64=$dotnetRoot" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Pinned .NET SDK and test runtime selected: $sdk / 10.0.15"
+
+      - name: Restore locked solution
+        working-directory: CityStudio
+        run: |
+          dotnet restore .\CityStudio.sln --locked-mode -m:1 -p:BuildInParallel=false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Release solution
+        working-directory: CityStudio
+        run: |
+          dotnet build .\CityStudio.sln --configuration Release --no-restore --verbosity minimal -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run complete test projects
+        id: tests
+        working-directory: CityStudio
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $trxRoot = Join-Path $env:RUNNER_TEMP "city-studio-trx-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path -LiteralPath $trxRoot) { throw 'Unique TRX output root already exists.' }
+          New-Item -ItemType Directory -Path $trxRoot | Out-Null
+          "TRX_ROOT=$trxRoot" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          $testExitCodes = [ordered]@{}
+          foreach ($project in @('City.Tests', 'City.Studio.Tests')) {
+            $projectRoot = Join-Path $trxRoot $project
+            New-Item -ItemType Directory -Path $projectRoot | Out-Null
+            try {
+              dotnet test ".\tests\$project\$project.csproj" --configuration Release --no-build --no-restore --verbosity minimal -p:BuildInParallel=false -m:1 --logger "trx;LogFileName=$project.trx" --results-directory $projectRoot
+              $testExitCodes[$project] = $LASTEXITCODE
+            } catch {
+              Write-Host "$project launch failure type=$($_.Exception.GetType().FullName)"
+              $testExitCodes[$project] = 9009
+            }
+          }
+          foreach ($project in $testExitCodes.Keys) { Write-Host "$project native exit=$($testExitCodes[$project])" }
+          $failedProjects = @($testExitCodes.Keys | Where-Object { $testExitCodes[$_] -ne 0 })
+          if ($failedProjects.Count -gt 0) { exit 1 }
+
+      - name: Verify exact original Studio TRX paths
+        id: trx_files
+        if: always() && steps.tests.outcome != 'skipped'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          'ready=false' | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          $expectedRelative = @('City.Tests\City.Tests.trx', 'City.Studio.Tests\City.Studio.Tests.trx')
+          $expectedPaths = @($expectedRelative | ForEach-Object { Join-Path $env:TRX_ROOT $_ })
+          $actualFiles = @(Get-ChildItem -LiteralPath $env:TRX_ROOT -Filter '*.trx' -File -Recurse -Force)
+          if ($actualFiles.Count -ne 2) { throw 'Original TRX path set is incomplete or has extras.' }
+          foreach ($path in $expectedPaths) {
+            $item = Get-Item -LiteralPath $path -Force -ErrorAction Stop
+            if (-not $item -or $item.PSIsContainer -or $item.Length -le 0 -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Expected original TRX is missing or not a regular file.' }
+            $current = $item.Directory
+            while ($null -ne $current -and $current.FullName.StartsWith($env:TRX_ROOT, [StringComparison]::OrdinalIgnoreCase)) {
+              if (($current.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'TRX output path crosses a reparse directory.' }
+              $current = $current.Parent
+            }
+          }
+          $actualPaths = @($actualFiles | ForEach-Object { [IO.Path]::GetFullPath($_.FullName) } | Sort-Object -CaseSensitive)
+          $boundPaths = @($expectedPaths | ForEach-Object { [IO.Path]::GetFullPath($_) } | Sort-Object -CaseSensitive)
+          if (($actualPaths -join "`n") -cne ($boundPaths -join "`n")) { throw 'Original TRX paths differ from the two authorized files.' }
+          'ready=true' | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+
+      - name: Reconcile and retain original Studio TRX
+        id: reconcile
+        if: always() && steps.trx_files.outputs.ready == 'true'
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(Get-ChildItem -LiteralPath $env:TRX_ROOT -Filter '*.trx' -File -Recurse -ErrorAction SilentlyContinue)
+          if ($files.Count -ne 2) { throw 'Expected exactly one original TRX per complete Studio test project.' }
+          $expectedNames = @('City.Tests.trx', 'City.Studio.Tests.trx')
+          if (@($files.Name | Sort-Object) -join '|' -cne (@($expectedNames | Sort-Object) -join '|')) { throw 'Unexpected original TRX file set.' }
+          $binding = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $env:CITY_BINDING_PATH) -Raw | ConvertFrom-Json
+          $failedProjects = [Collections.Generic.List[string]]::new()
+          foreach ($file in $files) {
+            $xml = [System.Xml.XmlDocument]::new()
+            $xml.Load($file.FullName)
+            $summary = @($xml.SelectNodes("//*[local-name()='ResultSummary']"))
+            $counter = @($xml.SelectNodes("//*[local-name()='Counters']"))
+            $rows = @($xml.SelectNodes("//*[local-name()='UnitTestResult']"))
+            $methods = @($xml.SelectNodes("//*[local-name()='TestMethod']"))
+            if ($summary.Count -ne 1 -or $counter.Count -ne 1 -or $rows.Count -le 0 -or $methods.Count -le 0) { throw "TRX is empty or has ambiguous summary: $($file.Name)" }
+            $assembly = [IO.Path]::GetFileNameWithoutExtension($file.Name) + '.dll'
+            foreach ($method in $methods) { if ([IO.Path]::GetFileName($method.GetAttribute('codeBase')) -cne $assembly) { throw "Unexpected test assembly in $($file.Name)." } }
+            $c = $counter[0]
+            $one = [ordered]@{
+              total = [int]$c.GetAttribute('total')
+              executed = [int]$c.GetAttribute('executed')
+              passed = [int]$c.GetAttribute('passed')
+              failed = [int]$c.GetAttribute('failed')
+              notExecuted = [int]$c.GetAttribute('notExecuted')
+            }
+            $project = [IO.Path]::GetFileNameWithoutExtension($file.Name)
+            $expected = [int]$binding.testCounts.PSObject.Properties[$project].Value
+            $passedRows = @($rows | Where-Object { $_.GetAttribute('outcome') -ceq 'Passed' }).Count
+            $failedRows = @($rows | Where-Object { $_.GetAttribute('outcome') -ceq 'Failed' }).Count
+            $executionIds = @($rows | ForEach-Object { $_.GetAttribute('executionId') } | Sort-Object -Unique)
+            $trxHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            Write-Host "City qualification: project=$project expected=$expected total=$($one.total) executed=$($one.executed) passed=$passedRows failed=$failedRows notExecuted=$($one.notExecuted) sha256=$trxHash"
+            if ($expected -le 0 -or $one.total -ne $expected -or $one.total -ne $rows.Count -or $one.executed -ne $one.total -or $one.passed -ne $passedRows -or $one.failed -ne $failedRows -or $executionIds.Count -ne $rows.Count -or $executionIds -contains '' -or $passedRows -ne $expected -or $one.notExecuted -ne 0 -or $summary[0].GetAttribute('outcome') -cne 'Completed') {
+              $failedProjects.Add($project)
+            }
+            if ($project -ceq 'City.Studio.Tests') {
+              foreach ($methodName in @($binding.requiredStudioMethods)) {
+                $definitions = @($methods | Where-Object { $_.GetAttribute('name') -ceq $methodName })
+                $matched = @()
+                if ($definitions.Count -eq 1) {
+                  $testId = $definitions[0].ParentNode.GetAttribute('id')
+                  $matched = @($rows | Where-Object { $_.GetAttribute('testId') -ceq $testId })
+                }
+                if ($matched.Count -ne 1 -or $matched[0].GetAttribute('outcome') -cne 'Passed') {
+                  $failedProjects.Add($methodName)
+                }
+              }
+            }
+          }
+          if ($failedProjects.Count -gt 0) { throw "City qualification did not pass: $($failedProjects -join ', ')" }
+
+      - name: Retain the two original City-only TRX files
+        if: always() && steps.trx_files.outputs.ready == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: city-studio3-original-trx-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/city-studio-trx-${{ github.run_id }}-${{ github.run_attempt }}/City.Tests/City.Tests.trx
+            ${{ runner.temp }}/city-studio-trx-${{ github.run_id }}-${{ github.run_attempt }}/City.Studio.Tests/City.Studio.Tests.trx
+          if-no-files-found: error
+          retention-days: 30
