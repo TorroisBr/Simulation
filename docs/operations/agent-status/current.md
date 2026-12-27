@@ -1,20 +1,14 @@
 # Simulation Product Architect — current status
 
-- **Agent and accountable role** Simulation Product Architect
-- **Updated** 2026-12-25 02:10:06 UTC
-- **Assignment** SIM-082. Record the City parcel-edge implementation review and clarify the focused acceptance for the corrected candidate.
-- **Status** NEEDS_CHANGES. Release routed the findings to Simulation UI. The corrected tip, fresh review and candidate-bound validation are pending.
+- **Updated** 2026-12-27 03:45:41 UTC
+- **Assignment** SIM-082 milestone roadmap reconciliation.
+- **Status** City preview hosted qualification PASS. Package and native acceptance remain pending. The local consolidation roadmap records exact candidate details and preserves the earlier evidence.
 
-## Exact implementation review
+| Workstream | Disposition and next functional exit |
+| --- | --- |
+| City | Hosted qualification **64/64 City.Tests and 35/35 City.Studio.Tests**, reported in the milestone handoff. Product Architecture independently verified both successful CI jobs, successful reconciliation and the single original-TRX artifact. This run did not produce a native ZIP or release. Verify a candidate-bound Windows package, then accept one valid edge, one invalid edge and Cancel without document changes. Persistent editing requires a separate reviewed profile and command contract. [Run 52049886412](https://github.com/TorroisBr/Simulation/actions/runs/52049886412) |
+| Dungeon | Compact route-panel correction still needs exact clean 119/119 Headless and a candidate-bound Windows package and native retest. Use the compact fixture for Entrance-to-Exit, ordered traversal and exact route selection. Keep the parallel fixture for automation. A small typed key-to-door content design can proceed separately under the accepted content contract. [Dungeon status](https://github.com/TorroisBr/Simulation/commit/d15e05f6aa10cd813c42646af147227c7f8ff96b) |
+| Atlas | New City building-to-establishment navigation has reported source PASS and 5/5 focused. The retained older ZIP remains bound to its own scope. Qualify the new consumer and verify its exact Host and package before owner acceptance of traversal and return to the same paused selection. Design for traversing two authored premises follows that acceptance. [Atlas status](https://github.com/TorroisBr/Simulation/commit/68f7338810cb3d2aef3f6adada8489582310df9e) |
+| Core | The earlier 3/5 directed result remains scoped to its predecessor. Full directed validation of the local successor is unverified. Require five passing directed cases with preserved event identity and recorded occurrence Location after normal movement, then qualify the same-run Host separately. Atlas packaging is independent. [Core status](https://github.com/TorroisBr/Simulation/commit/64ef724799512989f7176ae4534feead289ef8c4) |
 
-Implementation `51272dd1ec085db22549edec10d35c07943e3611` has locally verified tree `4888bdf994a8220cbeac31c353089d4b483002c7`. The candidate was available locally; no published parcel-preview implementation ref was found. Release reported the source-review findings and that no build or test was run. Product Architecture verified the Git identity and published operational state, and did not repeat the implementation review. The exact design `f685d1f3685275710e13f54518696ae5ecf7856b` retains its earlier Architecture PASS. [Design](https://github.com/TorroisBr/Simulation/commit/f685d1f3685275710e13f54518696ae5ecf7856b) · [Prior implementation handoff](https://github.com/TorroisBr/Simulation/commit/8221f4cb33f7debe1b75dc3fb1eb36090c382a5c)
-
-### Focused acceptance for the correction
-
-1. In the actual preview controls, show a valid preview and then submit an invalid move. Display the invalid diagnostic and clear the previous candidate outline and its impact list/highlights for that rejected attempt. Retain the underlying City snapshot, current lot and editor state.
-2. In the actual map and preview panel, make impacts calculated for the current candidate observable. Exercise genuine frontage and a crossing conflict, a changed building footprint relation and an affected neighboring lot. Assert that the visible list and map agree on the relevant entities and outcomes, and that a subsequent candidate replaces prior results.
-3. Preserve the approved single-edge, read-only scope. Cancel and selection or snapshot replacement clear the temporary preview. City bytes, authored companion, dirty state and Undo/Redo stay unchanged.
-
-## Handoff
-
-**SIM-082-CITY-PREVIEW-IMPLEMENTATION-NEEDS-CHANGES.** Product Architect → Simulation UI Orchestrator, Release and Architecture General V2. Release has already routed the corrections to City. City supplies the successor commit/tree and focused actual-window coverage for the two findings. Obtain fresh exact-tip review, then use the established candidate-bound Headless and package qualification under Release routing. No build, test, package operation or interactive work was performed at this checkpoint. Prior PNG acceptance remains scoped to its accepted behavior.
+**SIM-082-ROADMAP-MILESTONE.** Product Architect → Release, City, Dungeon, Atlas and Core. Preserve these evidence scopes and advance each existing gate with its owning team. General UX redesign stays deferred. This was a documentation checkpoint. No executable validation, packaging or release action was performed.
