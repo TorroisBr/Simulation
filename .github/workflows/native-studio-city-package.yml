@@ -305,10 +305,21 @@ jobs:
       run:
         shell: pwsh
     steps:
+      - name: Validate the exact ZIP handoff artifact ID
+        id: validate_handoff
+        env:
+          CITY_HANDOFF_ID: ${{ needs.city-package.outputs.handoff_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $id = $env:CITY_HANDOFF_ID
+          if ($id -cnotmatch '\A[1-9][0-9]*\z') { throw 'Missing or invalid City ZIP handoff artifact ID.' }
+          "artifact_id=$id" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+
       - name: Download the exact current-run package artifact
+        if: ${{ success() && steps.validate_handoff.outputs.artifact_id != '' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          artifact-ids: ${{ needs.city-package.outputs.handoff_id }}
+          artifact-ids: ${{ steps.validate_handoff.outputs.artifact_id }}
           path: ${{ runner.temp }}/city-release-handoff
           merge-multiple: true
           digest-mismatch: error
