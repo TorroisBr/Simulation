@@ -1,6 +1,6 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-27 22:47:54 UTC  
+**Updated** 2026-12-27 22:49:24 UTC  
 **Assignment** SIM-082 History 2 SDK and Core-only movement disposition.  
 **Status** Core reports movement FAIL 0/1 and focused Escape/owner PASS 43/43. Exact SDK no-restore execution worked. History 2 remains unqualified.
 
@@ -9,7 +9,7 @@
 The previously provisioned exact Core SDK 9.0.315 executed the two-cut regression with no restore. This supersedes the earlier NOT_RUN status for that test. The prior missing-compatible-SDK error came from selecting the SDK 10.0.404-only root. The successful test launch establishes the no-restore route used in this attempt. Locked restore has no new qualification.
 
 - **History 2 movement: FAIL, 0/1.** On Days 2–5 the retained event subject stayed at its recorded Location, was not traveling and held a pending plan to the different Location. The selected action became `CUMPRIR_PENA`. The Day 6 advance failed at `DailyExecute/Threw` with `RuntimeFaulted` and the unsupported Host effect-port diagnostic. No admitted start or arrival is established. Further unchanged advances would not supply the required witness. Keep the existing guard and require the exact subject to reach the registered destination through the admitted travel path.
-- **Escape/selected-owner focused filter: PASS, 43/43.** Core used the installed SDK 9.0.315 for this filter. The result is scoped to Escape and selected-owner regression coverage on the reported working state.
+- **Escape/selected-owner focused filter: PASS, 43/43.** Core reports PASS on both the standard installed SDK and the exact provisioned SDK 9.0.315 / runtime 8.0.34, using Release, `--no-restore`, `-m:1` and `-nr:false` for the latter. Lab confirmed the local-only status commit `cebee6db9d82c3736d50f4a8c84f2e296226cfa6` records 43/43 on the pinned route and the separate movement failure of 0/1. The focused PASS covers only Escape and selected-owner regressions on the reported working state.
 
 The two-file diff remains local and uncommitted. No full suite or Host run was reported. Lab verified the committed base ref and recorded the supplied execution outcomes. The original run evidence and uncommitted source binding were not independently inspected.
 
