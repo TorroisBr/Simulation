@@ -1,0 +1,390 @@
+name: Package the qualified City Studio source
+on:
+  workflow_call:
+    inputs:
+      allow_zip_handoff:
+        description: Owner-approved temporary Actions storage for one verified City ZIP
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  city-package:
+    if: ${{ inputs.allow_zip_handoff }}
+    runs-on: windows-2022
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      zip_sha256: ${{ steps.package.outputs.zip_sha256 }}
+      zip_bytes: ${{ steps.package.outputs.zip_bytes }}
+      handoff_id: ${{ steps.handoff.outputs.artifact-id }}
+    env:
+      DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      GIT_TERMINAL_PROMPT: '0'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      # This job only builds and verifies the ZIP. It cannot write repository contents.
+      - name: Check out the caller anonymously and bind the accepted City run
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (Test-Path Env:GITHUB_TOKEN) { throw 'A release credential was present before publication.' }
+          if ($env:GITHUB_REPOSITORY -cne 'TorroisBr/Simulation' -or $env:GITHUB_EVENT_NAME -cne 'push' -or $env:GITHUB_REF -cne 'refs/heads/codex/ci/city-150a-package-caller') { throw 'Unexpected packaging trigger.' }
+          $base = 'https://github.com/TorroisBr/Simulation.git'
+          git init --quiet .
+          if ($LASTEXITCODE -ne 0) { throw 'Could not initialize checkout.' }
+          git -c credential.helper= fetch --no-tags --depth 5 $base $env:GITHUB_REF
+          if ($LASTEXITCODE -ne 0) { throw 'Anonymous checkout fetch failed.' }
+          git checkout --quiet --detach $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0 -or (git rev-parse HEAD).Trim() -cne $env:GITHUB_SHA) { throw 'Caller checkout differs.' }
+          $head = $env:GITHUB_SHA
+          $parent = '05cf27740ad88b07a653c16bff09c0a5418bdf86'
+          $qualified = 'b9af2b47ab78a5cf559d6f3ddea8058308df34fd'
+          if ((git rev-list --parents -n 1 $head).Trim() -cne "$head $parent" -or (git rev-list --parents -n 1 $parent).Trim() -cne "$parent $qualified") { throw 'Unexpected release ancestry.' }
+          $callerPath = '.github/workflows/city-studio3-parcel-preview-release.yml'
+          $bindingPath = 'ci/city-studio3-parcel-preview-package-binding.json'
+          $delta = @(git diff --no-renames --name-status $qualified $head)
+          if ($LASTEXITCODE -ne 0 -or $delta.Count -ne 2 -or $delta -cnotcontains ('A' + [char]9 + $callerPath) -or $delta -cnotcontains ('A' + [char]9 + $bindingPath)) { throw 'Packaging caller changes outside the two approved additions.' }
+          if ((git diff --no-renames --name-only $parent $head) -cne $callerPath) { throw 'Expected only the caller in the final commit.' }
+          if ((Get-FileHash -LiteralPath $bindingPath -Algorithm SHA256).Hash.ToLowerInvariant() -cne '5a332241d2bb1c73cc9f9f22aef5df68a596c16fc9382ac71c89ae2b17f555ea') { throw 'Release binding differs.' }
+          $binding = Get-Content -LiteralPath $bindingPath -Raw | ConvertFrom-Json
+          $sourceCommit = 'aec24640d11ef92bad942070aae3a8339109573a'
+          $sourceTree = 'cbf12b721f0bc26c7f986ef0a56187e2049bdf60'
+          if ($binding.schema -cne 'city-studio-package-binding/v1' -or $binding.branch -cne $env:GITHUB_REF_NAME -or $binding.sourceSnapshotCommit -cne $sourceCommit -or $binding.sourceSnapshotTree -cne $sourceTree -or (git rev-parse "$sourceCommit^{tree}").Trim() -cne $sourceTree) { throw 'Source tree binding differs.' }
+          git merge-base --is-ancestor $sourceCommit $qualified
+          if ($LASTEXITCODE -ne 0) { throw 'Qualified caller does not descend from the source snapshot.' }
+          if ($binding.sdkVersion -cne '10.0.404' -or $binding.testRuntimeVersion -cne '10.0.15' -or $binding.runtime -cne 'win-x64' -or $binding.assetName -cne 'CityStudio-parcel-preview-win-x64.zip' -or $binding.releaseTag -cne 'city-studio3-parcel-preview-aec24640d11e-prerelease') { throw 'Package identity differs.' }
+          $manifestPath = [string]$binding.sourceManifestPath
+          $manifestFull = Join-Path $env:GITHUB_WORKSPACE $manifestPath
+          $manifestHash = (Get-FileHash -LiteralPath $manifestFull -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($manifestHash -cne $binding.sourceManifestSha256 -or (git hash-object --no-filters -- $manifestPath).Trim() -cne (git rev-parse "$($sourceCommit):$manifestPath").Trim()) { throw 'Source manifest digest differs.' }
+          $manifest = Get-Content -LiteralPath $manifestFull -Raw | ConvertFrom-Json
+          if ($manifest.schema -cne 'city-studio3-source-closure/v1' -or @($manifest.files).Count -ne 78 -or $manifest.candidateCommit -cne $binding.sourceCandidateCommit -or $manifest.candidateTree -cne $binding.sourceCandidateTree) { throw 'Unexpected source manifest scope.' }
+          $seen = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+          $listed = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+          foreach ($row in $manifest.files) {
+            $relative = [string]$row.path
+            if ([string]::IsNullOrWhiteSpace($relative) -or $relative.Contains('\') -or [IO.Path]::IsPathRooted($relative) -or $relative.Split('/') -contains '..' -or $relative.Split('/') -contains '.') { throw 'Unsafe source manifest path.' }
+            if (-not ($relative.StartsWith('CityStudio/', [StringComparison]::Ordinal) -or $relative.StartsWith('SharedDesktopUi/', [StringComparison]::Ordinal))) { throw 'Source row is outside the reviewed subtrees.' }
+            if (-not $seen.Add($relative)) { throw 'Duplicate or case-colliding source manifest path.' }
+            if ($row.mode -cne '100644') { throw 'Unexpected source file mode.' }
+            $gitRows = @(git ls-tree $sourceCommit -- $relative)
+            if ($LASTEXITCODE -ne 0 -or $gitRows.Count -ne 1) { throw "Source path missing or ambiguous: $relative" }
+            if ($gitRows[0] -cnotmatch '^100644 blob ([0-9a-f]{40})\t(.+)$') { throw "Unexpected Git tree entry: $relative" }
+            if ($Matches[1] -cne $row.gitBlob -or $Matches[2] -cne $relative) { throw "Source Git blob differs: $relative" }
+            $filePath = Join-Path $env:GITHUB_WORKSPACE $relative.Replace('/', '\')
+            if (-not (Test-Path -LiteralPath $filePath -PathType Leaf)) { throw "Materialized source file is missing: $relative" }
+            $item = Get-Item -LiteralPath $filePath -Force
+            if (($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw "Reparse source file rejected: $relative" }
+            $info = Get-Item -LiteralPath $filePath
+            if ($info.Length -ne [long]$row.bytes) { throw "Source file length differs: $relative" }
+            $hash = (Get-FileHash -LiteralPath $filePath -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($hash -cne $row.sha256.ToLowerInvariant()) { throw "Source file digest differs: $relative" }
+            [void]$listed.Add($relative)
+          }
+          $actual = @(git ls-tree -r --name-only $sourceCommit | Where-Object { $_.StartsWith('CityStudio/', [StringComparison]::Ordinal) -or $_.StartsWith('SharedDesktopUi/', [StringComparison]::Ordinal) })
+          if ($LASTEXITCODE -ne 0 -or $actual.Count -ne $listed.Count) { throw 'Source subtree has unlisted or missing files.' }
+          foreach ($path in $actual) { if (-not $listed.Contains($path)) { throw "Unlisted source subtree file: $path" } }
+          $q = $binding.qualification
+          $api = 'https://api.github.com/repos/TorroisBr/Simulation'
+          $run = Invoke-RestMethod -Uri "$api/actions/runs/$($q.runId)"
+          if ($run.id -ne $q.runId -or $run.run_attempt -ne $q.attempt -or $run.status -cne 'completed' -or $run.conclusion -cne 'success' -or $run.event -cne 'push' -or $run.head_sha -cne $qualified -or $q.callerCommit -cne $qualified -or $run.head_branch -cne $q.branch -or $run.path -cne $q.callerPath) { throw 'Accepted qualification run differs.' }
+          $called = @($run.referenced_workflows)
+          if ($called.Count -ne 1 -or $called[0].sha -cne $q.workflowCommit -or $called[0].path -cne "TorroisBr/Simulation/$($q.workflowPath)@$($q.workflowCommit)") { throw 'Accepted reusable qualification workflow differs.' }
+          $artifact = Invoke-RestMethod -Uri "$api/actions/artifacts/$($q.artifactId)"
+          if ($artifact.id -ne $q.artifactId -or $artifact.name -cne $q.artifactName -or $artifact.digest -cne $q.artifactDigest -or $artifact.size_in_bytes -ne $q.artifactBytes -or $artifact.expired -ne $false -or $artifact.workflow_run.id -ne $q.runId -or $artifact.workflow_run.head_sha -cne $qualified) { throw 'Original TRX artifact metadata differs.' }
+          $counts = @{ 'City.Tests.trx' = 64; 'City.Studio.Tests.trx' = 35 }
+          $testNames = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+          if (@($q.tests).Count -ne 2) { throw 'Expected both reviewed TRX records.' }
+          foreach ($test in $q.tests) {
+            if (-not $testNames.Add([string]$test.name) -or -not $counts.ContainsKey([string]$test.name) -or $test.total -ne $counts[[string]$test.name] -or $test.executed -ne $test.total -or $test.passed -ne $test.total -or $test.failed -ne 0 -or $test.notExecuted -ne 0 -or $test.sha256 -cnotmatch '^[0-9a-f]{64}$') { throw 'Review evidence counts or digest differ.' }
+          }
+          $fixture = $binding.fixture
+          if ($fixture.sourcePath -cne 'CityStudio/tests/City.Tests/Golden/seed-0.city.json' -or $fixture.packagePath -cne 'fixtures/seed-0.city.json' -or $fixture.bytes -ne (Get-Item -LiteralPath $fixture.sourcePath).Length -or $fixture.sha256 -ine (Get-FileHash -LiteralPath $fixture.sourcePath -Algorithm SHA256).Hash) { throw 'Package fixture differs.' }
+          $tag = Invoke-RestMethod -Uri "$api/git/ref/tags/$($binding.releaseTag)"
+          if ($tag.ref -cne "refs/tags/$($binding.releaseTag)" -or $tag.object.type -cne 'commit' -or $tag.object.sha -cne $sourceCommit) { throw 'Precreated release tag must exactly target the qualified source snapshot.' }
+          $release = Invoke-WebRequest -Uri "$api/releases/tags/$($binding.releaseTag)" -SkipHttpErrorCheck
+          if ([int]$release.StatusCode -ne 404) { throw 'Cannot confirm absence of the exact prerelease.' }
+          @("BINDING_PATH=$bindingPath", "SOURCE_SNAPSHOT_COMMIT=$sourceCommit", "SOURCE_SNAPSHOT_TREE=$sourceTree", "SOURCE_CANDIDATE_COMMIT=$($binding.sourceCandidateCommit)", "SOURCE_MANIFEST_SHA256=$manifestHash", "RELEASE_TAG=$($binding.releaseTag)", "ASSET_NAME=$($binding.assetName)", "FIXTURE_SOURCE=$($fixture.sourcePath)", "FIXTURE_PACKAGE=$($fixture.packagePath)", "FIXTURE_SHA256=$($fixture.sha256)") | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          Write-Host "Verified qualification run $($q.runId), 99/99 passed, original evidence artifact $($q.artifactId)."
+
+      - name: Verify and install the pinned City SDK archive
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $env:RUNNER_TEMP "city-package-sdk-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if ((Test-Path -LiteralPath $root) -or (Test-Path -LiteralPath "$root.zip")) { throw 'SDK workspace already exists.' }
+          $url = 'https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-win-x64.zip'
+          Invoke-WebRequest -Uri $url -OutFile "$root.zip"
+          if ((Get-FileHash -LiteralPath "$root.zip" -Algorithm SHA512).Hash -cne '330DDD2665B43CD2E428216A0D8EA1AC7BB19B5434FDC530E62010DC3B52823A620BF95489D628E1ED6F5122401793EE4887CCA4A019122361A1231497F632EE') { throw 'SDK archive failed the Microsoft checksum pin.' }
+          Expand-Archive -LiteralPath "$root.zip" -DestinationPath $root
+          @("DOTNET_ROOT=$root","DOTNET_ROOT_X64=$root","CITY_DOTNET=$root\dotnet.exe") | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Restore the native publish project from its lock files
+        working-directory: CityStudio
+        run: |
+          $sdk = (& $env:CITY_DOTNET --version).Trim()
+          if ($LASTEXITCODE -ne 0 -or $sdk -cne '10.0.404') { throw 'Exact City SDK did not resolve.' }
+          $runtimes = @(& $env:CITY_DOTNET --list-runtimes)
+          $runtimeExit = $LASTEXITCODE
+          $coreRuntime = @($runtimes | Where-Object { $_ -cmatch '^Microsoft\.NETCore\.App ' })
+          $expectedRuntime = 'Microsoft.NETCore.App 10.0.15 [' + (Join-Path $env:DOTNET_ROOT 'shared\Microsoft.NETCore.App') + ']'
+          if ($runtimeExit -ne 0 -or $coreRuntime.Count -ne 1 -or $coreRuntime[0] -cne $expectedRuntime) { throw 'Exact City runtime did not resolve.' }
+          & $env:CITY_DOTNET restore .\src\City.Studio\City.Studio.csproj --locked-mode --runtime win-x64 -p:Configuration=Release -p:SelfContained=true -p:NuGetAudit=true -m:1 -nr:false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Publish self-contained Windows x64 app
+        id: publish
+        working-directory: CityStudio
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP "city-studio-publish-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $output) { throw 'Unique publish output root already exists.' }
+          & $env:CITY_DOTNET publish .\src\City.Studio\City.Studio.csproj --configuration Release --runtime win-x64 --self-contained true --no-restore -p:UseSharedCompilation=false -p:BuildInParallel=false -m:1 --output $output
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Join-Path $output 'City.Studio.exe'
+          if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw 'Published apphost is missing.' }
+          $runtimeConfig = Get-Content -LiteralPath (Join-Path $output 'City.Studio.runtimeconfig.json') -Raw | ConvertFrom-Json
+          $frameworks = @($runtimeConfig.runtimeOptions.includedFrameworks | Where-Object { $_.name -ceq 'Microsoft.NETCore.App' })
+          if ($frameworks.Count -ne 1 -or $frameworks[0].version -cne '10.0.15') { throw 'Published runtime configuration is not self-contained .NET 10.0.15.' }
+          $coreClr = (Get-FileHash -LiteralPath (Join-Path $output 'coreclr.dll') -Algorithm SHA256).Hash.ToLowerInvariant()
+          $pinnedClr = (Get-FileHash -LiteralPath (Join-Path $env:DOTNET_ROOT 'shared\Microsoft.NETCore.App\10.0.15\coreclr.dll') -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($coreClr -cne $pinnedClr) { throw 'Published coreclr.dll differs from the checksum-pinned Windows runtime.' }
+          "CITY_PACKAGE_RUNTIME=$($frameworks[0].version)" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "CITY_PACKAGE_CORECLR_SHA256=$coreClr" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "PUBLISH_ROOT=$output" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+          "EXE_SHA256=$((Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant())" | Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8
+
+      - name: Prepare Portuguese guide and native package
+        if: steps.publish.outcome == 'success'
+        id: package
+        working-directory: .
+        env:
+          REUSABLE_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          REUSABLE_WORKFLOW_REF: ${{ job.workflow_ref }}
+          REUSABLE_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          REUSABLE_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:REUSABLE_WORKFLOW_SHA -cnotmatch '^[0-9a-f]{40}$' -or $env:REUSABLE_WORKFLOW_REPOSITORY -cne 'TorroisBr/Simulation' -or $env:REUSABLE_WORKFLOW_FILE_PATH -cne '.github/workflows/native-studio-city-package.yml' -or -not $env:REUSABLE_WORKFLOW_REF.StartsWith('TorroisBr/Simulation/.github/workflows/native-studio-city-package.yml@', [StringComparison]::Ordinal)) { throw 'Reusable workflow identity is missing or unexpected.' }
+          $binding = Get-Content -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $env:BINDING_PATH.Replace('/', '\')) -Raw | ConvertFrom-Json
+          $stage = Join-Path $env:RUNNER_TEMP "city-studio-package-$env:GITHUB_RUN_ID"
+          if (Test-Path -LiteralPath $stage) { throw 'Unique package stage already exists.' }
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          Copy-Item -Path (Join-Path $env:PUBLISH_ROOT '*') -Destination $stage -Recurse -Force
+          $fixtureTarget = Join-Path $stage $env:FIXTURE_PACKAGE.Replace('/', '\')
+          New-Item -ItemType Directory -Force -Path (Split-Path -Parent $fixtureTarget) | Out-Null
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE $env:FIXTURE_SOURCE.Replace('/', '\')) -Destination $fixtureTarget
+          if ((Get-FileHash -LiteralPath $fixtureTarget -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:FIXTURE_SHA256) { throw 'Packaged fixture digest differs from binding.' }
+          $q = $binding.qualification
+          $qualificationUrl = "https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$($q.runId)"
+          $artifactUrl = "$qualificationUrl/artifacts/$($q.artifactId)"
+          $runUrl = "https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          $guide = @(
+            'City Studio 3 — prévia de bordas de lotes',
+            '',
+            'IDENTIDADE DA ENTREGA',
+            "Fonte pública exata: $env:SOURCE_SNAPSHOT_COMMIT (árvore $env:SOURCE_SNAPSHOT_TREE).",
+            "Commit do chamador: $env:GITHUB_SHA. Pipeline reutilizável: $env:REUSABLE_WORKFLOW_REPOSITORY/$env:REUSABLE_WORKFLOW_FILE_PATH@$env:REUSABLE_WORKFLOW_SHA ($env:REUSABLE_WORKFLOW_REF). Execução: $runUrl.",
+            "Qualificação: $qualificationUrl (99/99). TRX originais: $artifactUrl.",
+            "SDK usado: .NET $($binding.sdkVersion). Publicação: Windows x64 autocontida.",
+            'Esta entrega não altera o esquema, não salva a prévia e não constitui aceitação manual do proprietário.',
+            '',
+            'ARQUIVOS',
+            'Executável: City.Studio.exe na raiz deste pacote.',
+            "Fixture original preservada: $($env:FIXTURE_PACKAGE.Replace('/', '\')). Edite somente uma cópia gravável.",
+            '',
+            'VERIFICAÇÕES MANUAIS',
+            ($binding.manualSteps -join "`r`n"),
+            '',
+            'REGISTRO PASS/FAIL',
+            'PASS/FAIL: ______  Data: ______  Windows: ______',
+            'Primeira observação divergente (se houver): ________________________________',
+            'Não salve sobre a fixture original. Feche sem salvar e recomece de uma cópia nova.'
+          ) -join "`r`n"
+          Set-Content -LiteralPath (Join-Path $stage 'LEIA-ME.txt') -Value $guide -Encoding utf8NoBOM
+          $probe = [IO.File]::Open($fixtureTarget, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+          $probe.Dispose()
+          $stageItems = @(Get-ChildItem -LiteralPath $stage -Recurse -Force)
+          if (@($stageItems | Where-Object { ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0 -or (-not $_.PSIsContainer -and $_.Extension -in @('.trx','.binlog','.log')) }).Count) { throw 'Package contains a reparse point or excluded evidence file.' }
+          $payload = @($stageItems | Where-Object { -not $_.PSIsContainer } | Sort-Object FullName | ForEach-Object {
+            $relative = $_.FullName.Substring($stage.Length + 1).Replace('\', '/')
+            [ordered]@{ path = $relative; bytes = $_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() }
+          })
+          $nativeManifest = [ordered]@{
+            schema = 'city-studio-native-package/v1'
+            sourceSnapshotCommit = $env:SOURCE_SNAPSHOT_COMMIT
+            sourceSnapshotTree = $env:SOURCE_SNAPSHOT_TREE
+            sourceCandidateCommit = $env:SOURCE_CANDIDATE_COMMIT
+            sourceManifestSha256 = $env:SOURCE_MANIFEST_SHA256
+            workflowCommit = $env:REUSABLE_WORKFLOW_SHA
+            workflowRef = $env:REUSABLE_WORKFLOW_REF
+            workflowRepository = $env:REUSABLE_WORKFLOW_REPOSITORY
+            workflowFilePath = $env:REUSABLE_WORKFLOW_FILE_PATH
+            callerWorkflowCommit = $env:GITHUB_SHA
+            runId = $env:GITHUB_RUN_ID
+            runUrl = $runUrl
+            sdk = $binding.sdkVersion
+            testRuntime = $binding.testRuntimeVersion
+            runtime = $binding.runtime
+            selfContainedRuntime = [ordered]@{ name = 'Microsoft.NETCore.App'; version = $env:CITY_PACKAGE_RUNTIME; coreClrPath = 'coreclr.dll'; coreClrSha256 = $env:CITY_PACKAGE_CORECLR_SHA256 }
+            releaseTag = $binding.releaseTag
+            assetName = $binding.assetName
+            qualification = [ordered]@{ runId = $q.runId; runAttempt = $q.attempt; runUrl = $qualificationUrl; callerCommit = $q.callerCommit; workflowCommit = $q.workflowCommit; originalTrxArtifactId = $q.artifactId; originalTrxArtifactUrl = $artifactUrl; originalTrxArtifactDigest = $q.artifactDigest }
+            tests = [ordered]@{ total = 99; executed = 99; passed = 99; failed = 0; notExecuted = 0; originalTrx = $q.tests }
+            executable = [ordered]@{ path = 'City.Studio.exe'; bytes = (Get-Item -LiteralPath (Join-Path $stage 'City.Studio.exe')).Length; sha256 = $env:EXE_SHA256 }
+            writableFixtures = @([ordered]@{ path = $env:FIXTURE_PACKAGE; bytes = (Get-Item -LiteralPath $fixtureTarget).Length; sha256 = $env:FIXTURE_SHA256 })
+            manualGuide = 'LEIA-ME.txt'
+            files = $payload
+          }
+          $nativeManifest | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $stage 'package-manifest.json') -Encoding utf8NoBOM
+          $zipPath = Join-Path $env:RUNNER_TEMP $env:ASSET_NAME
+          if (Test-Path -LiteralPath $zipPath) { throw 'Package ZIP destination already exists.' }
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zipPath -CompressionLevel Optimal
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
+          try {
+            $entries = @($archive.Entries | Where-Object { -not [string]::IsNullOrEmpty($_.Name) })
+            $entryNames = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+            foreach ($entry in $entries) {
+              $name = $entry.FullName.Replace('\', '/')
+              if ([string]::IsNullOrWhiteSpace($name) -or $name.StartsWith('/') -or $name.Split('/') -contains '..' -or $name.Split('/') -contains '.') { throw 'Unsafe path in the prepared ZIP.' }
+              if (-not $entryNames.Add($name)) { throw 'Duplicate or case-colliding path in the prepared ZIP.' }
+            }
+            if (-not $entryNames.Contains('package-manifest.json') -or -not $entryNames.Contains('LEIA-ME.txt') -or -not $entryNames.Contains('City.Studio.exe') -or -not $entryNames.Contains($env:FIXTURE_PACKAGE)) { throw 'Required native package entry is missing.' }
+            if ($entries.Count -ne ($payload.Count + 1)) { throw 'Prepared ZIP has missing or extra entries.' }
+            $manifestEntry = $archive.GetEntry('package-manifest.json')
+            $manifestStream = $manifestEntry.Open()
+            $manifestSha = [System.Security.Cryptography.SHA256]::Create()
+            try { $archivedManifestDigest = [Convert]::ToHexString($manifestSha.ComputeHash($manifestStream)).ToLowerInvariant() }
+            finally { $manifestStream.Dispose(); $manifestSha.Dispose() }
+            $stagedManifestDigest = (Get-FileHash -LiteralPath (Join-Path $stage 'package-manifest.json') -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($archivedManifestDigest -cne $stagedManifestDigest) { throw 'Package manifest changed during archive creation.' }
+            foreach ($row in $payload) {
+              $entry = $archive.GetEntry([string]$row.path)
+              if ($null -eq $entry -or [long]$entry.Length -ne [long]$row.bytes) { throw "Prepared ZIP payload length differs: $($row.path)" }
+              $entryStream = $entry.Open()
+              $sha = [System.Security.Cryptography.SHA256]::Create()
+              try { $entryDigest = [Convert]::ToHexString($sha.ComputeHash($entryStream)).ToLowerInvariant() }
+              finally { $entryStream.Dispose(); $sha.Dispose() }
+              if ($entryDigest -cne [string]$row.sha256) { throw "Prepared ZIP payload digest differs: $($row.path)" }
+            }
+          } finally { $archive.Dispose() }
+          $zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $zipBytes = (Get-Item -LiteralPath $zipPath).Length
+          if ($zipBytes -le 0 -or $zipBytes -gt 128MB) { throw 'City ZIP exceeds the approved handoff size bound.' }
+          "zip_sha256=$zipHash" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          "zip_bytes=$zipBytes" | Add-Content -LiteralPath $env:GITHUB_OUTPUT -Encoding utf8
+          Write-Host "Native package prepared: name=$env:ASSET_NAME bytes=$zipBytes sha256=$zipHash"
+
+
+
+      - name: Transfer only the verified ZIP for one day
+        id: handoff
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: city-verified-zip-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/CityStudio-parcel-preview-win-x64.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  city-publish:
+    needs: city-package
+    runs-on: windows-2022
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Download the exact current-run package artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.city-package.outputs.handoff_id }}
+          path: ${{ runner.temp }}/city-release-handoff
+          merge-multiple: true
+          digest-mismatch: error
+
+      - name: Publish verified prerelease assets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_ZIP_SHA256: ${{ needs.city-package.outputs.zip_sha256 }}
+          EXPECTED_ZIP_BYTES: ${{ needs.city-package.outputs.zip_bytes }}
+          REUSABLE_WORKFLOW_SHA: ${{ job.workflow_sha }}
+          REUSABLE_WORKFLOW_REF: ${{ job.workflow_ref }}
+          REUSABLE_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}
+          REUSABLE_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $owner, $repo = $env:GITHUB_REPOSITORY.Split('/', 2)
+          $api = "https://api.github.com/repos/$owner/$repo"
+          $headers = @{ Authorization = "Bearer $env:GITHUB_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          if ($env:GITHUB_REPOSITORY -cne 'TorroisBr/Simulation' -or $env:GITHUB_REF -cne 'refs/heads/codex/ci/city-150a-package-caller') { throw 'Unexpected release repository or ref.' }
+          $tag = 'city-studio3-parcel-preview-aec24640d11e-prerelease'
+          $sourceCommit = 'aec24640d11ef92bad942070aae3a8339109573a'
+          $sourceTree = 'cbf12b721f0bc26c7f986ef0a56187e2049bdf60'
+          $assetName = 'CityStudio-parcel-preview-win-x64.zip'
+          $targetDirectory = Join-Path $env:RUNNER_TEMP 'city-release-handoff'
+          $files = @(Get-ChildItem -LiteralPath $targetDirectory -Force)
+          if ($files.Count -ne 1 -or $files[0].Name -cne $assetName -or $files[0].PSIsContainer -or ($files[0].Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected handoff path set.' }
+          $zipPath = $files[0].FullName
+          $zipBytes = $files[0].Length
+          $zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($env:EXPECTED_ZIP_SHA256 -cnotmatch '^[0-9a-f]{64}$' -or $env:EXPECTED_ZIP_BYTES -cnotmatch '^[1-9][0-9]{0,8}$' -or $zipHash -cne $env:EXPECTED_ZIP_SHA256 -or $zipBytes -ne [long]$env:EXPECTED_ZIP_BYTES -or $zipBytes -gt 128MB) { throw 'Handoff ZIP size or SHA-256 differs from packaging output.' }
+          $ref = "refs/tags/$tag"
+          $tagUrl = "$api/git/ref/tags/$tag"
+          $tagRead = Invoke-RestMethod -Uri $tagUrl -Headers $headers
+          if ($tagRead.ref -cne $ref -or $tagRead.object.type -cne 'commit' -or $tagRead.object.sha -cne $sourceCommit) { throw 'Precreated source tag differs before release.' }
+          $releaseRead = Invoke-WebRequest -Uri "$api/releases/tags/$tag" -Headers $headers -SkipHttpErrorCheck
+          if ($releaseRead.StatusCode -ne 404) { throw 'Release already exists or release preflight failed.' }
+          $lastPage = $false
+          for ($page = 1; $page -le 20; $page++) {
+            $response = Invoke-WebRequest -Uri "$api/releases?per_page=100&page=$page" -Headers $headers
+            $records = @($response.Content | ConvertFrom-Json)
+            if (@($records | Where-Object { $_.tag_name -ceq $tag }).Count) { throw 'A draft or release already exists for the exact tag.' }
+            if ($records.Count -lt 100) { $lastPage = $true; break }
+          }
+          if (-not $lastPage) { throw 'Could not prove absence of an existing draft for the exact tag.' }
+          $releaseBody = @{
+            tag_name = $tag
+            name = 'City Studio 3 parcel edge preview — prerelease'
+            body = "City Studio 3 parcel preview, source snapshot $($sourceCommit), tree $($sourceTree). Qualified 99/99 in https://github.com/TorroisBr/Simulation/actions/runs/52049886412. Packaging run: https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID. Packaging caller: $env:GITHUB_SHA. Reusable workflow: $env:REUSABLE_WORKFLOW_SHA. The package manifest binds the original qualification TRX digests and results. Package SHA-256: $zipHash. Size: $zipBytes bytes. Manual owner acceptance remains separate."
+            draft = $true
+            prerelease = $true
+          } | ConvertTo-Json -Depth 6
+          $release = Invoke-RestMethod -Method Post -Uri "$api/releases" -Headers $headers -ContentType 'application/json' -Body $releaseBody
+          if ($release.tag_name -cne $tag -or -not $release.draft -or -not $release.prerelease) { throw 'Draft prerelease identity is unexpected.' }
+          $uploadUrl = ($release.upload_url -split '\{', 2)[0] + '?name=' + [uri]::EscapeDataString($assetName)
+          $uploaded = Invoke-RestMethod -Method Post -Uri $uploadUrl -Headers $headers -ContentType 'application/zip' -InFile $zipPath
+          if ($uploaded.name -cne $assetName -or [long]$uploaded.size -ne [long]$zipBytes -or $uploaded.digest -cne "sha256:$($zipHash)") { throw 'Uploaded native package asset identity/digest differs.' }
+          $verifiedDraft = Invoke-RestMethod -Uri "$api/releases/$($release.id)" -Headers $headers
+          if ($verifiedDraft.id -ne $release.id -or $verifiedDraft.draft -ne $true -or $verifiedDraft.prerelease -ne $true -or $verifiedDraft.tag_name -cne $tag -or @($verifiedDraft.assets).Count -ne 1) { throw 'Draft does not contain exactly one verified asset.' }
+          $draftAsset = $verifiedDraft.assets[0]
+          if ($draftAsset.id -ne $uploaded.id -or $draftAsset.name -cne $assetName -or $draftAsset.state -cne 'uploaded' -or [long]$draftAsset.size -ne $zipBytes -or $draftAsset.digest -cne "sha256:$zipHash") { throw 'Draft asset identity, state, size or digest differs.' }
+          $tagBeforePublish = Invoke-RestMethod -Uri $tagUrl -Headers $headers
+          if ($tagBeforePublish.object.type -cne 'commit' -or $tagBeforePublish.object.sha -cne $sourceCommit) { throw 'Release tag changed before publication.' }
+          $publishBody = @{ draft = $false } | ConvertTo-Json -Compress
+          $published = Invoke-RestMethod -Method Patch -Uri "$api/releases/$($release.id)" -Headers $headers -ContentType 'application/json' -Body $publishBody
+          if ($published.draft -or -not $published.prerelease -or $published.tag_name -cne $tag) { throw 'Published release readback is unexpected.' }
+          $finalTag = Invoke-RestMethod -Uri $tagUrl -Headers $headers
+          $finalRelease = Invoke-RestMethod -Uri "$api/releases/tags/$tag" -Headers $headers
+          if ($finalTag.object.type -cne 'commit' -or $finalTag.object.sha -cne $sourceCommit) { throw 'Final release tag target is wrong.' }
+          if ($finalRelease.id -ne $release.id -or $finalRelease.draft -or -not $finalRelease.prerelease -or $finalRelease.tag_name -cne $tag -or $finalRelease.assets.Count -ne 1) { throw 'Final release metadata or asset count is unexpected.' }
+          $expected = @(@{ name = $assetName; size = [long]$zipBytes; digest = "sha256:$($zipHash)" })
+          foreach ($want in $expected) {
+            $assets = @($finalRelease.assets | Where-Object { $_.name -ceq $want.name })
+            if ($assets.Count -ne 1 -or $assets[0].id -ne $uploaded.id -or [long]$assets[0].size -ne $want.size -or $assets[0].digest -cne $want.digest -or $assets[0].state -cne 'uploaded' -or [string]::IsNullOrWhiteSpace($assets[0].browser_download_url)) { throw "Final release asset readback failed: $($want.name)" }
+          }
+          Write-Host "Published prerelease verified: $($finalRelease.html_url)"
+          foreach ($asset in $finalRelease.assets) { Write-Host "Asset verified: $($asset.name) bytes=$($asset.size) digest=$($asset.digest) url=$($asset.browser_download_url)" }
+          "`nPublished prerelease: $($finalRelease.html_url)" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
+          "`nVerified asset:`n- $($finalRelease.assets[0].name): $($finalRelease.assets[0].browser_download_url)`nOriginal TRX summaries and digests are in the package manifest.`n`nWorkflow run: https://github.com/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
