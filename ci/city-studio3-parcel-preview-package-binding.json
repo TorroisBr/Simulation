@@ -1,0 +1,66 @@
+{
+  "schema": "city-studio-package-binding/v1",
+  "profile": "city-studio3-package",
+  "branch": "codex/ci/city-150a-package-caller",
+  "sourceSnapshotCommit": "aec24640d11ef92bad942070aae3a8339109573a",
+  "sourceSnapshotTree": "cbf12b721f0bc26c7f986ef0a56187e2049bdf60",
+  "sourceCandidateCommit": "150a77b315a50fa20635189a3a3679341f8abbe6",
+  "sourceCandidateTree": "c21d6d1b595527349fce13c0c3158993e9ad7de8",
+  "sourceManifestPath": "ci/city-studio3-parcel-preview-source-manifest.json",
+  "sourceManifestSha256": "8f8ca78006b0ce82c17f92af8aa94184af149fceee22c74df4c2d24fe006446c",
+  "sdkVersion": "10.0.404",
+  "testRuntimeVersion": "10.0.15",
+  "runtime": "win-x64",
+  "releaseTag": "city-studio3-parcel-preview-aec24640d11e-prerelease",
+  "assetName": "CityStudio-parcel-preview-win-x64.zip",
+  "fixture": {
+    "sourcePath": "CityStudio/tests/City.Tests/Golden/seed-0.city.json",
+    "packagePath": "fixtures/seed-0.city.json",
+    "bytes": 4505,
+    "sha256": "886d71e840d8c3fdf8bff3bab9bf009c2b8a3c6ea8d92cf832b343f6512d2251"
+  },
+  "qualification": {
+    "runId": 52049886412,
+    "attempt": 1,
+    "callerCommit": "b9af2b47ab78a5cf559d6f3ddea8058308df34fd",
+    "callerPath": ".github/workflows/city-studio3-parcel-preview.yml",
+    "branch": "codex/ci/city-150a-hosted-qualification-20261226",
+    "workflowCommit": "f609511c3d1baf4500b4472e9c75ac69624b820d",
+    "workflowPath": ".github/workflows/native-studio-qualification.yml",
+    "artifactId": 17952310965,
+    "artifactName": "city-studio3-original-trx-52049886412-1",
+    "artifactBytes": 20327,
+    "artifactDigest": "sha256:0082c671f78bc7ac3000ec9f1e9a20d3d60dc9b719aa44a20346ae6a940e7e8e",
+    "retentionDays": 30,
+    "tests": [
+      {
+        "name": "City.Tests.trx",
+        "total": 64,
+        "executed": 64,
+        "passed": 64,
+        "failed": 0,
+        "notExecuted": 0,
+        "sha256": "7dceea8f0fd5658f616673d5bd96776ccd1f263e7816905b0429d42fe4f55eed"
+      },
+      {
+        "name": "City.Studio.Tests.trx",
+        "total": 35,
+        "executed": 35,
+        "passed": 35,
+        "failed": 0,
+        "notExecuted": 0,
+        "sha256": "f297ce9aa769f1a55d841450cd8955caf18b8f31a53d5f7ebcb0ede1df5b3abc"
+      }
+    ]
+  },
+  "manualSteps": [
+    "1. OBRIGATÓRIO. Extraia o ZIP para uma pasta gravável. Copie fixtures/seed-0.city.json para city-teste.city.json em uma pasta gravável. Preserve o arquivo original.",
+    "2. OBRIGATÓRIO. Abra City.Studio.exe, clique em Open e selecione city-teste.city.json. Confirme que o mapa da cidade de seed 0 aparece.",
+    "3. OBRIGATÓRIO. Em Elements, escolha o lote l-0-0-0-0. Em Edge cm, digite 3843 e clique em Preview left edge. A borda esquerda deve aparecer em x=3843 cm, com yMin=800, xMax=4300 e yMax=3300 preservados. A inspeção deve listar o edifício f-0-0-0-0 como afetado pelo recorte parcial e informar a frente para h-0-0. O documento permanece sem alterações da prévia.",
+    "4. OBRIGATÓRIO. Digite 4300 e clique em Preview left edge. Espere a mensagem Invalid parcel edge preview e o desaparecimento da prévia e de seu resumo.",
+    "5. OBRIGATÓRIO. Reabra a cópia com Open, sem salvar a prévia, e confirme que o lote mantém a borda esquerda original em x=800 cm. Clique em Fit, depois em Export image. Com Blocks, Lots, Streets e Buildings selecionados, exporte city-tudo.png na pasta gravável. Confirme o mapa, a legenda e a escala.",
+    "6. OBRIGATÓRIO. Repita Export image com Streets e Lots desmarcados e salve city-sem-vias-lotes.png. Compare os dois PNGs e confirme que vias e lotes só aparecem no primeiro e que a segunda legenda lista Blocks e Buildings.",
+    "7. OPCIONAL. Tente exportar usando um nome de PNG que já existe. Confirme que o arquivo existente não é sobrescrito.",
+    "8. RESET. Feche sem salvar e crie uma nova cópia do original fixtures/seed-0.city.json antes de repetir. A prévia é somente visual e não precisa ser salva."
+  ]
+}
