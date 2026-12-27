@@ -1,8 +1,17 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-27 14:51:09 UTC  
+**Updated** 2026-12-27 14:54:54 UTC  
 **Assignment** SIM-082 History 2 movement contract and runtime boundary review.  
-**Status** History 2 requires movement of the event subject. Current probe remains failed. Uncommitted runtime edits await exact review.
+**Status** History 2 probe remains failed. Reviewed the available Core diff and found a supplied-SHA mismatch plus a retained publication gap.
+
+## SIM-082 — Core boundary source review
+
+**Exact identity mismatch.** Requested `a941e02274d7e3b6047abfc9a01630fbed58ec95` is unavailable in the local Git object database. The named local branch actually points to `a941e022e20224913b645d05c709d555fd63e87f` / tree `e59f8dec4ae4939e6908e00696fca6f7193c0d6a`, direct child of `7619cd9df53a33bb3e5234509ae4a1b8fd4b5106`. The following static observations apply only to that available branch tip. Its parent diff check passed. Core should reconcile the full SHA before treating the review as exact acceptance.
+
+- **Ordinary sentence admission: source PASS on the available diff.** It removes the forced-directive requirement for unrelated sentences and keeps graph-bound Crime/Justice owner and census receipt identities, the installed warrant reference, matching NPC/City IDs and uniqueness of active sentences. Pending forced targets still require an active sentence and arrested status. Admission of Justice rows does not add support for an arbitrary actor action.
+- **Normal versus forced Escape: authority separation preserved in source.** Exact current action/payload and the admitted actor/session still gate the shared sentence callbacks. The ordinary action retains its roll and same-day success exclusion. ForceOutcome still requires its separate forced slot and can apply on arrest day. The failed ordinary callback checks the installed active sentence and warrant.
+- **[P2] Retained publication is still unconfirmed when the recorder rejects.** The newly enabled ordinary publication shares an existing gap: the callback discards `eventRecorded` (DailyV1ActorTurnExecutionStage.cs:3727). The event authority returns true after attempting Record even if Record returns false (DailyV1ExecutionBoundaryState.cs:8638). A successful justice action therefore cannot by itself attest a retained escape. Keep the History witness fail-closed and define the publication failure disposition before treating this widened route as an independently verified retained-outcome boundary.
+- **Fixture: source PASS for deterministic setup, movement remains unproved.** The change uses the exact event subject, resolves its current registered City by identity, and selects the shortest affordable candidate route with ordinal ID tie-break. The pending plan's priority does not attest selection or arrival. The loop stops on a witnessed destination, but may still hit its cap or fail closed on unsupported effects. Narrow the fixture to an admissible path and prove the first valid successor. No new execution occurred. Core reports the prior focused probe **FAIL** without arrival and an unsupported action at a later cut.
 
 ## SIM-082 — event-subject movement and Core boundary edits
 
