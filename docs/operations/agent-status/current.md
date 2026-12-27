@@ -1,12 +1,20 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-27 15:29:31 UTC  
+**Updated** 2026-12-27 15:57:13 UTC  
 **Assignment** SIM-082 History 2 forced Escape fixture diagnostic.  
-**Status** History 2 travel witness admissible in principle. Existing NoSave route lacks the required travel start Host projection. Probe remains FAIL.
+**Status** Existing Core-only solo travel provides a fixture model. Exact History 2 NoSave eligibility and arrival remain unverified.
 
 The local Core branch remains at `a941e022e20224913b645d05c709d555fd63e87f` / tree `e59f8dec4ae4939e6908e00696fca6f7193c0d6a`. Source confirms that a pending forced-Escape target must have an installed active sentence and arrested status. Core reports that removing the sentence and warrant in a test-only fixture caused a Day 1 unsupported-host-effects rejection. The diagnostic is consistent with the preflight contract. Its generic error does not identify the precise rejection site. Core reverted the experiment. Lab did not inspect the protected TRX or execute tests.
 
 Keep the current admission requirement. The later-cut movement proof and the retained-publication finding remain open. [Prior source disposition](https://github.com/TorroisBr/Simulation/blob/e20f1a11e71308292dd0214aff3fd15f191414c8/docs/operations/agent-status/current.md)
+
+## SIM-082 — Core-only movement design
+
+**Use the existing selected Core-only solo travel actor-turn operation as the fixture model.** At `a941e022e20224913b645d05c709d555fd63e87f`, the Core-only action dispatch supplies `DailyV1CoreSelectedSoloTravelActionBoundary.TryCreateCoreOnly` for the exact installed Travel slot. Its start protocol derives the exact owner sections under admitted mutation, and normal daily advancement uses the sealed `SoloTravelStart` contract. The existing `CoreOnlyActorTurnExecutesAdmittedActionWithCompleteP12Census` solo-travel case is the source precedent. It selects Travel through the normal actor turn using bounded definitions, a supported route and an eligible funded actor with a prepared plan. It registers the normal travel operation before sealing. This is an in-process fixture precedent, with no demonstrated ready-made Chronicle NoSave fixture.
+
+Proposed bounded fixture: keep the same retained escape subject, roster and census shape, and use fixture-local effective inputs fixed before publication to make regular solo Travel eligible and selected on the first feasible post-escape turn. Keep a distinct registered destination, a short route, sufficient funds and the exact admitted travel contracts. Restrict competing fixture actions within the reviewed profile. Preserve production defaults and guard behavior. Witness the actual Travel start through the owner operation, then the first completed guarded cut showing arrival, with the same EventId, original occurrence Location/day/order, exact-cut return and deterministic repeat. Verify the NoSave route actually supplies the same operation contract and ports before claiming readiness.
+
+The moved NPC must equal the retained escape subject. No direct owner writes after publication, late census-family additions, synthetic arrival or substitute moving actor. The protected experiments are owner-reported failures. New fixture and exact NoSave qualification remain open. No source changes or execution were performed by Lab.
 
 ## History 2 — NoSave movement route and recording failure
 
