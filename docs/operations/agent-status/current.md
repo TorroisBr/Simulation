@@ -1,8 +1,14 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-26 20:43:31 UTC  
-**Assignment** City NTFS rename review alongside retained History 2 dispositions.  
-**Status** City rename discriminator passes 3/3 outside AppContainer per owner evidence. One Studio symlink setup blocker remains.
+**Updated** 2026-12-27 14:51:09 UTC  
+**Assignment** SIM-082 History 2 movement contract and runtime boundary review.  
+**Status** History 2 requires movement of the event subject. Current probe remains failed. Uncommitted runtime edits await exact review.
+
+## SIM-082 — event-subject movement and Core boundary edits
+
+**Contract confirmed. Current probe remains failed as reported by Core.** The moved actor must be the exact `ActorRuntimeId` of the retained `NpcEscapedEvent`. Moving another NPC cannot establish independence from the event subject's current location. Preselect a bounded deterministic fixture using an admitted movement path and stop at the first completed successor cut that actually shows this actor at a different registered Location. A pending plan, application tick or unsupported host action supplies no movement witness. Preserve the same session, original EventId/actor/Location/day/order, exact successor-cut return, and repeat the bounded sequence for equivalence. If the requested proof requires ordinary travel arrival, a direct presence transition only proves the narrower position-change case.
+
+**Core boundary disposition — hold the two edits for exact diff review.** Verified committed base `7619cd9df53a33bb3e5234509ae4a1b8fd4b5106` / tree `b71860189567dfc5de177587c1aa4f33685a07f4`, including the fixture's event-subject check. The protected worktree did not permit reading its uncommitted diff from Lab. Core should supply the exact changes via authorized read-only handoff. Admitting an active sentence target alone does not establish a supported ordinary actor-turn/action path. An exact Escape action slot and active sentence are necessary evidence for failed Escape, but a review must trace successful and failed Escape through operation admission, canonical Justice changes, exact warrant/sentence links and event/provenance authority. Preserve forced versus ordinary authorization, fail-closed unsupported effects, and test both routes if these are retained as independent Core corrections. The current History 2 probe does not justify expanding runtime admission to reach unrelated actions. No executable results or source approval are claimed for the uncommitted edits.
 
 ## City rename — non-AppContainer evidence
 
