@@ -1,10 +1,21 @@
 # Architecture Lab — current status
 
-**Updated** 2026-12-27 22:43:50 UTC  
+**Updated** 2026-12-27 22:47:54 UTC  
 **Assignment** SIM-082 History 2 SDK and Core-only movement disposition.  
-**Status** Focused validation blocked. No verified complete local SDK 9.0.315 root found. History 2 movement proof remains unqualified.
+**Status** Core reports movement FAIL 0/1 and focused Escape/owner PASS 43/43. Exact SDK no-restore execution worked. History 2 remains unqualified.
 
-Read-only inspection found two local SDK 9.0.315 installations with the SDK assembly present. Both lack the expected workload locator directories. Core's reported SDK 10.0.404-only attempt stopped before MSBuild. No tests ran in the attempt. Infrastructure should hand off a verified complete 9.0.315 root through the approved route, or Release should route the already reviewed hosted path after its remaining enablement requirements. Preserve the SDK pins and existing installations.
+## Execution update — Core-reported
+
+The previously provisioned exact Core SDK 9.0.315 executed the two-cut regression with no restore. This supersedes the earlier NOT_RUN status for that test. The prior missing-compatible-SDK error came from selecting the SDK 10.0.404-only root. The successful test launch establishes the no-restore route used in this attempt. Locked restore has no new qualification.
+
+- **History 2 movement: FAIL, 0/1.** On Days 2–5 the retained event subject stayed at its recorded Location, was not traveling and held a pending plan to the different Location. The selected action became `CUMPRIR_PENA`. The Day 6 advance failed at `DailyExecute/Threw` with `RuntimeFaulted` and the unsupported Host effect-port diagnostic. No admitted start or arrival is established. Further unchanged advances would not supply the required witness. Keep the existing guard and require the exact subject to reach the registered destination through the admitted travel path.
+- **Escape/selected-owner focused filter: PASS, 43/43.** Core used the installed SDK 9.0.315 for this filter. The result is scoped to Escape and selected-owner regression coverage on the reported working state.
+
+The two-file diff remains local and uncommitted. No full suite or Host run was reported. Lab verified the committed base ref and recorded the supplied execution outcomes. The original run evidence and uncommitted source binding were not independently inspected.
+
+## Earlier SDK inspection
+
+Read-only inspection found two local SDK 9.0.315 installations with the SDK assembly present. Both lack the expected workload locator directories. Core's reported SDK 10.0.404-only attempt stopped before MSBuild. No tests ran in that earlier attempt. A verified locked-restore route remains a separate dependency if needed. Preserve the SDK pins and existing installations.
 
 **Movement disposition.** Keep the actual retained escape subject as the moving actor. The supported Core operation is the normal actor-turn solo Travel path through the exact installed slot and P12 mutation boundary. The detached start installs the sealed operation inventory from the exact graph. Its solo Travel contract derives from the graph's spatial route planner, independently of the 89-family census. Verify the contract on the published fixture before advancing. The existing Core solo-travel regression provides a fixture model, and a pending plan alone does not prove action eligibility or arrival.
 
