@@ -42,14 +42,15 @@ jobs:
           $base = 'https://github.com/TorroisBr/Simulation.git'
           git init --quiet .
           if ($LASTEXITCODE -ne 0) { throw 'Could not initialize checkout.' }
-          git -c credential.helper= fetch --no-tags --depth 5 $base $env:GITHUB_REF
+          git -c credential.helper= fetch --no-tags --depth 6 $base $env:GITHUB_REF
           if ($LASTEXITCODE -ne 0) { throw 'Anonymous checkout fetch failed.' }
           git checkout --quiet --detach $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0 -or (git rev-parse HEAD).Trim() -cne $env:GITHUB_SHA) { throw 'Caller checkout differs.' }
           $head = $env:GITHUB_SHA
-          $parent = '05cf27740ad88b07a653c16bff09c0a5418bdf86'
+          $parent = '888eeae246b6365de5422e108dcc7dbecf3fdd19'
+          $bindingCommit = '05cf27740ad88b07a653c16bff09c0a5418bdf86'
           $qualified = 'b9af2b47ab78a5cf559d6f3ddea8058308df34fd'
-          if ((git rev-list --parents -n 1 $head).Trim() -cne "$head $parent" -or (git rev-list --parents -n 1 $parent).Trim() -cne "$parent $qualified") { throw 'Unexpected release ancestry.' }
+          if ((git rev-list --parents -n 1 $head).Trim() -cne "$head $parent" -or (git rev-list --parents -n 1 $parent).Trim() -cne "$parent $bindingCommit" -or (git rev-list --parents -n 1 $bindingCommit).Trim() -cne "$bindingCommit $qualified") { throw 'Unexpected release recovery ancestry.' }
           $callerPath = '.github/workflows/city-studio3-parcel-preview-release.yml'
           $bindingPath = 'ci/city-studio3-parcel-preview-package-binding.json'
           $delta = @(git diff --no-renames --name-status $qualified $head)
@@ -138,8 +139,26 @@ jobs:
           $coreRuntime = @($runtimes | Where-Object { $_ -cmatch '^Microsoft\.NETCore\.App ' })
           $expectedRuntime = 'Microsoft.NETCore.App 10.0.15 [' + (Join-Path $env:DOTNET_ROOT 'shared\Microsoft.NETCore.App') + ']'
           if ($runtimeExit -ne 0 -or $coreRuntime.Count -ne 1 -or $coreRuntime[0] -cne $expectedRuntime) { throw 'Exact City runtime did not resolve.' }
-          & $env:CITY_DOTNET restore .\src\City.Studio\City.Studio.csproj --locked-mode --runtime win-x64 -p:Configuration=Release -p:SelfContained=true -p:NuGetAudit=true -m:1 -nr:false
+          # City.Studio and Viewport declare win-x64 in their project files.
+          # Passing a global RID at restore also requires RID locks for the portable libraries.
+          & $env:CITY_DOTNET restore .\src\City.Studio\City.Studio.csproj --locked-mode -p:Configuration=Release -p:SelfContained=true -p:NuGetAudit=true -m:1 -nr:false
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $requiredTargets = [ordered]@{
+            '.\src\City.Studio\obj\project.assets.json' = @('net10.0', 'net10.0/win-x64')
+            '.\src\City.Core\obj\project.assets.json' = @('netstandard2.1')
+            '.\src\City.ProjectFiles\obj\project.assets.json' = @('net10.0')
+            '..\SharedDesktopUi\src\Simulation.Ui.Viewport\obj\project.assets.json' = @('net10.0', 'net10.0/win-x64')
+          }
+          foreach ($entry in $requiredTargets.GetEnumerator()) {
+            $assets = Get-Content -LiteralPath $entry.Key -Raw | ConvertFrom-Json -AsHashtable
+            if ($assets.targets.Count -ne $entry.Value.Count) { throw "Unexpected locked restore targets: $($entry.Key)" }
+            foreach ($target in $entry.Value) {
+              if (-not $assets.targets.ContainsKey($target)) { throw "Missing locked restore target $target in $($entry.Key)" }
+            }
+          }
+          git -C $env:GITHUB_WORKSPACE diff --quiet HEAD -- CityStudio SharedDesktopUi
+          if ($LASTEXITCODE -ne 0) { throw 'Restore changed the qualified City source or lock files.' }
 
       - name: Publish self-contained Windows x64 app
         id: publish
