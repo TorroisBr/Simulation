@@ -1,0 +1,17 @@
+name: City Studio parcel preview package pilot
+
+on:
+  push:
+    branches:
+      - codex/ci/city-150a-package-caller
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    permissions:
+      contents: write
+    uses: TorroisBr/Simulation/.github/workflows/native-studio-city-package.yml@04f8bd6109d09975e745a2d9ec2d1f3849a9c905
+    with:
+      allow_zip_handoff: true
